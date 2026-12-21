@@ -490,6 +490,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
       <div class="menu-sec">
+        <div class="menu-sec-lbl">資料室</div>
+        <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
+        <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
+        <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+      </div>
+      <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
         <a href="https://qualiajournal.com/about">About</a>
         <a href="https://qualiajournal.com/contact/">Contact</a>
@@ -1412,6 +1419,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <a href="https://qualiajournal.com/#articles">記事一覧</a>
       <a href="https://qualiajournal.com/timeline/">知の年表</a>
       <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      <a href="https://qualiajournal.com/tools/">資料室</a>
       <a href="https://qualiajournal.com/about">About</a>
       <a href="https://qualiajournal.com/contact/">Contact</a>
     </div>
@@ -1569,14 +1577,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
 (function(){
   const societies = [
     {id:'A',name:'平等社会',desc:'全員が同じ水準で暮らす。格差はゼロだが、突出した成功もない。',top:60,mid:60,bot:60,color:'#4a7a5a'},
-    {id:'B',name:'競争社会',desc:'才能と努力が報われる。勝者は繁栄し、敗者は苦しい。',top:92,mid:65,bot:28,color:'#5a6a9a'},
+    {id:'B',name:'競争社会',desc:'才能と努力が報われる。勝者は繁栄し、敗者は苦しい。',top:92,mid:75,bot:28,color:'#5a6a9a'},
     {id:'C',name:'超格差社会',desc:'一握りの超富裕層と、大多数の貧困層。極端な格差。',top:150,mid:50,bot:15,color:'#9a5a5a'},
-    {id:'D',name:'ロールズ型社会',desc:'格差はあるが、最下層の生活水準が最も高い。',top:80,mid:70,bot:52,color:'#7a6a55'}
+    {id:'D',name:'ロールズ型社会',desc:'格差はあるが、最下層の生活水準が最も高い。',top:80,mid:70,bot:64,color:'#7a6a55'}
   ];
   const profiles = [
     {name:'最も恵まれた層（上位10%）',key:'top',prob:0.10},
-    {name:'平均的な層（中位）',key:'mid',prob:0.60},
-    {name:'最も不遇な層（下位10%）',key:'bot',prob:0.30}
+    {name:'平均的な層（中位）',key:'mid',prob:0.80},
+    {name:'最も不遇な層（下位10%）',key:'bot',prob:0.10}
   ];
   const cardsEl = document.getElementById('opCards');
   const resultEl = document.getElementById('opResult');
@@ -1608,7 +1616,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
     const r = Math.random();
     let role;
     if(r < 0.10) role = profiles[0];
-    else if(r < 0.70) role = profiles[1];
+    else if(r < 0.90) role = profiles[1];
     else role = profiles[2];
 
     const yourScore = chosen[role.key];

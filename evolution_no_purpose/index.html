@@ -517,6 +517,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
       <div class="menu-sec">
+        <div class="menu-sec-lbl">資料室</div>
+        <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
+        <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
+        <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+      </div>
+      <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
         <a href="https://qualiajournal.com/about">About</a>
         <a href="https://qualiajournal.com/contact/">Contact</a>
@@ -799,7 +806,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         </div>
         <div class="misconception-a">
           <p class="mis-label right">実際は</p>
-          <p class="mis-text">地球の生物量でも種数でも、バクテリアが圧倒的に優勢。複雑化は統計分布の長い裾にすぎず、中心はずっとバクテリアのままだ。</p>
+          <p class="mis-text">個体数でいえば、バクテリアが圧倒的に優勢。複雑化は統計分布の長い裾にすぎず、中心はずっとバクテリアのままだ。</p>
         </div>
       </div>
       <div class="misconception-item">
@@ -832,9 +839,9 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="sim-intro-lbl">このシミュレーターでやること</div>
       <p class="sim-intro-txt">300の個体(点)が「複雑度」の軸上を世代ごとにランダムに歩く。<strong>「▶ 再生」ボタン</strong>で500世代を一気に進め、分布の形の変化を観察する。下の3パターンを順に試すと、<strong>「目的のない進化が『進歩』に見える理由」</strong>が体で分かる。</p>
       <div class="sim-intro-try">
-        <div class="sim-intro-try-item"><strong>Try 1 — そのまま再生</strong>左壁ON・方向選抜OFF(初期状態)。平均は動かず、最大値だけ伸びるのを見る。</div>
+        <div class="sim-intro-try-item"><strong>Try 1 — そのまま再生</strong>左壁ON・方向選抜OFF(初期状態)。山(最頻値)は壁ぎわから動かず、平均もゆっくりとしか動かないのに、最大値だけが大きく伸びるのを見る。</div>
         <div class="sim-intro-try-item"><strong>Try 2 — 方向選抜をON</strong>「複雑なほうが有利」という偏りを加える。分布全体が右へ流れるのを見る。</div>
-        <div class="sim-intro-try-item"><strong>Try 3 — 左壁をOFF</strong>下限を外して再生。裾が伸びなくなる=壁こそが進歩の錯覚を生んでいたことが分かる。</div>
+        <div class="sim-intro-try-item"><strong>Try 3 — 左壁をOFF</strong>下限の壁を外して再生。それでもグラフの左端(複雑度0)より左には行けないので、結果はほとんど変わらない。単純さには必ず下限があり、その下限が裾を伸ばしていることが分かる。</div>
       </div>
     </div>
     <div class="sim-canvas-wrap">
@@ -861,11 +868,11 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <button class="sim-btn ghost" id="simReset">リセット</button>
     </div>
     <div class="sim-note">
-      <strong>注目点:</strong> 方向選抜をOFFにしたまま、左壁だけONで再生してみてほしい。平均複雑度は壁のすぐそばに張りついたまま動かない。しかし最大値だけは、世代を重ねるごとに少しずつ伸びる。これが「進歩のように見える進化」の正体だ。
+      <strong>注目点:</strong> 方向選抜をOFFにしたまま、左壁だけONで再生してみてほしい。分布の山(最頻値)は壁のすぐそばに張りついたまま動かず、平均複雑度もゆっくりとしか上がらない。しかし最大値だけは、世代を重ねるごとに少しずつ伸びる。これが「進歩のように見える進化」の正体だ。
     </div>
   </div>
 
-  <p class="body-text fade">何度か走らせてみると、ある感覚が手に入るはずだ。方向選抜をONにすれば、分布全体が右に流れていく(これが<em>積極的な適応進化</em>のイメージ)。しかしOFFのままでも、最大値は伸びる。伸びる理由は、左側に壁があるから「左に行きたくても行けない」一方で、右側は空いているからだ。平均が動かなくても、裾だけが伸びる。これが<span class="tip" onclick="toggleTip(this)">遺伝的浮動<span class="tip-box"><strong>遺伝的浮動(genetic drift)</strong><br>自然選択によらず、集団内で遺伝子の頻度がランダムに揺らぐ現象。特に集団サイズが小さいほど効く。進化の「方向のなさ」を数学的に扱うときの基本概念。</span></span>の効いた世界の景色である。</p>
+  <p class="body-text fade">何度か走らせてみると、ある感覚が手に入るはずだ。方向選抜をONにすれば、分布全体が右に流れていく(これが<em>積極的な適応進化</em>のイメージ)。しかしOFFのままでも、最大値は伸びる。伸びる理由は、左側に壁があるから「左に行きたくても行けない」一方で、右側は空いているからだ。山が動かなくても、裾だけが伸びる。これが<span class="tip" onclick="toggleTip(this)">遺伝的浮動<span class="tip-box"><strong>遺伝的浮動(genetic drift)</strong><br>自然選択によらず、集団内で遺伝子の頻度がランダムに揺らぐ現象。特に集団サイズが小さいほど効く。進化の「方向のなさ」を数学的に扱うときの基本概念。</span></span>の効いた世界の景色である。</p>
 
   <p class="body-text fade">グールドの書名『フルハウス』は、ポーカーの役から来ている。彼の真意は、「進化の中心(モード)はバクテリアである。ヒトは分布の右端の裾にぽつんと現れた一枚のカードに過ぎない」という構図だ。シミュレーターのヒストグラムをよく見てほしい——左に張りついた山がモードであり、右に伸びていく希少な点が「複雑な生物」だ。</p>
 
@@ -900,11 +907,11 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <div class="step-card" id="sc3">
       <div class="step-hd" onclick="tog(3)">
         <div class="step-nb">3</div>
-        <div class="step-tw"><div class="step-title">裾だけが伸びる</div><div class="step-sub">平均は壁に張りつく</div></div>
+        <div class="step-tw"><div class="step-title">裾だけが伸びる</div><div class="step-sub">山は壁に張りつく</div></div>
         <div class="step-arr">▼</div>
       </div>
       <div class="step-body">
-        <p>時間が経つほど、<strong>分布は右に長い尾を引く</strong>。最大値だけが着実に伸びていく。一方、モード(最頻値)と平均は壁のすぐそばに張りついたまま動かない。外から「最大値」だけを追うと進歩に見えるが、中央値は38億年ずっとバクテリア近傍である。<em>進歩の幻影は、長い尾だけを見て中心を見ないことで生まれる</em>。</p>
+        <p>時間が経つほど、<strong>分布は右に長い尾を引く</strong>。最大値だけが着実に伸びていく。一方、モード(最頻値)は壁のすぐそばに張りついたまま動かず、平均もゆっくりとしか動かない。外から「最大値」だけを追うと進歩に見えるが、中央値は38億年ずっとバクテリア近傍である。<em>進歩の幻影は、長い尾だけを見て中心を見ないことで生まれる</em>。</p>
       </div>
     </div>
   </div>
@@ -1060,7 +1067,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <tr><th>Orrorin</th><td class="gl-read">オロリン</td><td>約600万年前。初期二足歩行の候補。絶滅</td></tr>
         <tr><th>Pan</th><td class="gl-read">パン属</td><td>チンパンジーとボノボ。ヒトと最も近縁な現生の親戚</td></tr>
         <tr><th>Gorilla</th><td class="gl-read">ゴリラ属</td><td>現生。約800万年前にヒトの系統と分岐</td></tr>
-        <tr><th>Hominini</th><td class="gl-read">ヒト族</td><td>ヒト亜族 + チンパンジー亜族を含む「族(tribe)」</td></tr>
+        <tr><th>Hominini</th><td class="gl-read">ヒト族</td><td>「族(tribe)」。分類上はチンパンジー亜族も含むが、本記事ではヒトの側の系統(ホミニン)の意味で使う</td></tr>
         <tr><th>Homininae</th><td class="gl-read">ヒト亜科</td><td>ヒト・チンパンジー・ゴリラを含む亜科</td></tr>
         <tr><th>Australopithecina</th><td class="gl-read">アウストラロピテクス亜族</td><td>アウストラロピテクス属+パラントロプス属などをまとめた分類群</td></tr>
       </table>
@@ -1228,7 +1235,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <span class="t-output" id="to1">そう考えるのが、いちばん筋が通る。意識が有利だから選ばれた、という説明も部分的には成り立つけど、<strong>同じ地球を別の星からやり直せば、意識を持つのはタコの近い仲間かもしれない</strong>し、誰もいないかもしれない。必然ではない、というのがグールドの結論。</span>
       <hr class="t-divider">
       <div class="t-line" id="tl2"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;でも結局、複雑なものは増えてきてるよね?</span></div>
-      <span class="t-output" id="to2">最大値だけ見ればね。<em>平均値や中央値は動いていない</em>。地球の生物量は今もバクテリアが圧倒的な主役だし、多様性でも昆虫が圧勝。記事のシミュレーターで見た「壁のそばに山がある」絵を思い出してほしい。複雑なものが増えたのではなく、<strong>右の裾が伸びた</strong>だけ。</span>
+      <span class="t-output" id="to2">最大値だけ見ればね。<em>山(いちばん多いところ)は動いていない</em>。個体数では今もバクテリアが圧倒的な主役だし、名前のついた種の数なら昆虫が圧勝。記事のシミュレーターで見た「壁のそばに山がある」絵を思い出してほしい。複雑なものが増えたのではなく、<strong>右の裾が伸びた</strong>だけ。</span>
       <hr class="t-divider">
       <div class="t-line" id="tl3"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;「目的がない」って、なんか虚しくない?</span></div>
       <span class="t-output" id="to3">最初はそう感じるけど、逆でもある。あらかじめ用意されたゴールがないなら、自分がいる場所は<em>誰かの想定した到着点</em>ではない。ブッシュの末端にある一枚の葉として、他の葉たちと横に並んでいる。上下関係のない世界のほうが、たぶん広い。</span>
@@ -1281,6 +1288,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <a href="https://qualiajournal.com/#articles">記事一覧</a>
       <a href="https://qualiajournal.com/timeline/">知の年表</a>
       <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      <a href="https://qualiajournal.com/tools/">資料室</a>
       <a href="https://qualiajournal.com/about">About</a>
       <a href="https://qualiajournal.com/contact/">Contact</a>
     </div>

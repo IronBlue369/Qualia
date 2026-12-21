@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宇宙のスケール — Qualia Journal</title>
+<link rel="canonical" href="https://qualiajournal.com/scale_universe/">
+<meta name="description" content="陽子から観測できる宇宙まで、78のものの大きさをくらべる道具。本当の大きさの比のまま並べた窓を、横になぞって拡大・縮小できる。地球を1円玉にすると太陽はどれくらいか、のように身近なものに置きかえた大きさも出る。">
+<meta property="og:title" content="宇宙のスケール — Qualia Journal">
+<meta property="og:description" content="陽子から観測できる宇宙まで、78のものの大きさをくらべる道具。本当の大きさの比のまま並べた窓を、横になぞって拡大・縮小できる。地球を1円玉にすると太陽はどれくらいか、のように身近なものに置きかえた大きさも出る。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qualiajournal.com/scale_universe/">
+<meta property="og:image" content="https://qualiajournal.com/ogp/default.png">
+<meta property="og:site_name" content="Qualia Journal">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="宇宙のスケール — Qualia Journal">
+<meta name="twitter:description" content="陽子から観測できる宇宙まで、78のものの大きさをくらべる道具。本当の大きさの比のまま並べた窓を、横になぞって拡大・縮小できる。地球を1円玉にすると太陽はどれくらいか、のように身近なものに置きかえた大きさも出る。">
+<meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{background:#faf8f3;color:#3d3020;font-family:'Source Serif 4',serif;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button{font:inherit;color:inherit}
+
+/* ── SLIDE MENU / SEARCH / HEADER / FOOTER(サイト共通) ── */
+.menu-backdrop{display:none;position:fixed;inset:0;background:rgba(26,18,8,.35);z-index:300;transition:opacity .3s;}
+.menu-backdrop.open{display:block;}
+.menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
+.menu-panel.open{left:0;}
+.menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
+.menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
+.menu-head-name span{color:#8b1a1a;}
+.menu-close-btn{background:none;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:500;color:#7a6a55;letter-spacing:.08em;padding:4px 8px;transition:color .2s;}
+.menu-close-btn:hover{color:#8b1a1a;}
+.menu-body{padding:28px 28px 48px;}
+.menu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px;}
+.menu-sec-lbl{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.22em;color:#b0a090;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e0d8c8;}
+.menu-sec a{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;color:#3d3020;padding:5px 0;border-bottom:1px solid #f0ebe0;transition:color .18s;}
+.menu-sec a:last-child{border-bottom:none;}
+.menu-sec a:hover{color:#8b1a1a;}
+.menu-sec a .msub{display:block;font-size:10px;font-weight:300;color:#b0a090;margin-top:1px;}
+.menu-cats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:1px solid #e0d8c8;padding-top:20px;}
+.menu-cats-lbl{grid-column:1/3;font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.22em;color:#b0a090;text-transform:uppercase;margin-bottom:10px;}
+.menu-cats a{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;color:#3d3020;padding:5px 0;border-bottom:1px solid #f0ebe0;transition:color .18s;display:block;}
+.menu-cats a:hover{color:#8b1a1a;}
+.s-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(26,18,8,.72);}
+.s-overlay.open{display:block;}
+.s-box{max-width:580px;margin:80px auto 0;background:#faf8f3;border-top:3px solid #1a1208;padding:22px;}
+.s-top{display:flex;gap:10px;align-items:center;margin-bottom:16px;}
+.s-input{flex:1;font-family:'Playfair Display',serif;font-size:18px;color:#1a1208;background:transparent;border:none;border-bottom:1px solid #c8bfaa;padding:5px 0;outline:none;}
+.s-input::placeholder{color:#c8bfaa;font-weight:300;}
+.s-close{background:none;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:11px;color:#7a6a55;padding:4px 8px;white-space:nowrap;}
+.s-res{max-height:420px;overflow-y:auto;}
+.s-empty{font-family:'Source Sans 3',sans-serif;font-size:12px;color:#b0a090;padding:6px 0;}
+.s-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #e0d8c8;cursor:pointer;text-decoration:none;}
+.s-item:last-child{border-bottom:none;}
+.s-item:hover .s-tt{color:#8b1a1a;}
+.s-cat{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;color:#8b1a1a;white-space:nowrap;padding-top:2px;min-width:72px;text-transform:uppercase;}
+.s-tt{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#1a1208;margin-bottom:2px;transition:color .2s;}
+.s-dk{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#7a6a55;line-height:1.4;}
+header.mh{background:#faf8f3;border-bottom:3px double #1a1208;padding:0 32px;height:54px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:200;}
+.mh-left{display:flex;align-items:center;gap:16px;}
+.mh-burger{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:6px;}
+.mh-burger span{display:block;width:20px;height:1.5px;background:#1a1208;transition:background .2s;}
+.mh-burger:hover span{background:#8b1a1a;}
+.mh-center{text-align:center;}
+.mh-name{font-family:'Playfair Display',serif;font-size:11px;font-weight:400;letter-spacing:.28em;color:#7a6a55;text-transform:uppercase;display:block;line-height:1.1;}
+.mh-name:hover{color:#8b1a1a;}
+.mh-right{display:flex;align-items:center;gap:14px;}
+.mh-search{background:none;border:none;cursor:pointer;padding:6px;color:#7a6a55;font-size:15px;line-height:1;transition:color .2s;}
+.mh-search:hover{color:#8b1a1a;}
+footer{background:#1a1208;padding:52px 32px 44px;}
+.footer-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:32px;}
+.f-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:#e8ddd0;letter-spacing:.05em;margin-bottom:6px;}
+.f-name em{color:#c8785a;font-style:normal;}
+.f-copy{font-family:'Source Sans 3',sans-serif;font-size:10px;color:#6a5848;}
+.fcol h3{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.2em;color:#9a8878;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #3a2a1a;}
+.fcol a{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:300;color:#c8b8a8;margin-bottom:7px;transition:color .2s;}
+.fcol a:hover{color:#f0e8dc;}
+.f-cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;}
+.f-name-link{display:inline-block;text-decoration:none;transition:opacity .2s;}
+.f-name-link:hover{opacity:.75;}
+@media(max-width:860px){
+header.mh{padding:0 20px;}
+.menu-cols{grid-template-columns:1fr 1fr;}
+.s-box{margin:40px 16px 0;}
+.footer-inner{grid-template-columns:1fr 1fr;gap:24px;}
+}
+@media(max-width:520px){
+.menu-cols{grid-template-columns:1fr;}
+.footer-inner{grid-template-columns:1fr;}
+}
+
+/* ── PAGE HEADER ── */
+.page-header{max-width:840px;margin:0 auto;padding:52px 24px 0;text-align:center}
+.page-title{font-family:'Playfair Display',serif;font-size:32px;color:#1a1208;font-weight:400;margin-bottom:10px}
+
+/* 横はみ出し防止は保ったまま、sticky が効くようにする */
+@supports(overflow:clip){html,body{overflow-x:clip}}
+.page-header{max-width:840px;margin:0 auto;padding:52px 24px 0;text-align:center}
+.page-title{font-family:'Playfair Display',serif;font-size:32px;color:#1a1208;font-weight:400;margin-bottom:10px}
+
+/* ── 置きかえの1行など ── */
+.tools{max-width:1100px;margin:28px auto 0;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}}
+.tbox{border:1px solid #c8bfaa;border-radius:3px;background:#fdfbf7;padding:16px 18px}
+.tbox-h{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#1a1208;margin-bottom:3px}
+.tbox-s{font-family:'Source Sans 3',sans-serif;font-size:12px;color:#7a6a55;margin-bottom:12px;line-height:1.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row+.row{margin-top:8px}
+.row label{font-family:'Source Sans 3',sans-serif;font-size:12px;color:#5a4a36;min-width:2.5em}
+.inp,.sel{font-family:'Source Sans 3',sans-serif;font-size:14px;color:#1a1208;background:#faf8f3;border:1px solid #c8bfaa;border-radius:3px;padding:7px 9px}
+.inp{font-family:'JetBrains Mono',monospace;width:130px}
+.sel{max-width:100%;min-width:0;flex:1}
+.inp:focus,.sel:focus{outline:2px solid #8b1a1a;outline-offset:1px}
+.swap{font-family:'Source Sans 3',sans-serif;font-size:12px;border:1px solid #c8bfaa;background:transparent;border-radius:3px;padding:6px 10px;cursor:pointer;color:#5a4a36}
+.swap:hover{border-color:#1a1208;color:#1a1208}
+.out{margin-top:14px;padding-top:12px;border-top:1px dashed #c8bfaa;font-family:'Source Serif 4',serif;font-size:14.5px;line-height:1.85;color:#3d3020}
+.out b{color:#1a1208}
+.out .big{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#8b1a1a;line-height:1.35;display:block;margin-bottom:4px}
+.out .near{font-family:'Source Sans 3',sans-serif;font-size:12.5px;color:#5a4a36;margin-top:6px}
+.cmpline{margin-top:10px;padding:8px 11px;background:#f3ede1;border-left:2px solid #8b1a1a;font-family:'Source Serif 4',serif;font-size:14px;line-height:1.75;color:#3d3020}
+.cmpline b{color:#1a1208}
+.cl-h{display:block;font-family:'Source Sans 3',sans-serif;font-size:11px;letter-spacing:.08em;color:#8b1a1a;margin-bottom:1px}
+.out .near button,.linkish{font:inherit;color:#8b1a1a;background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+/* ── 詳しく（ダイアログ） ── */
+.dlg-bg{position:fixed;inset:0;background:rgba(26,18,8,.5);z-index:450;display:none}
+.dlg-bg.open{display:block}
+.dlg{position:fixed;z-index:460;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow-y:auto;background:#faf8f3;border-top:3px solid #8b1a1a;border-radius:3px;box-shadow:0 14px 44px rgba(26,18,8,.4);display:none}
+.dlg.open{display:block}
+.dlg-in{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:20px}
+.dlg-in.noimg{grid-template-columns:minmax(0,1fr)}
+@media(max-width:560px){.dlg-in{grid-template-columns:minmax(0,1fr)}.dlg-img{max-width:220px;margin:0 auto}}
+.dlg-img{width:100%;aspect-ratio:1;background:#1a1208 center/contain no-repeat;border-radius:3px}
+.dlg-cr{font-family:'Source Sans 3',sans-serif;font-size:10px;color:#8a7a66;margin-top:5px;line-height:1.4}
+.dlg-c{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;margin-bottom:3px}
+.dlg-n{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#1a1208;line-height:1.3}
+.dlg-s{font-family:'JetBrains Mono',monospace;font-size:14px;color:#8b1a1a;margin:6px 0 2px}
+.dlg-k{font-family:'Source Sans 3',sans-serif;font-size:12px;color:#7a6a55}
+.dlg-d{font-family:'Source Serif 4',serif;font-size:14.5px;line-height:1.85;color:#3d3020;margin-top:10px;padding-left:12px;border-left:2px solid #e0d8c8}
+.dlg-art{display:inline-block;margin-top:10px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;color:#8b1a1a;border-bottom:1px solid rgba(139,26,26,.4)}
+.dlg-nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 16px;border-top:1px solid #e0d8c8}
+.dlg-nav button{font-family:'Source Sans 3',sans-serif;font-size:12px;padding:6px 12px;border:1px solid #c8bfaa;border-radius:2px;background:transparent;color:#5a4a36;cursor:pointer}
+.dlg-nav button:hover{border-color:#1a1208;color:#1a1208}
+.dlg-nav .sp{flex:1}
+.dlg-nav .pri{background:#1a1208;color:#faf8f3;border-color:#1a1208}
+.dlg-nav .pri:hover{background:#8b1a1a;border-color:#8b1a1a;color:#faf8f3}
+
+.credits{max-width:1000px;margin:64px auto 64px;padding:18px 24px 0;border-top:1px solid #e0d8c8;font-family:'Source Sans 3',sans-serif;font-size:11px;color:#8a7a66;line-height:1.8}
+.src summary{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:8px 0;font-family:'Source Sans 3',sans-serif;font-size:13px;color:#5a4a36;cursor:pointer;list-style:none}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:'';flex:none;width:6px;height:6px;border-right:1.5px solid #8b1a1a;border-bottom:1.5px solid #8b1a1a;transform:rotate(-45deg);transition:transform .2s}
+.src[open] summary::before{transform:rotate(45deg)}
+.src summary:hover{color:#8b1a1a}
+.src-in{padding:6px 0 8px;overflow-wrap:anywhere}
+@media(max-width:420px){.row .sel{flex:1 1 100%}.row label{min-width:0}.tbox{padding:14px 14px}}
+
+/* ── のぞき窓 ── */
+.win{max-width:1100px;margin:26px auto 0;padding:0 24px}
+.stage{position:relative;height:clamp(380px,64vh,620px);background:#15110b;border-radius:4px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:50%;top:56px;transform:translateX(-50%);font-family:'Source Sans 3',sans-serif;font-size:12.5px;color:#e8ddd0;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:16px;max-width:calc(100% - 24px);width:max-content;text-align:center;pointer-events:none;transition:opacity .8s}
+.hint.off{opacity:0}
+.ctl{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ctl button{font-family:'Source Sans 3',sans-serif;font-size:13px;padding:7px 14px;border:1px solid #c8bfaa;border-radius:18px;background:#fdfbf7;color:#3d3020;cursor:pointer}
+.ctl button:hover{border-color:#1a1208;color:#1a1208}
+.ctl .play{background:#1a1208;color:#faf8f3;border-color:#1a1208;font-weight:600;padding:7px 18px}
+.ctl .play:hover{background:#8b1a1a;border-color:#8b1a1a;color:#faf8f3}
+.track{position:relative;height:58px;margin-top:14px}
+.track .ln{position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:linear-gradient(90deg,#6a4a8a 0%,#6a4a8a 30%,#3f7a4a 45%,#9a6a12 55%,#7a5a3a 62%,#b5541f 72%,#8b1a1a 80%,#2a3a6a 100%);opacity:.35}
+.track .gapz{position:absolute;top:16px;height:12px;border:1px dashed #a09080;border-radius:6px}
+.track .dt{position:absolute;top:13px;width:6px;height:6px;margin-left:-3px;border-radius:50%}
+.track .lb{position:absolute;top:34px;transform:translateX(-50%);font-family:'Source Sans 3',sans-serif;font-size:11.5px;color:#7a6a55;white-space:nowrap}
+.track .lb.st{transform:none}
+.track .lb.hm{color:#8b1a1a;font-weight:600}
+.track input{position:absolute;left:-10px;right:-10px;width:calc(100% + 20px);top:6px;height:32px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.track input::-webkit-slider-runnable-track{height:32px;background:transparent}
+.track input::-moz-range-track{height:32px;background:transparent}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:32px;border-radius:4px;background:rgba(139,26,26,.12);border:2px solid #8b1a1a;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.track input::-moz-range-thumb{width:16px;height:28px;border-radius:4px;background:rgba(139,26,26,.12);border:2px solid #8b1a1a}
+.track input:focus-visible{outline:2px solid #8b1a1a;outline-offset:2px}
+
+/* いま主役のもの */
+.focus{margin-top:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;border:1px solid #c8bfaa;border-radius:3px;background:#fdfbf7;padding:14px 16px;min-height:126px}
+.focus .ph{width:96px;height:96px;border-radius:50%;background:#1a1208 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#faf8f3;font-family:'Playfair Display',serif;font-size:30px}
+.focus .c{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em}
+.focus .n{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#1a1208;line-height:1.3}
+.focus .s{font-family:'JetBrains Mono',monospace;font-size:13px;color:#8b1a1a;margin:2px 0 4px}
+.focus .s span{font-family:'Source Sans 3',sans-serif;color:#7a6a55;font-size:12px;margin-left:6px}
+.focus .d{font-family:'Source Serif 4',serif;font-size:14px;line-height:1.8;color:#3d3020}
+.focus .bt{margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+.focus .bt button,.focus .bt a{font-family:'Source Sans 3',sans-serif;font-size:12.5px;color:#8b1a1a;background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:560px){.ctl{gap:6px}.ctl button{font-size:12.5px;padding:7px 11px}.ctl .play{padding:7px 13px}.win{padding:0 12px}.focus{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px}.focus .ph{width:64px;height:64px;font-size:22px}.focus .n{font-size:18px}.track .lb{font-size:10.5px}.track .lb.sm{display:none}}
+
+/* 一覧 */
+.all{max-width:1100px;margin:28px auto 0;padding:0 24px}
+.all summary{font-family:'Source Sans 3',sans-serif;font-size:13px;color:#5a4a36;cursor:pointer;padding:8px 0}
+.all .grp{margin-top:12px}
+.all .gh{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;margin-bottom:6px}
+.all .chips{display:flex;flex-wrap:wrap;gap:6px}
+.all .chips button{font-family:'Source Sans 3',sans-serif;font-size:12.5px;border:1px solid #ddd4c2;background:#fdfbf7;border-radius:14px;padding:4px 11px;cursor:pointer;color:#3d3020}
+.all .chips button:hover{border-color:#1a1208}
+@media(max-width:560px){.all{padding:0 12px}}
+.page-subtitle .ib{display:inline-block}
+</style>
+<script src="https://qualiajournal.com/articles.js" defer></script>
+</head>
+<body>
+<!-- SLIDE MENU -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<div class="menu-panel" id="menuPanel">
+  <div class="menu-head">
+    <span class="menu-head-name"><span>Qualia</span> Journal</span>
+    <button class="menu-close-btn" id="menuClose">閉じる ✕</button>
+  </div>
+  <div class="menu-body">
+    <div class="menu-cols">
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">記事を読む</div>
+        <a href="https://qualiajournal.com/toc">順番に読む</a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/timeline/">知の年表</a>
+        <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      </div>
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">資料室</div>
+        <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
+        <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
+        <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+      </div>
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">このサイトについて</div>
+        <a href="https://qualiajournal.com/about">About</a>
+        <a href="https://qualiajournal.com/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="menu-cats">
+      <div class="menu-cats-lbl">カテゴリから探す</div>
+      <a href="https://qualiajournal.com/?cat=認知バイアス">認知バイアス</a>
+      <a href="https://qualiajournal.com/?cat=行動心理学">行動心理学</a>
+      <a href="https://qualiajournal.com/?cat=社会心理学">社会心理学</a>
+      <a href="https://qualiajournal.com/?cat=知覚・錯覚">知覚・錯覚</a>
+      <a href="https://qualiajournal.com/?cat=脳と意識">脳と意識</a>
+      <a href="https://qualiajournal.com/?cat=数学・論理">数学・論理</a>
+      <a href="https://qualiajournal.com/?cat=思考実験・哲学">思考実験・哲学</a>
+      <a href="https://qualiajournal.com/?cat=物理・宇宙">物理・宇宙</a>
+      <a href="https://qualiajournal.com/?cat=生命・進化">生命・進化</a>
+      <a href="https://qualiajournal.com/?cat=科学と文化">科学と文化</a>
+    </div>
+  </div>
+</div>
+<div class="s-overlay" id="sOverlay">
+  <div class="s-box">
+    <div class="s-top">
+      <input class="s-input" id="sInput" type="text" placeholder="記事を検索…" autocomplete="off">
+      <button class="s-close" id="sClose">閉じる</button>
+    </div>
+    <div class="s-res" id="sRes"><p class="s-empty">キーワードを入力してください。</p></div>
+  </div>
+</div>
+<header class="mh">
+  <div class="mh-left"><button class="mh-burger" id="burgerBtn" aria-label="メニュー"><span></span><span></span><span></span></button></div>
+  <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
+  <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+</header>
+<nav class="tl-bar" aria-label="資料室"><a class="nm" href="../tools/">資料室</a><a href="../periodic_table/">周期表</a><a href="../molecules/">分子図鑑</a><a href="../scale_universe/" aria-current="page">宇宙のスケール</a></nav>
+
+<div class="page-header">
+  <h1 class="page-title">宇宙のスケール</h1>
+  <p class="page-subtitle"><span class="ib">原子から宇宙全体まで、</span><span class="ib">78のものの大きさをくらべる道具。</span><br><span class="ib">窓を横になぞると、</span><span class="ib">拡大・縮小できる。</span><br><span class="ib">窓の中のものは、</span><span class="ib">本当の大きさの比のまま並んでいる。</span></p>
+</div>
+
+<div class="win">
+  <div class="stage" id="stage" aria-label="大きさを本当の比で描いた窓。下のつまみで大きさを変えられる。">
+    <canvas id="cv"></canvas>
+    <div class="hint" id="hint">横になぞる・ホイールを回すと、拡大・縮小する</div>
+  </div>
+  <div class="track" id="track">
+    <div class="ln"></div>
+    <input type="range" id="zr" min="-35" max="27.3" step="0.01" aria-label="窓の大きさ（10の何乗メートルか）">
+  </div>
+  <div class="ctl">
+    <button id="bSm" title="窓を10倍に拡大して、小さいものを見る">◀ 小さいものへ</button>
+    <button class="play" id="bPlay" title="いちばん小さいものから、順に自動で拡大していく">▶ 自動で見る</button>
+    <button id="bBg" title="窓を10分の1に縮小して、大きいものを見る">大きいものへ ▶</button>
+  </div>
+  <div class="focus" id="focus" aria-live="polite"></div>
+</div>
+
+<details class="all" id="all">
+  <summary>窓に出てくる78のものを、一覧から選ぶ</summary>
+  <div id="allIn"></div>
+</details>
+
+<div class="dlg-bg" id="dlgBg"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgN"></div>
+
+<section id="toolStrip"></section>
+<div class="credits" id="credits">
+<details class="src"><summary>大きさの値と写真の出典</summary><div class="src-in">
+  大きさの値は、NASA の天体データ（Planetary Fact Sheet など）や、各施設・団体の公表値をもとにした。生きものや細胞などの値は代表的な値で、実際には幅がある。いちばん遠い天体までの距離は、光が旅してきた距離で示したものと、いまの距離で示したもの（観測できる宇宙の直径）が混じっている。窓の中の建物や山の形は、大きさを示すための簡単な絵である。<br><span id="photoCr"></span>
+</div></details>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="https://qualiajournal.com/" class="f-name-link"><p class="f-name"><em>Qualia</em> Journal</p></a>
+      <p class="f-copy">&copy; 2025 Qualia Journal. All rights reserved.</p>
+    </div>
+    <div class="fcol">
+      <h3>ナビゲーション</h3>
+      <a href="https://qualiajournal.com/toc">順番に読む</a>
+      <a href="https://qualiajournal.com/#articles">記事一覧</a>
+      <a href="https://qualiajournal.com/timeline/">知の年表</a>
+      <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      <a href="https://qualiajournal.com/tools/">資料室</a>
+      <a href="https://qualiajournal.com/about">About</a>
+      <a href="https://qualiajournal.com/contact/">Contact</a>
+    </div>
+    <div class="fcol">
+      <h3>カテゴリ</h3>
+      <div class="f-cat-grid">
+        <a href="https://qualiajournal.com/?cat=認知バイアス">認知バイアス</a>
+        <a href="https://qualiajournal.com/?cat=行動心理学">行動心理学</a>
+        <a href="https://qualiajournal.com/?cat=社会心理学">社会心理学</a>
+        <a href="https://qualiajournal.com/?cat=知覚・錯覚">知覚・錯覚</a>
+        <a href="https://qualiajournal.com/?cat=脳と意識">脳と意識</a>
+        <a href="https://qualiajournal.com/?cat=数学・論理">数学・論理</a>
+        <a href="https://qualiajournal.com/?cat=思考実験・哲学">思考実験・哲学</a>
+        <a href="https://qualiajournal.com/?cat=物理・宇宙">物理・宇宙</a>
+        <a href="https://qualiajournal.com/?cat=生命・進化">生命・進化</a>
+        <a href="https://qualiajournal.com/?cat=科学と文化">科学と文化</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* s: 大きさ（メートル）。k: 何の長さか。c: 区分。img: 写真。a: 記事 */
+var CATS={
+ q:{n:'素粒子と原子',c:'#6a4a8a'},
+ bio:{n:'生きもの・細胞',c:'#3f7a4a'},
+ life:{n:'身のまわり',c:'#9a6a12'},
+ build:{n:'建物・地形',c:'#7a5a3a'},
+ sol:{n:'太陽系',c:'#b5541f'},
+ star:{n:'星と星雲',c:'#8b1a1a'},
+ gal:{n:'銀河と宇宙',c:'#2a3a6a'},
+ dist:{n:'距離',c:'#5a6a7a'}
+};
+var IT=[
+{id:'planck',n:'プランク長',s:1.6e-35,k:'長さ',c:'q',d:'いまの物理学で意味のある、いちばん短い長さだと考えられている。これより短い距離では、空間そのものがどうなっているかわからない。'},
+{id:'proton',n:'陽子',s:1.7e-15,k:'直径',c:'q',d:'原子核をつくる粒。水素の原子核は、陽子1個だけでできている。絵はイメージで、3つの光は、中にあるクォークのしるし。',img:'proton',cr:'この道具のための作図'},
+{id:'unuc',n:'ウランの原子核',s:1.5e-14,k:'直径',c:'q',d:'陽子92個と中性子146個ほどが詰まった、重い原子核。絵の赤い粒が陽子、青みがかった粒が中性子。',img:'unuc',cr:'この道具のための作図'},
+{id:'hatom',n:'水素原子',s:1.06e-10,k:'直径',c:'q',img:'hatom',d:'いちばん軽い原子。中身のほとんどはすき間だ。図は、電子がいそうな場所の広がりを描いたもの。',a:'double_slit',cr:'原子の計算式から作図'},
+{id:'water',n:'水分子',s:2.8e-10,k:'大きさ',c:'q',img:'water',d:'酸素原子1個と水素原子2個。コップ1杯（200ミリリットル）の水には、およそ7×10の24乗個が入っている。図は水分子の模型。',cr:'Ingvald Straume / CC0'},
+{id:'dna',n:'DNAの二重らせん',s:2e-9,k:'幅',c:'bio',img:'dna',d:'幅はわずか2ナノメートルだが、ヒトの細胞1個に入っているDNAをつなげると、長さは約2メートルになる。図は、DNAの二重らせんを描いたもの。',cr:'この道具のための作図'},
+{id:'hemo',n:'ヘモグロビン',s:5.5e-9,k:'大きさ',c:'bio',img:'hemo',d:'赤血球の中で酸素を運ぶタンパク質。赤血球1個に、およそ2億7千万個が詰まっている。図はヘモグロビンの立体モデル。',cr:'RFZYNSPY / CC0'},
+{id:'covid',n:'新型コロナウイルス',s:1e-7,k:'直径',c:'bio',img:'covid',d:'直径はおよそ100ナノメートル。ふつうの光学顕微鏡では見えず、電子顕微鏡で初めて姿がわかる。',cr:'CDC / Alissa Eckert, Dan Higgins / Public Domain'},
+{id:'light',n:'緑の光の波長',s:5.5e-7,k:'波の長さ',c:'q',d:'目に見える光の波長は、およそ380〜780ナノメートル。これより小さいものは、光の顕微鏡ではくっきり見えない。',a:'double_slit'},
+{id:'ecoli',n:'大腸菌',s:2e-6,k:'長さ',c:'bio',img:'ecoli',d:'腸の中に住む細菌。条件がよければ、20分ほどで1個が2個に分かれる。',cr:'NIAID / Public Domain'},
+{id:'pm25',n:'PM2.5',s:2.5e-6,k:'直径',c:'life',img:'pm25',d:'直径2.5マイクロメートル以下の細かい粒。小さいので、肺の奥まで入りこむ。絵は、すすの粒が集まってできた1個を描いたもの。',cr:'この道具のための作図'},
+{id:'rbc',n:'赤血球',s:7.5e-6,k:'直径',c:'bio',img:'rbc',d:'真ん中がくぼんだ円盤の形。大人の体には、20兆個以上ある。4か月ほどで入れかわる。',a:'cellular_turnover',cr:'Joan-Lluis Vives-Corrons, Elena Krishnevskaya / CC BY 4.0'},
+{id:'pollen',n:'スギの花粉',s:3e-5,k:'直径',c:'bio',img:'pollen',d:'直径は30マイクロメートルほど。写真はいろいろな植物の花粉を電子顕微鏡で撮ったもの。',cr:'Dartmouth College Electron Microscope Facility / Public Domain'},
+{id:'hair',n:'髪の毛',s:8e-5,k:'太さ',c:'life',img:'hair',d:'太さは人によって0.05〜0.1ミリほど。肉眼でなんとか見える細さの目安になる。絵は、表面をおおううろこ状の層を描いたもの。',cr:'この道具のための作図'},
+{id:'egg',n:'ヒトの卵子',s:1.2e-4,k:'直径',c:'bio',img:'egg',d:'体の中でいちばん大きな細胞のひとつ。0.1ミリを超えるので、目をこらせば点として見える。図はアメリカ国立衛生研究所（NIH）のイラスト。',cr:'NIAID / Ryan Kissinger / Public Domain'},
+{id:'sand',n:'砂粒',s:5e-4,k:'直径',c:'life',d:'地質学では、0.0625〜2ミリの粒を「砂」と呼ぶ。',img:'sand',cr:'この道具のための作図'},
+{id:'rice',n:'米粒',s:5e-3,k:'長さ',c:'life',img:'rice',d:'ジャポニカ米の長さは5ミリほど。',cr:'Yarzaryeni / CC0'},
+{id:'yen1',n:'1円玉',s:0.02,k:'直径',c:'life',img:'yen1',d:'直径はちょうど2センチ。重さはちょうど1グラム。',cr:'特急東海 / CC0'},
+{id:'golf',n:'ゴルフボール',s:0.0427,k:'直径',c:'life',img:'golf',d:'規則で、直径42.67ミリ以上と決まっている。',cr:'R. Henrik Nilsson / CC BY 4.0'},
+{id:'soccer',n:'サッカーボール',s:0.22,k:'直径',c:'life',img:'soccer',d:'大人の試合で使う5号球は、直径22センチほど。',cr:'Petey21 / CC0'},
+{id:'human',n:'人',s:1.7,k:'身長',c:'life',img:'human',cr:'NASA / Neil Armstrong / Public Domain',d:'この物差しを対数で見たときの真ん中は0.1ミリほどで、ヒトの卵子や髪の毛の太さのあたりだ。人は、そこから4けた大きい側にいる。写真は1969年、月に立つ宇宙飛行士バズ・オルドリン。'},
+{id:'giraffe',n:'キリン',s:5,k:'身長',c:'bio',img:'giraffe',d:'いちばん背の高い動物。オスでは5メートルを超えるものもいる。',cr:'Joselodos / CC0'},
+{id:'whale',n:'シロナガスクジラ',s:30,k:'体長',c:'bio',img:'whale',d:'これまで地球に現れた動物で、知られているかぎり最大。大きなものは30メートル近くになる。窓の絵は、アメリカ海洋大気庁の図に色をつけたもの。',cr:'NOAA Fisheries / Public Domain'},
+{id:'pitch',n:'サッカー場',s:105,k:'長さ',c:'build',img:'pitch',d:'国際試合で使う競技場のピッチは、105メートル×68メートルが目安。',cr:'דוידי ורדי (PikiWiki Israel) / CC BY 2.5'},
+{id:'iss',n:'国際宇宙ステーション',s:109,k:'幅',c:'build',img:'iss',d:'太陽電池パネルを支える骨組みの端から端まで、およそ109メートル。サッカー場とほぼ同じ大きさのものが、地上400キロを90分ほどで1周している。',cr:'NASA / Public Domain'},
+{id:'tokyotower',n:'東京タワー',s:333,k:'高さ',c:'build',img:'tokyotower',d:'1958年に完成。高さ333メートル。',cr:'David Kernan / CC BY 4.0'},
+{id:'shinkansen',n:'16両編成の新幹線',s:400,k:'長さ',c:'build',img:'shinkansen',d:'東海道新幹線の16両編成は、およそ400メートル。絵は先頭車両のイラスト。',cr:'Gabrielchl / CC BY 4.0'},
+{id:'skytree',n:'東京スカイツリー',s:634,k:'高さ',c:'build',img:'skytree',d:'2012年に完成。高さ634メートルは、旧国名「武蔵（むさし）」の語呂合わせ。',cr:'Akonnchiroll / CC0'},
+{id:'burj',n:'ブルジュ・ハリファ',s:828,k:'高さ',c:'build',img:'burj',d:'ドバイにある、世界でいちばん高い建物（2026年時点）。',cr:'Meandmybrix / CC0'},
+{id:'ryugu',n:'小惑星リュウグウ',s:900,k:'直径',c:'sol',d:'探査機はやぶさ2が2019年に着地して、砂を持ち帰った小惑星。直径はおよそ900メートル。そろばん玉のような形をしている。絵は、その形をもとに描いたもの。',img:'ryugu',cr:'この道具のための作図'},
+{id:'fuji',n:'富士山',s:3776,k:'高さ',c:'build',img:'fuji',d:'日本でいちばん高い山。標高3776メートル。',cr:'U.S. Navy / Jarod Hodge / Public Domain'},
+{id:'everest',n:'エベレスト',s:8849,k:'高さ',c:'build',img:'everest',d:'世界でいちばん高い山。2020年の測量で8848.86メートル。',cr:'Vyacheslav Argenberg / CC BY 4.0'},
+{id:'mariana',n:'マリアナ海溝のいちばん深いところ',s:10900,k:'深さ',c:'build',d:'海面からおよそ1万900メートル。エベレストを沈めても、頂上は2キロほど水の下になる。'},
+{id:'chicxulub',n:'恐竜を滅ぼした小惑星',s:1e4,k:'直径',c:'sol',img:'chicxulub',d:'6600万年前にメキシコのユカタン半島に落ちた。直径はおよそ10キロと考えられている。絵は、ぶつかる瞬間を描いた想像画。',cr:'NASA / Donald E. Davis / Public Domain'},
+{id:'neutron',n:'中性子星',s:2e4,k:'直径',c:'star',img:'neutron',d:'太陽より重いのに、直径は20キロほどしかない。小さじ1杯ぶんで、10億トンを超える。図は想像図。',cr:'NASA / Casey Reed (Penn State University) / Public Domain'},
+{id:'yamanote',n:'山手線1周',s:34500,k:'長さ',c:'dist',img:'yamanote',d:'線路の長さは34.5キロ。',cr:'S5A-0043 / CC BY 4.0'},
+{id:'biwa',n:'琵琶湖',s:63500,k:'南北の長さ',c:'build',img:'biwa',d:'日本でいちばん大きい湖。南北およそ63.5キロ。写真は宇宙ステーションから見た琵琶湖。',cr:'NASA / ISS Expedition 7 / Public Domain'},
+{id:'issalt',n:'宇宙ステーションまでの高さ',s:4e5,k:'高度',c:'dist',img:'iss',d:'地上からおよそ400キロ。東京から大阪までとほぼ同じ距離を、真上に上がると宇宙だ。'},
+{id:'tokyoosaka',n:'東京から大阪まで',s:4e5,k:'直線距離',c:'dist',d:'直線でおよそ400キロ。'},
+{id:'pluto',n:'冥王星',s:2.377e6,k:'直径',c:'sol',img:'pluto',d:'2006年に惑星から外され、準惑星になった。直径は月の3分の2ほど。',cr:'NASA / JHU APL / SwRI / Public Domain'},
+{id:'japan',n:'日本列島',s:3e6,k:'端から端',c:'build',img:'japan',d:'北海道の北端から沖縄の西端まで、およそ3000キロ。',cr:'Jeff Schmaltz, MODIS Rapid Response Team, NASA/GSFC / Public Domain'},
+{id:'moon',n:'月',s:3.4748e6,k:'直径',c:'sol',img:'moon',d:'直径3474キロ。日本列島より少し長い。',cr:'NASA / GSFC / Arizona State University / Public Domain'},
+{id:'mars',n:'火星',s:6.779e6,k:'直径',c:'sol',img:'mars',d:'地球の半分ほどの大きさ。',cr:'NASA / USGS / Public Domain'},
+{id:'earth',n:'地球',s:1.2742e7,k:'直径',c:'sol',img:'earth',d:'直径およそ1万2742キロ。1周はおよそ4万キロ。',cr:'NASA / Apollo 17 crew / Public Domain'},
+{id:'geo',n:'静止衛星までの高さ',s:3.5786e7,k:'高度',c:'dist',img:'geo',d:'気象衛星ひまわりなどがいる高さ。ここを回ると、地球の自転とぴったり同じ速さになり、空の一点に止まって見える。図は通信衛星のイラスト。',cr:'NASA / Public Domain'},
+{id:'jupiter',n:'木星',s:1.3982e8,k:'直径',c:'sol',img:'jupiter',d:'太陽系でいちばん大きな惑星。地球が11個ほど横に並ぶ。',cr:'NASA / ESA / A. Simon (GSFC) / Public Domain'},
+{id:'saturnring',n:'土星（環をふくむ）',s:2.736e8,k:'環の直径',c:'sol',img:'saturn',d:'環の端から端まで、およそ27万4000キロ。それなのに、環の厚さは多くの場所で10メートルほどしかない。',cr:'NASA / JPL / Space Science Institute / Public Domain'},
+{id:'lightsec',n:'光が1秒で進む距離',s:299792458,k:'距離',c:'dist',d:'秒速29万9792.458キロ。この値は定義で決められていて、ここから1メートルの長さが決まっている。'},
+{id:'moondist',n:'地球から月まで',s:3.844e8,k:'平均距離',c:'dist',img:'moon',d:'平均38万4400キロ。光でも1.3秒かかる。'},
+{id:'sun',n:'太陽',s:1.3914e9,k:'直径',c:'star',img:'sun',d:'直径はおよそ139万キロ。地球が109個並ぶ。',cr:'NASA / SDO (AIA) / Public Domain',a:'three_body_problem'},
+{id:'sgra',n:'天の川銀河の中心のブラックホール',s:2.5e10,k:'事象の地平線の直径',c:'star',img:'sgra',d:'いて座Aスター。太陽の約400万倍の重さがある。光も出てこられない境目（事象の地平線）の直径は、およそ2500万キロ。2022年に、この周りの光の輪をとらえた画像が公開された。',cr:'EHT Collaboration / CC BY 4.0'},
+{id:'au',n:'地球から太陽まで（1天文単位）',s:1.496e11,k:'平均距離',c:'dist',img:'sun',d:'およそ1億5000万キロ。太陽の光は、8分20秒ほどかけて地球に届く。'},
+{id:'betelgeuse',n:'ベテルギウス',s:1e12,k:'直径',c:'star',img:'betelgeuse',d:'オリオン座の赤い星。直径はおよそ10億キロとされ、太陽の位置に置くと、火星の軌道を大きく越えるところまで届く。大きさの推定には幅がある。',cr:'ESO / W. Dent et al. / CC BY 4.0'},
+{id:'neptune',n:'海王星の軌道',s:9e12,k:'直径',c:'sol',img:'neptune',d:'太陽系でいちばん外側の惑星の通り道。差し渡しはおよそ90億キロ。窓では、内側に天王星・土星・木星などの軌道も同じ縮尺で描いた。惑星は、見えるように実際よりずっと大きくしてある。',cr:'NASA / JPL / Public Domain'},
+{id:'voyager',n:'ボイジャー1号までの距離',s:2.59e13,k:'距離（2026年ごろ）',c:'dist',img:'voyager',d:'1977年に打ち上げられ、人がつくったものでいちばん遠くにある。地球からおよそ173天文単位、電波が届くまで丸1日かかる。',cr:'NASA / JPL / Public Domain'},
+{id:'ly',n:'1光年',s:9.461e15,k:'距離',c:'dist',d:'光が1年で進む距離。およそ9兆4600億キロ。'},
+{id:'oort',n:'オールトの雲',s:3e16,k:'推定の差し渡し',c:'sol',img:'oort',d:'太陽系をとりまく、彗星のもとになる氷のかたまりの集まりと考えられている。まだ直接は見つかっていない。大きさは推定。絵は、考えられている姿を描いたもの。点は、実際よりずっと少なく、大きい。',cr:'この道具のための作図'},
+{id:'proxima',n:'いちばん近い恒星まで',s:4.017e16,k:'距離',c:'dist',img:'proxima',d:'プロキシマ・ケンタウリまで4.2光年。ボイジャー1号の速さでも、7万年以上かかる。写真はハッブル宇宙望遠鏡が撮った、いちばん近い恒星プロキシマ・ケンタウリ。',cr:'ESA/Hubble & NASA / CC BY 4.0'},
+{id:'ceres',n:'準惑星ケレス',s:9.394e5,k:'直径',c:'sol',img:'ceres',d:'火星と木星のあいだの小惑星帯で、いちばん大きな天体。1801年に見つかり、2006年からは準惑星とされている。写真は、探査機ドーンが2015年に撮ったもの。',cr:'NASA / JPL-Caltech / UCLA / MPS / DLR / IDA（画像処理 Justin Cowart）/ Public Domain'},
+{id:'helio',n:'太陽圏',s:3.62e13,k:'差し渡し（目安）',c:'sol',img:'helio',d:'太陽から吹き出す風（太陽風）が届く範囲。ボイジャー1号は2012年、太陽からおよそ121天文単位のところで、その外へ出た。実際の形は丸ではなく、反対側に長い尾を引いていると考えられている。絵は、大きさの目安として丸く描いたもの。内側の小さな輪は海王星の軌道で、そのまわりの細かい点は、小さな天体が集まるエッジワース・カイパーベルト。右上の明るい点は、ボイジャー1号が外へ出たあたり。',cr:'この道具のための作図'},
+{id:'sedna',n:'セドナの軌道',s:1.515e14,k:'軌道のいちばん長い差し渡し',c:'sol',img:'sedna',d:'2003年に見つかった小さな天体セドナは、太陽に近いときでおよそ76天文単位、遠いときでおよそ937天文単位まで離れる、とても細長い軌道を回る。1周にはおよそ1万1000年かかる。絵の右寄りの明るい点が太陽で、まわりの小さな輪が海王星の軌道、青い泡が太陽圏の目安。赤い点は、いまのセドナ（太陽からおよそ83天文単位）。セドナは太陽にいちばん近づく時期にさしかかっている。',cr:'この道具のための作図'},
+{id:'ring',n:'環状星雲',s:9.46e15,k:'差し渡し',c:'star',img:'ring',d:'年老いた星が外側のガスを吹き飛ばしてできた、ガスの輪。こと座にあり、地球からおよそ2600光年。写真は、ハッブル宇宙望遠鏡が撮ったもの。',cr:'The Hubble Heritage Team (AURA/STScI/NASA) / Public Domain'},
+{id:'pleiades',n:'プレアデス星団（すばる）',s:7.6e17,k:'差し渡し',c:'star',img:'pleiades',d:'冬の夜空に見える、若い星の集まり。日本では昔から「すばる」と呼ばれてきた。地球からおよそ440光年。星団全体の差し渡しはおよそ80光年で、写真は、明るい星が集まる中心のあたり。',cr:'NASA, ESA, AURA/Caltech, Palomar Observatory / Public Domain'},
+{id:'omega',n:'オメガ星団',s:1.42e18,k:'差し渡し',c:'star',img:'omega',d:'天の川銀河でいちばん大きな球状星団。およそ1000万個の星が、差し渡し150光年ほどの球に集まっている。地球からおよそ1万7000光年。絵は、星の集まり方を描いたもの。',cr:'この道具のための作図'},
+{id:'tarantula',n:'タランチュラ星雲',s:9.46e18,k:'差し渡し',c:'star',img:'tarantula',d:'大マゼラン雲の中にある、星がさかんに生まれている場所。差し渡しはおよそ1000光年。写真は、X線・目に見える光・赤外線の観測を重ねたもの。',cr:'NASA / CXC / STScI / JPL-Caltech / Public Domain'},
+{id:'lmc',n:'大マゼラン雲',s:3.05e20,k:'差し渡し',c:'gal',img:'lmc',d:'天の川銀河のまわりを回る小さな銀河。地球からおよそ16万光年で、南半球の夜空では雲のように見える。差し渡しはおよそ3万2000光年。写真は赤外線で見た姿で、ちりのもようが写っている。',cr:'ESA / NASA / JPL-Caltech / STScI / Public Domain'},
+{id:'m31',n:'アンドロメダ銀河',s:1.44e21,k:'直径',c:'gal',img:'m31',d:'天の川銀河のとなりにある、大きな渦巻き銀河。直径はおよそ15万光年で、天の川銀河よりひと回り大きい。写真は紫外線で見た姿。',cr:'NASA / JPL-Caltech (GALEX) / Public Domain'},
+{id:'sloan',n:'スローン・グレートウォール',s:1.30e25,k:'長さ',c:'gal',img:'sloan',d:'2003年に見つかった、銀河が壁のように連なる構造。長さはおよそ14億光年。ただし、重力でひとつにまとまっているわけではなく、いくつかの構造がたまたま並んで見えているだけという見方もある。絵は、銀河の並び方を描いたもの。',cr:'この道具のための作図'},
+{id:'crab',n:'かに星雲',s:1e17,k:'差し渡し',c:'star',img:'crab',d:'1054年に爆発した星の残骸。藤原定家の『明月記』にも、この超新星の記録が書き写されている。差し渡しはおよそ11光年。',cr:'NASA / ESA / J. Hester, A. Loll (ASU) / Public Domain'},
+{id:'orion',n:'オリオン大星雲までの距離',s:1.27e19,k:'距離',c:'star',img:'orion',d:'およそ1300光年先にある、星が生まれている場所。冬の夜空で、肉眼でもぼんやり見える。',cr:'NASA / ESA / M. Robberto (STScI) / Public Domain'},
+{id:'gcenter',n:'天の川銀河の中心まで',s:2.5e20,k:'距離',c:'dist',img:'gcenter',d:'太陽系から銀河の中心まで、およそ2万6000光年。写真は、赤外線やX線で撮った銀河の中心部を重ねたもの。',cr:'NASA / JPL-Caltech / ESA / CXC / STScI / Public Domain'},
+{id:'milkyway',n:'天の川銀河',s:9.5e20,k:'円盤の直径',c:'gal',img:'milkyway',d:'太陽をふくむ、数千億個の星の集まり。円盤の直径はおよそ10万光年。図は観測をもとにした想像図。',cr:'NASA / JPL-Caltech / ESO / R. Hurt / Public Domain'},
+{id:'andromeda',n:'アンドロメダ銀河までの距離',s:2.4e22,k:'距離',c:'gal',img:'andromeda',d:'およそ250万光年先。肉眼で見える、いちばん遠いもののひとつ。いま見ている光は、人類の祖先が石器を使いはじめたころに出た光だ。',cr:'Adam Evans / CC BY 2.0'},
+{id:'localgroup',n:'局所銀河群',s:9.5e22,k:'差し渡し',c:'gal',d:'天の川銀河とアンドロメダ銀河を中心にした、100個を超える銀河の集まり。差し渡しはおよそ1000万光年。絵は、おもな銀河を実際の方角と距離から並べたもの。右の渦が天の川銀河、左の大きな渦がアンドロメダ銀河。銀河は見えるように大きくしてある。',img:'localgroup',cr:'この道具のための作図'},
+{id:'virgo',n:'おとめ座銀河団までの距離',s:5.1e23,k:'距離',c:'gal',img:'virgo',d:'およそ5400万光年先にある、1000個を超える銀河の大集団。写真は、おとめ座銀河団の銀河のひとつ NGC 4660。',cr:'ESA, NASA, E. Peng (Peking University) / Public Domain'},
+{id:'laniakea',n:'ラニアケア超銀河団',s:4.9e24,k:'差し渡し',c:'gal',d:'天の川銀河がふくまれる、およそ10万個の銀河の集まり。2014年に名づけられた。ハワイの言葉で「はかりしれない天」。絵は、銀河が中心へ向かって流れるようすのイメージ。',img:'laniakea',cr:'この道具のための作図'},
+{id:'hudf',n:'ハッブル・ウルトラ・ディープ・フィールド',s:1.25e26,k:'写った最も遠い銀河までの光の旅の距離',c:'gal',img:'hudf',d:'空のほんの小さな一角を長時間撮ると、1万個ほどの銀河が写った。点のひとつひとつが銀河だ。いちばん遠い銀河の光は、130億年以上かけて届いている。',cr:'NASA / ESA / Public Domain'},
+{id:'universe',n:'観測できる宇宙',s:8.8e26,k:'直径',c:'gal',img:'universe',d:'光が届いて観測できる範囲の直径は、およそ930億光年。宇宙が広がり続けているので、138億年の2倍よりずっと大きい。その外にも宇宙は続いていると考えられている。図は、宇宙全体から届く電波（宇宙マイクロ波背景放射）のむらを描いた全天図。',cr:'NASA / WMAP Science Team / Public Domain'}
+];
+/* 何もない区間の説明 */
+var GAPS=[
+ {from:-35,to:-15,t:'ここから陽子の大きさまでの約20けたには、大きさのわかっているものがない。電子やクォークは、測れるかぎり大きさがゼロの「点」としてふるまう。'}
+];
+/* 比べるときの身近な物差し（メートル） */
+var REFS=[
+ {n:'米粒',s:5e-3},{n:'1円玉',s:0.02},{n:'ゴルフボール',s:0.0427},{n:'サッカーボール',s:0.22},
+ {n:'人',s:1.7},{n:'サッカー場',s:105},{n:'東京タワー',s:333}
+];
+
+/* ───────── 下ごしらえ ───────── */
+IT.sort(function(a,b){return a.s-b.s});
+var byId={};IT.forEach(function(x){byId[x.id]=x;x.L=Math.log10(x.s)});
+var LMIN=-35,LMAX=27;
+var reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function imgUrl(x){return './sc_'+x.img+'.jpg'}
+var ARTBASE='https://qualiajournal.com/';
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sup(n){return '<sup>'+String(n).replace('-','−')+'</sup>'}
+
+/* 数字を日本語の読みやすい形に */
+function sig(x,d){d=d||3;var s=Number(x.toPrecision(d));return s}
+function jaNum(x){
+  var v=sig(x,3);
+  if(v>=1e12)return trim(sig(v/1e12))+'兆';
+  if(v>=1e8){var o=Math.floor(v/1e8),m=Math.round((v-o*1e8)/1e4);return o+'億'+(m?m+'万':'')}
+  if(v>=1e4){var w=Math.floor(v/1e4),r=Math.round(v-w*1e4);return w+'万'+(r?r:'')}
+  return trim(v);
+}
+function trim(v){var s=String(v);if(s.indexOf('e')>=0)return s;var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.')}
+var LY=9.4607e15,AU=1.496e11;
+function fmtLen(m){
+  if(m<1e-12){var e=Math.floor(Math.log10(m)),mm=m/Math.pow(10,e);return trim(sig(mm,2))+' × 10'+sup(e)+' メートル'}
+  if(m<1e-6)return jaNum(m*1e9)+' ナノメートル';
+  if(m<1e-3)return jaNum(m*1e6)+' マイクロメートル';
+  if(m<1e-2)return jaNum(m*1e3)+' ミリ';
+  if(m<1)return jaNum(m*1e2)+' センチ';
+  if(m<1e3)return jaNum(m)+' メートル';
+  if(m<1.5e13)return jaNum(m/1e3)+' キロ';
+  if(m<0.05*LY)return jaNum(m/AU)+' 天文単位';
+  return jaNum(m/LY)+' 光年';
+}
+function decWord(n){ // 10^n m を言葉で
+  var m=Math.pow(10,n);
+  if(n>=-12&&n<=22)return fmtLen(m).replace(/ /g,'');
+  return '';
+}
+function sci(x){var e=Math.floor(Math.log10(x));return trim(sig(x/Math.pow(10,e),2))+' × 10'+sup(e)}
+function ratioText(r){
+  if(r>0.95&&r<1.05)return 'ほぼ同じ大きさ';
+  if(r>=1)return (r>=1e16?sci(r):jaNum(r))+'倍';
+  return (1/r>=1e16?sci(1/r):jaNum(1/r))+'分の1';
+}
+
+/* ───────── のぞき窓 ───────── */
+var ZMIN=-35,ZMAX=27.3;
+var stage=document.getElementById('stage'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var hint=document.getElementById('hint');if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)hint.textContent='横になぞると、拡大・縮小する';
+var zr=document.getElementById('zr');
+var W=0,H=0,DPR=1,baseY=0,topPad=44,F=0,cx=0;
+var z=Math.log10(1.7)+0.32,zt=z,playing=false,marker=null,pinned={};
+
+/* 形の種類 */
+var BAR={planck:1,pitch:1,shinkansen:1,yamanote:1,biwa:1,japan:1,tokyoosaka:1,lightsec:1,moondist:1,au:1,voyager:1,ly:1,proxima:1,orion:1,gcenter:1,andromeda:1,virgo:1,hudf:1,issalt:1,geo:1,mariana:1,light:1};
+var PROC={pleiades:1};
+var TOWER={tokyotower:.28,skytree:.11,burj:.09},MOUNT={fuji:8,everest:5},CUT={human:1,giraffe:1,whale:2,ecoli:2,rice:2,rbc:2,pollen:2,proton:2,unuc:2,dna:1,pm25:2,hair:1,sand:2,ryugu:2,chicxulub:2},GLOW={ring:[97,399,36,440],lmc:[25,450,35,475],m31:[0,480,165,330],helio:[8,492,8,492],sedna:[8,492,8,264],omega:[8,492,8,492],sloan:[10,490,0,183],iss:[14,478,11,275],saturnring:[37,461,37,207],oort:[4,496,4,496],localgroup:[4,496,4,496],laniakea:[4,496,4,496]},RING={neptune:1};
+IT.forEach(function(x){
+  x.sh=BAR[x.id]?'bar':PROC[x.id]?'proc':CUT[x.id]?'cut':GLOW[x.id]?'glow':TOWER[x.id]?'tower':MOUNT[x.id]?'mount':RING[x.id]?'ring':'disc';
+});
+
+/* 色 */
+function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,t){var A=hex(a),B=hex(b);return 'rgb('+A.map(function(v,i){return Math.round(v+(B[i]-v)*t)}).join(',')+')'}
+var LIGHT={},DEEP={};Object.keys(CATS).forEach(function(k){LIGHT[k]=mix(CATS[k].c,'#ffffff',.5);DEEP[k]=mix(CATS[k].c,'#15110b',.15)});
+// 星や銀河のように輪郭のない写真は、丸い切り抜きの縁を窓の色にぼかす
+var SOFT={tarantula:1,crab:1,hemo:1,hatom:1,milkyway:1,sgra:1};
+function rgba(c,a){var v=c[0]==='#'?[1,3,5].map(function(i){return parseInt(c.substr(i,2),16)}):c.match(/[\d.]+/g).slice(0,3);return 'rgba('+v.join(',')+','+a+')'}
+function bgAt(z){
+  var P=[[-40,'#150f1d'],[-8,'#150f1d'],[-3,'#17120c'],[5,'#17120c'],[9,'#0a0d18'],[40,'#0a0d18']];
+  for(var i=0;i<P.length-1;i++)if(z<=P[i+1][0]){var t=(z-P[i][0])/(P[i+1][0]-P[i][0]);return mix(P[i][1],P[i+1][1],Math.max(0,Math.min(1,t)))}
+  return '#0a0d18';
+}
+var STARS=[];for(var i=0;i<170;i++)STARS.push([Math.random(),Math.random(),Math.random()*1.2+.3,Math.random()]);
+function plain(h){return h.replace(/<sup>(.*?)<\/sup>/g,function(_,e){return e.replace('−','-').split('').map(function(c){return SUP[c]||c}).join('')}).replace(/<[^>]+>/g,'')}
+function clamp(v){return v<0?0:v>1?1:v}
+
+/* 写真 */
+var BADGE={};
+function badged(x){return x.imgOk&&x.sh!=='ring'&&(BADGE[x.id]||!(x.sh==='disc'||x.sh==='cut'||x.sh==='glow'))}
+function badge(x,bx,by,r){ctx.save();ctx.beginPath();ctx.arc(bx,by,r,0,7);ctx.fillStyle='#000';ctx.fill();ctx.clip();drawPhoto(x,bx-r,by-r,2*r,2*r);ctx.restore();ctx.strokeStyle='rgba(240,232,220,.85)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(bx,by,r,0,7);ctx.stroke()}
+var IMG={},CROP={ceres:[270,250,192],sedna:[250,136,250],sloan:[250,92,250],tarantula:[250,192,190],water:1.25,universe:1.22,
+  /* 丸いものは、写真の中の円（中心と半径。横500の写真での位置）を枠に合わせる */
+  golf:[249,250,177],yen1:[253,228,209],egg:[242.6,203,169],earth:[248.5,248.5,222],milkyway:[251,251,232],jupiter:[251,249,223],neptune:[245.5,248.5,208],pluto:[249.5,245,211],sun:[250,243,198],betelgeuse:[254,250,116],neutron:[257,239,75]};
+var CUTS={},CUTQ={};
+function loadCut(id){ // 写真と、切り抜きの型を重ねる
+  if(!CUT[id]||CUTQ[id])return;CUTQ[id]=1;
+  var a=new Image(),b=new Image(),n=0;
+  a.onload=b.onload=function(){if(++n<2)return;var c=document.createElement('canvas');c.width=a.width;c.height=a.height;var g=c.getContext('2d');g.drawImage(a,0,0);g.globalCompositeOperation='destination-in';g.drawImage(b,0,0);
+    var m=[c];while(m[m.length-1].width>40&&m[m.length-1].height>40){var q=m[m.length-1],e=document.createElement('canvas');e.width=q.width>>1;e.height=q.height>>1;e.getContext('2d').drawImage(q,0,0,e.width,e.height);m.push(e)} // 小さく出すとき用
+    CUTS[id]=m;kick()};
+  a.src='./cut_'+id+'.jpg';b.src='./cut_'+id+'_m.png';
+}
+function wide(x){return CUT[x.id]===2&&{whale:1,ecoli:1,rice:1}[x.id]||x.id==='iss'||x.id==='saturnring'}
+function cutBox(x,px){var m=CUTS[x.id],r=m?m[0].width/m[0].height:CUT[x.id]===1?.35:3;return CUT[x.id]===1?[px*r,px]:[px,px/r]}
+function phCss(x){ // 説明の丸い写真も、同じ円に合わせる
+  var c=CROP[x.img],u='background-image:url(\''+imgUrl(x)+'\')';if(!c||!c.length||!x.imgOk)return u;
+  var im=IMG[x.id],h=500*im.height/im.width;
+  return u+';background-size:'+(50000/(2*c[2]))+'% auto;background-position:'+((c[0]-c[2])/(500-2*c[2])*100)+'% '+((c[1]-c[2])/(h-2*c[2])*100)+'%';
+}
+var FADE={lmc:1};
+function fadeEdge(im){ // 黒くない背景の写真は、縁を丸くぼかして四角が見えないようにする
+  var c=document.createElement('canvas'),w=c.width=im.width,h=c.height=im.height,g=c.getContext('2d');g.drawImage(im,0,0);
+  g.globalCompositeOperation='destination-in';g.translate(w/2,h/2);g.scale(1,h/w);var r=g.createRadialGradient(0,0,w*.3,0,0,w*.5);r.addColorStop(0,'#000');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(-w/2,-w/2,w,w);return c}
+function loadImg(x){if(!x||!x.img||IMG[x.id])return;var im=new Image();IMG[x.id]=im;im.onload=function(){if(FADE[x.id])IMG[x.id]=fadeEdge(im);x.imgOk=true;if(focusId===x.id){var p=document.querySelector('#focus .ph');if(p)p.style.cssText=phCss(x)}kick()};im.src=imgUrl(x)}
+function loadNear(){ // 窓に出るもの・まもなく出るものだけ読み込む
+  IT.forEach(function(x){var a=x.L-z,b=x.L-zt;if((a<-3.6||a>2)&&(b<-3.6||b>2))return;loadImg(x);loadCut(x.id)});
+  if(Math.abs(byId.neptune.L-zt)<3||Math.abs(byId.neptune.L-z)<3)['mars','jupiter','saturnring'].forEach(function(i){loadImg(byId[i])});
+}
+function drawPhoto(x,px,py,pw,ph){ // 枠いっぱいに、はみ出す分は切る
+  var im=IMG[x.id],c=CROP[x.img];
+  if(c&&c.length){var k=Math.max(pw,ph)/2/c[2];ctx.drawImage(im,px+pw/2-c[0]*k,py+ph/2-c[1]*k,500*k,500*k*im.height/im.width);return}
+  var s=Math.max(pw/im.width,ph/im.height)*(CROP[x.img]||1),w=im.width*s,h=im.height*s;
+  ctx.drawImage(im,px+(pw-w)/2,py+(ph-h)/2,w,h);
+}
+
+function size(){
+  DPR=Math.min(2,window.devicePixelRatio||1);W=stage.clientWidth;H=stage.clientHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
+  setBase();cx=26;
+  kick();
+}
+
+/* 帯の本数に合わせて、地面の高さを決める（本数は拡大につれてなめらかに変わる） */
+function barA(x,f){var len=f*Math.pow(10,x.L-z);if(len<3||len>=(W-26)*5)return 0;var over=Math.log10(len/(W-36)),a=over>0?clamp(1-over/.7):1;if(len<12)a*=clamp((len-3)/9);return a}
+function setBase(){
+  var f=H*.72-topPad,n=0;IT.forEach(function(x){if(x.sh==='bar')n+=barA(x,f)});
+  if(marker){var ml=f*Math.pow(10,marker.L-z);if(ml>=3&&ml<(W-26)*5)n+=1}
+  var band=28+38*Math.min(n,1)+30*Math.max(0,n-1);band=Math.min(band,H*.45);
+  baseY=Math.round(H-band);F=baseY-topPad;
+}
+/* 1枚描く */
+var hits=[],focusId=null,shN=null,shT=0;
+function draw(){
+  hits=[];setBase();loadNear();
+  ctx.fillStyle=bgAt(z);ctx.fillRect(0,0,W,H);
+  var sa=clamp((z-7)/3);
+  if(sa>0){STARS.forEach(function(s){ctx.globalAlpha=sa*(.35+.5*s[3]);ctx.fillStyle='#fff';ctx.fillRect(s[0]*W,s[1]*H,s[2],s[2])});ctx.globalAlpha=1}
+  /* 地面と、長さの帯 */
+  ctx.fillStyle='rgba(255,255,255,.035)';ctx.fillRect(0,baseY,W,H-baseY);
+  ctx.strokeStyle='rgba(232,221,208,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,baseY+.5);ctx.lineTo(W,baseY+.5);ctx.stroke();
+  ctx.font='12px "Source Sans 3",sans-serif';ctx.fillStyle='rgba(232,221,208,.45)';ctx.textAlign='left';
+  ctx.fillText('長さ・距離（左の白い点から右へ）',12,baseY+17);
+  /* 何もない約20けた */
+  if(z>-33.6&&z<-15.4){
+    var ga=clamp(Math.min(z+33.6,-15.4-z)/1.2);
+    ctx.globalAlpha=ga;ctx.textAlign='center';ctx.fillStyle='#e8ddd0';
+    ctx.font='italic 17px "Source Serif 4",serif';ctx.fillText('ここから約20けた、',W/2,H*.36);
+    ctx.fillText('大きさのわかっているものは何もない。',W/2,H*.36+28);
+    ctx.font='13px "Source Sans 3",sans-serif';ctx.fillStyle='rgba(232,221,208,.6)';
+    ctx.fillText('電子やクォークは、大きさがゼロの「点」としてふるまう',W/2,H*.36+58);
+    ctx.globalAlpha=1;
+  }
+
+  /* 主役を決める */
+  var best=null,bd=9;
+  IT.forEach(function(x){var r=x.L-z;if(r>-1.4&&r<.2){var d=Math.abs(r+(wide(x)?.12:.35))+(x.sh==='bar'?.5:0)-(pinned[x.id]?.7:0);if(d<bd){bd=d;best=x}}});
+  setFocus(best);
+
+  /* 形：小さい順に左から並べる。窓の大きさに合わせて、並びもなめらかに動く */
+  var labels=[],row=[],zf=z-.35;
+  IT.forEach(function(x){if(x.sh!=='bar')row.push(x)});
+  var X=[],Wd=[],acc=0;
+  row.forEach(function(x,i){
+    var px=F*Math.pow(10,x.L-z),w=x.sh==='cut'?cutBox(x,px)[0]:px*(x.sh==='tower'?TOWER[x.id]:x.sh==='mount'?MOUNT[x.id]*.75:1);
+    Wd.push(w);
+    if(i){var pv=Wd[i-1],m=Math.max(pv,w),vis=clamp((x.L-z+3.3)/.6);acc+=pv/2+w/2+.22*m+14*vis}
+    X.push(acc);
+  });
+  var ai=0;while(ai<row.length-2&&row[ai+1].L<=zf)ai++;
+  var t=(zf-row[ai].L)/(row[ai+1].L-row[ai].L);t=Math.max(0,Math.min(1,t));
+  var off=W*.58-(X[ai]+(X[ai+1]-X[ai])*t);
+  /* 主役が窓の横からはみ出すときは、並びごと寄せて収める */
+  shT=0;var bi=best?row.indexOf(best):-1;
+  if(bi>=0){var bl=X[bi]+off-Wd[bi]/2,bR=bl+Wd[bi];if(Wd[bi]>W-40)shT=W/2-(X[bi]+off);else if(bR>W-16)shT=W-16-bR;else if(bl<24)shT=24-bl}
+  if(shN===null||reduceMotion)shN=shT;
+  off+=shN;
+  for(var i=row.length-1;i>=0;i--){
+    var x=row[i],rel=x.L-z;if(rel<-3.4||rel>1.2)continue;
+    var px=F*Math.pow(10,rel),xc=X[i]+off;
+    if(xc+Wd[i]/2<-20||xc-Wd[i]/2>W+20)continue;
+    var a=rel>.5?clamp(1-(rel-.5)/.7):rel<-2.7?clamp((rel+3.4)/.7):1;
+    var isF=best&&best.id===x.id;
+    ctx.globalAlpha=a;
+    var top=drawShape(x,px,isF,xc);
+    if(rel>-2.2&&rel<.15&&px>=2)labels.push({x:x,y:top,cx:xc,pri:isF?3:pinned[x.id]?2:(rel+3)/4});
+  }
+  ctx.globalAlpha=1;
+  /* 長さの帯 */
+  var bars=IT.filter(function(x){if(x.sh!=='bar')return false;var len=F*Math.pow(10,x.L-z);return len>=3&&len<(W-cx)*5});
+  if(marker){var ml=F*Math.pow(10,marker.L-z);if(ml>=3&&ml<(W-cx)*5)bars.push({mk:1,L:marker.L,s:marker.s,n:'入れた長さ'})}
+  bars.sort(function(a,b){return a.L-b.L});
+  var acc=0; // 消えかけの帯は行をゆずる。重ねて描かない
+  bars.forEach(function(x){
+    var len=F*Math.pow(10,x.L-z),a=x.mk?1:barA(x,F),y=baseY+46+acc*30;acc+=a;
+    if(a<=0||y>H-12)return;
+    ctx.globalAlpha=a;drawBar(x,len,y,best&&best.id===x.id);
+  });
+  ctx.globalAlpha=1;
+  if(H-baseY>50){ctx.globalAlpha=clamp((H-baseY-50)/16);ctx.fillStyle='#f0e8dc';ctx.beginPath();ctx.arc(cx,baseY+46,3,0,7);ctx.fill();ctx.globalAlpha=1}
+
+  /* 名前（重なるものは出さない） */
+  labels.sort(function(a,b){return b.pri-a.pri});
+  var placed=[];
+  labels.forEach(function(l){
+    var x=l.x,isF=l.pri===3;
+    ctx.font=(isF?'700 15px':'500 13px')+' "Source Sans 3",sans-serif';
+    var t=x.n,w=ctx.measureText(t).width,y=l.y-(isF?24:9);
+    if(y<topPad+14){if(!isF)return;y=topPad+16}
+    if(isF){ctx.font='12px "Source Sans 3",sans-serif';w=Math.max(w,ctx.measureText(plain(fmtLen(x.s))).width);ctx.font='700 15px "Source Sans 3",sans-serif'}
+    var br=badged(x)?(isF?24:16):0,bw=br?2*br+6:0;
+    var bx={x0:l.cx-(w+bw)/2-4,x1:l.cx+(w+bw)/2+4,y0:Math.min(y-14,y+(isF?2:-5)-br),y1:Math.max(y+(isF?18:4),y+(isF?2:-5)+br)};
+    if(bx.x0<4){bx.x1+=4-bx.x0;bx.x0=4}if(bx.x1>W-4){bx.x0-=bx.x1-W+4;bx.x1=W-4}
+    for(var j=0;j<placed.length;j++){var p=placed[j];if(bx.x0<p.x1&&bx.x1>p.x0&&bx.y0<p.y1&&bx.y1>p.y0)return}
+    placed.push(bx);hits.push({t:'box',b:bx,x:x});
+    var tx=(bx.x0+bx.x1)/2+bw/2;
+    ctx.textAlign='center';ctx.fillStyle='rgba(10,8,5,.55)';ctx.fillRect(bx.x0,y-14,bx.x1-bx.x0,(isF?32:18));
+    if(br)badge(x,bx.x0+4+br,y+(isF?2:-5),br);
+    ctx.font=(isF?'700 15px':'500 13px')+' "Source Sans 3",sans-serif';ctx.fillStyle=isF?'#ffffff':'rgba(240,232,220,.92)';ctx.fillText(t,tx,y);
+    if(isF){ctx.font='12px "Source Sans 3",sans-serif';ctx.fillStyle='#f0b59a';ctx.fillText(plain(fmtLen(x.s)),tx,y+15)}
+  });
+  ctx.textAlign='left';
+  /* 窓の高さの目安 */
+  ctx.setLineDash([3,5]);ctx.strokeStyle='rgba(232,221,208,.28)';ctx.beginPath();ctx.moveTo(0,topPad+.5);ctx.lineTo(W,topPad+.5);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(232,221,208,.6)';ctx.beginPath();ctx.moveTo(14,topPad);ctx.lineTo(14,baseY);ctx.moveTo(9,topPad+.5);ctx.lineTo(19,topPad+.5);ctx.moveTo(9,baseY-.5);ctx.lineTo(19,baseY-.5);ctx.stroke();
+  ctx.fillStyle='rgba(10,8,5,.6)';ctx.fillRect(8,topPad-27,200,22);ctx.font='600 13px "Source Sans 3",sans-serif';ctx.fillStyle='#e8ddd0';
+  ctx.fillText('窓の高さ ＝ '+plain(fmtLen(Math.pow(10,z))),22,topPad-10);
+  var e=Math.floor(z+1e-9);
+  ctx.textAlign='right';ctx.font='15px "JetBrains Mono",monospace';var ex=String(e).replace('-','−'),ew;
+  ctx.font='11px "JetBrains Mono",monospace';ew=ctx.measureText(ex).width;
+  ctx.font='15px "JetBrains Mono",monospace';ctx.fillStyle='rgba(232,221,208,.75)';ctx.fillText('10',W-14-ew-2,topPad-10);
+  ctx.font='11px "JetBrains Mono",monospace';ctx.fillText(ex,W-14,topPad-17);
+
+  zr.value=z.toFixed(2);
+}
+
+function prd(i){var s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+function drawProc(id,cx,cy,r,x){
+  ctx.save();
+  if(r<2){ctx.fillStyle='#cfe0ff';ctx.beginPath();ctx.arc(cx,cy,1.5,0,7);ctx.fill();ctx.restore();return}
+  if(id==='none'){
+  }else if(id==='pleiades'){ // 青白い明るい星と、うすい雲
+    ctx.globalCompositeOperation='screen';
+    var n=ctx.createRadialGradient(cx,cy,0,cx,cy,r);n.addColorStop(0,'rgba(90,130,230,.22)');n.addColorStop(1,'rgba(60,90,200,0)');ctx.fillStyle=n;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+    for(var i=0;i<140;i++){var a=prd(i)*6.283,d=(.14+.84*Math.pow(prd(i+99),.9))*r,sz=Math.max(r*(.004+.01*Math.pow(prd(i+41),4)),.7);
+      var sx=cx+Math.cos(a)*d,sy=cy+Math.sin(a)*d,sg=ctx.createRadialGradient(sx,sy,0,sx,sy,sz*3);sg.addColorStop(0,'#ffffff');sg.addColorStop(.25,'rgba(190,215,255,.9)');sg.addColorStop(1,'rgba(120,160,255,0)');
+      ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sx,sy,sz*3,0,7);ctx.fill()}
+    if(x&&x.imgOk){var im=IMG[x.id],pw=r*2*.32,ph=pw*im.height/im.width;ctx.drawImage(im,cx-pw/2,cy-ph/2,pw,ph)}
+  }
+  ctx.restore();
+}
+function drawShape(x,px,isF,cx){
+  var c=x.c,lt=LIGHT[c],top=baseY-px,photo=x.imgOk&&!BADGE[x.id];
+  ctx.lineWidth=isF?2:1;ctx.strokeStyle=isF?'#f0b59a':lt;
+  if(x.sh==='disc'||x.sh==='ring'){
+    var r=Math.max(px/2,1.3),cy=baseY-r;top=cy-r;
+    if(r<=1.5){ctx.fillStyle=lt;ctx.beginPath();ctx.arc(cx,cy,1.5,0,7);ctx.fill();hits.push({t:'c',x0:cx,y0:cy,r:8,x:x});return top}
+    if(x.sh==='ring')drawOrbits(cx,cy,r,isF);
+    else{
+      ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);
+      if(photo){ctx.clip();ctx.fillStyle='#000';ctx.fill();drawPhoto(x,cx-r,cy-r,2*r,2*r);
+        if(SOFT[x.id]){var bg=bgAt(z),sg=ctx.createRadialGradient(cx,cy,r*.7,cx,cy,r);sg.addColorStop(0,rgba(bg,0));sg.addColorStop(1,rgba(bg,1));ctx.fillStyle=sg;ctx.fillRect(cx-r,cy-r,2*r,2*r)}}
+      else{var g=ctx.createRadialGradient(cx-r*.3,cy-r*.35,r*.05,cx,cy,r);g.addColorStop(0,lt);g.addColorStop(1,DEEP[c]);ctx.fillStyle=g;ctx.fill()}
+      ctx.restore();
+    }
+    hits.push({t:'c',x0:cx,y0:cy,r:Math.max(r,8),x:x});
+  }else if(x.sh==='cut'){ // 切り抜いた写真
+    var m=CUTS[x.id],q=cutBox(x,px),cw=q[0],ch=q[1];top=baseY-ch;
+    if(Math.max(cw,ch)<3){ctx.fillStyle=lt;ctx.beginPath();ctx.arc(cx,baseY-1.5,1.5,0,7);ctx.fill()}
+    else if(m){var k=0,need=cw*(window.devicePixelRatio||1);while(k<m.length-1&&m[k+1].width>=need)k++;ctx.imageSmoothingQuality='high';ctx.drawImage(m[k],cx-cw/2,top,cw,ch)}
+    else{ctx.fillStyle=lt;ctx.beginPath();ctx.ellipse(cx,baseY-ch/2,cw/2,ch/2,0,0,7);ctx.fill()}
+    hits.push({t:'r',x0:cx-Math.max(cw/2,8),x1:cx+Math.max(cw/2,8),y0:Math.min(top,baseY-14),y1:baseY,x:x});
+  }else if(x.sh==='glow'){ // 黒い空に浮かぶ写真は、黒を抜いてそのまま置く
+    var G=GLOW[x.id],gk=px/(G[1]-G[0]),gh=(G[3]-G[2])*gk;top=baseY-gh;
+    if(x.imgOk&&px>=3){var gi=IMG[x.id],gr=gi.width/500;ctx.save();ctx.globalCompositeOperation='screen';ctx.drawImage(gi,G[0]*gr,G[2]*gr,(G[1]-G[0])*gr,(G[3]-G[2])*gr,cx-px/2,top,px,gh);ctx.restore()}
+    else{ctx.fillStyle=lt;ctx.beginPath();ctx.ellipse(cx,baseY-Math.max(gh/2,1),Math.max(px/2,1.5),Math.max(gh/2,1.5),0,0,7);ctx.fill()}
+    hits.push({t:'r',x0:cx-Math.max(px/2,8),x1:cx+Math.max(px/2,8),y0:Math.min(top,baseY-14),y1:baseY,x:x});
+  }else if(x.sh==='proc'){ // 写真のないものを描く（見本）
+    var r=Math.max(px/2,1.3),cy=baseY-r;top=cy-r;drawProc(x.id,cx,cy,r,x);
+    hits.push({t:'c',x0:cx,y0:cy,r:Math.max(r,8),x:x});
+  }else if(x.sh==='tower'){
+    drawTower(x.id,cx,px);var w=px*TOWER[x.id];
+    hits.push({t:'r',x0:cx-Math.max(w/2,8),x1:cx+Math.max(w/2,8),y0:top,y1:baseY,x:x});
+  }else if(x.sh==='mount'){
+    drawMount(x.id,cx,px);var mw=px*MOUNT[x.id];
+    hits.push({t:'r',x0:cx-mw/4,x1:cx+mw/4,y0:top,y1:baseY,x:x});
+  }
+  return top;
+}
+
+/* 惑星の軌道：半径は天文単位。軌道どうしの比は実物どおり */
+var ORB=[['mercury',.387,'#b8a99a',1.1],['venus',.723,'#e2c58f',4],['earth',1,'#7fb0e0',2.4],['mars',1.524,'#d98257',5.1],['jupiter',5.203,'#d8b48a',.6],['saturnring',9.537,'#e6cf9c',3.75],['uranus',19.19,'#9fd8de',5.35],['neptune',30.07,'#6d93f5',1.0]];
+function drawOrbits(cx,cy,r,isF){
+  var k,g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,200,120,.16)');g.addColorStop(.35,'rgba(90,120,190,.07)');g.addColorStop(1,'rgba(60,90,170,.1)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+  var A=ctx.globalAlpha;
+  ORB.forEach(function(o,n){
+    var R=o[1]/30.07*r;if(R<2.5)return;var last=n===ORB.length-1,w=last?(isF?2.2:1.6):1.1;
+    ctx.strokeStyle=o[2];ctx.lineWidth=w;
+    if(r<24){ctx.globalAlpha=A*(last?.95:.5);ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke()}
+    else for(k=0;k<40;k++){ctx.globalAlpha=A*((last?.4:.2)+(last?.6:.7)*Math.pow(1-k/40,1.6));ctx.beginPath();ctx.arc(cx,cy,R,o[3]+k*Math.PI/20,o[3]+(k+1)*Math.PI/20);ctx.stroke()} // 惑星の通った跡ほど明るい
+    ctx.globalAlpha=A;
+    if(R<14&&!last)return;
+    var px=cx+R*Math.cos(o[3]),py=cy+R*Math.sin(o[3]),pr=Math.max(1.2,Math.min(r*(n>3?[.052,.062,.04,.045][n-4]:.014),n>3?17:6));
+    var im=o[0]==='uranus'||n<2?null:IMG[o[0]],c=o[0]==='saturnring'?null:CROP[o[0]];
+    ctx.fillStyle=bgAt(z);ctx.beginPath();ctx.arc(px,py,pr+2,0,7);ctx.fill();
+    if(o[0]==='saturnring'&&im&&im.width&&pr>3){ctx.save();ctx.globalCompositeOperation='screen';ctx.drawImage(im,37,37,424,170,px-pr*1.75,py-pr*.7,pr*3.5,pr*1.4);ctx.restore()}
+    else if(im&&im.width&&c&&pr>3){ctx.save();ctx.beginPath();ctx.arc(px,py,pr,0,7);ctx.clip();k=pr/c[2];ctx.drawImage(im,px-c[0]*k,py-c[1]*k,500*k,500*k*im.height/im.width);ctx.restore()}
+    else{var h=ctx.createRadialGradient(px-pr*.35,py-pr*.35,pr*.1,px,py,pr);h.addColorStop(0,'#ffffff');h.addColorStop(.35,o[2]);h.addColorStop(1,mix(o[2],'#0a0d18',.55));ctx.fillStyle=h;ctx.beginPath();ctx.arc(px,py,pr,0,7);ctx.fill()}
+  });
+  var s=Math.max(2,Math.min(r*.07,22)),q=ctx.createRadialGradient(cx,cy,0,cx,cy,s);q.addColorStop(0,'#fff8e4');q.addColorStop(.22,'#ffe2a0');q.addColorStop(.45,'rgba(255,180,80,.45)');q.addColorStop(1,'rgba(255,150,60,0)');
+  ctx.fillStyle=q;ctx.beginPath();ctx.arc(cx,cy,s,0,7);ctx.fill();
+}
+/* 塔：高さごとの半分の幅（全高を1として）。実物の形に合わせる */
+var TW={
+  tokyotower:{p:[[0,.13],[.08,.1],[.2,.071],[.35,.047],[.45,.035],[.6,.021],[.75,.012],[.76,.006],[.9,.004],[1,.0015]],leg:.1,
+    deck:[[.435,.475,.05],[.742,.768,.018]],col:function(h){return h>.96?'#f4ece2':Math.floor(h*11)%2&&h>.5?'#f4ece2':'#e2572b'},dk:'#f4ece2',n:26},
+  skytree:{p:[[0,.054],[.1,.044],[.3,.034],[.54,.026],[.71,.02],[.78,.012],[.785,.006],[.9,.0045],[1,.002]],leg:0,
+    deck:[[.535,.575,.043],[.69,.715,.031]],col:function(){return '#dfe7ee'},dk:'#f6fafc',n:34},
+  burj:{p:[[0,.075],[.12,.07],[.121,.06],[.25,.056],[.251,.047],[.38,.043],[.381,.034],[.5,.031],[.501,.024],[.62,.021],[.621,.013],[.74,.011],[.741,.005],[1,.0012]],solid:1}
+};
+function drawTower(id,cx,px){
+  var T=TW[id],P=T.p,i,hw=function(h){for(var k=0;k<P.length-1;k++)if(h<=P[k+1][0])return P[k][1]+(P[k+1][1]-P[k][1])*(h-P[k][0])/(P[k+1][0]-P[k][0]);return 0};
+  function path(){ctx.beginPath();P.forEach(function(q){ctx.lineTo(cx-Math.max(q[1]*px,.5),baseY-q[0]*px)});P.slice().reverse().forEach(function(q){ctx.lineTo(cx+Math.max(q[1]*px,.5),baseY-q[0]*px)});ctx.closePath()}
+  ctx.save();path();
+  if(T.solid){
+    var g=ctx.createLinearGradient(cx-.075*px,0,cx+.075*px,0);g.addColorStop(0,'#6f7f8d');g.addColorStop(.42,'#dfe8ee');g.addColorStop(.6,'#a9bac6');g.addColorStop(1,'#4e5c68');ctx.fillStyle=g;ctx.fill();
+    if(px>90){ctx.clip();ctx.strokeStyle='rgba(30,40,50,.35)';ctx.lineWidth=.7;ctx.beginPath();for(i=1;i<60;i++){var y=baseY-px*i*.0125;ctx.moveTo(cx-.08*px,y);ctx.lineTo(cx+.08*px,y)}[-.045,-.022,0,.022,.045].forEach(function(v){ctx.moveTo(cx+v*px,baseY);ctx.lineTo(cx+v*px*.4,baseY-.74*px)});ctx.stroke()}
+    ctx.restore();return;
+  }
+  if(px<70){for(i=0;i<22;i++){var h0=i/22,h1=(i+1)/22;ctx.fillStyle=T.col(h0+.01);ctx.beginPath();[[-1,h0],[-1,h1],[1,h1],[1,h0]].forEach(function(v){ctx.lineTo(cx+v[0]*Math.max(hw(v[1])*px,.5),baseY-v[1]*px)});ctx.fill()}}
+  else{
+    ctx.fillStyle=id==='skytree'?'rgba(150,170,188,.38)':'rgba(120,40,15,.4)';ctx.fill();
+    var hs=[0];while(hs[hs.length-1]<.998){var l=hs[hs.length-1];hs.push(Math.min(1,l+Math.max(hw(l)*(id==='skytree'?.62:.8),.012)))}
+    for(i=0;i<hs.length-1;i++){
+      var a=hs[i],b=hs[i+1],A=hw(a)*px,B=hw(b)*px,ya=baseY-a*px,yb=baseY-b*px;
+      ctx.strokeStyle=T.col((a+b)/2);ctx.lineWidth=Math.max(.8,px*.0035);ctx.beginPath();ctx.moveTo(cx-A,ya);ctx.lineTo(cx-B,yb);ctx.moveTo(cx+A,ya);ctx.lineTo(cx+B,yb);ctx.stroke();
+      if(T.leg&&b<T.leg)continue;
+      ctx.lineWidth=Math.max(.5,px*.0018);ctx.beginPath();
+      var n=id==='skytree'?3:2;for(var k=0;k<n;k++){var u0=-1+2*k/n,u1=-1+2*(k+1)/n;ctx.moveTo(cx+u0*A,ya);ctx.lineTo(cx+u1*B,yb);ctx.moveTo(cx+u1*A,ya);ctx.lineTo(cx+u0*B,yb)}
+      ctx.moveTo(cx-B,yb);ctx.lineTo(cx+B,yb);ctx.stroke();
+    }
+    if(T.leg){ // 足もとのアーチと、下の建物
+      var ay=baseY-T.leg*px;ctx.fillStyle=bgAt(z);ctx.beginPath();ctx.moveTo(cx-.085*px,baseY);ctx.quadraticCurveTo(cx-.055*px,ay,cx,ay);ctx.quadraticCurveTo(cx+.055*px,ay,cx+.085*px,baseY);ctx.fill();
+      ctx.strokeStyle=T.col(0);ctx.lineWidth=Math.max(1,px*.005);ctx.stroke();ctx.fillStyle='#b9a894';ctx.fillRect(cx-.06*px,baseY-.045*px,.12*px,.045*px);
+    }
+  }
+  T.deck.forEach(function(d){var y0=baseY-d[0]*px,y1=baseY-d[1]*px,r=Math.max(d[2]*px,1);ctx.fillStyle=T.dk;ctx.beginPath();ctx.moveTo(cx-r*.72,y0);ctx.lineTo(cx-r,y1);ctx.lineTo(cx+r,y1);ctx.lineTo(cx+r*.72,y0);ctx.closePath();ctx.fill();
+    if(px>70){ctx.fillStyle='#3c4d5c';var dh=y0-y1;ctx.fillRect(cx-r*.93,y1+dh*.2,r*1.86,dh*.16);ctx.fillRect(cx-r*.86,y1+dh*.52,r*1.72,dh*.16)}});
+  ctx.restore();
+}
+/* 山：尾根の線（高さを1、横は高さの何倍か） */
+var MT={
+  fuji:{r:[[-4,0],[-2.9,.14],[-1.9,.34],[-1.15,.58],[-.6,.82],[-.2,.985],[-.1,.965],[.02,1],[.14,.97],[.22,.98],[.62,.8],[1.2,.55],[2,.32],[3,.13],[4,0]],s:.62,c:['#6c7f98','#2d3644']},
+  everest:{r:[[-2.5,0],[-2,.28],[-1.7,.3],[-1.3,.56],[-1.05,.53],[-.6,.78],[-.45,.76],[-.12,.97],[0,1],[.15,.93],[.4,.74],[.55,.77],[.95,.5],[1.2,.54],[1.6,.28],[1.9,.3],[2.5,0]],s:.3,c:['#7d8894','#2b3038']}
+};
+function drawMount(id,cx,px){
+  var M=MT[id],X=function(q){return cx+q[0]*px},Y=function(q){return baseY-q[1]*px};
+  ctx.save();ctx.beginPath();M.r.forEach(function(q){ctx.lineTo(X(q),Y(q))});ctx.closePath();
+  var g=ctx.createLinearGradient(0,baseY-px,0,baseY);g.addColorStop(0,M.c[0]);g.addColorStop(1,M.c[1]);ctx.fillStyle=g;ctx.fill();ctx.clip();
+  /* 雪：谷にそって、長さのちがう筋が下へのびる */
+  var fj=id==='fuji',w=fj?1.5:2.3,rd=function(i){var v=Math.sin(i*12.9898+(fj?3:8))*43758.5453;return v-Math.floor(v)};
+  ctx.fillStyle='#eef2f7';ctx.beginPath();ctx.moveTo(cx-w*px,baseY-px*1.1);ctx.lineTo(cx-w*px,baseY-px*(M.s+.1));
+  var i,u=-w,k=0;
+  while(u<w){ // 太い谷では深く、細い谷では浅く
+    var st=(.025+rd(k)*.07)*(fj?1:1.5),dp=(.04+Math.pow(rd(k+200),2.2)*(fj?.3:.5)),up=M.s+.1+rd(k+400)*.07;
+    ctx.lineTo(cx+(u+st*.35)*px,baseY-px*(up-dp*.55));ctx.lineTo(cx+(u+st*.55+(u>0?1:-1)*dp*.12)*px,baseY-px*(up-dp));ctx.lineTo(cx+(u+st*.75)*px,baseY-px*(up-dp*.45));ctx.lineTo(cx+(u+st)*px,baseY-px*up);u+=st;k++}
+  ctx.lineTo(cx+w*px,baseY-px*1.1);ctx.closePath();ctx.fill();
+  /* 日かげの側 */
+  ctx.fillStyle=id==='fuji'?'rgba(30,45,75,.22)':'rgba(18,26,44,.5)';ctx.beginPath();ctx.moveTo(cx+.02*px,baseY-px*1.02);
+  for(i=1;i<=9;i++)ctx.lineTo(cx+((i%2?.05:.2)+i*(id==='fuji'?.06:.03))*px*(1+rd(i+50)*.5),baseY-px*(1-i/9));
+  ctx.lineTo(cx+4*px,baseY);ctx.lineTo(cx+4*px,baseY-px*1.02);ctx.closePath();ctx.fill();
+  if(!fj&&px>50){ctx.strokeStyle='rgba(35,42,54,.38)';ctx.lineWidth=Math.max(.7,px*.006);ctx.beginPath();for(i=0;i<60;i++){var x0=cx+(-2+rd(i+9)*3.8)*px,y0=baseY-(rd(i+70)*.8)*px,l=(.08+rd(i+30)*.16)*px;ctx.moveTo(x0,y0);ctx.lineTo(x0+l*(x0<cx?-.75:.75),y0+l)}ctx.stroke()}
+  ctx.restore();
+}
+
+function drawBar(x,len,y,isF){
+  var x1=Math.min(cx+len,W-8),cut=cx+len>W-8,col=x.mk?'#e0573f':isF?'#f0b59a':x.c?LIGHT[x.c]:'#e8ddd0';
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=isF||x.mk?2.5:1.6;
+  if(x.id==='light'){ // 光は波で描く
+    ctx.beginPath();var amp=Math.min(8,len/4);
+    for(var p=0;p<=Math.min(len*3,W-cx-8);p+=1){var yy=y-amp*Math.sin(p/len*2*Math.PI);if(p===0)ctx.moveTo(cx+p,yy);else ctx.lineTo(cx+p,yy)}
+    ctx.stroke();ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,y+12);ctx.lineTo(cx+len,y+12);ctx.moveTo(cx,y+8);ctx.lineTo(cx,y+16);ctx.moveTo(cx+len,y+8);ctx.lineTo(cx+len,y+16);ctx.stroke();
+  }else{
+    ctx.beginPath();ctx.moveTo(cx,y);ctx.lineTo(x1,y);ctx.moveTo(cx,y-5);ctx.lineTo(cx,y+5);
+    if(!cut){ctx.moveTo(x1,y-5);ctx.lineTo(x1,y+5)}ctx.stroke();
+    if(cut){ctx.beginPath();ctx.moveTo(x1+4,y);ctx.lineTo(x1-5,y-5);ctx.lineTo(x1-5,y+5);ctx.closePath();ctx.fill()}
+  }
+  if(x.imgOk&&!cut&&len>20){ // 行き先の写真
+    ctx.save();ctx.beginPath();ctx.arc(x1+15,y,13,0,7);ctx.clip();drawPhoto(x,x1+2,y-13,26,26);ctx.restore();
+    ctx.beginPath();ctx.arc(x1+15,y,13,0,7);ctx.stroke();
+  }
+  ctx.font=(isF||x.mk?'700 13.5px':'13px')+' "Source Sans 3",sans-serif';ctx.textAlign='left';
+  var t=x.n+'　'+plain(fmtLen(x.s)),tw=ctx.measureText(t).width;
+  var pb=x.imgOk&&(cut||len<=20)?28:0;
+  var tx=Math.min(cx+6+pb,W-tw-8);if(tx<6)tx=6;
+  if(pb)badge(x,tx-16,y-13,12);
+  ctx.fillStyle='rgba(10,8,5,.55)';ctx.fillRect(tx-3,y-21,tw+6,16);
+  ctx.fillStyle=x.mk?'#ff8a70':isF?'#ffffff':'rgba(240,232,220,.9)';ctx.fillText(t,tx,y-8);
+  if(!x.mk)hits.push({t:'r',x0:Math.min(cx,tx),x1:Math.max(x1,tx+tw),y0:y-22,y1:y+8,x:x});
+}
+
+/* いま主役のもの（窓の下の説明） */
+var focusEl=document.getElementById('focus');
+function setFocus(x){
+  var id=x?x.id:(z<-15.4&&z>-33.6?'_gap':null);
+  if(id===focusId)return;focusId=id;
+  if(!x){
+    focusEl.innerHTML=id==='_gap'?'<div class="ph" style="background:#2a2236">？</div><div><div class="c" style="color:#6a4a8a">素粒子と原子</div><div class="n">何もない約20けた</div><div class="d">'+GAPS[0].t+'</div></div>':'<div class="ph">·</div><div><div class="d">このあたりには、窓に出すものがない。つまみを動かすと、次のものが現れる。</div></div>';
+    return;
+  }
+  var ph=x.img?'<div class="ph" style="'+phCss(x)+'"></div>':'<div class="ph" style="background:'+CATS[x.c].c+'">'+x.n.slice(0,1)+'</div>';
+  focusEl.innerHTML=ph+'<div><div class="c" style="color:'+CATS[x.c].c+'">'+CATS[x.c].n+'</div><div class="n">'+x.n+'</div>'+
+    '<div class="s">'+fmtLen(x.s)+'<span>（'+x.k+'）</span></div><div class="d">'+x.d+'</div>'+cmpLine(x)+
+    '<div class="bt"><button data-a="more">写真と説明をくわしく</button>'+(x.a?'<a href="'+ARTBASE+x.a+'">関連する記事へ</a>':'')+'</div></div>';
+  focusEl.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){
+    if(b.dataset.a==='more')openDlg(x.id)
+  })});
+}
+
+/* 動かす */
+var raf=0,last=0;
+function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+function tick(t){
+  raf=0;var dt=last?Math.min(.05,(t-last)/1000):.016;last=t;
+  if(playing){
+    var sp=(zt>-33.6&&zt<-15.6)?9:.75;zt+=sp*dt;
+    if(zt>=ZMAX){zt=ZMAX;stopPlay()}
+  }
+  zt=Math.max(ZMIN,Math.min(ZMAX,zt));
+  var d=zt-z;z=Math.abs(d)<1e-4?zt:z+d*Math.min(1,dt*(reduceMotion?60:9));
+  if(shN!==null)shN+=(shT-shN)*Math.min(1,dt*8);
+  draw();
+  if(playing||Math.abs(zt-z)>1e-4||Math.abs(shT-shN)>.4)raf=requestAnimationFrame(tick);else last=0;
+}
+/* 横に長いものは、幅が窓の半分ほどになるまで寄る */
+function jumpZ(x){return x.L+(wide(x)?Math.max(.08,Math.log10(F/(W*.62))):{neptune:1,oort:1,milkyway:1,localgroup:1,laniakea:1}[x.id]?.12:.3)}
+function goTo(L,scroll){stopPlay();zt=Math.max(ZMIN,Math.min(ZMAX,L));hideHint();kick();
+  if(scroll){var r=stage.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight)window.scrollTo({top:r.top+scrollY-70,behavior:reduceMotion?'auto':'smooth'})}}
+function hideHint(){hint.classList.add('off')}
+var bPlay=document.getElementById('bPlay');
+function stopPlay(){if(!playing)return;playing=false;bPlay.textContent='▶ 続きを見る'}
+bPlay.addEventListener('click',function(){
+  hideHint();
+  if(playing){stopPlay();return}
+  if(zt>ZMAX-.2||bPlay.textContent.indexOf('自動で見る')>=0)z=zt=-34.6;
+  playing=true;bPlay.textContent='❚❚ 止める';kick();
+});
+document.getElementById('bSm').addEventListener('click',function(){goTo(Math.round(zt)-1)});
+document.getElementById('bBg').addEventListener('click',function(){goTo(Math.round(zt)+1)});
+zr.addEventListener('input',function(){stopPlay();hideHint();zt=+zr.value;kick()});
+stage.addEventListener('wheel',function(e){
+  e.preventDefault();stopPlay();hideHint();
+  var dy=e.deltaMode===1?e.deltaY*30:e.deltaY;zt+=dy*.0022;kick();
+},{passive:false});
+var drag=null;
+stage.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,z:zt,moved:false,id:e.pointerId}});
+stage.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x;
+  if(!drag.moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(e.clientY-drag.y)){drag.moved=true;stage.classList.add('drag');try{stage.setPointerCapture(e.pointerId)}catch(_){};stopPlay();hideHint()}
+  if(drag.moved){zt=drag.z+dx/(W<560?70:110);kick()}
+});
+function endDrag(e){
+  if(!drag)return;var d=drag;drag=null;stage.classList.remove('drag');
+  if(!d.moved&&e.type==='pointerup'){var r=stage.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)}
+}
+stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
+function tap(px,py){
+  var best=null,ba=1e18;
+  for(var i=0;i<hits.length;i++){var h=hits[i],area=-1;
+    if(h.t==='box'){if(px>=h.b.x0&&px<=h.b.x1&&py>=h.b.y0&&py<=h.b.y1){openDlg(h.x.id);return}continue}
+    if(h.t==='c'){var dx=px-h.x0,dy=py-h.y0;if(dx*dx+dy*dy<=h.r*h.r)area=h.r*h.r}
+    else if(px>=h.x0&&px<=h.x1&&py>=h.y0&&py<=h.y1)area=(h.x1-h.x0)*(h.y1-h.y0);
+    if(area>=0&&area<ba){ba=area;best=h.x}
+  }
+  if(best)openDlg(best.id);
+}
+window.addEventListener('resize',size);
+
+/* 下のつまみの飾り */
+(function(){
+  var tr=document.getElementById('track');function pc(L){return (L-ZMIN)/(ZMAX-ZMIN)*100+'%'}
+  var g=document.createElement('div');g.className='gapz';g.style.left=pc(-33.6);g.style.width=((18.2)/(ZMAX-ZMIN)*100)+'%';tr.insertBefore(g,zr);
+  IT.forEach(function(x){var d=document.createElement('div');d.className='dt';d.style.left=pc(x.L);d.style.background=CATS[x.c].c;tr.insertBefore(d,zr)});
+  [['プランク長',-34.6,'sm st'],['原子',-10,''],['細胞',-5,''],['人',.23,'hm'],['地球',7.1,''],['太陽系',13,'sm'],['銀河',21,''],['宇宙',26.6,'']].forEach(function(l){
+    var e=document.createElement('div');e.className='lb '+l[2];e.style.left=pc(l[1]);e.textContent=l[0];tr.insertBefore(e,zr)});
+})();
+
+/* 一覧 */
+(function(){
+  var box=document.getElementById('allIn');
+  Object.keys(CATS).forEach(function(k){
+    var xs=IT.filter(function(x){return x.c===k});if(!xs.length)return;
+    var g=document.createElement('div');g.className='grp';
+    g.innerHTML='<div class="gh" style="color:'+CATS[k].c+'">'+CATS[k].n+'</div><div class="chips"></div>';
+    xs.forEach(function(x){var b=document.createElement('button');b.textContent=x.n;b.addEventListener('click',function(){pinned={};pinned[x.id]=1;goTo(jumpZ(x),true)});g.lastChild.appendChild(b)});
+    box.appendChild(g);
+  });
+})();
+/* ───────── 身近なものに置きかえる1行 ───────── */
+function nearest(m){var lo=null,hi=null;IT.forEach(function(x){if(x.s<=m)lo=x;else if(!hi)hi=x});return [lo,hi]}
+var SUBS=[{n:'米粒',s:5e-3},{n:'1円玉',s:0.02},{n:'ゴルフボール',s:0.0427},{n:'サッカーボール',s:0.22}];
+var ANCH=['proton','hatom','covid','rbc','human','earth','sun','neptune','ly','milkyway']; // よく知られたものだけを比べる相手にする
+function partnerOf(x){ // 10倍以上小さい、いちばん近いよく知られたもの
+  var best=null;ANCH.forEach(function(id){var a=byId[id],r=x.s/a.s;if(r>=10&&r<1e8&&(!best||a.s>best.s))best=a});return best}
+function cmpLine(x){
+  var p=partnerOf(x);if(!p)return '';
+  var ratio=x.s/p.s,hand=p.s>=1e-3&&x.s<=2e3;
+  var h='<div class="cmpline"><span class="cl-h">身近に置きかえると</span>';
+  if(hand){h+=x.n+'は、'+p.n+'の<b>'+ratioText(ratio)+'</b>。'}
+  else{
+    var best=null,bd=99;
+    SUBS.forEach(function(r){var sc=r.s*ratio,L=Math.log10(sc),q=null,qd=9;
+      IT.forEach(function(y){if(y.id===x.id||y.id===p.id||!(y.c==='life'||y.c==='build'||y.sh==='bar'))return;var d=Math.abs(y.L-L);if(d<qd){qd=d;q=y}});
+      var sc2=qd+(L<-2.5?(-2.5-L):L>5?(L-5)*1.5:0);if(sc2<bd){bd=sc2;best={r:r,sc:sc,q:q,qd:qd}}});
+    h+=p.n+'を<b>'+best.r.n+'</b>の大きさに'+(best.sc>1e5?'しても':'すると')+'、'+x.n+'は<b>'+fmtLen(best.sc)+'</b>。';
+    if(best.q){var rr=best.sc/best.q.s;h+=(rr>.75&&rr<1.35)?'だいたい'+best.q.n+'くらい。':best.q.n+'（'+fmtLen(best.q.s)+'）の'+ratioText(rr)+'。'}
+  }
+  return h+'</div>';
+}
+
+/* ───────── 詳しく ───────── */
+var dlg=document.getElementById('dlg'),dlgBg=document.getElementById('dlgBg'),dlgCur=null,lastFocus=null;
+function openDlg(id){
+  var x=byId[id],i=IT.indexOf(x);dlgCur=id;if(!dlg.classList.contains('open'))lastFocus=document.activeElement;
+  var A=null;
+  if(x.a&&typeof ARTICLES!=='undefined')ARTICLES.forEach(function(a){if(a.slug===ARTBASE+x.a)A=a});
+  dlg.innerHTML='<div class="dlg-in'+(x.img?'':' noimg')+'">'+
+   (x.img?'<div><div class="dlg-img" style="background-image:url(\''+imgUrl(x)+'\')" role="img" aria-label="'+x.n+'の写真"></div><div class="dlg-cr">'+x.cr+'</div></div>':'')+
+   '<div><div class="dlg-c" style="color:'+CATS[x.c].c+'">'+CATS[x.c].n+'</div><h2 class="dlg-n" id="dlgN">'+x.n+'</h2>'+
+   '<div class="dlg-s">'+fmtLen(x.s)+'</div><div class="dlg-k">'+x.k+'　／　10'+sup(Math.floor(x.L))+' m の段</div>'+
+   '<p class="dlg-d">'+x.d+'</p>'+
+   (x.a?'<a class="dlg-art" href="'+ARTBASE+x.a+'">関連する記事：'+(A?A.tt:'記事を読む')+' →</a>':'')+
+   '</div></div>'+
+   '<div class="dlg-nav"><button data-a="prev">← ひとつ小さい</button><button data-a="next">ひとつ大きい →</button><span class="sp"></span>'+
+   '<button data-a="go">上の窓で見る</button><button class="pri" data-a="close">閉じる</button></div>';
+  dlg.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){
+    var a=b.dataset.a;
+    if(a==='prev'&&i>0)openDlg(IT[i-1].id);
+    else if(a==='next'&&i<IT.length-1)openDlg(IT[i+1].id);
+    else if(a==='A'||a==='B'){(a==='A'?cA:cB).value=id;doCmp();closeDlg();document.getElementById('boxCmp').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'})}
+    else if(a==='close')closeDlg();
+    else if(a==='go'){closeDlg();pinned={};pinned[id]=1;goTo(jumpZ(x),true)}
+  })});
+  var pv=dlg.querySelector('[data-a="prev"]'),nx=dlg.querySelector('[data-a="next"]');pv.disabled=i===0;nx.disabled=i===IT.length-1;
+  dlg.classList.add('open');dlgBg.classList.add('open');
+  dlg.querySelector('.pri').focus({preventScroll:true});
+}
+function closeDlg(){dlg.classList.remove('open');dlgBg.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});dlgCur=null}
+dlgBg.addEventListener('click',closeDlg);
+document.addEventListener('keydown',function(e){
+  if(!dlgCur)return;
+  if(e.key==='Escape')closeDlg();
+  else if(e.key==='ArrowRight'){var i=IT.indexOf(byId[dlgCur]);if(i<IT.length-1)openDlg(IT[i+1].id)}
+  else if(e.key==='ArrowLeft'){var j=IT.indexOf(byId[dlgCur]);if(j>0)openDlg(IT[j-1].id)}
+});
+
+/* 写真の出典 */
+document.getElementById('photoCr').textContent='写真：'+IT.filter(function(x){return x.img&&x.cr&&x.cr.indexOf('作図')<0}).map(function(x){return x.n+'（'+x.cr+'）'}).join('、')+'。いずれも Wikimedia Commons から。ほかの絵は、この道具のために描いたもの。';
+
+size();
+
+
+/* ───────── メニュー・検索(サイト共通) ───────── */
+function closeMenu(){
+document.getElementById('menuPanel').classList.remove('open');
+document.getElementById('menuBackdrop').classList.remove('open');
+}
+document.getElementById('burgerBtn').addEventListener('click',function(){
+document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuBackdrop').classList.add('open');
+});
+document.getElementById('menuClose').addEventListener('click',closeMenu);
+document.getElementById('menuBackdrop').addEventListener('click',closeMenu);
+var sOverlay=document.getElementById('sOverlay');
+var sInput=document.getElementById('sInput');
+document.getElementById('searchBtn').addEventListener('click',function(){sOverlay.classList.add('open');setTimeout(function(){sInput.focus()},80);});
+document.getElementById('sClose').addEventListener('click',function(){sOverlay.classList.remove('open')});
+sOverlay.addEventListener('click',function(e){if(e.target===sOverlay)sOverlay.classList.remove('open');});
+sInput.addEventListener('input',function(){
+var q=this.value.trim(),ql=q.toLowerCase();
+var res=document.getElementById('sRes');
+if(!q){res.innerHTML='<p class="s-empty">キーワードを入力してください。</p>';return;}
+if(typeof ARTICLES==='undefined'){res.innerHTML='<p class="s-empty">記事一覧を読み込み中です。</p>';return;}
+var hits=ARTICLES.filter(function(a){return a.tt.includes(q)||a.cat.includes(q)||a.dk.includes(q)||a.tt.toLowerCase().includes(ql)});
+res.innerHTML=hits.length
+?hits.map(function(a){return '<a class="s-item" href="'+a.slug+'"><span class="s-cat">'+a.cat+'</span><div><p class="s-tt">'+a.tt+'</p><p class="s-dk">'+a.dk+'</p></div></a>'}).join('')
+:'<p class="s-empty">「'+q+'」に一致する記事は見つかりませんでした。</p>';
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeMenu();sOverlay.classList.remove('open');}
+});
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="../tools/tools.js" data-here="scale"></script>
+</body>
+</html>

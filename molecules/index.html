@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分子図鑑 — Qualia Journal</title>
+<link rel="canonical" href="https://qualiajournal.com/molecules/">
+<meta name="description" content="水、カフェイン、うま味、頭痛薬。身近な138の分子を、回して眺められる図鑑。形と大きさ、原子のつながり方、どんな部品でできているかを見くらべる。">
+<meta property="og:title" content="分子図鑑 — Qualia Journal">
+<meta property="og:description" content="水、カフェイン、うま味、頭痛薬。身近な138の分子を、回して眺められる図鑑。形と大きさ、原子のつながり方、どんな部品でできているかを見くらべる。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qualiajournal.com/molecules/">
+<meta property="og:image" content="https://qualiajournal.com/ogp/default.png">
+<meta property="og:site_name" content="Qualia Journal">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="分子図鑑 — Qualia Journal">
+<meta name="twitter:description" content="水、カフェイン、うま味、頭痛薬。身近な138の分子を、回して眺められる図鑑。形と大きさ、原子のつながり方、どんな部品でできているかを見くらべる。">
+<meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{overflow-x:hidden}
+body{margin:0;background:#faf8f3;color:#3d3020;font-family:'Source Serif 4','Hiragino Mincho ProN',serif;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+h1{font-family:'Playfair Display','Hiragino Mincho ProN',serif;color:#1a1208;font-weight:500;font-size:34px;text-align:center;margin:0 0 6px}
+.sub{text-align:center;font-style:italic;margin:0 0 28px}
+.find{display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.find input{flex:1;min-width:0;font-family:'Source Sans 3',sans-serif;font-size:16px;color:#1a1208;background:#fff;border:1px solid #c8bfaa;padding:9px 12px;outline:none}
+.find input:focus{border-color:#1a1208}
+.find span{font-family:'Source Sans 3',sans-serif;font-size:13px;color:#8a7d66;white-space:nowrap}
+.none{display:none;font-family:'Source Sans 3',sans-serif;font-size:14px;color:#5a4e3c;margin:0 0 24px}
+.mc.hide,.grp.hide{display:none}
+.gal{display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
+.grp{max-width:100%}
+.grp h3{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;color:#8b1a1a;margin:0 0 6px;border-bottom:1px solid #c8bfaa;padding-bottom:4px}
+.grp .row{display:flex;flex-wrap:wrap;gap:4px}
+.mc{width:108px;background:none;border:1px solid transparent;padding:4px 2px 6px;cursor:pointer;text-align:center;font-family:'Source Sans 3',sans-serif;color:#3d3020}
+.mc canvas{width:80px;height:80px;display:block;margin:0 auto 2px}
+.mc .n{font-size:12.5px;display:block;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
+.mc .f{font-size:11px;color:#8a7d66;display:block}
+.mc:hover{border-color:#c8bfaa}
+.mc.on{border-color:#1a1208;background:#f3efe6}
+@media(max-width:700px){.gal{gap:12px}.grp{flex:1 1 100%}.grp .row{flex-wrap:wrap;gap:0}.mc{width:33.3%}.mc canvas{width:60px;height:60px}.mc .n{font-size:12px}}
+.chip{font-family:'Source Sans 3',sans-serif;font-size:14px;border:1px solid #c8bfaa;background:#fff;color:#3d3020;padding:5px 12px;cursor:pointer}
+.chip.on{background:#1a1208;color:#faf8f3;border-color:#1a1208}
+.chip.mode{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35;padding:5px 12px 6px}
+.chip.mode small{font-size:11px;color:#8a7d66;letter-spacing:.02em}
+.chip.mode.on small{color:#c8bfaa}
+.card{border-top:1px solid #c8bfaa;padding-top:24px}
+.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:22px}
+.vlab{font-family:'Source Sans 3',sans-serif;font-size:15px;color:#1a1208;text-align:center;margin:6px 0 0}
+.vlab small{display:block;font-size:11px;color:#8a7d66}
+.info{max-width:640px}
+.view{background:#f3efe6;border:1px solid #c8bfaa;aspect-ratio:1;position:relative}
+.view canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.front{position:absolute;right:8px;top:8px;font-family:'Source Sans 3',sans-serif;font-size:12px;color:#5a4e3c;background:rgba(250,248,243,.85);border:1px solid #c8bfaa;padding:3px 9px;cursor:pointer}
+.front:hover{color:#8b1a1a;border-color:#8b1a1a}
+.zoom{position:absolute;left:8px;top:8px;display:flex;flex-direction:column}
+.zoom button{width:28px;height:26px;font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1;color:#5a4e3c;background:rgba(250,248,243,.85);border:1px solid #c8bfaa;cursor:pointer;padding:0}
+.zoom button+button{border-top:0}
+.zoom button:hover{background:#fff}
+.hint{position:absolute;left:10px;bottom:6px;font-family:'Source Sans 3',sans-serif;font-size:12px;color:#8a7d66}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.head .chip{flex-shrink:0;margin-top:6px}
+#detail{scroll-margin-top:12px}
+.name{font-family:'Playfair Display','Hiragino Mincho ProN',serif;font-size:30px;color:#1a1208;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.formula{font-family:'Source Sans 3',sans-serif;font-size:20px;font-weight:600;color:#5a4e3c;margin:2px 0 14px;letter-spacing:.04em}
+.desc{border-left:2px solid #e0d8c8;padding-left:14px;margin:0 0 16px}
+.atoms{font-family:'Source Sans 3',sans-serif;font-size:13px;display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.atoms button{display:inline-flex;align-items:center;gap:5px;font:inherit;color:#3d3020;background:none;border:0;border-bottom:1px dotted #8b1a1a;padding:0 0 1px;cursor:pointer}
+.atoms button.on{color:#8b1a1a;border-bottom-style:solid}
+.ep{display:none;gap:14px;align-items:center;background:#f3efe6;border:1px solid #c8bfaa;padding:12px;margin:2px 0 16px;position:relative}
+.ep.on{display:flex}
+.ep::before,.ep::after{content:'';position:absolute;left:var(--px,30px);width:0;height:0;border:9px solid transparent;transform:translateX(-50%)}
+.ep::before{top:-19px;border-bottom-color:#c8bfaa}
+.ep::after{top:-17px;border-bottom-color:#f3efe6}
+.ep canvas{width:96px;height:96px;flex-shrink:0}
+.ep .t{font-family:'Source Sans 3',sans-serif;font-size:13px;line-height:1.7}
+.ep .t b{font-family:'Playfair Display','Hiragino Mincho ProN',serif;font-size:17px;color:#1a1208;font-weight:500}
+.ep .t a{color:#8b1a1a}
+.atoms i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #1a1208}
+.rel{font-family:'Source Sans 3',sans-serif;font-size:14px}
+.sim{font-family:'Source Sans 3',sans-serif;font-size:14px;margin:0 0 8px}
+.sim:empty{display:none}
+.ring:empty{display:none}
+.ring{margin:4px 0 14px;font-family:'Source Sans 3',sans-serif}
+.ring .pl{font-size:13px;color:#8a7d66;margin:0 0 6px}
+.ring .pd{font-size:14px;margin:8px 0 10px;color:#3d3020}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchips .chip small{margin-left:6px;font-size:11px;color:#8a7d66}
+.pchips .chip.on small{color:#e6dfd0}
+.ring .row{display:flex;flex-wrap:wrap}
+.ring .mc{width:104px}.ring .mc .n{font-size:11.5px}
+@media(max-width:700px){.ring .mc{width:33.3%}}.ring .mc canvas{width:64px;height:64px}
+.sim button{font:inherit;color:#8b1a1a;background:none;border:0;border-bottom:1px solid #8b1a1a;padding:0;cursor:pointer}
+.sim .why{color:#8a7d66;font-size:13px}
+#cmpsec{scroll-margin-top:12px}
+.rel a{color:#8b1a1a}
+.modes{display:flex;gap:6px;margin-bottom:14px}
+h2{font-family:'Playfair Display','Hiragino Mincho ProN',serif;color:#1a1208;font-weight:500;font-size:24px;margin:56px 0 4px}
+.lead{margin:0 0 18px}
+.pairs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cmp p.lab{font-family:'Source Sans 3',sans-serif;font-size:15px;text-align:center;margin:6px 0 0;color:#1a1208}
+.cmpnote{border-left:2px solid #e0d8c8;padding-left:14px;margin-top:16px}
+.mark{background:rgba(217,165,32,.35);padding:0 3px}
+@media(max-width:700px){.dual{gap:8px}.dual .front{font-size:10px;padding:2px 6px;right:4px;top:4px}.dual .hint{display:none}.dual .zoom{left:4px;top:4px}.dual .zoom button{width:24px;height:22px;font-size:14px}.formula{font-size:18px}.cmp{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.name{font-size:23px}}
+
+.simc{margin:4px 0 14px}
+.simc:empty{display:none}
+.simc .sl{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;color:#8b1a1a;margin:0 0 6px}
+.pcard{display:flex;align-items:center;gap:12px;border:1px solid #d8cfbd;background:#fdfbf6;padding:6px 12px 6px 6px;margin:0 0 6px;text-decoration:none;color:inherit;font-family:'Source Sans 3',sans-serif}
+.pcard .thm{display:flex;gap:2px;width:132px;height:62px;flex:none;background:#f1ebdf}
+.pcard .thm canvas{width:50%;height:100%;display:block}
+.pcard .ctx{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.45}
+.pcard b{font-weight:600;font-size:14px;color:#1a1208}
+.pcard .ctx span{font-size:12.5px;color:#7a6a55}
+.pcard em{font-style:normal;font-size:12.5px;color:#8b1a1a;margin-top:2px}
+.pcard:hover{border-color:#8b1a1a}.pcard:hover b{color:#8b1a1a}
+.cmpband{display:flex;align-items:center;gap:14px;max-width:560px;margin:-8px auto 24px;border:1px solid #d8cfbd;background:#fdfbf6;padding:6px 16px 6px 6px;text-decoration:none;color:inherit;font-family:'Source Sans 3',sans-serif}
+.cmpband .thm{display:flex;gap:2px;width:120px;height:52px;flex:none;background:#f1ebdf}
+.cmpband .thm canvas{width:50%;height:100%;display:block}
+.cmpband .bt{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.45}
+.cmpband b{font-weight:600;font-size:15px;color:#1a1208}
+.cmpband .bt span{font-size:12.5px;color:#7a6a55}
+.cmpband .go{color:#8b1a1a;font-size:18px}
+.cmpband:hover{border-color:#8b1a1a}.cmpband:hover b{color:#8b1a1a}
+@media(max-width:520px){.cmpband{margin:-8px 0 20px}.cmpband .thm{width:96px;height:46px}.pcard .thm{width:110px;height:56px}}
+.tolink{text-align:center;font-family:'Source Sans 3',sans-serif;font-size:14px;margin:-16px 0 24px}
+.tolink a,.sim a{color:#8b1a1a}
+/* サイト共通の帯（周期表と同じもの）。図鑑の書式とぶつからないよう、帯の中だけ初期化する */
+:where(header.mh,.menu-panel,.s-overlay,footer) *{margin:0;padding:0;box-sizing:border-box}
+:where(header.mh,.menu-panel,.s-overlay,footer) a{text-decoration:none;color:inherit}
+:where(header.mh,.menu-panel,.s-overlay) button{font:inherit;color:inherit}
+/* ── SLIDE MENU / SEARCH / HEADER / FOOTER(サイト共通) ── */
+.menu-backdrop{display:none;position:fixed;inset:0;background:rgba(26,18,8,.35);z-index:300;transition:opacity .3s;}
+.menu-backdrop.open{display:block;}
+.menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
+.menu-panel.open{left:0;}
+.menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
+.menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
+.menu-head-name span{color:#8b1a1a;}
+.menu-close-btn{background:none;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:500;color:#7a6a55;letter-spacing:.08em;padding:4px 8px;transition:color .2s;}
+.menu-close-btn:hover{color:#8b1a1a;}
+.menu-body{padding:28px 28px 48px;}
+.menu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px;}
+.menu-sec-lbl{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.22em;color:#b0a090;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e0d8c8;}
+.menu-sec a{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;color:#3d3020;padding:5px 0;border-bottom:1px solid #f0ebe0;transition:color .18s;}
+.menu-sec a:last-child{border-bottom:none;}
+.menu-sec a:hover{color:#8b1a1a;}
+.menu-sec a .msub{display:block;font-size:10px;font-weight:300;color:#b0a090;margin-top:1px;}
+.menu-cats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:1px solid #e0d8c8;padding-top:20px;}
+.menu-cats-lbl{grid-column:1/3;font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.22em;color:#b0a090;text-transform:uppercase;margin-bottom:10px;}
+.menu-cats a{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;color:#3d3020;padding:5px 0;border-bottom:1px solid #f0ebe0;transition:color .18s;display:block;}
+.menu-cats a:hover{color:#8b1a1a;}
+.s-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(26,18,8,.72);}
+.s-overlay.open{display:block;}
+.s-box{max-width:580px;margin:80px auto 0;background:#faf8f3;border-top:3px solid #1a1208;padding:22px;}
+.s-top{display:flex;gap:10px;align-items:center;margin-bottom:16px;}
+.s-input{flex:1;font-family:'Playfair Display',serif;font-size:18px;color:#1a1208;background:transparent;border:none;border-bottom:1px solid #c8bfaa;padding:5px 0;outline:none;}
+.s-input::placeholder{color:#c8bfaa;font-weight:300;}
+.s-close{background:none;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:11px;color:#7a6a55;padding:4px 8px;white-space:nowrap;}
+.s-res{max-height:420px;overflow-y:auto;}
+.s-empty{font-family:'Source Sans 3',sans-serif;font-size:12px;color:#b0a090;padding:6px 0;}
+.s-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #e0d8c8;cursor:pointer;text-decoration:none;}
+.s-item:last-child{border-bottom:none;}
+.s-item:hover .s-tt{color:#8b1a1a;}
+.s-cat{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;color:#8b1a1a;white-space:nowrap;padding-top:2px;min-width:72px;text-transform:uppercase;}
+.s-tt{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#1a1208;margin-bottom:2px;transition:color .2s;}
+.s-dk{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#7a6a55;line-height:1.4;}
+header.mh{background:#faf8f3;border-bottom:3px double #1a1208;padding:0 32px;height:54px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:200;}
+.mh-left{display:flex;align-items:center;gap:16px;}
+.mh-burger{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:6px;}
+.mh-burger span{display:block;width:20px;height:1.5px;background:#1a1208;transition:background .2s;}
+.mh-burger:hover span{background:#8b1a1a;}
+.mh-center{text-align:center;}
+.mh-name{font-family:'Playfair Display',serif;font-size:11px;font-weight:400;letter-spacing:.28em;color:#7a6a55;text-transform:uppercase;display:block;line-height:1.1;}
+.mh-name:hover{color:#8b1a1a;}
+.mh-right{display:flex;align-items:center;gap:14px;}
+.mh-search{background:none;border:none;cursor:pointer;padding:6px;color:#7a6a55;font-size:15px;line-height:1;transition:color .2s;}
+.mh-search:hover{color:#8b1a1a;}
+footer{background:#1a1208;padding:52px 32px 44px;}
+.footer-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:32px;}
+.f-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:#e8ddd0;letter-spacing:.05em;margin-bottom:6px;}
+.f-name em{color:#c8785a;font-style:normal;}
+.f-copy{font-family:'Source Sans 3',sans-serif;font-size:10px;color:#6a5848;}
+.fcol h3{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.2em;color:#9a8878;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #3a2a1a;}
+.fcol a{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:300;color:#c8b8a8;margin-bottom:7px;transition:color .2s;}
+.fcol a:hover{color:#f0e8dc;}
+.f-cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;}
+.f-name-link{display:inline-block;text-decoration:none;transition:opacity .2s;}
+.f-name-link:hover{opacity:.75;}
+@media(max-width:860px){
+header.mh{padding:0 20px;}
+.menu-cols{grid-template-columns:1fr 1fr;}
+.s-box{margin:40px 16px 0;}
+.footer-inner{grid-template-columns:1fr 1fr;gap:24px;}
+}
+@media(max-width:520px){
+.menu-cols{grid-template-columns:1fr;}
+.footer-inner{grid-template-columns:1fr;}
+}
+
+/* 出典 */
+.credit{max-width:900px;margin:0 auto;padding:0 20px 56px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.75;color:#7a6a55}
+.credit .src{border-top:1px solid #c8bfaa;padding-top:10px}
+.src summary{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:8px 0;font-family:'Source Sans 3',sans-serif;font-size:13px;color:#5a4a36;cursor:pointer;list-style:none}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:'';flex:none;width:6px;height:6px;border-right:1.5px solid #8b1a1a;border-bottom:1.5px solid #8b1a1a;transform:rotate(-45deg);transition:transform .2s}
+.src[open] summary::before{transform:rotate(45deg)}
+.src summary:hover{color:#8b1a1a}
+.src-in{padding:6px 0 8px;overflow-wrap:anywhere}
+.credit p{margin:0 0 6px}
+.credit a{color:#8b1a1a}
+#detail,#stage{scroll-margin-top:66px}
+</style>
+<script src="https://qualiajournal.com/articles.js" defer></script>
+</head>
+<body>
+<!-- SLIDE MENU -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<div class="menu-panel" id="menuPanel">
+  <div class="menu-head">
+    <span class="menu-head-name"><span>Qualia</span> Journal</span>
+    <button class="menu-close-btn" id="menuClose">閉じる ✕</button>
+  </div>
+  <div class="menu-body">
+    <div class="menu-cols">
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">記事を読む</div>
+        <a href="https://qualiajournal.com/toc">順番に読む</a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/timeline/">知の年表</a>
+        <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      </div>
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">資料室</div>
+        <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
+        <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
+        <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+      </div>
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">このサイトについて</div>
+        <a href="https://qualiajournal.com/about">About</a>
+        <a href="https://qualiajournal.com/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="menu-cats">
+      <div class="menu-cats-lbl">カテゴリから探す</div>
+      <a href="https://qualiajournal.com/?cat=認知バイアス">認知バイアス</a>
+      <a href="https://qualiajournal.com/?cat=行動心理学">行動心理学</a>
+      <a href="https://qualiajournal.com/?cat=社会心理学">社会心理学</a>
+      <a href="https://qualiajournal.com/?cat=知覚・錯覚">知覚・錯覚</a>
+      <a href="https://qualiajournal.com/?cat=脳と意識">脳と意識</a>
+      <a href="https://qualiajournal.com/?cat=数学・論理">数学・論理</a>
+      <a href="https://qualiajournal.com/?cat=思考実験・哲学">思考実験・哲学</a>
+      <a href="https://qualiajournal.com/?cat=物理・宇宙">物理・宇宙</a>
+      <a href="https://qualiajournal.com/?cat=生命・進化">生命・進化</a>
+      <a href="https://qualiajournal.com/?cat=科学と文化">科学と文化</a>
+    </div>
+  </div>
+</div>
+<div class="s-overlay" id="sOverlay">
+  <div class="s-box">
+    <div class="s-top">
+      <input class="s-input" id="sInput" type="text" placeholder="記事を検索…" autocomplete="off">
+      <button class="s-close" id="sClose">閉じる</button>
+    </div>
+    <div class="s-res" id="sRes"><p class="s-empty">キーワードを入力してください。</p></div>
+  </div>
+</div>
+<header class="mh">
+  <div class="mh-left"><button class="mh-burger" id="burgerBtn" aria-label="メニュー"><span></span><span></span><span></span></button></div>
+  <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
+  <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+</header>
+<nav class="tl-bar" aria-label="資料室"><a class="nm" href="../tools/">資料室</a><a href="../periodic_table/">周期表</a><a href="../molecules/" aria-current="page">分子図鑑</a><a href="../scale_universe/">宇宙のスケール</a></nav>
+<div class="wrap">
+  <h1>分子図鑑</h1>
+  <p class="sub">元素がつながると、分子になる。<br>形を回して、部品を見くらべてみる。</p>
+  <a class="cmpband" id="cmpband" href="compare/"><span class="thm"><canvas></canvas><canvas></canvas></span><span class="bt"><b>似た分子を見比べる</b><span id="cbn">形のよく似た分子を2つずつ並べて、どこが違うかを見る</span></span><span class="go">→</span></a>
+
+  <div class="find"><input id="q" type="search" placeholder="分子を名前や分子式でさがす（例：カフェイン、H2O）" autocomplete="off" aria-label="分子をさがす"><span id="qn"></span></div>
+  <p class="none" id="none">見つかりませんでした。別の呼び名や、分子式でも試せます。</p>
+  <div class="gal" id="chips"></div>
+
+  <div class="card" id="detail">
+    <div class="dual">
+      <div><div class="view"><canvas id="cv"></canvas><button class="front" id="fr1">正面に戻す</button><span class="hint">ドラッグで回せる</span></div><p class="vlab">形と大きさ<small>空間充填モデル</small></p></div>
+      <div><div class="view"><canvas id="cv2"></canvas><button class="front" id="fr4">正面に戻す</button></div><p class="vlab">つながり方<small>球棒モデル</small></p></div>
+    </div>
+    <div class="info">
+      <div class="head"><p class="name" id="nm"></p><button class="chip" id="back">一覧に戻る ↑</button></div>
+      <p class="formula" id="fm"></p>
+      <p class="desc" id="ds"></p>
+      <div class="simc" id="sim"></div>
+      <div class="ring" id="ring"></div>
+      <div class="atoms" id="at"></div>
+      <div class="ep" id="ep"><canvas id="epc"></canvas><div class="t" id="ept"></div></div>
+      <p class="rel" id="rl"></p>
+    </div>
+  </div>
+
+</div>
+<section id="toolStrip"></section>
+<section class="credit" id="credit"></section>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="https://qualiajournal.com/" class="f-name-link"><p class="f-name"><em>Qualia</em> Journal</p></a>
+      <p class="f-copy">&copy; 2025 Qualia Journal. All rights reserved.</p>
+    </div>
+    <div class="fcol">
+      <h3>ナビゲーション</h3>
+      <a href="https://qualiajournal.com/toc">順番に読む</a>
+      <a href="https://qualiajournal.com/#articles">記事一覧</a>
+      <a href="https://qualiajournal.com/timeline/">知の年表</a>
+      <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      <a href="https://qualiajournal.com/tools/">資料室</a>
+      <a href="https://qualiajournal.com/about">About</a>
+      <a href="https://qualiajournal.com/contact/">Contact</a>
+    </div>
+    <div class="fcol">
+      <h3>カテゴリ</h3>
+      <div class="f-cat-grid">
+        <a href="https://qualiajournal.com/?cat=認知バイアス">認知バイアス</a>
+        <a href="https://qualiajournal.com/?cat=行動心理学">行動心理学</a>
+        <a href="https://qualiajournal.com/?cat=社会心理学">社会心理学</a>
+        <a href="https://qualiajournal.com/?cat=知覚・錯覚">知覚・錯覚</a>
+        <a href="https://qualiajournal.com/?cat=脳と意識">脳と意識</a>
+        <a href="https://qualiajournal.com/?cat=数学・論理">数学・論理</a>
+        <a href="https://qualiajournal.com/?cat=思考実験・哲学">思考実験・哲学</a>
+        <a href="https://qualiajournal.com/?cat=物理・宇宙">物理・宇宙</a>
+        <a href="https://qualiajournal.com/?cat=生命・進化">生命・進化</a>
+        <a href="https://qualiajournal.com/?cat=科学と文化">科学と文化</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="mol.js"></script>
+<script>
+var main=new Viewer(document.getElementById('cv')),main2=new Viewer(document.getElementById('cv2'));
+main.peer=main2;main2.peer=main;main2.mode='bs';
+
+function show(id){
+  if(!M[id])id='water';var m=M[id],g=geo(id);main.id=id;main2.id=id;main.view=main2.view=m.view||null;main.front();
+  document.getElementById('nm').textContent=m.n;document.getElementById('fm').textContent=m.f;document.getElementById('ds').textContent=m.d;
+  var cnt={};g.A.forEach(function(a){cnt[a.e]=(cnt[a.e]||0)+1});
+  document.getElementById('at').innerHTML=['C','H','N','O','P','S','Cl','Fe','Mg'].filter(function(e){return cnt[e]}).map(function(e){return '<button data-e="'+e+'"><i style="background:'+EL[e].c+'"></i>'+EL[e].n+' '+cnt[e]+'</button>'}).join('');
+  pickEl(document.querySelector('#at button'));
+  var rg=document.getElementById('ring');
+  var P=parts(id),have=PARTS.filter(function(p){return P[p.k]});
+  rg.innerHTML=have.length?'<p class="pl">この分子の部品</p><div class="pchips">'+have.map(function(p){return '<button class="chip" data-k="'+p.k+'">'+p.n+'<small>'+p.f+'</small></button>'}).join('')+'</div><div id="pbody"></div>':'';
+  pickPart(NEXTPART&&P[NEXTPART]?NEXTPART:(id=='benzene'?'ring':null));NEXTPART=null;
+  var sims=[];PAIRS.forEach(function(p,k){if(p.a==id)sims.push([k,p.b,p.sa]);else if(p.b==id)sims.push([k,p.a,p.sb])});
+  var se=document.getElementById('sim');
+  se.innerHTML=sims.length?'<p class="sl">似ている分子と見比べる</p>'+sims.map(function(x){var p=PAIRS[x[0]],k=pkey(p);return '<a class="pcard" href="compare/#'+k+'"><span class="thm"><canvas></canvas><canvas></canvas></span><span class="ctx"><b>'+p.t+'</b><span>'+(HOOK[k]||x[2])+'</span><em>見比べる →</em></span></a>'}).join(''):'';
+  [].forEach.call(se.querySelectorAll('.pcard'),function(el,i){var p=PAIRS[sims[i][0]];requestAnimationFrame(function(){pairThumbs(el,p)})});
+  document.getElementById('rl').innerHTML=m.rel?'この分子が出てくる記事：<a href="../'+m.rel[0]+'/">'+m.rel[1]+'</a>':'';
+  [].forEach.call(document.querySelectorAll('#chips .mc'),function(b){b.classList.toggle('on',b.dataset.id==id)});
+  if(location.hash!='#'+id)history.replaceState(null,'','#'+id);
+}
+document.getElementById('chips').innerHTML=GROUPS.map(function(g){return '<div class="grp"><h3>'+g[0]+'</h3><div class="row">'+g[1].map(function(id){
+  return '<button class="mc" data-id="'+id+'"><canvas></canvas><span class="n">'+M[id].n+'</span><span class="f">'+M[id].f+'</span></button>'}).join('')+'</div></div>'}).join('');
+var NEXTPART=null;
+function pickPart(k){
+  var id=main.id,P=parts(id),pb=document.getElementById('pbody');
+  [].forEach.call(document.querySelectorAll('#ring .pchips .chip'),function(b){b.classList.toggle('on',b.dataset.k==k)});
+  main.hl=main2.hl=k?P[k]:null;
+  if(!pb)return;if(!k){pb.innerHTML='';return}
+  var p=PARTS.filter(function(x){return x.k==k})[0],ids=[];GROUPS.forEach(function(gr){gr[1].forEach(function(x){if(x!=id&&parts(x)[k])ids.push(x)})});
+  pb.innerHTML='<p class="pd">'+p.d+'</p><p class="pl">ほかに'+p.n+'を含む分子（'+ids.length+'）</p><div class="row">'+ids.map(function(x){return '<button class="mc" data-id="'+x+'"><canvas></canvas><span class="n">'+M[x].n+'</span></button>'}).join('')+'</div>';
+  [].forEach.call(pb.querySelectorAll('.mc'),function(b){var v=Object.create(Viewer.prototype);v.cv=b.querySelector('canvas');v.id=b.dataset.id;v.mode='bs';v.thumb=true;v.hl=parts(v.id)[k];v.yaw=0;v.pitch=0;v.draw()});
+}
+// 模型が画面の上に隠れていたら、模型が見えるところまで戻す
+function showModels(){var t=document.querySelector('.dual').getBoundingClientRect().top;if(t<60)window.scrollBy({top:t-66,behavior:'smooth'})}
+// 検索：名前・分子式・別名・グループ名で一覧をしぼる（ひらがなはカタカナに、小さい数字はふつうの数字にそろえる）
+var ALIAS0={tyramine:'チーズ 片頭痛',nitroglycerin:'ダイナマイト 狭心症',pea:'フェニルエチルアミン チョコレート',loxoprofen:'ロキソニン 頭痛薬',ethenzamide:'ノーシン 頭痛薬',apronal:'頭痛薬 眠気',dxm:'せき止め 咳',chlorphen:'鼻水 鼻炎 かぜ薬',pseudoeph:'鼻づまり エフェドリン',carbocis:'ムコダイン たん 痰',diphen:'ドリエル 睡眠 眠気',fexo:'アレグラ 花粉症',oselt:'タミフル インフルエンザ',famot:'ガスター 胃薬',lido:'麻酔 歯医者',deet:'虫よけ 蚊',xylitol:'ガム 虫歯 甘味料',water:'みず',co2:'炭酸ガス',methane:'天然ガス',propane:'プロパンガス',ethanol:'アルコール お酒',acetic:'お酢 酢',glucose:'グルコース ぶどう糖',fructose:'フルクトース',sucrose:'砂糖 スクロース',lactose:'ラクトース',vitc:'アスコルビン酸',caffeine:'コーヒー',theobromine:'チョコレート',capsaicin:'唐辛子 とうがらし',menthol:'ハッカ ミント',vanillin:'バニラ',carvone_r:'ミント',carvone_s:'スパイス',adrenaline:'エピネフリン',noradrenaline:'ノルエピネフリン',gaba:'ギャバ アミノ酪酸',tryptophan:'アミノ酸',hcn:'青酸 シアン',h2o2:'オキシドール 消毒',limonene:'オレンジ 柑橘',geraniol:'バラ',indole:'花 便',skatole:'便 香水',androstenone:'汗 ブタ',cyanidin:'アントシアニン 色素 紫キャベツ',methylsal:'湿布',glycerol:'グリセロール',retinol:'ビタミンA',palmitic:'脂肪酸',anandamide:'大麻',morphine:'ケシ 痛み止め',testosterone:'男性ホルモン',lactic:'ヨーグルト',ethylene:'果物',acetone:'除光液',hyaluronic:'糖',geosmin:'土 雨 ペトリコール',tma:'魚',allicin:'にんにく',cinnamal:'シナモン',isoamyl:'バナナ',quinine:'トニック マラリア',cortisol:'ストレス',estradiol:'女性ホルモン エストロゲン',histamine:'花粉症 かゆみ',vitd3:'日光',bcarotene:'にんじん カロテン',heme:'血 ヘモグロビン',ibuprofen:'痛み止め',penicillin:'抗生物質',thal_r:'',chlorophyll:'葉緑素 光合成',curcumin:'ウコン カレー ターメリック',h2:'水素分子',no:'',n2o:'笑気 麻酔',glycine:'アミノ酸',alanine:'アミノ酸 L型 Lアラニン',d_alanine:'アミノ酸 D型 鏡像',atp:'アデノシン三リン酸',dna:'デオキシリボ核酸 dAMP ヌクレオチド',retinal11cis:'ビタミンA 目',retinal:'ビタミンA 目',aspirin:'アセチルサリチル酸',acetaminophen:'パラセタモール',nicotine:'タバコ',c60:'バッキーボール サッカーボール',oxytocin:'ホルモン'};
+var ALIAS=ALIAS0;
+Object.assign(ALIAS,{sucralose:'人工甘味料',maltose:'水あめ',cellobiose:'セルロース 食物繊維',galactose:'乳糖',ethylvan:'バニラ',imp:'鰹節 かつおぶし 煮干し イノシン酸ナトリウム',gmp:'干し椎茸 しいたけ',succinic:'貝 あさり しじみ',theanine:'お茶 玉露 抹茶',uric:'痛風 プリン体',naphthalene:'防虫剤',aitc:'わさび からし',ap2:'ご飯 パン 香り米',octenol:'きのこ マツタケ',muscone:'ムスク じゃこう',enkephalin:'エンドルフィン 脳内麻薬'});
+['glutamate','imp','gmp','succinic','theanine'].forEach(function(k){ALIAS[k]=(ALIAS[k]||'')+' うま味 だし'});
+['dopamine','serotonin','oxytocin','enkephalin','anandamide'].forEach(function(k){ALIAS[k]=(ALIAS[k]||'')+' 幸福 幸せホルモン'});
+function norm(t){return (t||'').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+96)}).replace(/\s+/g,'')}
+var HAY={};GROUPS.forEach(function(g){g[1].forEach(function(id){HAY[id]=norm([M[id].n,M[id].f,id,ALIAS[id]||'',g[0]].join(' '))})});
+function filterList(){var q=norm(document.getElementById('q').value),n=0,seen={};
+  [].forEach.call(document.querySelectorAll('#chips .mc'),function(b){var hit=!q||HAY[b.dataset.id].indexOf(q)>=0;b.classList.toggle('hide',!hit);if(hit&&!seen[b.dataset.id]){seen[b.dataset.id]=1;n++}});
+  [].forEach.call(document.querySelectorAll('#chips .grp'),function(g){g.classList.toggle('hide',!g.querySelector('.mc:not(.hide)'))});
+  document.getElementById('qn').textContent=q?n+'件':'';document.getElementById('none').style.display=q&&!n?'block':'none'}
+document.getElementById('q').addEventListener('input',filterList);
+document.getElementById('q').addEventListener('keydown',function(e){
+  if(e.isComposing||e.keyCode==229)return;  // 日本語の変換を確定する Enter では開かない
+  if(e.key=='Enter'){var b=document.querySelector('#chips .mc:not(.hide)');if(b){show(b.dataset.id);toDetail(true);this.blur()}}
+  if(e.key=='Escape'){this.value='';filterList()}});
+function toDetail(smooth){document.getElementById('detail').scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})}
+document.getElementById('chips').addEventListener('click',function(e){var b=e.target.closest('.mc');if(b){show(b.dataset.id);toDetail(true)}});
+document.getElementById('ring').addEventListener('click',function(e){var c=e.target.closest('.pchips .chip');if(c){var on=!c.classList.contains('on');pickPart(on?c.dataset.k:null);if(on)showModels();return}var b=e.target.closest('.mc');if(b){var k=(document.querySelector('#ring .pchips .chip.on')||{}).dataset;k=k&&k.k;NEXTPART=k;location.hash=b.dataset.id}});
+document.getElementById('back').onclick=function(){var c=document.querySelector('#chips .mc.on')||document.getElementById('chips');window.scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-120),behavior:'smooth'})};
+/* 一覧の小さな絵：形と大きさ（空間充填）で、正面から1回だけ描く */
+function thumb(b){if(b.done)return;b.done=1;var v=Object.create(Viewer.prototype);v.cv=b.querySelector('canvas');v.id=b.dataset.id;v.mode='sf';v.thumb=true;v.yaw=0;v.pitch=0;v.draw()}
+// 画面に近づいたカードから描く（130枚あまりを最初に一度に描くと、遅いスマホで開くのが重くなるため）
+if('IntersectionObserver' in window){var TIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){thumb(e.target);TIO.unobserve(e.target)}})},{rootMargin:'300px 0px'});
+  [].forEach.call(document.querySelectorAll('#chips .mc'),function(b){TIO.observe(b)})}
+else [].forEach.call(document.querySelectorAll('#chips .mc'),thumb);
+function setMode(){}
+document.getElementById('fr1').onclick=document.getElementById('fr4').onclick=function(){main.front()};
+/* 元素の名前を押すと、止まったボーアモデルと周期表へのリンク */
+var AT={H:{z:1,sh:[1],hand:1,s:'水素'},C:{z:6,sh:[2,4],hand:4,s:'炭素'},N:{z:7,sh:[2,5],hand:3,s:'窒素'},O:{z:8,sh:[2,6],hand:2,s:'酸素'},P:{z:15,sh:[2,8,5],hand:5,ht:'ふつうは 3 本か 5 本。リン酸の形では 5 本',s:'リン'},S:{z:16,sh:[2,8,6],hand:2,s:'硫黄'},Fe:{z:26,sh:[2,8,14,2],hand:0,ht:'決まった数ではない。ここでは、輪の真ん中で 4 つの窒素と結びついている',s:'鉄'},Mg:{z:12,sh:[2,8,2],hand:2,ht:'ふつうは 2 本。ここでは、輪の真ん中で 4 つの窒素に囲まれている',s:'マグネシウム'},Cl:{z:17,sh:[2,8,7],hand:1,s:'塩素'}};
+function bohr(cv,e){var d=window.devicePixelRatio||1,W=96;cv.width=W*d;cv.height=W*d;var c=cv.getContext('2d');c.scale(d,d);
+  var a=AT[e],n=a.sh.length,cx=W/2,cy=W/2,rN=9,rM=W/2-6,st=(rM-rN)/(n+.15);
+  a.sh.forEach(function(k,i){var r=rN+st*(i+1),out=i==n-1;c.beginPath();c.arc(cx,cy,r,0,7);c.strokeStyle=out?'rgba(139,26,26,.5)':'rgba(61,48,32,.3)';c.lineWidth=1;c.stroke();
+    for(var j=0;j<k;j++){var t=-Math.PI/2+i*.7+j*Math.PI*2/k;c.beginPath();c.arc(cx+r*Math.cos(t),cy+r*Math.sin(t),2.6,0,7);c.fillStyle=out?'#8b1a1a':'#3d3020';c.fill()}});
+  c.beginPath();c.arc(cx,cy,rN,0,7);c.fillStyle='#8b1a1a';c.fill();c.strokeStyle='#1a1208';c.lineWidth=1;c.stroke();
+  c.font='600 10px "Source Sans 3",sans-serif';c.fillStyle='#faf8f3';c.textAlign='center';c.textBaseline='middle';c.fillText('+'+a.z,cx,cy+.5)}
+document.getElementById('at').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)pickEl(b)});
+function pickEl(b){var e=b.dataset.e,ep=document.getElementById('ep');
+  [].forEach.call(document.querySelectorAll('#at button'),function(x){x.classList.remove('on')});
+  b.classList.add('on');ep.classList.add('on');var a=AT[e];bohr(document.getElementById('epc'),e);
+  document.getElementById('ept').innerHTML='<b>'+a.s+'（'+e+'）</b><br>原子番号 '+a.z+'　電子の殻 '+a.sh.join('・')+'<br>いちばん外側の電子（赤）から、ほかの原子と手をつなぐ数が決まる。'+a.s+'の手は '+(a.ht||a.hand+' 本')+'。<br><a href="../periodic_table/#'+e+'">周期表でくわしく見る →</a>';
+  var bb=b.getBoundingClientRect(),eb=ep.getBoundingClientRect();ep.style.setProperty('--px',Math.max(16,bb.left+bb.width/2-eb.left)+'px');}
+window.addEventListener('hashchange',function(){var id=location.hash.slice(1);if(M[id]&&id!=main.id){show(id);toDetail(true)}});
+var startId=location.hash.slice(1);show(startId||'dopamine');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(M[startId]){requestAnimationFrame(function(){toDetail(false)});window.addEventListener('load',function(){toDetail(false)})}
+var last=performance.now();
+(function loop(t){[main,main2].forEach(function(v){v.draw()});requestAnimationFrame(loop)})(last);
+
+/* ───────── メニュー・検索(サイト共通) ───────── */
+function closeMenu(){
+document.getElementById('menuPanel').classList.remove('open');
+document.getElementById('menuBackdrop').classList.remove('open');
+}
+document.getElementById('burgerBtn').addEventListener('click',function(){
+document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuBackdrop').classList.add('open');
+});
+document.getElementById('menuClose').addEventListener('click',closeMenu);
+document.getElementById('menuBackdrop').addEventListener('click',closeMenu);
+var sOverlay=document.getElementById('sOverlay');
+var sInput=document.getElementById('sInput');
+document.getElementById('searchBtn').addEventListener('click',function(){sOverlay.classList.add('open');setTimeout(function(){sInput.focus()},80);});
+document.getElementById('sClose').addEventListener('click',function(){sOverlay.classList.remove('open')});
+sOverlay.addEventListener('click',function(e){if(e.target===sOverlay)sOverlay.classList.remove('open');});
+sInput.addEventListener('input',function(){
+var q=this.value.trim(),ql=q.toLowerCase();
+var res=document.getElementById('sRes');
+if(!q){res.innerHTML='<p class="s-empty">キーワードを入力してください。</p>';return;}
+if(typeof ARTICLES==='undefined'){res.innerHTML='<p class="s-empty">記事一覧を読み込み中です。</p>';return;}
+var hits=ARTICLES.filter(function(a){return a.tt.includes(q)||a.cat.includes(q)||a.dk.includes(q)||a.tt.toLowerCase().includes(ql)});
+res.innerHTML=hits.length
+?hits.map(function(a){return '<a class="s-item" href="'+a.slug+'"><span class="s-cat">'+a.cat+'</span><div><p class="s-tt">'+a.tt+'</p><p class="s-dk">'+a.dk+'</p></div></a>'}).join('')
+:'<p class="s-empty">「'+q+'」に一致する記事は見つかりませんでした。</p>';
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeMenu();sOverlay.classList.remove('open');}
+});
+if(typeof fillCredit=="function")fillCredit();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="../tools/tools.js" data-here="molecules"></script>
+<script>(function(){var b=document.getElementById('cmpband');if(!b)return;document.getElementById('cbn').textContent='形のよく似た分子'+PAIRS.length+'組を並べて、どこが違うかを見る';
+  var p=PAIRS.filter(function(x){return x.a=='methanol'&&x.b=='ethanol'})[0];if(p)requestAnimationFrame(function(){pairThumbs(b,p)})})();</script>
+</body>
+</html>

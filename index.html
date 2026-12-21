@@ -382,6 +382,24 @@ footer{background:#1a1208;padding:52px 32px 44px;}
 
 .f-name-link{display:inline-block;text-decoration:none;transition:opacity .2s;}
 .f-name-link:hover{opacity:.75;}
+
+/* ── 触って調べる（道具） ── */
+.tt-wrap{background:#f3eee3;padding:72px 32px 68px;}
+.tt-inner{max-width:960px;margin:0 auto;}
+.tt-label{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.24em;color:#8b1a1a;text-transform:uppercase;margin-bottom:12px;}
+.tt-heading{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,28px);font-weight:700;color:#1a1208;line-height:1.35;margin-bottom:10px;}
+.tt-deck{font-family:'Source Serif 4',serif;font-size:15px;line-height:1.85;color:#5a4a36;margin-bottom:32px;max-width:640px;}
+.tt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.tt-card{display:block;background:#fff;border:1px solid #c8bfaa;text-decoration:none;transition:border-color .25s;}
+.tt-card:hover{border-color:#8b1a1a;}.tt-card:hover .tt-name{color:#8b1a1a;}
+.tt-pic{position:relative;height:130px;overflow:hidden;background:#1a1208;container-type:size;}
+.tt-pic img{width:100%;height:100%;object-fit:cover;display:block;}
+.tt-body{padding:12px 14px 15px;}
+.tt-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:#1a1208;margin-bottom:4px;}
+.tt-desc{font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#7a6a55;}
+.tt-more{display:inline-block;margin-top:24px;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;color:#8b1a1a;border-bottom:1px solid #8b1a1a;text-decoration:none;}
+@media(max-width:860px){.tt-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.tt-wrap{padding:56px 18px 52px;}.tt-grid{gap:10px;}.tt-pic{height:104px;}.tt-body{padding:10px 11px 12px;}.tt-name{font-size:14px;}.tt-desc{font-size:12px;}}
 </style>
 <script src="https://qualiajournal.com/articles.js"></script>
 <meta name="twitter:title" content="Qualia Journal — 当たり前が、揺らぐ。">
@@ -407,6 +425,13 @@ footer{background:#1a1208;padding:52px 32px 44px;}
         <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      </div>
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">資料室</div>
+        <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
+        <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
+        <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -546,6 +571,25 @@ footer{background:#1a1208;padding:52px 32px 44px;}
     </div>
   </div>
 </section>
+
+
+<!-- TOOLS (触って調べる) -->
+<section class="tt-wrap">
+  <div class="tt-inner">
+    <div class="tt-label fade">✦ 資料室</div>
+    <h2 class="tt-heading fade">元素、分子、ものの大きさを、自分で触って調べる。</h2>
+    <p class="tt-deck fade">記事とは別に、押したり回したりしながら見られるページがある。気になったときに、辞書のように開いて使える。</p>
+    <div class="tt-grid">
+      <a class="tt-card fade" href="/periodic_table/"><div class="tt-pic" id="ttTable"></div><div class="tt-body"><div class="tt-name">元素周期表</div><div class="tt-desc">元素を押して、性質や使い道、見つけた人を調べる</div></div></a>
+      <a class="tt-card fade" href="/molecules/"><div class="tt-pic"><img src="/tools/card_molecules.jpg" alt="" loading="lazy"></div><div class="tt-body"><div class="tt-name">分子図鑑</div><div class="tt-desc">身近な138の分子を、立体にして回して見る</div></div></a>
+      <a class="tt-card fade" href="/molecules/compare/"><div class="tt-pic"><img src="/tools/card_compare.jpg" alt="" loading="lazy"></div><div class="tt-body"><div class="tt-name">似た分子を見比べる</div><div class="tt-desc">形の似た分子41組を並べて、どこが違うかを見る</div></div></a>
+      <a class="tt-card fade" href="/scale_universe/"><div class="tt-pic"><img src="/tools/card_scale.jpg" alt="" loading="lazy"></div><div class="tt-body"><div class="tt-name">宇宙のスケール</div><div class="tt-desc">原子から宇宙全体まで、78のものの大きさをくらべる</div></div></a>
+    </div>
+    <a class="tt-more" href="/tools/">一覧を見る →</a>
+  </div>
+</section>
+<script src="/tools/tools.js" data-here="top" data-base="/"></script>
+<script>(function(){var b=document.getElementById('ttTable');if(b&&window.tlKit)b.innerHTML=window.tlKit.art.table()})();</script>
 
 
 <!-- TOC PROMO (順番に読む) -->
@@ -703,7 +747,7 @@ footer{background:#1a1208;padding:52px 32px 44px;}
 <footer>
   <div class="footer-inner">
     <div><a href="https://qualiajournal.com/" class="f-name-link"><p class="f-name"><em>Qualia</em> Journal</p></a><p class="f-copy">© 2025 Qualia Journal. All rights reserved.</p></div>
-    <div class="fcol"><h3>ナビゲーション</h3><a href="https://qualiajournal.com/toc">順番に読む</a><a href="https://qualiajournal.com/#articles">記事一覧</a><a href="https://qualiajournal.com/timeline/">知の年表</a><a href="https://qualiajournal.com/topic_map/">つながりの索引</a><a href="https://qualiajournal.com/about">About</a><a href="https://qualiajournal.com/contact/">Contact</a></div>
+    <div class="fcol"><h3>ナビゲーション</h3><a href="https://qualiajournal.com/toc">順番に読む</a><a href="https://qualiajournal.com/#articles">記事一覧</a><a href="https://qualiajournal.com/timeline/">知の年表</a><a href="https://qualiajournal.com/topic_map/">つながりの索引</a><a href="https://qualiajournal.com/tools/">資料室</a><a href="https://qualiajournal.com/about">About</a><a href="https://qualiajournal.com/contact/">Contact</a></div>
     <div class="fcol"><h3>カテゴリ</h3><div class="f-cat-grid"><a href="https://qualiajournal.com/?cat=認知バイアス">認知バイアス</a><a href="https://qualiajournal.com/?cat=行動心理学">行動心理学</a><a href="https://qualiajournal.com/?cat=社会心理学">社会心理学</a><a href="https://qualiajournal.com/?cat=知覚・錯覚">知覚・錯覚</a><a href="https://qualiajournal.com/?cat=脳と意識">脳と意識</a><a href="https://qualiajournal.com/?cat=数学・論理">数学・論理</a><a href="https://qualiajournal.com/?cat=思考実験・哲学">思考実験・哲学</a><a href="https://qualiajournal.com/?cat=物理・宇宙">物理・宇宙</a><a href="https://qualiajournal.com/?cat=生命・進化">生命・進化</a><a href="https://qualiajournal.com/?cat=科学と文化">科学と文化</a></div></div>
   </div>
 </footer>

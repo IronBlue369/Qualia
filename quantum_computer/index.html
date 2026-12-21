@@ -174,6 +174,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
       <div class="menu-sec">
+        <div class="menu-sec-lbl">資料室</div>
+        <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
+        <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
+        <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+      </div>
+      <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
         <a href="https://qualiajournal.com/about">About</a>
         <a href="https://qualiajournal.com/contact/">Contact</a>
@@ -374,7 +381,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="bar-chart" id="groverChart"></div>
 <div style="text-align:center;margin:12px 0;"><button class="ix-btn" id="groverStepBtn" onclick="groverStep()">次のステップ →</button><button class="ix-btn" onclick="groverReset()">リセット</button></div>
 <div style="margin:12px 0;padding:14px 16px;background:#f3efe6;border-left:3px solid #8b1a1a;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:300;color:#3d3020;line-height:1.8;min-height:60px;" id="groverMsg"><strong>初期状態:</strong> 8つすべてが同じ高さ（12.5%ずつ）。正解がどこかは不明。ここから「判定装置 → 増幅」を繰り返す。</div>
-<p class="ix-note">グローバーのアルゴリズムの概念的な可視化。「Oracle（正解の位相反転）」と「増幅（平均を軸にした反転）」を交互に繰り返す。約√8 ≈ 2〜3回の繰り返しで正解の確率がほぼ100%に達する。<strong>回しすぎると確率が下がる</strong>ことにも注目。</p>
+<p class="ix-note">グローバーのアルゴリズムの概念的な可視化。「Oracle（正解の位相反転）」と「増幅（平均を軸にした反転）」を交互に繰り返す。約2回（√8 ≈ 2.8より少し手前）の繰り返しで正解の確率がほぼ100%に達する。<strong>回しすぎると確率が下がる</strong>ことにも注目。</p>
 </div></div>
 
 <p class="body-text fade">ここで起きていることを整理しよう。量子コンピューターは、すべての答えに均等な確率を配ったあと、「正解の目印をつける」「間違いの確率を減らし正解の確率を増やす」を繰り返す。これが<span class="tip" onclick="toggleTip(this)">振幅増幅<span class="tip-box"><strong>振幅増幅（amplitude amplification）</strong><br>量子アルゴリズムの基本テクニック。正しい答えの振幅を大きくし、間違った答えの振幅を小さくする操作。</span></span>と呼ばれる操作だ。</p>
@@ -387,7 +394,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="ix-wrap fade">
 <div class="ix-header"><span class="ix-hl">✦ Search Race: Classical vs Quantum</span></div>
 <div class="ix-body">
-<p class="ix-desc">16個の箱から当たり（⭐）を探すレース。<br><strong>左（古典）</strong>: 箱を1個ずつ開けて調べる。平均8回。<br><strong>右（量子）</strong>: 干渉で正解の確率を高めていく。4ステップ（=√16）で発見。<br><br><strong>「ステップ →」を押すと両方が同時に1歩進む。</strong></p>
+<p class="ix-desc">16個の箱から当たり（⭐）を探すレース。<br><strong>左（古典）</strong>: 箱を1個ずつ開けて調べる。平均8回。<br><strong>右（量子）</strong>: 干渉で正解の確率を高めていく。約3ステップ（√16＝4より少し手前）でほぼ発見。<br><br><strong>「ステップ →」を押すと両方が同時に1歩進む。</strong></p>
 <div class="race-track"><div class="race-lane"><p class="race-label">古典（1個ずつ）</p><div class="race-boxes" id="raceClassical"></div><p style="font-family:'JetBrains Mono',monospace;font-size:13px;text-align:center;margin-top:8px;color:#3d3020;">ステップ: <span id="raceClassStep">0</span></p></div><div class="race-lane"><p class="race-label">量子（干渉で絞る）</p><div id="raceQuantum" style="max-height:260px;overflow-y:auto;"></div><p style="font-family:'JetBrains Mono',monospace;font-size:12px;text-align:center;margin-top:8px;color:#3d3020;">ステップ: <span id="raceQuantStep">0</span> ／ 正解の確率: <span id="rqProb">6%</span></p></div></div>
 <div style="text-align:center;margin:12px 0;"><button class="ix-btn" id="raceStepBtn" onclick="raceStep()">ステップ →</button><button class="ix-btn" onclick="raceReset()">リセット</button></div>
 <p style="font-family:'Source Sans 3',sans-serif;font-size:13px;color:#3d3020;text-align:center;min-height:36px;" id="raceMsg">準備完了。「ステップ →」を押そう。</p>
@@ -454,7 +461,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <p class="diagram-caption">赤枠の2分野は量子アルゴリズムの有効性が理論的に示されている。灰枠の最適化は研究段階で、古典との比較で明確な優位性は確立されていない。</p>
 </div>
 
-<p class="body-text fade">たとえば、1000本のルートから最短を探す問題を想像してほしい。古典コンピューターは1本ずつ試す——平均500本調べれば見つかる。量子コンピューターは干渉で絞り込む——約32回で見つかる。これがSearch Raceで体験したグローバーのアルゴリズムの威力だ。候補が100万本になれば、古典は50万回、量子は約1000回。<em>候補が増えるほど差は指数関数的に広がる。</em></p>
+<p class="body-text fade">たとえば、1000本のルートから最短を探す問題を想像してほしい。古典コンピューターは1本ずつ試す——平均500本調べれば見つかる。量子コンピューターは干渉で絞り込む——約32回で見つかる。これがSearch Raceで体験したグローバーのアルゴリズムの威力だ。候補が100万本になれば、古典は50万回、量子は約1000回。<em>候補が増えるほど差は大きく広がる。</em></p>
 
 <p class="body-text fade">ただし重要な注意がある。量子コンピューターが加速できるのは、問題に「構造」があるときだけだ。素因数分解には周期性という構造がある。分子のエネルギー計算には量子力学的な構造がある。しかし「メールを送る」「表計算をする」といった問題には、干渉で打ち消すべき構造がない。量子コンピューターは万能の加速装置ではない——<em>特定の構造を持つ問題だけに効く、専用の道具</em>だ。</p>
 
@@ -711,6 +718,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
       <a href="https://qualiajournal.com/#articles">記事一覧</a>
       <a href="https://qualiajournal.com/timeline/">知の年表</a>
       <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      <a href="https://qualiajournal.com/tools/">資料室</a>
       <a href="https://qualiajournal.com/about">About</a>
       <a href="https://qualiajournal.com/contact/">Contact</a>
     </div>

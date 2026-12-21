@@ -180,6 +180,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
       <div class="menu-sec">
+        <div class="menu-sec-lbl">資料室</div>
+        <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
+        <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
+        <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+      </div>
+      <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
         <a href="https://qualiajournal.com/about">About</a>
         <a href="https://qualiajournal.com/contact/">Contact</a>
@@ -358,7 +365,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <!-- Diagram: Kern A, Heid C, Steeb W-H, Stoop N, Stoop R, CC BY 2.5, via Wikimedia Commons (labels translated to Japanese) -->
 <div class="img-placeholder fade" style="border-style:solid;">
 <img src="img_cochlea.jpg" alt="展開した蝸牛と基底膜の周波数マッピング" loading="lazy" style="width:100%;display:block;">
-<p class="img-caption">蝸牛をカタツムリ状から展開した模式図。基底膜は基部（アブミ骨側）で狭く硬く、頂部（蝸牛孔側）に向かって広く柔らかくなる。この幅と柔軟性の勾配により、場所ごとに異なる周波数に反応する——1600Hzは基部、25Hzは頂部。ヘルムホルツが1863年に推測した「蝸牛はピアノの弦のように機能する」という直感は、おおむね正しかった（原図: Kern et al., CC BY 2.5、ラベルを日本語化）</p>
+<p class="img-caption">蝸牛をカタツムリ状から展開した模式図。基底膜は基部（アブミ骨側）で狭く硬く、頂部（蝸牛孔側）に向かって広く柔らかくなる。この幅と柔軟性の勾配により、場所ごとに異なる周波数に反応する——図の目盛りでは1600Hzが基部寄り、25Hzが頂部。ヘルムホルツが1863年に推測した「蝸牛はピアノの弦のように機能する」という直感は、おおむね正しかった（原図: Kern et al., CC BY 2.5、ラベルを日本語化）</p>
 </div>
 
 <div class="misconception fade"><div class="misconception-header"><span class="misconception-hl">読む前に確認 — よくある誤解</span></div><div class="misconception-body">
@@ -408,7 +415,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <canvas id="pianoCanvas" width="480" height="44" style="width:100%;height:44px;display:block;"></canvas>
     <div id="pianoPointer" style="position:absolute;top:0;width:2px;height:44px;background:#8b1a1a;pointer-events:none;transition:left .05s;left:50%;"></div>
   </div>
-  <p style="font-family:'Source Sans 3',sans-serif;font-size:10px;color:#b0a090;text-align:center;margin:4px 0 12px;">ピアノの88鍵（A0 = 27.5Hz 〜 C8 = 4,186Hz）は人間の可聴域のほぼ全域をカバーしている。C4は「真ん中のド」、A4が440Hzの基準音。数字はオクターブ番号。</p>
+  <p style="font-family:'Source Sans 3',sans-serif;font-size:10px;color:#b0a090;text-align:center;margin:4px 0 12px;">ピアノの88鍵（A0 = 27.5Hz 〜 C8 = 4,186Hz）は人間の可聴域のうち、低い側から約4,200Hzまでをカバーしている。C4は「真ん中のド」、A4が440Hzの基準音。数字はオクターブ番号。</p>
   <div class="info-row">
     <div style="flex:1;"><div class="si-label">音域</div><div class="si-val" id="freqNote"><strong>中音域</strong></div></div>
     <div style="flex:1;"><div class="si-label">日常の例</div><div class="si-val" id="freqExample">オーケストラのチューニング音</div></div>
@@ -504,7 +511,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <!-- 体験2: 音の解釈デモ -->
 <div class="quiz-wrap fade"><div class="quiz-header"><span class="quiz-hl">✦ Experience 2 — あなたの脳は何を聴いている？</span></div><div class="quiz-body">
   <p class="quiz-q">体験1で「脳が存在しない音を聴く」ことを知った。この体験ではもう一歩先に進む。<strong>同じ物理的な音を聴いても、人によって違う音に聞こえる</strong>ことを確かめる。</p>
-  <p style="font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:300;color:#7a6a55;line-height:1.8;margin-bottom:16px;padding:14px 16px;background:#f3efe6;border-left:2px solid #c8bfaa;">仕組みを説明する。下のボタンを押すと、2つの音が順番に鳴る。どちらも<strong>基本周波数が取り除かれている</strong>——倍音（200Hz, 300Hz, 400Hz...）だけが鳴っている。1つ目は基本周波数200Hzの倍音列、2つ目は250Hzの倍音列だ。<br><br>ここで脳は2つの異なる戦略を取りうる。<strong>戦略A:</strong> 倍音のパターンから「失われた基音」を推測する。この場合、200Hz→250Hzなので「上がった」と聞こえる。<strong>戦略B:</strong> 倍音そのもの（スペクトル全体の重心）に注目する。この場合、2つ目の方が倍音が密集して聞こえるため「下がった」と感じることがある。<br><br>2015年のボストン大学の研究では、声調言語（中国語など）の話者は戦略Aを取りやすく、英語話者は戦略Bを取りやすいことが報告された。<strong>どちらも「正解」であり、脳が育った言語環境によって音の翻訳の方法が違うだけだ。</strong></p>
+  <p style="font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:300;color:#7a6a55;line-height:1.8;margin-bottom:16px;padding:14px 16px;background:#f3efe6;border-left:2px solid #c8bfaa;">仕組みを説明する。下のボタンを押すと、2つの音が順番に鳴る。どちらも<strong>基本周波数が取り除かれている</strong>——倍音（基本周波数の2倍・3倍・4倍…の成分）だけが鳴っている。1つ目は基本周波数200Hzの倍音列、2つ目は250Hzの倍音列だ。<br><br>ここで脳は2つの異なる戦略を取りうる。<strong>戦略A:</strong> 倍音のパターンから「失われた基音」を推測する。この場合、200Hz→250Hzなので「上がった」と聞こえる。<strong>戦略B:</strong> 倍音そのもの（スペクトル全体の重心）に注目する。この場合、2つ目の方が倍音全体が低い帯域にあるため「下がった」と感じることがある。<br><br>2015年のボストン大学の研究では、声調言語（中国語など）の話者は戦略Aを取りやすく、英語話者は戦略Bを取りやすいことが報告された。<strong>どちらも「正解」であり、脳が育った言語環境によって音の翻訳の方法が違うだけだ。</strong></p>
   <div class="quiz-opts">
     <button class="quiz-btn" onclick="playMFDemo()">▶ 再生する（2つの倍音列）</button>
   </div>
@@ -838,7 +845,7 @@ function playHarmonics(fHz,sh,eh,st,dur){
 }
 function playMFDemo(){
   const ctx=getAudioCtx(),t=ctx.currentTime;
-  playHarmonics(200,2,6,t,0.8);playHarmonics(250,2,6,t+1.2,0.8);
+  playHarmonics(200,4,8,t,0.8);playHarmonics(250,2,5,t+1.2,0.8);
   document.getElementById('mfDemoOpts').style.display='flex';
 }
 function answerMFDemo(btn,ans){
@@ -847,7 +854,7 @@ function answerMFDemo(btn,ans){
   btns.forEach(b=>{b.classList.remove('selected');b.style.opacity='.5';b.style.pointerEvents='none';});
   btn.classList.add('selected');btn.style.opacity='1';
   if(ans==='up')res.innerHTML='あなたの脳は<strong>「失われた基音」を聴いた</strong>。1つ目は200Hz、2つ目は250Hzの倍音列。基本周波数は上がっているが、その基本周波数自体は再生されていない。脳がパターンから計算して「上がった」と判断した。声調言語の話者にこの傾向が強い。';
-  else if(ans==='down')res.innerHTML='あなたの脳は<strong>倍音のスペクトルに注目した</strong>。2つ目の方が倍音位置が高周波にシフトしたため、全体的な「明るさ」が変化した可能性がある。英語話者にこの傾向が強いという報告がある。<strong>どちらも「正解」だ</strong>——脳の翻訳の方法が違うだけ。';
+  else if(ans==='down')res.innerHTML='あなたの脳は<strong>倍音のスペクトルに注目した</strong>。2つ目の方が倍音位置が低周波にシフトしたため、全体的な「明るさ」が変化した可能性がある。英語話者にこの傾向が強いという報告がある。<strong>どちらも「正解」だ</strong>——脳の翻訳の方法が違うだけ。';
   else res.innerHTML='興味深い。音色はわずかに変わったが、ピッチの変化として捉えなかった。<strong>これも一つの聴き方だ。</strong>脳が倍音パターンの変化を「音色の変化」として処理し、ピッチの上下としては解釈しなかった可能性がある。';
 }
 
@@ -896,6 +903,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
       <a href="https://qualiajournal.com/#articles">記事一覧</a>
       <a href="https://qualiajournal.com/timeline/">知の年表</a>
       <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      <a href="https://qualiajournal.com/tools/">資料室</a>
       <a href="https://qualiajournal.com/about">About</a>
       <a href="https://qualiajournal.com/contact/">Contact</a>
     </div>
