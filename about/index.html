@@ -184,6 +184,7 @@ a{color:inherit;text-decoration:none;}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -263,6 +264,88 @@ header.mh{padding:0 20px;}
 <meta name="twitter:description" content="数式ではなく概念を。証明ではなく体験を。専門知識ではなく、世界の見え方が変わる瞬間を届けるジャーナル。">
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"About — Qualia Journal","description":"ある概念を知った瞬間に、世界の見え方が不可逆に変わる——そういう体験だけを集めたサイト","url":"https://qualiajournal.com/about","inLanguage":"ja"}</script>
+<link id="koukoku-f" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 残りの3ページ共通（帯・地・見出し・本文） */
+html body{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;color:#2f2417;}
+html body header.mh{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;}
+html body main#nk :is(h1,h2,h3){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;word-break:auto-phrase;text-wrap:balance;}
+html body main#nk h1 em{font-style:normal;color:#8b1a1a;}
+html body main#nk h2{font-size:clamp(23px,3vw,30px);line-height:1.5;margin-bottom:22px;}
+html body main{display:block;max-width:804px;margin:0 auto;}
+/* 太線と細線の組 */
+.about-section,.contact-section{position:relative;border:0!important;border-top:3px solid #2b2014!important;padding:34px 0 60px!important;}
+.about-section::before,.contact-section::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.about-body,.contact-body{max-width:none;padding:0;}
+.sec-rule{display:none;}
+.about-text,.policy-text,html body .prose .body-text{font-family:'Source Serif 4',serif;font-size:17px;font-weight:400;line-height:2;color:#2f2417;border-left:2px solid #cbbfa6;padding-left:18px;}
+.about-text strong{color:#2b2014;font-weight:700;}
+.about-text em{font-style:normal;font-weight:600;}
+/* 押せる所（トップのボタンと同じ形） */
+.osu{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font:800 16px/1.4 'Kaisei Tokumin',serif;color:#2b2014;background:#f7f1e3;border:3px solid #2b2014;border-radius:0;box-shadow:inset 0 0 0 3px #f7f1e3,inset 0 0 0 4px #2b2014;padding:13px 30px 14px;letter-spacing:0;cursor:pointer;}
+.osu:hover{color:#f7f1e3;background:#2b2014;box-shadow:inset 0 0 0 3px #2b2014,inset 0 0 0 4px #f7f1e3;}
+main a:focus-visible,main button:focus-visible{outline:3px solid #8b1a1a;outline-offset:4px;}
+@media(max-width:900px){html body main{margin:0 48px;}}
+@media(max-width:720px){html body main{margin:0 20px;}.about-section,.contact-section{padding:26px 0 46px!important;}.about-text,.policy-text,html body .prose .body-text{font-size:16.5px;padding-left:16px;}}
+.about-hero{max-width:none;border:0;padding:44px 0 46px;display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:44px;align-items:center;}
+.about-kicker{display:none;}
+.about-hero h1{font-size:clamp(32px,4.8vw,50px)!important;line-height:1.4;margin-bottom:22px;grid-column:1;align-self:end;}
+.about-deck{grid-column:1;align-self:start;font:600 16.5px/2 'Shippori Mincho B1',serif;color:#2b2014;border:0;padding:0;word-break:auto-phrase;}
+.ringo{grid-column:2;grid-row:1/3;position:relative;}
+.ringo img{display:block;width:100%;height:auto;}
+.ringo .aka{position:absolute;inset:0;animation:aka 2.4s 1.6s ease both;}
+@keyframes aka{from{opacity:0;}to{opacity:1;}}
+@media(prefers-reduced-motion:reduce){.ringo .aka{animation:none;}}
+.about-pull{margin:42px 0 0;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;padding:26px 0;text-align:center;}
+.about-pull p{font-family:'Kaisei Tokumin',serif;font-style:normal;font-weight:800;font-size:clamp(20px,2.8vw,27px);line-height:1.75;color:#2b2014;}
+.about-pull p em{font-style:normal;}
+.principles{background:none;gap:0;margin:8px 0 0;border-top:1px solid #a8987c;}
+.principle{background:none;padding:26px 30px 28px 0;border-bottom:1px solid #a8987c;display:grid;grid-template-columns:62px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;}
+.principle:nth-child(even){padding:26px 0 28px 30px;border-left:1px solid #a8987c;}
+.principle:nth-last-child(-n+2){border-bottom:0;padding-bottom:0;}
+.principle-n{font:400 46px/1 'Abril Fatface',serif;grid-row:1/3;margin:0;}
+.principle-title{font:800 18px/1.55 'Kaisei Tokumin',serif;color:#2b2014;letter-spacing:0;word-break:auto-phrase;}
+.principle-desc{font:600 14px/1.95 'Shippori Mincho B1',serif;color:#4a3c2a;}
+.about-note{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;padding:18px 22px;}
+.about-note p{font:600 14px/1.95 'Shippori Mincho B1',serif;color:#4a3c2a;}
+.about-person{border:0;margin:0;grid-template-columns:150px minmax(0,1fr);column-gap:28px;align-items:start;overflow:visible;}
+.about-person-img{background:#f7f1e3;border:1px solid #2b2014;padding:14px;}
+.about-person-img img{border-radius:0;width:118px;filter:sepia(.25) saturate(.8);}
+.about-person-body{background:none;border:0;padding:0;}
+.about-person-name{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:23px;color:#2b2014;}
+.about-person-role{font:600 13px/1.6 'Shippori Mincho B1',serif;letter-spacing:0;text-transform:none;}
+.about-person-desc{font:600 15px/2 'Shippori Mincho B1',serif;color:#2f2417;}
+/* 次に読む */
+.about-section:last-child{border-top:0!important;padding:0 0 84px!important;}.about-section:last-child::before{display:none;}
+.prologue-card{margin:0;position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:32px 34px;display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:30px;align-items:center;}
+.prologue-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.prologue-card .hon{grid-row:1/4;width:100%;height:auto;}
+.prologue-card>:not(.hon){grid-column:2;}
+.prologue-card .pk{font:700 14px/1.6 'Shippori Mincho B1',serif;letter-spacing:0;margin:0;}
+.prologue-card h3{font-size:clamp(19px,2.6vw,25px);line-height:1.5;display:block;}
+.prologue-card .pd{font:600 14px/1.8 'Shippori Mincho B1',serif;color:#4a3c2a;margin-top:6px;word-break:auto-phrase;text-wrap:balance;}
+.nb{display:inline-block;}
+@media(max-width:720px){
+.about-hero{grid-template-columns:minmax(0,1fr);padding:26px 0 32px;}
+.ringo{grid-column:1;grid-row:1;width:190px;margin:0 auto 18px;}
+.about-hero h1{font-size:32px!important;margin-bottom:14px;}
+.about-deck{font-size:15.5px;}
+.principles{grid-template-columns:minmax(0,1fr);}
+.principle,.principle:nth-child(even),.principle:nth-last-child(2){padding:20px 0 22px;border-left:0;border-bottom:1px solid #a8987c;}
+.principle:last-child{border-bottom:0;padding-bottom:0;}
+.about-person{grid-template-columns:96px minmax(0,1fr);column-gap:18px;}
+.about-person-img{padding:8px;border-bottom:1px solid #2b2014;}
+.about-person-img img{width:78px;}
+.about-person-desc{grid-column:1/3;}
+.about-person-body{display:contents;}
+.about-person-name{grid-column:2;grid-row:1;align-self:center;margin-top:-26px;}
+.about-person-role{grid-column:2;grid-row:1;align-self:center;margin:38px 0 0;}
+.about-person-desc{margin-top:16px;}
+.prologue-card{grid-template-columns:minmax(0,1fr);padding:26px 24px;text-align:center;}
+.prologue-card .hon{grid-row:auto;width:130px;margin:0 auto 12px;}
+.prologue-card>:not(.hon){grid-column:1;}
+}
+</style>
 </head>
 <body>
 
@@ -278,7 +361,7 @@ header.mh{padding:0 20px;}
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -288,6 +371,16 @@ header.mh{padding:0 20px;}
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -328,12 +421,14 @@ header.mh{padding:0 20px;}
   <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
   <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
 </header>
+<main id="nk">
 
 
 <div class="about-hero fade">
   <p class="about-kicker">About This Journal</p>
   <h1>知る前の自分には、<br>もう<em>会えない。</em></h1>
   <p class="about-deck">ある概念を知った瞬間に、世界の見え方が不可逆に変わる——そういう体験だけを集めたサイトである。</p>
+  <div class="ringo" aria-hidden="true"><img src="/assets/top/mary_room.webp" width="542" height="549" alt=""><img class="aka" src="/assets/top/mary_room_b.webp" width="542" height="549" alt=""></div>
 </div>
 
 <div class="about-body">
@@ -348,7 +443,7 @@ header.mh{padding:0 20px;}
     <p class="about-text">Qualia Journalは、その<strong>「変わる瞬間」</strong>を届けるためのサイトだ。認知バイアス、知覚の錯覚、数学のパラドックス、哲学の思考実験。ジャンルは様々だが、扱うのは一つの種類のトピックだけ——<em>知ると、元の世界に戻れなくなるもの</em>。</p>
     <p class="about-text">このサイトがやっているのは、学問の入口の手前に立つことだ。教科書の1ページ目ですらない。教科書を手に取りたくなる瞬間を作ること。体系的な知識を届ける場所ではなく、好奇心に火をつける場所でありたいと思っている。</p>
     <div class="about-pull">
-      <p>知らずとも生きていける。<br>が、知ったほうが、<em>少しだけいい。</em></p>
+      <p>知らなくても困らない。<br>なのに、<em>だれかに教えたくなる。</em></p>
     </div>
   </div>
 
@@ -420,8 +515,9 @@ header.mh{padding:0 20px;}
       <span class="sec-line"></span>
     </div>
     <a class="prologue-card" href="/prologue">
+      <img class="hon" src="/assets/top/junban.webp" width="555" height="408" alt="" loading="lazy">
       <p class="pk">次に読む</p>
-      <h3>はじめに ── このサイトができるまで <span class="arr">→</span></h3>
+      <h3>はじめに ── <span class="nb">このサイトができるまで <span class="arr">→</span></span></h3>
       <p class="pd">紙の辞書の話から、このサイトを始めた理由まで。</p>
     </a>
   </div>
@@ -429,6 +525,7 @@ header.mh{padding:0 20px;}
 </div>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="footer-inner">
     <div>
@@ -471,12 +568,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 document.querySelectorAll('.fade').forEach(el=>io.observe(el));
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
 document.getElementById('menuPanel').classList.remove('open');
 document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
 document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);

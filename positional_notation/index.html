@@ -36,6 +36,7 @@ a{color:inherit;text-decoration:none;}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -492,6 +493,121 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 .toc-back svg{width:28px;height:28px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;}
 @media(max-width:860px){.toc-back{padding:22px 20px;}}
 </style>
+<style>
+/* 人物欄から思想家の時間軸へ */
+.person-more{margin:8px 0 0;font:600 13px/1.6 'Source Sans 3','Hiragino Sans',sans-serif}
+.person-more a{color:#17375e;text-decoration:none;border-bottom:1px solid #17375e}
+</style>
+<style>
+/* 用語の説明から道具へ */
+.dg{display:flex;gap:16px;align-items:center;margin-top:14px;text-decoration:none}
+.dg img{flex:none;width:132px;height:96px;object-fit:contain;background:#faf8f3;padding:8px;box-sizing:border-box}
+.dg span{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;border-bottom:1px solid #e8c56a;word-break:auto-phrase}
+/* 人物は縦長の写真 */
+.dg img[src*="person_"]{width:84px;height:104px;object-fit:cover;object-position:50% 20%;padding:0}
+.dg small{display:block;margin-top:6px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#b8ac98}
+.dg:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <div id="prog"></div>
@@ -508,7 +624,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -518,6 +634,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -650,7 +776,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   </div>
 
   <div class="quote-block fade">
-    <p class="quote-en">"The sum of zero and a negative number is negative; the sum of zero and a positive number is positive; the sum of zero and zero is zero."</p>
+    <p class="quote-en">"The sum of zero and a negative number is negative, the sum of a positive number and zero is positive, the sum of zero and zero is zero."</p>
     <p class="quote-ja">ゼロと負の数の和は負の数である。ゼロと正の数の和は正の数である。ゼロとゼロの和はゼロである。</p>
     <p class="quote-attr">— Brahmagupta, <em>Brāhma-sphuṭa-siddhānta</em>, Chapter 18 (628 CE)</p>
   </div>
@@ -660,7 +786,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <p class="img-caption">バフシャーリー写本（3〜7世紀、インド北西部）に記された数字。点（・）が「空位の目印」としてのゼロ記号。現在知られる最古のゼロ記号の一つである。<br><span class="credit">Image: A. F. R. Hoernle, <em>On The Bakhshali Manuscript</em>, 1887 / Public Domain</span></p>
   </div>
 
-  <p class="body-text fade">ブラーマグプタの書は、8世紀にアラビア語へ訳され、<span class="tip" onclick="toggleTip(this)">アル・フワーリズミー<span class="tip-box"><strong>al-Khwārizmī（c.780–850）</strong>バグダードの「知恵の館」に仕えたペルシア系の数学者・天文学者・地理学者。825年頃『インド数の計算について』を執筆し、インドの位取り記数法をアラビア世界に広めた。彼の名前のラテン化 Algoritmi が「アルゴリズム」の語源になった。</span></span>がバグダードでさらに普及版を書いた。この記法はイスラム世界を通って800年近く旅をし、ようやく13世紀にヨーロッパへ到達する。運び手はイタリア商人の息子、レオナルド・フィボナッチだった。</p>
+  <p class="body-text fade">ブラーマグプタの書は、8世紀にアラビア語へ訳され、<span class="tip" onclick="toggleTip(this)" data-go="/thinkers/#khwarizmi" data-say="空海や最澄も、同じ時代の人。年表で見る" data-pic="/thinkers/person_khwarizmi_s.jpg">アル・フワーリズミー<span class="tip-box"><strong>al-Khwārizmī（c.780–850）</strong>バグダードの「知恵の館」に仕えたペルシア系の数学者・天文学者・地理学者。825年頃『インド数の計算について』を執筆し、インドの位取り記数法をアラビア世界に広めた。彼の名前のラテン化 Algoritmi が「アルゴリズム」の語源になった。</span></span>がバグダードでさらに普及版を書いた。この記法はイスラム世界を通って500年近く旅をし、ようやく13世紀にヨーロッパへ到達する。運び手はイタリア商人の息子、レオナルド・フィボナッチだった。</p>
 
   <div class="person-block fade">
     <div class="person-block-img pb-alkhwarizmi"><img src="./al_khwarizmi.jpg" alt="アル・フワーリズミー"></div>
@@ -668,7 +794,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <p class="person-block-name">アル・フワーリズミー</p>
       <p class="person-block-role">Muḥammad ibn Mūsā al-Khwārizmī, c.780–850</p>
       <p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%AF%E3%83%BC%E3%83%AA%E3%82%BA%E3%83%9F%E3%83%BC" target="_blank" rel="noopener">Wikipedia</a></p>
-      <p class="person-block-desc">バグダードの「知恵の館」で活躍したペルシア系の数学者・天文学者・地理学者。825年頃『インド数の計算について』を執筆し、インドの0〜9の記号と位取りをアラビア世界へ広めた。彼の名前のラテン読み Algoritmi が「アルゴリズム」の語源となり、別書 <em>al-jabr</em> は「代数(algebra)」の語源となった。</p>
+      <p class="person-block-desc">バグダードの「知恵の館」で活躍したペルシア系の数学者・天文学者・地理学者。825年頃『インド数の計算について』を執筆し、インドの0〜9の記号と位取りをアラビア世界へ広めた。彼の名前のラテン読み Algoritmi が「アルゴリズム」の語源となり、別書 <em>al-jabr</em> は「代数(algebra)」の語源となった。</p><p class="person-more"><a href="/thinkers/#khwarizmi">空海や最澄も、同じ時代の人。年表で見る →</a></p>
       <p class="person-block-credit">Image: 1983年ソ連記念切手(生誕1200年) / PD-RU-exempt</p>
     </div>
   </div>
@@ -687,9 +813,9 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   </div>
 
   <div class="quote-block fade">
-    <p class="quote-en">"The nine Indian figures are: 9 8 7 6 5 4 3 2 1. With these nine figures, and with the sign 0, which the Arabs call zephir, any number whatsoever can be written."</p>
+    <p class="quote-en">"The nine Indian figures are: 9 8 7 6 5 4 3 2 1. With these nine figures, and with the sign 0 which the Arabs call zephir any number whatsoever is written…"</p>
     <p class="quote-ja">インドの九つの数字は、9 8 7 6 5 4 3 2 1。この九つの数字に、アラブ人が zephir と呼ぶ 0 という記号を加えれば、いかなる数も書き表せる。</p>
-    <p class="quote-attr">— Leonardo Fibonacci, <em>Liber Abaci</em>, Prologue (1202)</p>
+    <p class="quote-attr">— Leonardo Fibonacci, <em>Liber Abaci</em>, Chapter 1 (1202)</p>
   </div>
 
   <div class="misconception fade">
@@ -813,7 +939,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         </div>
         <p class="race-col-system">60進位取り・乗算表前提</p>
         <div id="raceColB"></div>
-        <div class="race-result" id="raceResB">38 × 17 = 10;46 (sexagesimal)</div>
+        <div class="race-result" id="raceResB">38 × 17 = 10,46 (sexagesimal)</div>
       </div>
     </div>
     <div class="race-foot" id="raceFoot">三系統の計算手順を同時に走らせます。ボタンを押して一手ずつ進めてください。</div>
@@ -847,7 +973,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       </div>
       <div class="notator-row">
         <span class="notator-sys">バビロニア60進</span>
-        <span class="notator-val mono" id="notBaby">10;46</span>
+        <span class="notator-val mono" id="notBaby">10,46</span>
         <span class="notator-kind pos">位取り · 60進</span>
       </div>
       <div class="notator-row">
@@ -1030,7 +1156,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   <p class="body-text fade">現代のコンピュータは、位取りを二進法で徹底する装置である。0 と 1 という二つの記号を、位置ごとに 2 のべき乗(2, 4, 8, 16, 32 …)で掛けて足す。ブラーマグプタが 628 年に書いた規則は、ほぼそのままコンピュータの中で動いている。記号の数と<span class="tip" onclick="toggleTip(this)">基数<span class="tip-box"><strong>基数(きすう)</strong>位取り記数法で「ひと桁あがるたびに何倍になるか」を決める数。10進法なら 10、2進法なら 2、60進法なら 60。「base」の訳語。</span></span>が変わっても、<strong>「位置が値を決める」という骨格</strong>は変わらない。</p>
 
   <div class="quote-block fade">
-    <p class="quote-en">"It is India that gave us the ingenious method of expressing all numbers by means of ten symbols, each symbol receiving a value of position as well as an absolute value... we shall appreciate the grandeur of this achievement the more when we remember that it escaped the genius of Archimedes and Apollonius, two of the greatest men produced by antiquity."</p>
+    <p class="quote-en">"It is India that gave us the ingenious method of expressing all numbers by means of ten symbols, each symbol receiving a value of position as well as an absolute value... we shall appreciate the grandeur of the achievement the more when we remember that it escaped the genius of Archimedes and Apollonius, two of the greatest men produced by antiquity."</p>
     <p class="quote-ja">十個の記号で、しかもそれぞれの記号に絶対的な値と位置による値の両方を持たせるという、すべての数を表す独創的な方法を私たちに与えたのはインドである。…この達成の偉大さは、それが古代の生んだ最も偉大な二人の人物——アルキメデスとアポロニウス——の天才をもってしても見えなかった、と思い出すときに、いっそう深く感じられる。</p>
     <p class="quote-attr">— Pierre-Simon Laplace, <em>Exposition du système du monde</em> (1796)<br>※ 英訳は H. Eves <em>Return to Mathematical Circles</em> (1988) などで広く流通する版を採用</p>
   </div>
@@ -1169,13 +1295,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="related fade">
   <p class="related-label">次に読む</p>
   <div class="related-grid">
-    <a class="related-card" href="https://qualiajournal.com/why_base">
+    <a class="related-card has" href="https://qualiajournal.com/why_base"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/why_base.webp" alt=""><img class="b" src="/assets/top/why_base_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">数学・論理</p>
       <p class="related-card-title">なぜ10進数なのか</p>
       <p class="related-card-desc">数学的に最適な基数は10ではない。それでも人類はこの数を選んだ。</p>
       <p class="related-card-arrow">読む →</p>
     </a>
-    <a class="related-card" href="https://qualiajournal.com/why_binary">
+    <a class="related-card has" href="https://qualiajournal.com/why_binary"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/why_binary.webp" alt=""><img class="b" src="/assets/top/why_binary_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">数学・論理</p>
       <p class="related-card-title">なぜ2進数か</p>
       <p class="related-card-desc">ライプニッツからシャノンまで。2進数が選ばれた300年の必然。</p>
@@ -1282,7 +1408,7 @@ const ARABIC_STEPS=[
 const BABYLON_STEPS=[
   "乗算表で 38 × 17 を引く → 646",
   "60進へ変換: 646 = 10×60 + 46",
-  "粘土板に 10;46 と刻む"
+  "粘土板に 10,46 と刻む"
 ];
 
 function buildRace(){
@@ -1348,7 +1474,7 @@ function toSexagesimal(n){
   if(n===0)return '0';
   const parts=[];
   while(n>0){parts.unshift(n%60);n=Math.floor(n/60);}
-  return parts.join(';');
+  return parts.join(',');
 }
 function toEgyptian(n){
   if(n<0)return '—';
@@ -1427,12 +1553,12 @@ const tObs=new IntersectionObserver(entries=>{
 tObs.observe(document.getElementById('terminalBlock'));
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
   document.getElementById('menuPanel').classList.remove('open');
   document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-  document.getElementById('menuPanel').classList.add('open');
+  document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
   document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
@@ -1455,5 +1581,14 @@ sInput.addEventListener('input',function(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverlay.classList.remove('open');}});
 </script>
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 用語の説明を開いたとき、道具の絵と行き先を足す
+document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListener('click',function(){
+  if(!t.classList.contains('open'))return;
+  var d=t.dataset,a=document.createElement('a'),s=document.createElement('span');a.className='dg';a.href=d.go;
+  if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
+  s.textContent=d.say;var w=document.createElement('div');w.appendChild(s);if(d.cr){var c=document.createElement('small');c.textContent='写真：'+d.cr;w.appendChild(c)}a.appendChild(w);document.getElementById('tipToastBody').appendChild(a);
+})});
+</script>
 </body>
 </html>

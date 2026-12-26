@@ -61,7 +61,7 @@ const ARTICLES=[
   {slug:'https://qualiajournal.com/rubber_hand',cat:'脳と意識',tt:'ラバーハンド錯覚',dk:'テーブルのゴムの手が、5分後には「私の手」になる。'},
   {slug:'https://qualiajournal.com/time_speeds_up_with_age',cat:'脳と意識',tt:'なぜ歳を取ると時間が速く感じるか',dk:'小学生の夏は無限、大人の夏は瞬間。主観時間の1/n則。'},
   {slug:'https://qualiajournal.com/mbti_science',cat:'社会心理学',tt:'MBTIはなぜ科学者に嫌われるのか',dk:'5週間後に半数が別タイプに。それでも数億人が4文字に自分を重ねる。'},
-  {slug:'https://qualiajournal.com/godel_incompleteness',cat:'数学・論理',tt:'ゲーデルの不完全性定理',dk:'数学を完璧に基礎づける30年の夢を、25歳の男が数ページで終わらせた。'},
+  {slug:'https://qualiajournal.com/godel_incompleteness',cat:'数学・論理',tt:'ゲーデルの不完全性定理',dk:'数学を完璧に基礎づける30年の夢を、25歳の男が25ページで終わらせた。'},
   {slug:'https://qualiajournal.com/three_body_problem',cat:'物理・宇宙',tt:'三体問題と決定論的カオス',dk:'ニュートンは正しかった。それでも天体を一つ増やすと、未来は読めない。'},
   {slug:'https://qualiajournal.com/self_organized_criticality',cat:'数学・論理',tt:'自己組織化臨界現象(砂山モデル)',dk:'書類の山が崩れるのと、地震と、神経の発火は、同じ形をしている。'},
   {slug:'https://qualiajournal.com/change_blindness',cat:'知覚・錯覚',tt:'変化の見落とし(チェンジ・ブラインドネス)',dk:'目の前の大きな変化に気づかない。「見ていた」の解像度は粗い。'},
@@ -100,4 +100,6 @@ const ARTICLES=[
   {slug:'https://qualiajournal.com/proprioception',cat:'脳と意識',tt:'プロプリオセプション',dk:'目を閉じても自分の指先がわかる。失って初めて気づく感覚。'},
   {slug:'https://qualiajournal.com/ship_and_bucket',cat:'物理・宇宙',tt:'動いているとは何か',dk:'ガリレオの船とニュートンのバケツ。「動く」の定義が400年揺れている。'},
   {slug:'https://qualiajournal.com/real_self',cat:'脳と意識',tt:'「本当のその人」はどこにあるのか',dk:'鉄棒が脳を貫いた男は別人になった。「芯」と呼ぶものはどこにある。'},
+  {slug:'https://qualiajournal.com/time_dilation',cat:'物理・宇宙',tt:'時間は、一人に一つずつある',dk:'旅から帰ると、兄だけが年をとっていた。速く動くと、時間は遅れる。'},
+  {slug:'https://qualiajournal.com/gravity_and_time',cat:'物理・宇宙',tt:'りんごは、時間の遅い方へ落ちる',dk:'高い所の時計は、少し速く進む。その差が、りんごを落とす。'},
 ];

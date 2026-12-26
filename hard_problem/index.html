@@ -19,6 +19,7 @@ a{color:inherit;text-decoration:none;}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -444,6 +445,141 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"意識のハードプロブレム","description":"脳を全部説明しても、「赤の赤さ」は残る。30年解けない問い。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"image":"https://qualiajournal.com/ogp/default.png","mainEntityOfPage":"https://qualiajournal.com/hard_problem/","inLanguage":"ja"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qualia Journal","item":"https://qualiajournal.com/"},{"@type":"ListItem","position":2,"name":"脳と意識","item":"https://qualiajournal.com/#articles"},{"@type":"ListItem","position":3,"name":"意識のハードプロブレム"}]}</script>
+<style>
+/* 人物欄から思想家の時間軸へ */
+.person-more{margin:8px 0 0;font:600 13px/1.6 'Source Sans 3','Hiragino Sans',sans-serif}
+.person-more a{color:#17375e;text-decoration:none;border-bottom:1px solid #17375e}
+</style>
+<style>
+/* 用語の説明から道具へ */
+.dg{display:flex;gap:16px;align-items:center;margin-top:14px;text-decoration:none}
+.dg img{flex:none;width:132px;height:96px;object-fit:contain;background:#faf8f3;padding:8px;box-sizing:border-box}
+.dg span{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;border-bottom:1px solid #e8c56a;word-break:auto-phrase}
+/* 人物は縦長の写真 */
+.dg img[src*="person_"]{width:84px;height:104px;object-fit:cover;object-position:50% 20%;padding:0}
+.dg small{display:block;margin-top:6px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#b8ac98}
+.dg:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+</style>
+<style>
+/* 本文の「図」の印と、その絵。ふだんは段落の下、広い画面で横の余白が空いていれば .sd で横に出す */
+.mk{border-bottom:2px solid #17375e;color:#17375e;font-weight:600;cursor:pointer}
+.mk i{display:inline-block;font:700 13px/1 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;background:#17375e;padding:4px 5px;margin-left:5px;vertical-align:3px}
+.tl-desc .mk i,.person-block-desc .mk i,.mis-text .mk i,.diagram-choice-caption .mk i,.step-summary .mk i{font-size:11px;padding:3px 4px;margin-left:4px;vertical-align:1px}
+.mk:hover{background:#dfe7f1}.mk:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.mw{position:relative}
+.pn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 28px;padding:12px;background:#fff;border-left:4px solid #17375e;color:#3d3020;font-family:'Source Serif 4','Hiragino Mincho ProN',serif;font-style:normal;text-align:left;scroll-margin:110px 0 40px}
+.pn img{display:block;width:100%;height:auto;background:#fff}
+.pn b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#1a1208;text-wrap:balance;word-break:auto-phrase}
+.pn span{display:block;font-size:14.5px;line-height:1.7;margin:4px 0 8px}
+.pn a{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;border-bottom:1px solid #17375e;text-decoration:none;word-break:auto-phrase}
+.pn a:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.pn small{display:block;margin-top:8px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#6b5d48}
+.pn.hv{background:#dfe7f1}
+.pn.sd{display:block;position:absolute;top:0;width:240px;margin:0;padding:12px 0 0;background:none;border-left:0;border-top:2px solid #17375e}
+.pn.sd img{margin-bottom:10px;border:1px solid #e0d8c8;box-sizing:border-box}
+.pn.sd.hv{background:#dfe7f1}
+@media(max-width:700px){.pn{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pn b{font-size:16px}.pn span{font-size:14px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <div id="prog"></div>
@@ -460,7 +596,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -470,6 +606,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -512,7 +658,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 </header>
 
 <!-- COVER -->
-<div class="cover fade">
+<div class="cover has fade">
+  <div class="kk-e" aria-hidden="true"><img class="a" src="/assets/top/hard_problem.webp" alt=""><img class="b" src="/assets/top/hard_problem_b.webp" alt="" loading="lazy"></div>
   <div class="cover-left">
     <p class="cover-kicker">脳と意識</p>
     <h1>物理の言葉は、<em>体験</em>に届かない</h1>
@@ -526,7 +673,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <p class="est-event">デイヴィッド・チャーマーズが論文「Facing Up to the Problem of Consciousness」で「ハードプロブレム」という語を提唱。意識研究の地形を書き換えた。</p>
       <p class="est-context">1995年:Windows 95 発売 / Yahoo! 設立 / オウム真理教事件 / 阪神淡路大震災。</p>
     </div>
-    <p class="cover-aside"><strong><tip>トゥーソン<span class="tip-box"><strong>Tucson(トゥーソン)</strong>米国アリゾナ州第2の都市。アリゾナ大学がある。1994年4月、同大学で初開催された国際会議「Toward a Science of Consciousness」が、チャーマーズの提案によってハードプロブレム論争の起点となった。</span></tip>での提案。</strong> 前年のトゥーソン会議でチャーマーズが口頭発表し、会場を沸かせた。論文はその翌年に公刊された。</p>
+    <p class="cover-aside"><strong><span class="tip">トゥーソン<span class="tip-box"><strong>Tucson(トゥーソン)</strong>米国アリゾナ州第2の都市。アリゾナ大学がある。1994年4月、同大学で初開催された国際会議「Toward a Science of Consciousness」が、チャーマーズの提案によってハードプロブレム論争の起点となった。</span></span>での提案。</strong> 前年のトゥーソン会議でチャーマーズが口頭発表し、会場を沸かせた。論文はその翌年に公刊された。</p>
   </div>
 </div>
 
@@ -588,7 +735,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   </div>
   <h2 class="fade">「なぜ」が残る問い</h2>
 
-  <p class="body-text fade">1994年4月、アリゾナ州<tip>トゥーソン<span class="tip-box"><strong>Tucson</strong>アリゾナ州第2の都市で、アリゾナ大学の所在地。1994年にここで開かれた「Toward a Science of Consciousness」が、学際的な意識研究の大規模会議の先駆けとなった。以降、隔年でこの地で続いている。</span></tip>。初めて開かれた「意識の科学」の大規模な国際会議の壇上に、27歳のオーストラリア人哲学者が立っていた。彼は、それまで研究者たちが「意識」と呼んできたものを、静かに二つに切り分けて見せた。</p>
+  <p class="body-text fade">1994年4月、アリゾナ州<span class="tip">トゥーソン<span class="tip-box"><strong>Tucson</strong>アリゾナ州第2の都市で、アリゾナ大学の所在地。1994年にここで開かれた「Toward a Science of Consciousness」が、学際的な意識研究の大規模会議の先駆けとなった。以降、隔年でこの地で続いている。</span></span>。初めて開かれた「意識の科学」の大規模な国際会議の壇上に、27歳のオーストラリア人哲学者が立っていた。彼は、それまで研究者たちが「意識」と呼んできたものを、静かに二つに切り分けて見せた。</p>
 
   <p class="body-text fade">ひとつは、知覚・注意・記憶の統合・言語報告といった「どう動いているか」を問う問題群。これらは難しいが、原理的には神経科学で解ける。もうひとつは——脳のそうした機能が、なぜ<em>体験を伴って</em>起こるのか、という問い。前者を<strong>イージープロブレム</strong>、後者を<strong>ハードプロブレム</strong>と彼は呼んだ。翌年、この命名を軸にした論文が公刊されると、言葉は一気に広まった。以来30年、この区別は消えずに残っている。</p>
 
@@ -622,14 +769,14 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <p class="svg-cap">Fig. 1 — チャーマーズによる問題の切り分け(1995)</p>
   </div>
 
-  <p class="body-text fade">切り分けの切れ味はこうだ。たとえば「痛みの機能」は説明できる。組織が損傷すると感覚神経が発火し、脊髄を経て<tip>脳幹<span class="tip-box"><strong>脳幹(brain stem)</strong>大脳と脊髄をつなぐ部分。延髄・橋・中脳の総称で、呼吸・心拍・覚醒など生命維持の基本機能を司る。上行性の感覚信号と下行性の運動信号の中継地点でもある。</span></tip>・<tip>視床<span class="tip-box"><strong>視床(thalamus)</strong>脳の中央にある卵形の核集合。嗅覚以外のあらゆる感覚情報が、大脳皮質へ届く前にここを必ず経由する「感覚の玄関」。意識の神経相関の候補として重視されている。</span></tip>・<tip>体性感覚野<span class="tip-box"><strong>体性感覚野(somatosensory cortex)</strong>頭頂葉にある皮質領域。触覚・痛覚・温度覚・体の位置感覚(固有感覚)を処理する。身体の各部位に対応する「体のマップ」が描かれている(ペンフィールドのホムンクルス)。</span></tip>へ届き、行動を引き起こし「痛い」と報告させる。この因果の鎖はすべて物理的に追える。しかし——その鎖のどこにも、<em>痛さそのもの</em>が混じっているようには見えない。</p>
+  <div class="mw"><p class="body-text fade">切り分けの切れ味はこうだ。たとえば「痛みの機能」は説明できる。組織が損傷すると感覚神経が発火し、脊髄を経て<span class="tip">脳幹<span class="tip-box"><strong>脳幹(brain stem)</strong>大脳と脊髄をつなぐ部分。延髄・橋・中脳の総称で、呼吸・心拍・覚醒など生命維持の基本機能を司る。上行性の感覚信号と下行性の運動信号の中継地点でもある。</span></span>・<span class="tip">視床<span class="tip-box"><strong>視床(thalamus)</strong>脳の中央にある卵形の核集合。嗅覚以外のあらゆる感覚情報が、大脳皮質へ届く前にここを必ず経由する「感覚の玄関」。意識の神経相関の候補として重視されている。</span></span>・<span class="tip">体性感覚野<span class="tip-box"><strong>体性感覚野(somatosensory cortex)</strong>頭頂葉にある皮質領域。触覚・痛覚・温度覚・体の位置感覚(固有感覚)を処理する。身体の各部位に対応する「体のマップ」が描かれている(ペンフィールドのホムンクルス)。</span></span>へ届き、行動を引き起こし「痛い」と報告させる。この<span class="mk" role="button" tabindex="0" aria-controls="pn2">因果<span style="white-space:nowrap">の鎖<i>図</i></span></span>はすべて物理的に追える。しかし——その鎖のどこにも、<em>痛さそのもの</em>が混じっているようには見えない。</p><div class="pn" id="pn2"><img src="/brain_map/pic/s1.jpg" width="640" height="474" alt="脳を左から見た図。頭のてっぺんから下へ、帯のように色がついている"><div><b>体のどこで起きたかを知らせる、体性感覚野</b><span>指先からの信号は、視床で中継されて、ここに届く。どれくらい痛いか、どれくらいつらいかには、ほかの場所も関わっている。</span><a href="/brain_map/#hot">熱いなべにさわってから「痛い」と感じるまで</a></div></div></div>
 
-  <p class="body-text fade">赤い光の波長を脳が処理する仕組みを、分子レベルまで書き切ったとしよう。それでも「<tip>赤の赤さ<span class="tip-box"><strong>クオリア</strong>主観的体験の質そのもの。赤い物を見るときの「赤という感じ」、痛みの「痛さ」など、機能や構造の記述からは取り出せない私秘的な質のこと。</span></tip>」がなぜそこにあるのか、という問いには一言も答えていないように感じられる。ハードプロブレムの核は、この「いくら物理を足しても、体験が言葉に立ち上がらない」という直感に尽きる。</p>
+  <p class="body-text fade">赤い光の波長を脳が処理する仕組みを、分子レベルまで書き切ったとしよう。それでも「<span class="tip">赤の赤さ<span class="tip-box"><strong>クオリア</strong>主観的体験の質そのもの。赤い物を見るときの「赤という感じ」、痛みの「痛さ」など、機能や構造の記述からは取り出せない私秘的な質のこと。</span></span>」がなぜそこにあるのか、という問いには一言も答えていないように感じられる。ハードプロブレムの核は、この「いくら物理を足しても、体験が言葉に立ち上がらない」という直感に尽きる。</p>
 
   <div class="quote-block fade">
-    <p class="quote-en">"Why is all this processing accompanied by an experienced inner life at all?"</p>
-    <p class="quote-ja">なぜ、これらすべての処理が、体験された内的生に<em>伴って</em>起きているのか?</p>
-    <p class="quote-attr">— David Chalmers, 1995</p>
+    <p class="quote-en">"Why is the performance of these functions accompanied by experience?"</p>
+    <p class="quote-ja">なぜ、これらの機能の働きに、<em>体験</em>がともなうのか。</p>
+    <p class="quote-attr">— David Chalmers, <em>Facing Up to the Problem of Consciousness</em>, 1995</p>
   </div>
 
   <!-- 誤解あるある -->
@@ -775,7 +922,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   </div>
   <h2 class="fade">ギャップの正体を、図で見る</h2>
 
-  <p class="body-text fade">1983年、哲学者 <tip>ジョセフ・レヴァイン<span class="tip-box"><strong>Joseph Levine</strong>米国の心の哲学者。1983年の論文「Materialism and Qualia: The Explanatory Gap」で「説明のギャップ」という概念を導入した。</span></tip> が、この直感に名前を与えた——「<strong>説明のギャップ</strong>」。どれだけ物理的事実を揃えても、なぜ体験が立ち上がるかは<em>演繹</em>できない、という構造的な裂け目のことだ。</p>
+  <p class="body-text fade">1983年、哲学者 <span class="tip">ジョセフ・レヴァイン<span class="tip-box"><strong>Joseph Levine</strong>米国の心の哲学者。1983年の論文「Materialism and Qualia: The Explanatory Gap」で「説明のギャップ」という概念を導入した。</span></span> が、この直感に名前を与えた——「<strong>説明のギャップ</strong>」。どれだけ物理的事実を揃えても、なぜ体験が立ち上がるかは<em>演繹</em>できない、という構造的な裂け目のことだ。</p>
 
   <!-- SVG: Explanatory Gap (flat redesign) -->
   <div class="svg-wrap fade">
@@ -811,13 +958,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <p class="svg-cap">Fig. 2 — 説明のギャップ(Levine 1983)</p>
   </div>
 
-  <p class="body-text fade">この直感をさらに鋭く突いたのが、1974年の <tip>トマス・ネーゲル<span class="tip-box"><strong>Thomas Nagel</strong>米国の哲学者。1974年の論文「コウモリであるとはどのようなことか」で、主観的視点の還元不可能性を論じた。</span></tip> の論文「<em>What Is It Like to Be a Bat?</em>」である。コウモリは超音波反響定位で世界を感じている。その神経回路は書き切れるだろう。しかし「コウモリであることは、どのように感じられるか」は、外側からの記述では決してたどり着けない。<strong>主観的な「〜であること」は、客観的記述の外にある。</strong></p>
+  <div class="mw"><p class="body-text fade">この直感をさらに鋭く突いたのが、1974年の <span class="tip" data-go="/thinkers/#nagel" data-say="サルトルやボーヴォワールも、同じ時代の人。年表で見る">トマス・ネーゲル<span class="tip-box"><strong>Thomas Nagel</strong>米国の哲学者。1974年の論文「コウモリであるとはどのようなことか」で、主観的視点の還元不可能性を論じた。</span></span> の論文「<em>What Is It Like to Be a Bat?</em>」である。コウモリは<span class="mk" role="button" tabindex="0" aria-controls="pn1">超音波反響<span style="white-space:nowrap">定位<i>図</i></span></span>で世界を感じている。その神経回路は書き切れるだろう。しかし「コウモリであることは、どのように感じられるか」は、外側からの記述では決してたどり着けない。<strong>主観的な「〜であること」は、客観的記述の外にある。</strong></p><div class="pn" id="pn1"><img src="/animal_senses/pic/bat.jpg" width="960" height="600" alt="暗い公園の絵。近くの木や花やベンチだけが、うっすら白く見える"><div><b>声のはね返りで、まわりを知る</b><span>声がはね返った所を、明るくした公園。コウモリにこう見えているわけではない。どう感じているかは、この絵でもわからない。</span><a href="/animal_senses/#bat">コウモリの耳で、夜の公園を調べる</a></div></div></div>
 
   <div class="person-block no-img fade">
     <div class="person-block-body">
       <p class="person-block-name"><a href="https://ja.wikipedia.org/wiki/%E3%83%88%E3%83%9E%E3%82%B9%E3%83%BB%E3%83%8D%E3%83%BC%E3%82%B2%E3%83%AB" target="_blank" rel="noopener">Thomas Nagel(1937–)</a></p>
       <p class="person-block-role">Philosopher</p>
-      <p class="person-block-desc">ニューヨーク大学の哲学者。1974年の論文「コウモリであるとはどのようなことか」は、意識を客観的に還元する試みへの古典的な反論として今も引かれる。物理主義を否定せず、しかし「何かが欠けている」と言い続けた人。</p>
+      <p class="person-block-desc">ニューヨーク大学の哲学者。1974年の論文「コウモリであるとはどのようなことか」は、意識を客観的に還元する試みへの古典的な反論として今も引かれる。物理主義を否定せず、しかし「何かが欠けている」と言い続けた人。</p><p class="person-more"><a href="/thinkers/#nagel">サルトルやボーヴォワールも、同じ時代の人。年表で見る →</a></p>
     </div>
   </div>
 
@@ -850,7 +997,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   </div>
 
   <!-- 哲学的ゾンビ -->
-  <p class="body-text fade">チャーマーズはこのギャップを、ひとつの思考実験で可視化した。<tip>哲学的ゾンビ<span class="tip-box"><strong>philosophical zombie</strong>あなたと原子単位で物理的にまったく同じだが、内側に何の体験も伴わない存在。想像可能であれば、物理だけでは意識を決定できないことになる——というチャーマーズの論法のための装置。</span></tip>と呼ばれるものだ。あなたと原子単位で区別がつかず、同じ脳回路が同じように動き、同じ言葉で「赤は鮮やかだ」と報告する。ただ一点だけが違う——<em>内側には、なにもない</em>。</p>
+  <p class="body-text fade">チャーマーズはこのギャップを、ひとつの思考実験で可視化した。<span class="tip">哲学的ゾンビ<span class="tip-box"><strong>philosophical zombie</strong>あなたと原子単位で物理的にまったく同じだが、内側に何の体験も伴わない存在。想像可能であれば、物理だけでは意識を決定できないことになる——というチャーマーズの論法のための装置。</span></span>と呼ばれるものだ。あなたと原子単位で区別がつかず、同じ脳回路が同じように動き、同じ言葉で「赤は鮮やかだ」と報告する。ただ一点だけが違う——<em>内側には、なにもない</em>。</p>
 
   <div class="zombie-wrap fade">
     <div class="zombie-card you">
@@ -874,8 +1021,10 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
   <p class="body-text fade">この装置のポイントは、ゾンビが<em>存在する</em>と主張することではない。「<strong>矛盾なく想像できる</strong>」だけで十分なのだ。もし想像可能なら、物理の事実がすべて決まっていても意識の事実は自動的には決まらない——という論理が通る。批判する側は「いや、本当はちゃんと想像できていない」と応戦する。論争は今も止まない。</p>
 
+  <p class="body-text fade">あるはずがない。それなのに、ある。チャーマーズは、その驚きをこう書いた。</p>
+
   <div class="pull fade">
-    <p class="pull-q">"Why should physical processing give rise to a rich inner life at all? It seems objectively unreasonable that it should, and yet it does."</p>
+    <p class="pull-q gen">"Why should physical processing give rise to a rich inner life at all? It seems objectively unreasonable that it should, and yet it does."</p>
     <p class="pull-ja">なぜ物理処理は、そもそも豊かな内的生を生み出すのか。そうなる客観的必然性はないように思える——にもかかわらず、現にそうなっている。</p>
     <p class="pull-attr">— David Chalmers, <em>Facing Up to the Problem of Consciousness</em>, 1995</p>
   </div>
@@ -913,7 +1062,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   <p class="body-text fade">どの立場も一長一短を持つ。幻想主義は、いま痛みを感じている自分を「錯覚」と呼ぶ直感の強い抵抗を受ける。還元派は神経相関を特定できても「なぜそれに<em>伴って</em>体験があるのか」という一段上の問いに答えられない。自然主義的二元論は自然法則を増やしすぎると批判される。汎心論は「原子に体験がある」という主張の奇妙さを呑み込まねばならない。</p>
 
   <!-- IIT vs GNWT -->
-  <p class="body-text fade">一方、神経科学側でも理論化の努力は進んできた。代表が2つある。<tip>統合情報理論<span class="tip-box"><strong>Integrated Information Theory (IIT)</strong>トノーニ(Tononi)らが2004年から発展させた意識の理論。「統合された情報量 Φ(ファイ)」が意識の定量化の指標であり、この値が体験の強度と構造を決めるとする。</span></tip>(IIT、Tononi 2004)は、意識を「Φ(ファイ)」という<strong>統合された情報量</strong>で定量化しようとする理論。システムがどれだけ「部分に分解できない一つの全体として情報を持つか」を数値化し、それが高いほど豊かな体験が伴うと主張する。もう一つが<tip>グローバル・ニューロナル・ワークスペース理論<span class="tip-box"><strong>Global Neuronal Workspace Theory (GNWT)</strong>デアンヌ(Dehaene)らの理論。前頭前野を中心とする広域ネットワークが情報を「ブロードキャスト」することで意識的アクセスが生じる、とする。</span></tip>(GNWT、Dehaene)で、こちらは意識を<strong>情報の広域ブロードキャスト</strong>として捉える。前頭前野を中心とする脳全体のネットワークに情報が「放送」された瞬間、それが意識に上る、という枠組みだ。</p>
+  <p class="body-text fade">一方、神経科学側でも理論化の努力は進んできた。代表が2つある。<span class="tip">統合情報理論<span class="tip-box"><strong>Integrated Information Theory (IIT)</strong>トノーニ(Tononi)らが2004年から発展させた意識の理論。「統合された情報量 Φ(ファイ)」が意識の定量化の指標であり、この値が体験の強度と構造を決めるとする。</span></span>(IIT、Tononi 2004)は、意識を「Φ(ファイ)」という<strong>統合された情報量</strong>で定量化しようとする理論。システムがどれだけ「部分に分解できない一つの全体として情報を持つか」を数値化し、それが高いほど豊かな体験が伴うと主張する。もう一つが<span class="tip">グローバル・ニューロナル・ワークスペース理論<span class="tip-box"><strong>Global Neuronal Workspace Theory (GNWT)</strong>デアンヌ(Dehaene)らの理論。前頭前野を中心とする広域ネットワークが情報を「ブロードキャスト」することで意識的アクセスが生じる、とする。</span></span>(GNWT、Dehaene)で、こちらは意識を<strong>情報の広域ブロードキャスト</strong>として捉える。前頭前野を中心とする脳全体のネットワークに情報が「放送」された瞬間、それが意識に上る、という枠組みだ。</p>
 
   <p class="body-text fade">2025年4月、両理論の予測を<em>同じデータで敵対的に検証する</em>大規模共同研究の結果が Nature に掲載された。どちらも部分的に支持されたが、どちらも決定打にならなかった。「意識はどう発生するか」の答えは、今なお出ていない。</p>
 
@@ -1172,13 +1321,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="related fade">
   <p class="related-label">次に読む</p>
   <div class="related-grid">
-    <a class="related-card" href="https://qualiajournal.com/mary_room">
+    <a class="related-card has" href="https://qualiajournal.com/mary_room"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/mary_room.webp" alt=""><img class="b" src="/assets/top/mary_room_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">思考実験・哲学</p>
       <p class="related-card-title">マリーの部屋</p>
       <p class="related-card-desc">すべての知識を得た彼女が、何ひとつ知らなかった可能性。ハードプロブレムと同じ裂け目を別角度から。</p>
       <p class="related-card-arrow">読む →</p>
     </a>
-    <a class="related-card" href="https://qualiajournal.com/libet_free_will">
+    <a class="related-card has" href="https://qualiajournal.com/libet_free_will"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/libet_free_will.webp" alt=""><img class="b" src="/assets/top/libet_free_will_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">脳と意識</p>
       <p class="related-card-title">自由意志への疑問(リベット実験)</p>
       <p class="related-card-desc">意識的「決断」の0.3秒前に脳が動いている。意識は主役ではないかもしれない。</p>
@@ -1370,12 +1519,12 @@ const tObs=new IntersectionObserver(entries=>{
 tObs.observe(document.getElementById('terminalBlock'));
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
   document.getElementById('menuPanel').classList.remove('open');
   document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-  document.getElementById('menuPanel').classList.add('open');
+  document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
   document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
@@ -1398,5 +1547,44 @@ sInput.addEventListener('input',function(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverlay.classList.remove('open');}});
 </script>
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 用語の説明を開いたとき、道具の絵と行き先を足す
+document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListener('click',function(){
+  if(!t.classList.contains('open'))return;
+  var d=t.dataset,a=document.createElement('a'),s=document.createElement('span');a.className='dg';a.href=d.go;
+  if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
+  s.textContent=d.say;var w=document.createElement('div');w.appendChild(s);if(d.cr){var c=document.createElement('small');c.textContent='写真：'+d.cr;w.appendChild(c)}a.appendChild(w);document.getElementById('tipToastBody').appendChild(a);
+})});
+</script>
+<script>
+// 「図」の絵の置き場所を決める。横の余白が空いていれば横へ、だめなら段落の下のまま
+(function(){
+  var P=[].slice.call(document.querySelectorAll('.pn')),M=document.querySelector('.article-main'),S=document.querySelector('.article-side'),H=0;
+  function clip(e){for(;e&&e!==M;e=e.parentElement)if(getComputedStyle(e).overflowX!=='visible')return true;return false}
+  function lay(){
+    P.forEach(function(p){p.classList.remove('sd');p.style.left=''});
+    var m=M.getBoundingClientRect(),s=S?S.getBoundingClientRect():null;
+    if(s&&s.left>m.right){
+      var low=s.top;[].forEach.call(S.children,function(c){low=Math.max(low,c.getBoundingClientRect().bottom)});
+      P.forEach(function(p){
+        var w=p.parentElement;if(!p.offsetParent||clip(w))return;
+        p.classList.add('sd');p.style.left=(s.left-w.getBoundingClientRect().left)+'px';
+        var r=p.getBoundingClientRect();
+        if(r.top<low+32||r.bottom>M.getBoundingClientRect().bottom){p.classList.remove('sd');p.style.left=''}else low=r.bottom;
+      });
+    }
+    H=M.offsetHeight;
+  }
+  lay();addEventListener('load',lay);addEventListener('resize',lay);
+  if(window.ResizeObserver)new ResizeObserver(function(){if(M.offsetHeight!==H)requestAnimationFrame(lay)}).observe(M);
+  [].forEach.call(document.querySelectorAll('.mk'),function(k){
+    var p=document.getElementById(k.getAttribute('aria-controls'));
+    function on(){p.classList.add('hv')}function off(){p.classList.remove('hv')}
+    k.addEventListener('mouseenter',on);k.addEventListener('mouseleave',off);
+    k.addEventListener('click',function(){on();p.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(off,1500)});
+    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k.click()}});
+  });
+})();
+</script>
 </body>
 </html>

@@ -33,6 +33,7 @@ button{font:inherit;color:inherit}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -167,9 +168,9 @@ header.mh{padding:0 20px;}
 
 /* 凡例 */
 .legend{max-width:1180px;margin:16px auto 0;padding:0 24px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center}
-.lg{display:flex;align-items:center;gap:6px;font-family:'Source Sans 3',sans-serif;font-size:11.5px;color:#5a4a36;background:none;border:none;cursor:pointer;padding:2px 0}
-.lg i{width:13px;height:13px;border-radius:2px;border:1px solid rgba(26,18,8,.12);display:inline-block}
-.lg.off{opacity:.35}
+#legend .lg{display:flex;align-items:center;gap:6px;font-family:'Source Sans 3',sans-serif;font-size:11.5px;color:#5a4a36;background:none;border:none;cursor:pointer;padding:2px 0}
+#legend .lg i{width:13px;height:13px;border-radius:2px;border:1px solid rgba(26,18,8,.12);display:inline-block}
+#legend .lg.off{opacity:.35}
 .legend-note{max-width:760px;margin:10px auto 0;padding:0 24px;font-family:'Source Sans 3',sans-serif;font-size:11.5px;color:#7a6a55;text-align:center;line-height:1.7}
 
 /* ── DETAIL ── */
@@ -374,6 +375,104 @@ header.mh{padding:0 20px;}
 
 </style>
 <script src="https://qualiajournal.com/articles.js" defer></script>
+<link id="koukoku-f" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 資料室：どのページにも効く部分（帯・題名・地・下の「ほかにも」） */
+html body{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;color:#2f2417;}
+html body header.mh{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;}
+html body .tl-bar{background:none;border-bottom:1px solid #2b2014;font:600 14.5px/1.4 'Shippori Mincho B1',serif;}
+html body .tl-bar a{color:#4a3c2a;border-bottom-width:3px;padding:12px 2px 9px;}
+html body .tl-bar a[aria-current]{color:#2b2014;border-color:#8b1a1a;font-weight:700;}
+html body .tl-bar .nm{color:#8b1a1a;font-weight:700;}
+html body .tl-bar a:hover{color:#8b1a1a;}
+html body .tl-bar .br{display:none}
+/* 幅1500までは2行。左に「資料室」、右に7個と6個 */
+@media(max-width:1500px){
+html body .tl-bar{display:grid;grid-template-columns:auto repeat(7,auto);justify-content:center;align-items:center;justify-items:start;column-gap:26px;row-gap:0;overflow:visible;padding:5px 16px 6px;font-size:14.5px}
+html body .tl-bar a{padding:7px 0 4px;border-bottom-width:3px}
+html body .tl-bar .nm{grid-row:1/3;padding-right:24px}
+html body .tl-bar .nm:after{top:-14px;height:62px;border-color:#a8987c}
+}
+@media(max-width:900px){html body .tl-bar{column-gap:16px}html body .tl-bar .nm{padding-right:16px}}
+@media(max-width:840px){html body .tl-bar{column-gap:9px;font-size:13px;padding-left:10px;padding-right:10px}}
+/* スマホは短い名前で、行ごとに端から端まで広げる */
+@media(max-width:760px){
+html body .tl-bar .lg{display:none}
+html body .tl-bar{display:flex;flex-wrap:wrap;position:relative;justify-content:space-between;column-gap:6px;max-width:460px;margin:0 auto;padding:4px 14px 5px 74px;font-size:14px;border-bottom:0}
+html body .tl-bar a{padding:9px 0 5px}
+html body .tl-bar .nm{position:absolute;left:14px;top:50%;transform:translateY(-50%);padding-right:0}
+html body .tl-bar .nm:after{right:-10px;top:-10px;height:56px}
+html body .tl-bar .br{display:block;flex:0 0 100%;height:0}
+html body .tl-bar::after{content:"";position:absolute;bottom:0;left:50%;width:100vw;margin-left:-50vw;border-bottom:1px solid #2b2014}
+}
+@media(max-width:415px){html body .tl-bar{column-gap:3px;font-size:13px;padding-left:68px}}
+@media(max-width:340px){html body .tl-bar{column-gap:2px;font-size:12.5px;padding-left:66px}}
+html body :is(h1,h2,h3,h4){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;}
+html body footer h3{font-family:'Source Sans 3',sans-serif;font-weight:600;color:#9a8878;letter-spacing:.2em;}
+.rl{border-top:3px solid #2b2014;position:relative;}
+.rl::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+/* 絵の入った項目（一覧と、各ページの下で同じもの） */
+html body .it{display:block;color:#2b2014;text-decoration:none;}
+html body .pz{position:relative;display:block;aspect-ratio:27/16;border:1px solid #2b2014;padding:5px;background:#f7f1e3;}
+html body .pz img{display:block;width:100%;height:100%;object-fit:cover;}
+html body .pz .o{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);opacity:0;transition:opacity .25s;}
+html body .it:is(:hover,:focus-visible) .o{opacity:1;}
+html body .it b{display:block;font-family:'Kaisei Tokumin',serif;font-weight:800;line-height:1.45;word-break:auto-phrase;text-wrap:balance;transition:color .15s;}
+html body .it:is(:hover,:focus-visible) b{color:#8b1a1a;}
+html body .it .d{display:block;font-family:'Shippori Mincho B1',serif;font-weight:600;color:#4a3c2a;line-height:1.75;word-break:auto-phrase;text-wrap:pretty;}
+html body .it:focus-visible{outline:3px solid #8b1a1a;outline-offset:5px;}
+/* 中の10ページに共通：題名、押しわけるボタン、箱、下の「ほかのページ」 */
+html body :is(.wrap,.page-header) h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:44px;line-height:1.3;letter-spacing:0;color:#2b2014;text-align:left;margin:0;}
+html body :is(.lead0,.page-subtitle,.sub0){font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16px;line-height:1.85;color:#2b2014;text-align:left;max-width:none;margin:8px 0 22px;padding-bottom:20px;border-bottom:3px solid #2b2014;position:relative;word-break:auto-phrase;text-wrap:pretty;}
+html body :is(.lead0,.page-subtitle,.sub0)::after{content:'';position:absolute;left:0;right:0;bottom:2px;border-bottom:1px solid #2b2014;}
+html body .src summary{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:14px;color:#4a3c2a;}
+.hoka{max-width:1180px;margin:56px auto 0;padding:0 20px 80px;}
+html body .hoka h3{font-size:24px;margin:0;padding:20px 0 18px;}
+.hoka>div+div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 16px;}
+.hoka .it b{font-size:16px;margin-top:9px;}html body .hoka .pz{padding:3px;box-sizing:border-box;}html body .hoka .pz .o{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);}
+.pz,.pz *{box-sizing:border-box;}
+@media(max-width:760px){html body :is(.wrap,.page-header) h1{font-size:33px;}html body :is(.lead0,.page-subtitle,.sub0){font-size:15px;}.hoka{padding:0 16px 60px;}.hoka>div+div{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;}}
+html body :is(.wrap,.page-header) h1{word-break:auto-phrase;text-wrap:balance;}.nb{display:inline-block;}
+html body .page-header{max-width:1180px;padding:40px 24px 0;}
+html body .modes{margin-top:0;justify-content:flex-start;gap:4px 14px;}
+html body .mode-btn{border:0;border-bottom:1px solid #a8987c;border-radius:0;margin:0;padding:5px 6px 4px;font:600 15px/1.6 'Shippori Mincho B1',serif;color:#2f2417;letter-spacing:0;}
+html body .mode-btn:hover:not(.on){background:none;color:#8b1a1a;border-color:#8b1a1a;}
+html body .mode-btn.on{background:none;color:#8b1a1a;font-weight:700;border-bottom:3px solid #8b1a1a;padding-bottom:2px;}
+html body :is(.temp-c,.temp-k){font-family:'Kaisei Tokumin',serif;}html body :is(.temp-count,.pt-hint,.guide-hint,.legend-note){font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+html body :is(.preset,.d-nav button,.ob,.tag){font-family:'Shippori Mincho B1',serif;font-weight:600;border-color:#a8987c;border-radius:0;color:#2f2417;font-size:13px;}
+html body .preset.on{border-color:#8b1a1a;color:#8b1a1a;}html body .ob.on{background:#2b2014;border-color:#2b2014;color:#f7f1e3;}
+html body .guide-row{justify-content:flex-start;}
+html body .tour-btn{font:700 14.5px/1.5 'Shippori Mincho B1',serif;border:1px solid #2b2014;border-radius:0;color:#2b2014;background:#f7f1e3;padding:6px 14px 6px 10px;}html body .tour-btn .q{background:#8b1a1a;}
+html body .cell{border:1px solid rgba(43,32,20,.45);border-radius:0;}html body .cell.gasstyle{border:1px dashed #6a5a45;}
+html body .cell.sel{box-shadow:0 0 0 2px #8b1a1a;}
+html body :is(.cell .c-name,.anat-cell .j){font-family:'Shippori Mincho B1',serif;font-weight:700;opacity:1;}
+html body :is(.in-sym,.d-sym){border:1px solid #2b2014;border-radius:0;box-shadow:inset 0 0 0 3px #f7f1e3;}
+html body :is(.in-txt .ja,.d-title h2,.spec-h,.life-h,.tour-title){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;}
+html body .d-title h2{font-size:42px;}html body :is(.spec-h,.life-h){font-size:23px;}
+html body :is(.in-txt .en,.d-title .en){color:#6a5a45;}html body .in-txt .line{font:600 13px/1.65 'Shippori Mincho B1',serif;color:#2f2417;}
+html body .in-txt .more{font:700 13.5px/1.6 'Shippori Mincho B1',serif;}
+html body #legend .lg{font:600 13.5px/1.6 'Shippori Mincho B1',serif;color:#2f2417;}html body #legend .lg i{border-radius:0;border-color:#2b2014;}
+html body .detail{border-top:3px solid #2b2014;max-width:1132px;padding:24px 0 0;position:relative;}html body .detail::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+html body .d-rule{display:none;}
+html body .viz-tabs{border-color:#2b2014;}html body .vt{font:600 15px/1.6 'Shippori Mincho B1',serif;color:#4a3c2a;padding:7px 10px;}html body .vt.on{color:#8b1a1a;font-weight:700;border-bottom:3px solid #8b1a1a;}
+html body .viz-stage{border:1px solid #2b2014;border-radius:0;background:#f7f1e3;outline:1px solid #2b2014;outline-offset:4px;}html body .viz-stage.dark{background:#15110b;}
+html body .viz-cap{border-color:#cbbfa6;color:#2f2417;}
+html body .facts{border-top:1px solid #2b2014;}html body .fact{border-color:#cbbfa6;}html body .fact dt{font:700 13.5px/1.6 'Shippori Mincho B1',serif;color:#4a3c2a;}
+html body .el-photo .ph{border:1px solid #2b2014;}
+html body .origin-box{background:#f7f1e3;border:1px solid #a8987c;border-left:3px solid #8b1a1a;border-radius:0;}
+html body :is(.origin-box h3,.disc-box h3,.life-lbl,.life-myth .ml){font:700 14px/1.6 'Shippori Mincho B1',serif;letter-spacing:.04em;color:#8b1a1a;}
+html body .life-col{background:#f7f1e3;border:1px solid #2b2014;border-top:3px solid #2b2014;border-radius:0;}html body .life-item{border-color:#cbbfa6;}
+html body .life-myth{border:1px solid #2b2014;border-radius:0;}html body .life-myth .mw{background:#ece3cf;}html body .life-myth .mr{background:#f7f1e3;border-color:#2b2014;}html body .life-myth .mw :is(p,.ml){color:#4a3c2a;}
+html body .life-link{border-radius:0;font:700 13.5px/1.6 'Shippori Mincho B1',serif;}
+html body .spec-canvas{border-radius:0;}html body .credits{border-color:#a8987c;}
+html body .pt-edge.l{background:linear-gradient(90deg,#faf8f3 15%,rgba(250,248,243,0));}
+@media(max-width:1180px){html body .detail{margin-left:24px;margin-right:24px;}}
+@media(max-width:760px){html body .d-title h2{font-size:32px;}html body .page-header{padding-top:24px;}}
+/* 下の「入っている分子」「ふくむ石」 */
+html body .tl h3{font-size:23px;}html body .tl-c{background:#f7f1e3;border:1px solid #a8987c;border-radius:0;font-family:'Shippori Mincho B1',serif;}html body .tl-c:hover{border-color:#8b1a1a;}html body .tl-c b{font-weight:700;color:#2b2014;font-size:14.5px;}html body .tl-c span{color:#4a3c2a;font-weight:600;}
+html body .tl-more{font:700 14px/1.6 'Shippori Mincho B1',serif;}
+html body .credits{max-width:1140px;width:calc(100% - 40px);box-sizing:border-box;padding:18px 0 0;}@media(max-width:760px){html body .credits{width:calc(100% - 32px);}}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -388,7 +487,7 @@ header.mh{padding:0 20px;}
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -398,6 +497,16 @@ header.mh{padding:0 20px;}
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -434,7 +543,7 @@ header.mh{padding:0 20px;}
   <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
   <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
 </header>
-<nav class="tl-bar" aria-label="資料室"><a class="nm" href="../tools/">資料室</a><a href="../periodic_table/" aria-current="page">周期表</a><a href="../molecules/">分子図鑑</a><a href="../scale_universe/">宇宙のスケール</a></nav>
+<nav class="tl-bar" aria-label="資料室"><a class="nm" href="/tools/">資料室</a><a href="/periodic_table/" aria-current="page">周期表</a><a href="/molecules/">分子<span class="lg">図鑑</span></a><a href="/minerals/">鉱物<span class="lg">図鑑</span></a><a href="/pigments/"><span class="lg">名画の</span>絵の具<span class="lg">図鑑</span></a><a href="/nature_shapes/"><span class="lg">自然の</span>形</a><a href="/scale_universe/">宇宙<span class="lg">のスケール</span></a><i class="br"></i><a href="/space_photos/">宇宙の写真<span class="lg">図鑑</span></a><a href="/brain_map/">脳<span class="lg">の地図</span></a><a href="/body_map/">体<span class="lg">の中</span></a><a href="/body_cells/">細胞<span class="lg">の図鑑</span></a><a href="/animal_senses/"><span class="lg">生きものの</span>感覚</a><a href="/creatures/"><span class="lg">不思議な</span>生き物</a><a href="/thinkers/">思想家</a></nav>
 
 <div class="page-header">
   <h1 class="page-title">元素周期表</h1>
@@ -507,6 +616,9 @@ header.mh{padding:0 20px;}
   </div>
   <div class="life-wrap" id="lifeArea"></div>
   <div id="molArea"></div>
+  <div id="skyArea"></div><div id="cellArea" class="tl tl-m" style="display:none"></div>
+  <div id="minArea"></div>
+  <div id="pigArea"></div>
   <div class="spec-wrap">
     <h3 class="spec-h">この元素が出す光</h3>
     <p class="spec-sub">原子は熱や電気で励起されると、決まった色の光だけを出す。線の並びは元素ごとに違う指紋のようなもので、何億光年も先の銀河に何があるかも、この線から読み取れる。</p>
@@ -965,6 +1077,13 @@ var CATS={
   lan:{n:'ランタノイド',bg:'#e7c6cb'},
   act:{n:'アクチノイド',bg:'#d9bcc8'}
 };
+/* その元素の光が写っている、宇宙の写真 */
+var ESKY={"H": [["horse", "t20_horse", "馬頭星雲", "うしろの赤い光が、水素"], ["m51", "m51_2", "子持ち銀河", "ピンクの所が、水素の光"], ["pillars", "pillars_g", "創造の柱", "水素の光に、緑を付けた"]], "He": [["sun", "t20_sun", "太陽", "太陽の光から見つかった元素"], ["ring", "ring_1", "環状星雲", "青い所が、ヘリウムの光"]], "N": [["ring", "ring_3", "環状星雲", "だいだい色が、窒素と硫黄の光"]], "O": [["ring", "ring_2", "環状星雲", "水色の所が、水素と酸素の光"], ["crab", "crab_b", "かに星雲", "酸素の光に、青を付けた"], ["pillars", "pillars_b", "創造の柱", "酸素の光に、青を付けた"]], "S": [["ring", "ring_3", "環状星雲", "だいだい色が、窒素と硫黄の光"], ["crab", "crab_g", "かに星雲", "硫黄の光に、緑を付けた"], ["pillars", "pillars_r", "創造の柱", "硫黄の光に、赤を付けた"]]};
+/* 体の細胞の図鑑。[細胞, 名前, ひとこと, リンクの言葉] */
+var CE={Fe:['rbc','赤血球','酸素をつかむ鉄を、たくさんつめこんだ細胞','体の細胞の図鑑で、赤血球を見る']};
+function elCell(sym,ja){var b=document.getElementById('cellArea'),x=CE[sym];b.style.display=x?'':'none';b.innerHTML=x?'<h3>体の中で、'+ja+'がはたらく所</h3><div class="tl-row"><a class="tl-c" href="/body_cells/#'+x[0]+'"><img src="/body_cells/pic/n_'+x[0]+'.jpg" alt="" loading="lazy" style="object-fit:cover"><b>'+x[1]+'</b><span>'+x[2]+'</span></a></div><a class="tl-more" href="/body_cells/#'+x[0]+'">'+x[3]+' →</a>':''}
+function elSky(sym,ja){var b=document.getElementById('skyArea'),L=ESKY[sym];b.className='tl tl-m';b.style.display=L?'':'none';b.innerHTML=L?'<h3>宇宙の写真に写った、'+ja+'</h3><div class="tl-row">'+L.map(function(x){return '<a class="tl-c" href="/space_photos/#'+x[0]+'"><img src="/space_photos/pic/'+x[1]+'.jpg" alt="" loading="lazy" style="object-fit:cover"><b style="word-break:auto-phrase">'+x[2]+'</b><span>'+x[3]+'</span></a>'}).join('')+'</div><a class="tl-more" href="/space_photos/">宇宙の写真図鑑で、20枚の写真を見る（写真の出典もこちら） →</a>':''}
+var OSKY={"lm": ["helix", "ガスを吹き出した星を、写真で見る"], "ms": ["crab", "爆発した星の残がいを、写真で見る"]};
 var ORG={
   bb:{n:'ビッグバン',bg:'#2f2a4a',fg:'#f3eee4',d:'宇宙が始まって数分のうちに、陽子と中性子がくっついてできた。'},
   cr:{n:'宇宙線による破砕',bg:'#a79ccb',fg:'#1a1208',d:'宇宙を飛び交う高速の粒子が、炭素や酸素の原子核にぶつかって砕き、そのかけらとしてできた。'},
@@ -1481,7 +1600,7 @@ function renderFacts(e){
   }else{db.className='disc-box off';db.innerHTML=''}
   document.getElementById('facts').innerHTML=f.map(function(x){return '<div class="fact"><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('');
   var ob='<h3>この元素はどこで生まれたか</h3>';
-  e.o.forEach(function(k){ob+='<div class="og-item"><i style="background:'+ORG[k].bg+'"></i><div><b>'+ORG[k].n+'</b><span>'+ORG[k].d+'</span></div></div>'});
+  e.o.forEach(function(k){ob+='<div class="og-item"><i style="background:'+ORG[k].bg+'"></i><div><b>'+ORG[k].n+'</b><span>'+ORG[k].d+(OSKY[k]?' <a href="/space_photos/#'+OSKY[k][0]+'" style="color:#8b1a1a;white-space:nowrap">'+OSKY[k][1]+'</a>':'')+'</span></div></div>'});
   if(e.z===43||e.z===61)ob+='<div class="og-item"><i style="background:transparent;border:none"></i><div><span>安定な同位体がひとつもないため、地球上には天然にごく微量しかない。周期表の「空き」として長く見つからなかった元素だ。</span></div></div>';
   document.getElementById('originBox').innerHTML=ob;
 }
@@ -1551,7 +1670,7 @@ function select(z,scroll){
   document.getElementById('dEn').textContent=e.en;
   document.getElementById('dTags').innerHTML='<span class="tag">'+CATS[e.cat].n+'</span><span class="tag">殻 '+shells(e).length+' 段</span><span class="tag">外側の電子 '+shells(e).slice(-1)[0]+' 個</span>';
   renderFacts(e);renderViz();renderLife(e);renderSpec(e);
-  elMols(e.s,e.ja);
+  elSky(e.s,e.ja);elCell(e.s,e.ja);elMols(e.s,e.ja);elMins(e.s,e.ja);elPigs(e.s,e.ja);
   if(history.replaceState)history.replaceState(null,'','#'+e.s);
   if(scroll)document.getElementById('detail').scrollIntoView({behavior:'smooth'});
 }
@@ -1596,6 +1715,8 @@ function ptShow(cell){if(!cell||ptSc.scrollWidth<=ptSc.clientWidth+4)return;var 
 ptSc.addEventListener('scroll',ptEdges,{passive:true});window.addEventListener('resize',ptEdges);
 [].forEach.call(document.querySelectorAll('.pt-go'),function(b){b.addEventListener('click',function(){var m=ptSc.scrollWidth-ptSc.clientWidth,x=ptSc.scrollLeft+b.dataset.d*ptSc.clientWidth*.7;if(x>m-60)x=m;if(x<60)x=0;ptSc.scrollTo({left:x,behavior:'smooth'})})});
 var h0=decodeURIComponent(location.hash.slice(1)),start=EL.filter(function(e){return e.s===h0})[0];
+function toHash(){var h=decodeURIComponent(location.hash.slice(1)),x=EL.filter(function(e){return e.s===h})[0];if(x&&x!==cur)select(x.z,false)}
+addEventListener('hashchange',toHash);
 window.ptHold=1;select(start?start.z:6,false);window.ptHold=0;ptEdges();
 
 
@@ -1732,12 +1853,12 @@ document.addEventListener('keydown',function(e){
 });
 
 /* ───────── メニュー・検索(サイト共通) ───────── */
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
 document.getElementById('menuPanel').classList.remove('open');
 document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',function(){
-document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
 document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);

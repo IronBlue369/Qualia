@@ -19,6 +19,7 @@ a{color:inherit;text-decoration:none;}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -206,6 +207,81 @@ img,canvas,svg,video{max-width:100%;height:auto;}
 <meta name="twitter:description" content="どういう場所で、どうして始まったのか">
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"知る前の自分には、もう会えない — Qualia Journal","description":"どういう場所で、どうして始まったのか","url":"https://qualiajournal.com/prologue","inLanguage":"ja"}</script>
+<link id="koukoku-f" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 残りの3ページ共通（帯・地・見出し・本文） */
+html body{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;color:#2f2417;}
+html body header.mh{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;}
+html body main#nk :is(h1,h2,h3){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;word-break:auto-phrase;text-wrap:balance;}
+html body main#nk h1 em{font-style:normal;color:#8b1a1a;}
+html body main#nk h2{font-size:clamp(23px,3vw,30px);line-height:1.5;margin-bottom:22px;}
+html body main{display:block;max-width:804px;margin:0 auto;}
+/* 太線と細線の組 */
+.about-section,.contact-section{position:relative;border:0!important;border-top:3px solid #2b2014!important;padding:34px 0 60px!important;}
+.about-section::before,.contact-section::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.about-body,.contact-body{max-width:none;padding:0;}
+.sec-rule{display:none;}
+.about-text,.policy-text,html body .prose .body-text{font-family:'Source Serif 4',serif;font-size:17px;font-weight:400;line-height:2;color:#2f2417;border-left:2px solid #cbbfa6;padding-left:18px;}
+.about-text strong{color:#2b2014;font-weight:700;}
+.about-text em{font-style:normal;font-weight:600;}
+/* 押せる所（トップのボタンと同じ形） */
+.osu{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font:800 16px/1.4 'Kaisei Tokumin',serif;color:#2b2014;background:#f7f1e3;border:3px solid #2b2014;border-radius:0;box-shadow:inset 0 0 0 3px #f7f1e3,inset 0 0 0 4px #2b2014;padding:13px 30px 14px;letter-spacing:0;cursor:pointer;}
+.osu:hover{color:#f7f1e3;background:#2b2014;box-shadow:inset 0 0 0 3px #2b2014,inset 0 0 0 4px #f7f1e3;}
+main a:focus-visible,main button:focus-visible{outline:3px solid #8b1a1a;outline-offset:4px;}
+@media(max-width:900px){html body main{margin:0 48px;}}
+@media(max-width:720px){html body main{margin:0 20px;}.about-section,.contact-section{padding:26px 0 46px!important;}.about-text,.policy-text,html body .prose .body-text{font-size:16.5px;padding-left:16px;}}
+/* 上：左に版画、右に縦書きの題名 */
+.kashira{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;margin:34px 0 0;padding:0 0 26px;border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;}
+.daimei{writing-mode:vertical-rl;height:424px;}
+html body main#nk .daimei h1{font-size:44px;line-height:1.5;margin:0 4px 0 14px;white-space:nowrap;}
+.daimei h1 em{display:inline-block;margin-top:1.4em;}
+.daimei .dk{font:700 16px/1.8 'Shippori Mincho B1',serif;color:#2b2014;margin:0;padding-top:4px;}
+.hanga{width:526px;margin:0;}
+.hanga img{display:block;width:100%;height:auto;}
+.hanga figcaption{font:600 13.5px/1.75 'Shippori Mincho B1',serif;color:#5a4a36;margin:10px 4px 0;}
+.hanga figcaption span{display:block;word-break:auto-phrase;}
+/* 文：段落の間をあけ、決め手の一文をその場で大きく */
+.hon{max-width:612px;margin:52px auto 0;}
+.hon p{font:400 17px/2.05 'Source Serif 4',serif;color:#2f2417;margin:0;}
+.ku{margin-bottom:34px;}
+.hon .dai{font:800 clamp(21px,3.2vw,28px)/1.75 'Kaisei Tokumin',serif;color:#2b2014;margin:38px 0;word-break:auto-phrase;}
+.ku>.dai:first-child{margin-top:64px;}.ku>.dai:last-child{margin-bottom:0;}
+/* 締めの言葉と署名 */
+.owari{max-width:612px;margin:84px auto 0;}
+.owari .mu1{font:800 clamp(33px,5.6vw,50px)/1.5 'Kaisei Tokumin',serif;color:#2b2014;margin:0;word-break:keep-all;}
+.owari .mu1 em{font-style:normal;color:#8b1a1a;}
+.owari .mu2{font:600 17px/1.9 'Shippori Mincho B1',serif;color:#2b2014;margin:20px 0 0;}
+.signature{max-width:612px;padding:34px 0 56px;}
+.signature-name{font-size:21px;color:#4a3c2a;}.signature-nib{color:#4a3c2a;}
+.signature-rule{border-color:#a8987c;width:100px;}
+/* 順番に読む */
+.prologue-end{max-width:none;padding:40px 0 88px;border-top:3px solid #2b2014;position:relative;text-align:center;}
+.prologue-end::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.pe-primary,.pe-primary:hover{border:0;padding:0;}
+.pe-primary{display:grid;justify-items:center;gap:14px;}
+.pe-junban{width:220px;height:auto;}
+.pe-d{font:600 16px/1.8 'Shippori Mincho B1',serif;color:#2b2014;margin:0;order:1;}
+.pe-t{order:2;}
+.pe-primary .pe-t{font-size:18px;}
+.pe-primary:hover .pe-t{color:#f7f1e3;background:#2b2014;box-shadow:inset 0 0 0 3px #2b2014,inset 0 0 0 4px #f7f1e3;}
+.pe-primary:hover .pe-arr{color:#f7f1e3;transform:none;}
+.pe-secondary{font:600 14px/1.8 'Shippori Mincho B1',serif;letter-spacing:0;color:#4a3c2a;border-color:#a8987c;margin-top:24px;}
+@media(max-width:900px){.hanga{width:58%;}}
+@media(max-width:720px){
+.kashira{flex-direction:column-reverse;align-items:stretch;margin-top:20px;padding-bottom:20px;}
+.hanga{width:100%;margin-bottom:22px;}
+.hanga figcaption{font-size:12.5px;letter-spacing:-.01em;margin:8px 0 0;}
+.daimei{writing-mode:horizontal-tb;height:auto;text-align:center;}
+html body main#nk .daimei h1{font-size:clamp(27px,8.5vw,32px);margin:0 0 10px;}
+.daimei h1 em{margin:0;}.daimei .dk{font-size:clamp(13.5px,4.2vw,16px);}
+.hon{margin-top:30px;}.hon p{font-size:16.5px;}
+.ku{margin-bottom:28px;}.hon .dai{margin:30px 0;}.ku>.dai:first-child{margin-top:48px;}
+.owari{margin-top:60px;}
+.signature{padding:26px 0 40px;}
+.prologue-end{padding:30px 0 64px;}
+.pe-junban{width:190px;}
+}
+</style>
 </head>
 <body>
 <div id="prog"></div>
@@ -222,7 +298,7 @@ img,canvas,svg,video{max-width:100%;height:auto;}
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -232,6 +308,16 @@ img,canvas,svg,video{max-width:100%;height:auto;}
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -272,74 +358,28 @@ img,canvas,svg,video{max-width:100%;height:auto;}
   <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
   <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
 </header>
+<main id="nk">
 
 <!-- COVER -->
-<div class="cover fade">
-  <p class="cover-kicker">Foreword</p>
-  <h1>知る前の自分には、<em>もう会えない</em></h1>
-  <p class="cover-deck">どういう場所で、どうして始まったのか</p>
-  <div class="cover-byline">Qualia Journal / Foreword</div>
+<div class="kashira">
+  <div class="daimei"><h1>知る前の自分には、<br><em>もう会えない</em></h1><p class="dk">どういう場所で、どうして始まったのか</p></div>
+  <figure class="hanga"><img src="/assets/top/hajime.webp" width="1080" height="902" alt="空の端から顔を出し、向こう側をのぞく人の木版画"><figcaption><span>天と地が接する場所を見つけ、空の向こう側をのぞく人。</span><span>フラマリオン『大気』（1888年）の木版画。作者不明。</span></figcaption></figure>
 </div>
 
-<!-- DOORPLATE (扉画像 1: 白紙 16:9) -->
-<div class="doorplate fade">
-  <div class="doorplate-inner">
-    <img src="prologue-01-blank-page.jpg" alt="" loading="lazy">
-  </div>
+<div class="hon">
+  <div class="ku"><p>子供の頃、紙の辞書を使えと言われて育った。電子辞書はだめなんだそうだ。いま同じことを言う人がいたら、尖った思想の持ち主だと思われる。</p></div>
+  <div class="ku"><p>大人になって、紙の辞書の良さもわかるようになった。ページをめくる感触、目的の単語の隣にある別の単語に目が滑る瞬間、引き終わったあとに本を閉じる動作。それらには、たしかに意味があった。ただ、いまや二百グラムに満たない端末から、あらゆる辞書の中身どころか、地球の裏側で誰かが今朝何を食べたかまでわかる時代に、あの重さをカバンに背負わせようとは、もう思えない。</p></div>
+  <div class="ku"><p>字を書くにも鉛筆が利口だとされた。だが、シャープペンシルもそのうち許されるようになって、いつからか消せるボールペンまで一般的になった。いまはほとんどの文字を指先で叩いて済ませている。かつて紙の辞書と同じように厚みを競っていた電話帳も、地図も、その端末の中に静かにおさまっている。</p></div>
+  <div class="ku"><p>ただ、道具の中に預けられないものもある。</p><p class="dai">知りたい、確かめたいという欲求そのものだ。</p><p>これだけは、誰かに頼むことも、機械に任せることもできない。</p></div>
+  <div class="ku"><p>昔から、授業の内容より、そこで横道にそれた話や、ふと自分の頭に浮かんだ疑問のほうに気を取られていた。教えられていることはたいがい覚えていないのに、そういう余白だけはいまも覚えている。気になったことは、忘れたくなくて書き留める癖があった。紙だったものが Windows のメモ帳になり、Evernote になり、いまは Notion に変わった。媒体だけが移ろって、やっていることはずっと同じだ。</p></div>
+  <div class="ku"><p>そうしたメモは、自分のためだけのもので、公開するつもりもなかった。メモアプリを乗り換えることになり、過去のページを整理するなかで、どこで拾ったのか記憶のない話も、いまでは見方が少し変わっているかもしれない話も、あちこちに雑多に残っていることに気づいた。</p><p class="dai">いっそ、根拠を拾い直して並べ直してみたい。</p><p>そう思ったのが、このサイトの始まりだ。</p></div>
+  <div class="ku"><p>たどり直すときに、自分なりのルールをいくつか決めた。記事を書く前に、できるだけ元の論文や書籍に当たること。記事ごとの形式を揃えること。専門の深いところには踏み込まず、手前にある「面白さの核」だけを取り出すこと。自分の感想や解釈を、必要以上に挟まないこと。書いたあとも、何を参考にして書いたか、どのくらい確かな話かを、記事のなかにちゃんと残しておくこと。どれも地味なことだが、過去の人たちが残してくれたものへの姿勢としても、読んでくれる人への伝え方としても、これらを守ることにした。</p></div>
+  <div class="ku"><p>並べ直してみると、ここに集まっていたのは、どれも誰かが夢中になって追いかけてきたものだった。</p><p class="dai">途中でやめることができなかった人たちだ。</p><p>一つの問いから離れられなくなって、何年も、ときには何十年もそれを追いかけ続けた。その結果が、いま論文や本の形で残っている。私がすることは、それを集めて読み解き、読者がたどれる順番に置き直すことだ。</p></div>
+  <div class="ku"><p class="dai">このサイトは、答えを渡す場所ではない。</p><p>読み終えたあとに、むしろ分からないことが増えているような、そういう書き方をしている。読者がそこから先に進みたくなったときのために、参考文献を残してある。</p></div>
+  <div class="ku"><p>読み終えたとき、ものの見え方が、読み始めた頃より少しだけ奥行きを持ちはじめている。そこに戻り道はない。</p></div>
 </div>
 
-<!-- PROSE 前半 -->
-<div class="prose">
-
-  <p class="body-text fade">子供の頃、紙の辞書を使えと言われて育った。電子辞書はだめなんだそうだ。いま同じことを言う人がいたら、尖った思想の持ち主だと思われる。</p>
-
-  <p class="body-text fade">大人になって、紙の辞書の良さもわかるようになった。ページをめくる感触、目的の単語の隣にある別の単語に目が滑る瞬間、引き終わったあとに本を閉じる動作。それらには、たしかに意味があった。ただ、いまや二百グラムに満たない端末から、あらゆる辞書の中身どころか、地球の裏側で誰かが今朝何を食べたかまでわかる時代に、あの重さをカバンに背負わせようとは、もう思えない。</p>
-
-  <p class="body-text fade">字を書くにも鉛筆が利口だとされた。だが、シャープペンシルもそのうち許されるようになって、いつからか消せるボールペンまで一般的になった。いまはほとんどの文字を指先で叩いて済ませている。かつて紙の辞書と同じように厚みを競っていた電話帳も、地図も、その端末の中に静かにおさまっている。</p>
-
-  <p class="body-text fade">ただ、道具の中に預けられないものもある。知りたい、確かめたいという欲求そのものだ。これだけは、誰かに頼むことも、機械に任せることもできない。</p>
-
-  <p class="body-text fade">昔から、授業の内容より、そこで横道にそれた話や、ふと自分の頭に浮かんだ疑問のほうに気を取られていた。教えられていることはたいがい覚えていないのに、そういう余白だけはいまも覚えている。気になったことは、忘れたくなくて書き留める癖があった。紙だったものが Windows のメモ帳になり、Evernote になり、いまは Notion に変わった。媒体だけが移ろって、やっていることはずっと同じだ。</p>
-
-</div>
-
-<!-- INLINE IMAGE (画像 2: 手書きメモ+ラップトップ・左縦罫延長・70%幅) -->
-<div class="inline-img fade">
-  <div class="inline-img-inner">
-    <img src="prologue-02-notebook-laptop.jpg" alt="" loading="lazy">
-  </div>
-</div>
-
-<!-- PROSE 後半(前半) -->
-<div class="prose">
-
-  <p class="body-text fade">そうしたメモは、自分のためだけのもので、公開するつもりもなかった。メモアプリを乗り換えることになり、過去のページを整理するなかで、どこで拾ったのか記憶のない話も、いまでは見方が少し変わっているかもしれない話も、あちこちに雑多に残っていることに気づいた。いっそ、根拠を拾い直して並べ直してみたい。そう思ったのが、このサイトの始まりだ。</p>
-
-  <p class="body-text fade">たどり直すときに、自分なりのルールをいくつか決めた。記事を書く前に、できるだけ元の論文や書籍に当たること。記事ごとの形式を揃えること。専門の深いところには踏み込まず、手前にある「面白さの核」だけを取り出すこと。自分の感想や解釈を、必要以上に挟まないこと。書いたあとも、何を参考にして書いたか、どのくらい確かな話かを、記事のなかにちゃんと残しておくこと。どれも地味なことだが、過去の人たちが残してくれたものへの姿勢としても、読んでくれる人への伝え方としても、これらを守ることにした。</p>
-
-  <p class="body-text fade">並べ直してみると、ここに集まっていたのは、どれも誰かが夢中になって追いかけてきたものだった。途中でやめることができなかった人たちだ。一つの問いから離れられなくなって、何年も、ときには何十年もそれを追いかけ続けた。その結果が、いま論文や本の形で残っている。私がすることは、それを集めて読み解き、読者がたどれる順番に置き直すことだ。</p>
-
-  <p class="body-text fade">このサイトは、答えを渡す場所ではない。読み終えたあとに、むしろ分からないことが増えているような、そういう書き方をしている。読者がそこから先に進みたくなったときのために、参考文献を残してある。</p>
-
-  <p class="body-text fade">読み終えたとき、ものの見え方が、読み始めた頃より少しだけ奥行きを持ちはじめている。そこに戻り道はない。</p>
-
-  <!-- クライマックス前の一拍 -->
-  <hr class="prose-break fade">
-
-  <p class="body-text fade">知る前の自分には、もう会えない。</p>
-
-  <p class="body-text fade">ここから先の道は、もう並べてある。</p>
-
-</div>
-
-<!-- SHELF (画像 3: 本棚 縦長・余韻) -->
-<div class="shelf fade">
-  <hr class="shelf-rule">
-  <div class="shelf-img-wrap">
-    <img src="prologue-03-bookshelf.jpg" alt="" loading="lazy">
-  </div>
-  <hr class="shelf-rule-bottom">
-</div>
+<div class="owari"><p class="mu1">知る前の自分には、<br><em>もう会えない。</em></p><p class="mu2">ここから先の道は、もう並べてある。</p></div>
 
 <!-- SIGNATURE (右寄せ・名前→ペン横並び、罫は名前の幅だけ) -->
 <div class="signature fade">
@@ -360,13 +400,15 @@ img,canvas,svg,video{max-width:100%;height:auto;}
 <!-- END NAV (結びの導線) -->
 <nav class="prologue-end fade">
   <a class="pe-primary" href="https://qualiajournal.com/toc">
-    <span class="pe-t">順番に読む <span class="pe-arr">→</span></span>
+    <img class="pe-junban" src="/assets/top/junban.webp" width="555" height="408" alt="" loading="lazy">
+    <span class="pe-t osu">順番に読む <span class="pe-arr">→</span></span>
     <span class="pe-d">最初の一篇から、並べた順にたどる。</span>
   </a>
   <a class="pe-secondary" href="https://qualiajournal.com/">Qualia Journal トップへ</a>
 </nav>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="footer-inner">
     <div class="fcol">
@@ -430,12 +472,12 @@ document.addEventListener('click',e=>{if(!e.target.closest('.tip')&&!e.target.cl
 document.addEventListener('keydown',e=>{if(e.key==='Escape')_tipCloseToast();});
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
   document.getElementById('menuPanel').classList.remove('open');
   document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-  document.getElementById('menuPanel').classList.add('open');
+  document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
   document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);

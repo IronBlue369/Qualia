@@ -20,10 +20,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script type='text/javascript' src='https://api.netlify.com/ANIAhMkFlj9Y9OYvxGbWYlvnFOtArDDg779sxmPfOMe1mRvC_G-pTGHy65oIfy0KG7hGik53loY1Px4ER71N1-xTnrFcd20OSK4gcOQ7PFv9g-07p1sE2k7IWjBIQruuf3aiJ4QyKgciBeDtRWLwkB7kbgQVpWKPCzQupSL8f63H9g5gK20gK9s_lraNNAj8nz7vsTbI6whW9A98HMpywPGvT_AcVKafYDs0hKgmebokJT7zu8kII3_tKPVpqrz5l6enpMTe1oIL9HJJDJLgtx1j50qES5jMeqvOdccj81POx3GctqMefRo1X2SHXLo1cxMuYfy0OIzDnANnG9nVp7GJ0RPnlOFUHNX5bX-7SSAGQxW-IikEsgaVMzdfsKfLqmgFD5ffnRlGUh-Bwa62fN-a2-Hi4xKweWoXqCqUWA5nYKMUvKAg9pEtRyjZ2lqVw-VIJJm01n7fQDNLpaFJyZQxTNuh374Vt3omV3Pl76a29-cxzos-3PzGbl_DZbJemTa8ZVcMmJeBvwSptTPQZqrJDF_4Dhf95Ac'></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"アンカリング効果","description":"最初に見た数字が、その後の判断の基準点になる。不動産価格、年収交渉、裁判の量刑——最初の数字が全てを支配する。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"mainEntityOfPage":"https://qualiajournal.com/anchoring_effect/","inLanguage":"ja"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"アンカリング効果","description":"最初に見た数字が、その後の判断の基準点になる。不動産価格、年収交渉、裁判の量刑——最初の数字が全てを支配する。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"mainEntityOfPage":"https://qualiajournal.com/anchoring_effect/","inLanguage":"ja"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qualia Journal","item":"https://qualiajournal.com/"},{"@type":"ListItem","position":2,"name":"認知バイアス","item":"https://qualiajournal.com/#articles"},{"@type":"ListItem","position":3,"name":"アンカリング効果"}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -132,6 +130,7 @@ h2{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,28px);font-we
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -208,6 +207,121 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 @media(max-width:860px){.toc-back{padding:22px 20px;}}
 </style>
 <script src="https://qualiajournal.com/articles.js" defer></script>
+<style>
+/* 人物欄から思想家の時間軸へ */
+.person-more{margin:8px 0 0;font:600 13px/1.6 'Source Sans 3','Hiragino Sans',sans-serif}
+.person-more a{color:#17375e;text-decoration:none;border-bottom:1px solid #17375e}
+</style>
+<style>
+/* 用語の説明から道具へ */
+.dg{display:flex;gap:16px;align-items:center;margin-top:14px;text-decoration:none}
+.dg img{flex:none;width:132px;height:96px;object-fit:contain;background:#faf8f3;padding:8px;box-sizing:border-box}
+.dg span{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;border-bottom:1px solid #e8c56a;word-break:auto-phrase}
+/* 人物は縦長の写真 */
+.dg img[src*="person_"]{width:84px;height:104px;object-fit:cover;object-position:50% 20%;padding:0}
+.dg small{display:block;margin-top:6px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#b8ac98}
+.dg:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -222,7 +336,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -232,6 +346,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -274,7 +398,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 </header>
 
 <div id="prog"></div>
-<div class="cover fade"><div class="cover-left"><p class="cover-kicker">認知バイアス</p><h1>最初に見た数字が、<em>あなたの判断</em>を書き換えている。</h1><p class="cover-deck">ルーレットの出目。メニューの一番上の値段。不動産の売り出し価格。私たちの脳は、最初に触れた数字を「基準」として掴んでしまう。そしてほとんどの場合、その手を離すことができない。</p><div class="cover-byline"><span>QUALIA JOURNAL</span><span>BIAS REPORT</span></div></div><div class="cover-right"><div class="est-card"><span class="est-label">Est.</span><span class="est-year">1974</span><p class="est-event">Tversky &amp; Kahnemanがアンカリング効果を含む3つのヒューリスティクスを発表した年。</p><p class="est-context">同年、ウォーターゲート事件でニクソン大統領が辞任。エチオピアで「ルーシー」の化石が発見された年でもある。</p></div><p class="cover-aside">1974年の論文は、人間の判断がいかに「近道」に頼っているかを体系的に示した最初の仕事だった。<strong>その影響は行動経済学全体の土台になっている。</strong></p></div></div>
+<div class="cover has fade">
+  <div class="kk-e" aria-hidden="true"><img class="a" src="/assets/top/anchoring_effect.webp" alt=""><img class="b" src="/assets/top/anchoring_effect_b.webp" alt="" loading="lazy"></div><div class="cover-left"><p class="cover-kicker">認知バイアス</p><h1>最初に見た数字が、<em>あなたの判断</em>を書き換えている。</h1><p class="cover-deck">ルーレットの出目。メニューの一番上の値段。不動産の売り出し価格。私たちの脳は、最初に触れた数字を「基準」として掴んでしまう。そしてほとんどの場合、その手を離すことができない。</p><div class="cover-byline"><span>QUALIA JOURNAL</span><span>BIAS REPORT</span></div></div><div class="cover-right"><div class="est-card"><span class="est-label">Est.</span><span class="est-year">1974</span><p class="est-event">Tversky &amp; Kahnemanがアンカリング効果を含む3つのヒューリスティクスを発表した年。</p><p class="est-context">同年、ウォーターゲート事件でニクソン大統領が辞任。エチオピアで「ルーシー」の化石が発見された年でもある。</p></div><p class="cover-aside">1974年の論文は、人間の判断がいかに「近道」に頼っているかを体系的に示した最初の仕事だった。<strong>その影響は行動経済学全体の土台になっている。</strong></p></div></div>
 <div class="scenario-wrap fade"><div class="scenario-inner"><span class="scenario-num">§</span><p class="scenario-text">家電量販店でテレビを買おうとしたとき、最初に目に入った「89,800円」のモデルがあった。次に見た「59,800円」のモデルが、なぜか妙にお買い得に感じた——3万円も安い、と。冷静に考えれば、59,800円が高いか安いかは、テレビの性能と自分の予算で決まるはずだ。</p><p class="scenario-text">でも私たちは、そういう計算をしない。最初に見た数字が「基準」になり、次に見るものすべてが、その基準からの距離で判断される。買い物だけの話ではない。年収交渉、裁判の量刑、健康診断の数値。あらゆる数字の判断に、同じ力学が働いている。</p><p class="scenario-text closing">この現象を、心理学ではアンカリング効果と呼ぶ。そして厄介なことに、「自分は大丈夫」と思っている人ほど、深くかかっている。</p></div></div>
 <div class="meta-bar fade"><div class="meta-item"><span class="meta-label">難易度</span><div class="difficulty-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span class="difficulty-text">初級 — 数学の知識は不要</span></div><div class="meta-sep"></div><div class="meta-item"><span class="meta-label">読了時間</span><span class="read-time"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#7a6a55" stroke-width="1.2"/><path d="M6 3v3l2 1.5" stroke="#7a6a55" stroke-width="1.2" stroke-linecap="round"/></svg>約 12 分</span></div><div class="meta-dates"><div class="date-item"><span class="meta-label">Published</span><span class="date-value">2026-03-25</span></div><div class="date-item"><span class="meta-label">Updated</span><span class="date-value">2026-03-31</span></div></div></div>
 <div class="summary-box fade"><div class="summary-inner"><span class="summary-icon">要点</span><p class="summary-text">この記事では、<strong>あなた自身の数字の判断がどれだけ「最初の一手」に引きずられるか</strong>を体験する。そのあとで、なぜそれが起きるのか、どこまで抗えるのかを考える。</p></div></div>
@@ -284,13 +409,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
 <div class="sec-rule fade"><span class="sec-label">背景</span><span class="sec-line"></span></div>
 <h2 class="fade">ルーレットが変えた推測</h2>
-<p class="body-text fade">1974年、イスラエル出身の二人の心理学者が、人間の判断について不穏な論文を発表した。<span class="tip" onclick="toggleTip(this)">エイモス・トヴェルスキー<span class="tip-box"><strong>Amos Tversky（1937–1996）</strong>イスラエル出身の認知心理学者。ダニエル・カーネマンとの共同研究で、人間の判断の系統的な偏りを明らかにした。1996年に59歳で死去。</span></span>と<span class="tip" onclick="toggleTip(this)">ダニエル・カーネマン<span class="tip-box"><strong>Daniel Kahneman（1934–2024）</strong>行動経済学の創始者のひとり。2002年にノーベル経済学賞を受賞。心理学者としてノーベル経済学賞を受けた稀有な存在。</span></span>。二人は、<em>Science</em> 誌に「不確実性のもとでの判断」と題した論文を載せた。</p>
+<p class="body-text fade">1974年、イスラエル出身の二人の心理学者が、人間の判断について不穏な論文を発表した。<span class="tip" onclick="toggleTip(this)">エイモス・トヴェルスキー<span class="tip-box"><strong>Amos Tversky（1937–1996）</strong>イスラエル出身の認知心理学者。ダニエル・カーネマンとの共同研究で、人間の判断の系統的な偏りを明らかにした。1996年に59歳で死去。</span></span>と<span class="tip" onclick="toggleTip(this)" data-go="/thinkers/#kahneman" data-say="サルトルやボーヴォワールも、同じ時代の人。年表で見る" data-pic="/thinkers/person_kahneman_s.jpg" data-cr="Steve Jurvetson / CC BY 2.0">ダニエル・カーネマン<span class="tip-box"><strong>Daniel Kahneman（1934–2024）</strong>行動経済学の創始者のひとり。2002年にノーベル経済学賞を受賞。心理学者としてノーベル経済学賞を受けた稀有な存在。</span></span>。二人は、<em>Science</em> 誌に「不確実性のもとでの判断」と題した論文を載せた。</p>
 <p class="body-text fade">その中のひとつの実験は、あまりにシンプルだった。被験者の前でルーレットを回す。ルーレットは「10」か「65」のどちらかに止まるよう、あらかじめ仕込まれている。そして被験者にこう尋ねる——「国連に加盟しているアフリカの国の割合は、この数字より多いと思いますか、少ないと思いますか？」。続けて、「では、何パーセントだと思いますか？」。</p>
 <p class="body-text fade">結果は鮮やかだった。ルーレットが「10」に止まったグループの回答の中央値は<strong>25%</strong>。「65」に止まったグループは<strong>45%</strong>。ルーレットの出目と質問には何の関係もない。被験者もそれを知っている。それでも、最初に見た数字に引きずられたのである。</p>
-<div class="quote-block fade"><p class="quote-en">"People make estimates by starting from an initial value that is adjusted to yield the final answer. Adjustments are typically insufficient."</p><p class="quote-ja">「人は初期値から出発して調整を行い、最終的な回答にたどり着く。だがその調整は、たいてい不十分である。」</p><p class="quote-attr">— Amos Tversky &amp; Daniel Kahneman, "Judgment under Uncertainty: Heuristics and Biases," <em>Science</em>, 1974</p></div>
+<div class="quote-block fade"><p class="quote-en">"…people make estimates by starting from an initial value that is adjusted to yield the final answer. […] In either case, adjustments are typically insufficient."</p><p class="quote-ja">「人は初期値から出発して調整を行い、最終的な回答にたどり着く。だがその調整は、たいてい不十分である。」</p><p class="quote-attr">— Amos Tversky &amp; Daniel Kahneman, "Judgment under Uncertainty: Heuristics and Biases," <em>Science</em>, 1974</p></div>
 <p class="body-text fade">トヴェルスキーとカーネマンはこれを<strong>アンカリングと調整</strong>と名づけた。人間は未知の数値を推定するとき、手近にある数字（アンカー＝錨）にまず「掴まり」、そこから上下に調整しようとする。だが調整は中途半端で終わる。結果として、最終的な推定値はアンカーの方向に引っ張られる。</p>
 <p class="body-text fade">「ルーレットの数字なんかに影響されるわけがない」——そう思うかもしれない。だが彼らの実験では、被験者にルーレットがランダムであることを明示していた。それでも効果は消えなかった。ここが、この現象の不気味なところだ。</p>
-<div class="person-block fade"><div class="person-block-img"><img src="img_kahneman.jpg" alt="ダニエル・カーネマン" loading="lazy"></div><div class="person-block-body"><p class="person-block-name">ダニエル・カーネマン</p><p class="person-block-role">Daniel Kahneman, 1934–2024</p><p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%8B%E3%82%A8%E3%83%AB%E3%83%BB%E3%82%AB%E3%83%BC%E3%83%8D%E3%83%9E%E3%83%B3" target="_blank" rel="noopener">Wikipedia</a></p><p class="person-block-desc">心理学者でありながら2002年にノーベル経済学賞を受賞。「速い思考」と「遅い思考」の二重過程理論で知られる。トヴェルスキーとの共同研究が行動経済学の基盤を築いた。</p></div></div>
+<div class="person-block fade"><div class="person-block-img"><img src="img_kahneman.jpg" alt="ダニエル・カーネマン" loading="lazy"></div><div class="person-block-body"><p class="person-block-name">ダニエル・カーネマン</p><p class="person-block-role">Daniel Kahneman, 1934–2024</p><p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%8B%E3%82%A8%E3%83%AB%E3%83%BB%E3%82%AB%E3%83%BC%E3%83%8D%E3%83%9E%E3%83%B3" target="_blank" rel="noopener">Wikipedia</a></p><p class="person-block-desc">心理学者でありながら2002年にノーベル経済学賞を受賞。「速い思考」と「遅い思考」の二重過程理論で知られる。トヴェルスキーとの共同研究が行動経済学の基盤を築いた。</p><p class="person-more"><a href="/thinkers/#kahneman">サルトルやボーヴォワールも、同じ時代の人。年表で見る →</a></p></div></div>
 <div class="painting-wrap fade"><img src="img_roulette.jpg" alt="ルーレットホイール" loading="lazy"><p class="painting-caption"><strong>ルーレットホイール</strong>｜1974年の実験では、被験者の前でルーレットを回し、出た数字（10か65）がその後の推定を大きく左右した。</p></div>
 <p class="body-text fade">この実験で特に重要なのは、アンカーが<em>完全に無関係</em>だったという点だ。後の研究では、社会保障番号の下2桁、部屋の温度、サイコロの目——どんな数字でもアンカーとして機能することが繰り返し確認されている。2003年の<span class="tip" onclick="toggleTip(this)">ダン・アリエリー<span class="tip-box"><strong>Dan Ariely</strong>デューク大学の行動経済学者。著書『予想どおりに不合理』で、人間の非合理的な意思決定を数多くの実験で示した。</span></span>らの実験では、MITの学生に社会保障番号の下2桁を書かせてからワインのオークションをさせたところ、番号が大きい学生は番号が小さい学生より<strong>最大346%も高い値</strong>をつけた。</p>
 <div class="misconception fade"><div class="misconception-header"><span class="misconception-hl">よくある誤解</span></div><div class="misconception-body"><div class="misconception-item"><div class="misconception-q"><p class="mis-label wrong">✗ よくある誤解</p><p class="mis-text">「それ、知識がない人の話でしょ？　専門家や頭のいい人なら影響されない」</p></div><div class="misconception-a"><p class="mis-label right">✓ 実際は</p><p class="mis-text">不動産鑑定の専門家も、15年以上の経験を持つ裁判官も、アンカリングの影響を受けた。専門知識は効果を多少弱めるが、消しはしない。</p></div></div><div class="misconception-item"><div class="misconception-q"><p class="mis-label wrong">✗ よくある誤解</p><p class="mis-text">「バイアスだと知っていれば、回避できる」</p></div><div class="misconception-a"><p class="mis-label right">✓ 実際は</p><p class="mis-text">Wilsonら（1996年）の研究では、アンカリング効果について事前に警告された被験者でも、効果は消えなかった。「知っている」ことと「抗える」ことは別の問題である。</p></div></div><div class="misconception-item"><div class="misconception-q"><p class="mis-label wrong">✗ よくある誤解</p><p class="mis-text">「無関係な数字には影響されない。もっともらしい数字でなければ効かない」</p></div><div class="misconception-a"><p class="mis-label right">✓ 実際は</p><p class="mis-text">ルーレット、サイコロ、社会保障番号——完全に無関係な数字でも、推定値を大きく動かすことが繰り返し実証されている。</p></div></div></div></div>
@@ -319,7 +444,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <h2 class="fade">錨を知っても、錨は消えない</h2>
 <p class="body-text fade">アンカリング効果の厄介さは、その「抗いにくさ」にある。確証バイアスや<span class="tip" onclick="toggleTip(this)">サンクコスト錯誤<span class="tip-box"><strong>サンクコスト錯誤（Sunk Cost Fallacy）</strong>すでに費やした回収不能なコスト（お金・時間・労力）を理由に、損な行動を続けてしまうこと。映画がつまらなくても「チケット代がもったいない」と最後まで観てしまう、など。</span></span>と同じように、「知っていれば防げる」と思いたくなる。だが研究は一貫して、<em>警告されても効果は残る</em>ことを示している。</p>
 <p class="body-text fade">なぜか。アンカリングは「注意深さ」の問題ではなく、思考の「起動地点」の問題だからだ。人間の脳は、白紙の状態からゼロベースで推定する機能を持っていない。何かしらの出発点が必要で、そこにたまたま居合わせた数字が滑り込む。意志の力でアンカーを「なかったことにする」のは、見てしまった文字を「読まなかったことにする」のと同じくらい難しい。</p>
-<div class="pull fade"><p class="pull-q">"The anchoring effect is one of the most robust phenomena of experimental psychology."</p><p class="pull-q" style="font-size:clamp(14px,2vw,17px);color:#7a6a55;margin-top:8px;">「アンカリング効果は、実験心理学において最も頑健な現象のひとつである。」</p><p class="pull-attr">— Thomas Mussweiler, Birte Englich &amp; Fritz Strack, "Anchoring Effect," <em>Cognitive Illusions</em>, 2004</p></div>
+<div class="pull fade"><p class="pull-q gen">"Anchoring effects are among the most robust and easily replicated findings in psychology."</p><p class="pull-q" style="font-size:clamp(14px,2vw,17px);color:#7a6a55;margin-top:8px;">「アンカリング効果は、心理学でもっとも頑健で、もっとも再現しやすい発見のひとつである。」</p><p class="pull-attr">— Thomas Mussweiler, Birte Englich &amp; Fritz Strack, "Anchoring Effect," <em>Cognitive Illusions</em>, 2004</p></div>
 <p class="body-text fade">では、どうすればいいのか。「完全に防ぐ方法」は存在しない。だが、影響を<em>小さくする</em>ための方法はいくつか研究されている。万能ではないが、知らないよりはましだ。</p>
 <p class="body-text fade"><strong>1. 「逆を考える」（Consider the opposite）。</strong> Mussweiler, Strack &amp; Pfeiffer（2000年）の研究では、アンカーと反対の方向の情報を意識的に思い出すよう指示された被験者は、アンカリング効果が大きく減少した。家を買うとき、売り出し価格を見たら、「この価格が高すぎる理由」を3つ挙げてみる。それだけで、推定値はアンカーから離れやすくなる。</p>
 <p class="body-text fade"><strong>2. <span class="tip" onclick="toggleTip(this)">プレモーテム<span class="tip-box"><strong>プレモーテム（Pre-mortem）</strong>意思決定の前に「この決断が失敗した」と仮定し、その原因を洗い出す手法。Gary Kleinが提唱。事前に失敗シナリオを描くことで、楽観バイアスを相殺する。</span></span>を使う。</strong> 「この数字を基準にした判断が間違いだったとしたら、なぜ？」と事前に問う。アンカーが妥当かどうかを検証するのではなく、アンカーが不当である世界を先に描いてみる。</p>
@@ -353,7 +478,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="terminal-label-wrap"><span class="terminal-label">▼ Internal Dialogue >> Active</span><span class="terminal-label-line"></span></div>
 <div class="terminal-wrap"><div class="terminal fade" id="terminalBlock"><div class="terminal-bar"><div class="terminal-dots"><div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div></div><span class="terminal-title">after.sh — 読後の対話ログ（架空）</span></div><div class="terminal-body"><span class="t-sys" id="ts0">// アンカリング効果 を読み終えた人との対話</span><div class="t-line" id="tl1"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;知ってても防げないって、ちょっと絶望的じゃない？</span></div><span class="t-output" id="to1">絶望的かどうかは置いておいて、<em>知ったうえで防げないものがある</em>、という事実は覚えておいていい。防げないなら、環境を整えるしかない。見積もりを比較するとき、最初の1社を見る前に自分の予算を紙に書く。それだけでも違う。</span><hr class="t-divider"><div class="t-line" id="tl2"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;裁判官の話がいちばん怖かった</span></div><span class="t-output" id="to2">検察が高い求刑を出せば、裁判官の量刑もそちらに寄る。しかも裁判官本人は「自分は影響されていない」と答えたそうだ。<em>気づかないまま影響を受ける</em>のが、このバイアスの本質かもしれない。</span><hr class="t-divider"><div class="t-line" id="tl3"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;逆に、営業とか交渉でこれ使えるってこと？</span></div><span class="t-output" id="to3">使える。先に数字を出した側が有利になることは研究でも繰り返し示されている。<strong>給与交渉で先に希望額を言う</strong>のも、メニューの一番上に高いワインを置くのも、同じ原理だ。知っていれば、少なくとも「仕掛けられる側」からは降りやすくなる。</span><hr class="t-divider"><div class="t-line" id="tl4"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;じゃあ次からは最初の数字を疑ってみるよ</span></div><span class="t-output" id="to4">疑うだけで十分かどうかはわからないけれど、<em>「最初の数字は、ただの最初の数字だ」</em>と一度立ち止まるだけでも、調整の幅は広がるかもしれない。</span><hr class="t-divider"><div class="t-line t-exit" id="tl5"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;exit</span><span class="t-comment">&nbsp;# 気をつけてみるわ</span></div></div></div></div>
 
-<div class="related fade"><p class="related-label">次に読む</p><div class="related-grid"><a class="related-card" href="/confirmation_bias"><p class="related-card-tag">認知バイアス × 検証</p><p class="related-card-title">確証バイアス</p><p class="related-card-desc">自分に都合のいい情報ばかり集めてしまう。なぜ私たちは「反証」を避けるのか。</p><p class="related-card-arrow">読む →</p></a><a class="related-card" href="/monty_hall"><p class="related-card-tag">意思決定 × 確率</p><p class="related-card-title">モンティ・ホール問題</p><p class="related-card-desc">3つの扉、1台の車。変えるべきか、変えないべきか。直感と確率が衝突する。</p><p class="related-card-arrow">読む →</p></a></div></div>
+<div class="related fade"><p class="related-label">次に読む</p><div class="related-grid"><a class="related-card has" href="/confirmation_bias"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/confirmation_bias.webp" alt=""><img class="b" src="/assets/top/confirmation_bias_b.webp" alt="" loading="lazy"></div><p class="related-card-tag">認知バイアス × 検証</p><p class="related-card-title">確証バイアス</p><p class="related-card-desc">自分に都合のいい情報ばかり集めてしまう。なぜ私たちは「反証」を避けるのか。</p><p class="related-card-arrow">読む →</p></a><a class="related-card has" href="/monty_hall"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/monty_hall.webp" alt=""><img class="b" src="/assets/top/monty_hall_b.webp" alt="" loading="lazy"></div><p class="related-card-tag">意思決定 × 確率</p><p class="related-card-title">モンティ・ホール問題</p><p class="related-card-desc">3つの扉、1台の車。変えるべきか、変えないべきか。直感と確率が衝突する。</p><p class="related-card-arrow">読む →</p></a></div></div>
 
 <!-- BACK TO TOC -->
 <div class="toc-back fade">
@@ -424,12 +549,12 @@ function submitQ2(){
 const tseq=[{id:'ts0',delay:300},{id:'tl1',delay:800},{id:'to1',delay:1400},{id:'tl2',delay:2600},{id:'to2',delay:3200},{id:'tl3',delay:4400},{id:'to3',delay:5000},{id:'tl4',delay:6200},{id:'to4',delay:6800},{id:'tl5',delay:8000}];let tStarted=false;tseq.forEach(s=>{const el=document.getElementById(s.id);if(el)el.style.opacity='0';});const tObs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!tStarted){tStarted=true;tseq.forEach(s=>{setTimeout(()=>{const el=document.getElementById(s.id);if(el){el.style.transition='opacity .25s ease';el.style.opacity='1';}},s.delay);});}},{threshold:.2});tObs.observe(document.getElementById('terminalBlock'));
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
 document.getElementById('menuPanel').classList.remove('open');
 document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
 document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
@@ -486,5 +611,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
 </footer>
 
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 用語の説明を開いたとき、道具の絵と行き先を足す
+document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListener('click',function(){
+  if(!t.classList.contains('open'))return;
+  var d=t.dataset,a=document.createElement('a'),s=document.createElement('span');a.className='dg';a.href=d.go;
+  if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
+  s.textContent=d.say;var w=document.createElement('div');w.appendChild(s);if(d.cr){var c=document.createElement('small');c.textContent='写真：'+d.cr;w.appendChild(c)}a.appendChild(w);document.getElementById('tipToastBody').appendChild(a);
+})});
+</script>
 </body>
 </html>

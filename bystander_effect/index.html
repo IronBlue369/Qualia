@@ -19,6 +19,7 @@ a{color:inherit;text-decoration:none;}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -457,6 +458,106 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"傍観者効果","description":"38人の目撃者の話は誤報だった。それでも効果は実在する。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"image":"https://qualiajournal.com/ogp/default.png","mainEntityOfPage":"https://qualiajournal.com/bystander_effect/","inLanguage":"ja"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qualia Journal","item":"https://qualiajournal.com/"},{"@type":"ListItem","position":2,"name":"社会心理学","item":"https://qualiajournal.com/#articles"},{"@type":"ListItem","position":3,"name":"傍観者効果"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <div id="prog"></div>
@@ -473,7 +574,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -483,6 +584,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -525,7 +636,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 </header>
 
 <!-- COVER -->
-<div class="cover fade">
+<div class="cover has fade">
+  <div class="kk-e" aria-hidden="true"><img class="a" src="/assets/top/bystander_effect.webp" alt=""><img class="b" src="/assets/top/bystander_effect_b.webp" alt="" loading="lazy"></div>
   <div class="cover-left">
     <p class="cover-kicker">社会心理学</p>
     <h1>38 人が見ていた、という<em>物語</em></h1>
@@ -643,12 +755,12 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
   <p class="body-text fade">では、なぜこの誤報が残ったのか。都市部長エイブ・ローゼンタールは、事件から数日後、警察署長との昼食でこう聞かされた。「クイーンズの例の件、あれは語り草ものだ。目撃者が 38 人もいたんだぞ」。ローゼンタールはこの数字をそのまま記事のテーマに据えた。検証された数字ではなかった。</p>
 
-  <p class="body-text fade">のちに同僚記者がガンズバーグに問いただしている。「<em>目撃者が殺人だと認識していなかったことを、なぜ書かなかった?</em>」。答えは残っている。</p>
+  <p class="body-text fade">のちに、放送局の記者がガンズバーグに問いただしている。「<em>目撃者が殺人だと認識していなかったことを、なぜ書かなかった?</em>」。答えは残っている。</p>
 
   <div class="quote-block fade">
     <p class="quote-en">"It would have ruined the story."</p>
     <p class="quote-ja">物語が台無しになっただろうからね。</p>
-    <p class="quote-attr">— Martin Gansberg(NYT 記者、事件報道の執筆者)、同僚記者 Danny Meehan との私的な会話での発言。ドキュメンタリー『The Witness』(2015)で開示された</p>
+    <p class="quote-attr">— Martin Gansberg(NYT 記者、事件報道の執筆者)、放送局WNBCの記者 Danny Meehan への答え。ドキュメンタリー『The Witness』(2015)で開示された</p>
   </div>
 
   <p class="body-text fade">38 という数字の根拠は、最後まで出てこなかった。物語を守るために事実の側が削られたのだ。</p>
@@ -904,7 +1016,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     </div>
   </div>
 
-  <p class="body-text fade">単独なら 85% が動く。他に 4 人いるだけで 31% に落ちる。9 人に増えると 10% を切る。人数で割られているのは、責任感だ。行動力でも、情報量でもない。ここまでは、<strong>事実として残っている効果</strong>の話になる。</p>
+  <p class="body-text fade">単独なら 85% が動く。他に 4 人いるだけで 31% に落ちる。9 人に増えると 10% を切る計算になる。人数で割られているのは、責任感だ。行動力でも、情報量でもない。ここまでは、<strong>事実として残っている効果</strong>の話になる。</p>
 
   <div class="misconception fade">
   <div class="misconception-header"><span class="misconception-hl">読む前に確認 — よくある誤解</span></div>
@@ -925,17 +1037,17 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
   <div class="phase-wrap fade" id="phaseWrap">
     <div class="phase-head">
-      <span class="phase-head-lbl" id="phLbl">Phase 1 — 2:30 AM</span>
+      <span class="phase-head-lbl" id="phLbl">Phase 1 — 3:20 AM</span>
       <span class="phase-head-count" id="phCount">1 / 4</span>
     </div>
 
     <!-- Phase 1 -->
     <div class="phase-body" id="phBody1">
       <div class="scene-img">
-        <img src="./scene_mowbray_night.jpg" alt="1964 年 3 月、午前 2:30 のニューヨークのアパートの寝室。窓から暗い中庭と街灯が見える、黒電話が置かれた夜景" loading="lazy">
+        <img src="./scene_mowbray_night.jpg" alt="1964 年 3 月、午前 3:20 のニューヨークのアパートの寝室。窓から暗い中庭と街灯が見える、黒電話が置かれた夜景" loading="lazy">
       </div>
       <div class="phase-scene">窓の外から、何かが聞こえる</div>
-      <div class="phase-desc">&gt; 外で女性の叫び声が聞こえた気がする。<br>&gt; 内容は聞き取れない。言葉も半分夢の中。<br>&gt; 時計を見る — 午前 2:30 過ぎ。<br>&gt; 窓の外は暗い。ここはニューヨーク、金曜日の夜だ。<br>&gt; 酔っ払いの喧嘩かもしれない。<br>&gt; <em>何をする?</em></div>
+      <div class="phase-desc">&gt; 外で女性の叫び声が聞こえた気がする。<br>&gt; 内容は聞き取れない。言葉も半分夢の中。<br>&gt; 時計を見る — 午前 3:20 過ぎ。<br>&gt; 窓の外は暗い。ここはニューヨーク、金曜日の夜だ。<br>&gt; 酔っ払いの喧嘩かもしれない。<br>&gt; <em>何をする?</em></div>
       <p class="phase-q">あなたの最初の行動は:</p>
       <div class="phase-opts">
         <button class="phase-opt" data-p="1" data-c="a"><span class="phase-opt-n">A</span>受話器を取り、911 に通報する</button>
@@ -947,7 +1059,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <!-- Phase 2 (hidden) -->
     <div class="phase-body phase-hidden" id="phBody2">
       <div class="scene-img">
-        <img src="./scene_mowbray_night.jpg" alt="1964 年 3 月、午前 2:40 のニューヨークのアパートの寝室。窓外の中庭は変わらず街灯が灯る" loading="lazy">
+        <img src="./scene_mowbray_night.jpg" alt="1964 年 3 月、午前 3:30 のニューヨークのアパートの寝室。窓外の中庭は変わらず街灯が灯る" loading="lazy">
       </div>
       <div class="phase-scene">数分後、静かになった。そして、また</div>
       <div class="phase-desc" id="ph2Desc">&gt; <span id="ph2Lead">音は一度止んだ。</span><br>&gt; あなたが落ち着こうとしたその時、<br>&gt; また声がする。今度は廊下の方からだ。<br>&gt; うめき声のようにも、物音のようにも聞こえる。<br>&gt; 誰か他の住人も起きているはずだ。<br>&gt; <em>でも、誰も外に出てこない。</em></div>
@@ -1156,7 +1268,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   <p class="body-text fade">まとめる。<strong>傍観者効果は実在する</strong>。何百もの実験で、人数が介入を鈍らせることが再現されてきた。同時に、<strong>その名前の由来になった 38 人の物語は、新聞が作った誤報だった</strong>。効果と神話は、半世紀のあいだ一つの塊として流通した後、別々に見えるところまで来た。</p>
 
   <div class="pull fade">
-    <p class="pull-q">"The story, despite the absence of evidence, <em>continues to inhabit our introductory social psychology textbooks.</em>"</p>
+    <p class="pull-q gen">"…despite this absence of evidence, the story <em>continues to inhabit introductory social psychology textbooks…</em>"</p>
     <p style="font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:300;color:#7a6a55;line-height:1.7;margin-top:10px;padding-left:12px;border-left:1px solid #c8bfaa;">その物語は、証拠がないにもかかわらず、社会心理学の入門書の中に住み続けている。</p>
     <p class="pull-attr">— Rachel Manning, Mark Levine &amp; Alan Collins『American Psychologist』誌「38 人の目撃者という寓話」(2007)</p>
   </div>
@@ -1312,13 +1424,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="related fade">
   <p class="related-label">次に読む</p>
   <div class="related-grid">
-    <a class="related-card" href="https://qualiajournal.com/asch_conformity">
+    <a class="related-card has" href="https://qualiajournal.com/asch_conformity"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/asch_conformity.webp" alt=""><img class="b" src="/assets/top/asch_conformity_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">社会心理学 × 同調</p>
       <p class="related-card-title">同調圧力(アッシュの実験)</p>
       <p class="related-card-desc">明らかに間違った答えに、人はなぜ合わせてしまうのか。傍観者効果と同じく、「他者の反応を参照する」心理の系譜。</p>
       <p class="related-card-arrow">読む →</p>
     </a>
-    <a class="related-card" href="https://qualiajournal.com/milgram_experiment">
+    <a class="related-card has" href="https://qualiajournal.com/milgram_experiment"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/milgram_experiment.webp" alt=""><img class="b" src="/assets/top/milgram_experiment_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">社会心理学 × 権威</p>
       <p class="related-card-title">ミルグラム実験</p>
       <p class="related-card-desc">権威の指示の下で、普通の人はどこまで行ってしまうのか。状況の力を、別の角度から記録した古典。</p>
@@ -1458,7 +1570,7 @@ function tog(n){
 // ── 4 Phase Interaction ──
 (function(){
   const picks={};
-  const lbls={1:'Phase 1 — 2:30 AM',2:'Phase 2 — 2:40 AM',3:'Phase 3 — 結果',4:'Phase 4 — 物語'};
+  const lbls={1:'Phase 1 — 3:20 AM',2:'Phase 2 — 3:30 AM',3:'Phase 3 — 結果',4:'Phase 4 — 物語'};
   const counts={1:'1 / 4',2:'2 / 4',3:'3 / 4',4:'4 / 4'};
   function show(n){
     for(let i=1;i<=4;i++){
@@ -1526,12 +1638,12 @@ const tObs=new IntersectionObserver(entries=>{
 tObs.observe(document.getElementById('terminalBlock'));
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
   document.getElementById('menuPanel').classList.remove('open');
   document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-  document.getElementById('menuPanel').classList.add('open');
+  document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
   document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);

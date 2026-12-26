@@ -35,6 +35,7 @@ a{color:inherit;text-decoration:none;}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -384,6 +385,118 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 .toc-back svg{width:28px;height:28px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;}
 @media(max-width:860px){.toc-back{padding:22px 20px;}}
 </style>
+<style>
+/* 人物欄から思想家の時間軸へ */
+.person-more{margin:8px 0 0;font:600 13px/1.6 'Source Sans 3','Hiragino Sans',sans-serif}
+.person-more a{color:#17375e;text-decoration:none;border-bottom:1px solid #17375e}
+</style>
+<style>
+/* 用語の説明から道具へ */
+.dg{display:flex;gap:16px;align-items:center;margin-top:14px;text-decoration:none}
+.dg img{flex:none;width:132px;height:96px;object-fit:contain;background:#faf8f3;padding:8px;box-sizing:border-box}
+.dg span{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;border-bottom:1px solid #e8c56a;word-break:auto-phrase}
+.dg:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <div id="prog"></div>
@@ -400,7 +513,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -410,6 +523,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -452,7 +575,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 </header>
 
 <!-- COVER -->
-<div class="cover fade">
+<div class="cover has fade">
+  <div class="kk-e" aria-hidden="true"><img class="a" src="/assets/top/quantum_entanglement.webp" alt=""><img class="b" src="/assets/top/quantum_entanglement_b.webp" alt="" loading="lazy"></div>
   <div class="cover-left">
     <p class="cover-kicker">物理・宇宙</p>
     <h1>量子もつれが運ぶのは、<em>「情報」ではなく「相関」</em>だけ</h1>
@@ -525,7 +649,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   <div class="sec-rule fade"><span class="sec-label">Prelude</span><span class="sec-line"></span></div>
   <h2 class="fade">この記事は、こんなスケールの話をしている</h2>
 
-  <p class="body-text fade">本題に入る前に、量子もつれが扱う"小ささ"の感覚を持っておきたい。私たちの目に見える世界は、ズームインしていくと次のような階層を持っている。</p>
+  <p class="body-text fade">本題に入る前に、量子もつれが扱う"小ささ"の感覚を持っておきたい。私たちの目に見える世界は、<span class="tip" data-go="/scale_universe/#hatom" data-say="水素原子の小ささを、ほかの物とくらべる" data-pic="/scale_universe/sc_hatom.jpg">ズームイン<span class="tip-box"><strong>原子の小ささ</strong>いちばん軽い水素原子で、直径はおよそ1000万分の1ミリ。中身のほとんどは、すき間になっている。</span></span>していくと次のような階層を持っている。</p>
 
   <!-- SVG: 物質の階層スケール (2x2) -->
   <svg class="svg-fig fade" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
@@ -640,13 +764,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <div class="person-block-body">
       <p class="person-block-name">Albert Einstein</p>
       <p class="person-block-role">EPR論文 主著者の一人 (1935)</p>
-      <p class="person-block-desc">量子力学を「不完全」と批判し続けた。EPR論文の起草はほぼポドルスキーが担当しており、アインシュタイン自身は1935年6月19日のシュレーディンガー宛書簡で「論文の本当の主張(実在性と局所性のジレンマ)が、ポドルスキーの形式的な博識さ(<em>Gelehrsamkeit</em>)に埋もれてしまった」と漏らしている。</p>
+      <p class="person-block-desc">量子力学を「不完全」と批判し続けた。EPR論文の起草はほぼポドルスキーが担当しており、アインシュタイン自身は1935年6月19日のシュレーディンガー宛書簡で「論文の本当の主張(実在性と局所性のジレンマ)が、ポドルスキーの形式的な博識さ(<em>Gelehrsamkeit</em>)に埋もれてしまった」と漏らしている。</p><p class="person-more"><a href="/thinkers/#einstein">ガンディーや魯迅も、同じ時代の人。年表で見る →</a></p>
       <a class="person-block-link" href="https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AB%E3%83%99%E3%83%AB%E3%83%88%E3%83%BB%E3%82%A2%E3%82%A4%E3%83%B3%E3%82%B7%E3%83%A5%E3%82%BF%E3%82%A4%E3%83%B3" target="_blank" rel="noopener">Wikipedia</a>
       <p class="person-block-credit">F. Schmutzer, 1921 / Public Domain</p>
     </div>
   </div>
 
-  <p class="body-text fade">同じ年の10月、オーストリアの物理学者<span class="tip">エルヴィン・シュレーディンガー<span class="tip-box"><strong>Erwin Schrödinger</strong><br>1887-1961。波動力学の創始者。1933年ノーベル物理学賞受賞。"シュレーディンガーの猫"でも知られる。</span></span>が、英<span class="tip">Cambridge Philosophical Society<span class="tip-box"><strong>Cambridge Philosophical Society</strong><br>1819年創立、英ケンブリッジ大学を拠点とする学術団体。同会発行の Mathematical Proceedings は数学・物理学の主要誌の一つ。</span></span>の論文で、この現象に名前を与えた。ドイツ語で<strong>Verschränkung</strong>——「絡み合い」。英語ではentanglement、日本語では<em>もつれ</em>と訳された。</p>
+  <p class="body-text fade">もつれに名前がついたのは、もっと前だ。EPR論文と同じ1935年の10月、オーストリアの物理学者<span class="tip">エルヴィン・シュレーディンガー<span class="tip-box"><strong>Erwin Schrödinger</strong><br>1887-1961。波動力学の創始者。1933年ノーベル物理学賞受賞。"シュレーディンガーの猫"でも知られる。</span></span>が、英<span class="tip">Cambridge Philosophical Society<span class="tip-box"><strong>Cambridge Philosophical Society</strong><br>1819年創立、英ケンブリッジ大学を拠点とする学術団体。同会発行の Mathematical Proceedings は数学・物理学の主要誌の一つ。</span></span>の論文で、この現象に名前を与えた。ドイツ語で<strong>Verschränkung</strong>——「絡み合い」。英語ではentanglement、日本語では<em>もつれ</em>と訳された。</p>
 
   <div class="quote-block fade">
     <p class="quote-en">"I would not call [entanglement] one but rather the characteristic trait of quantum mechanics, the one that enforces its entire departure from classical lines of thought."</p>
@@ -1005,15 +1129,15 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <!-- 量子cos曲線: cos(2Δ): (120,90) → (270,230) → (420,370) → (570,230) → (720,90) -->
     <path d="M 120 90 Q 195 90 270 230 T 420 370 Q 495 370 570 230 T 720 90" stroke="#8b1a1a" stroke-width="2.5" fill="none"/>
 
-    <!-- Δ=45°のハイライト -->
-    <line x1="270" y1="375" x2="270" y2="235" stroke="#3d3020" stroke-width="0.8" stroke-dasharray="2,3"/>
-    <circle cx="270" cy="230" r="6" fill="#e8c56a" stroke="#3d3020" stroke-width="1.5"/>
+    <!-- Δ=22.5°のハイライト -->
+    <line x1="195" y1="375" x2="195" y2="131" stroke="#3d3020" stroke-width="0.8" stroke-dasharray="2,3"/>
+    <circle cx="195" cy="125" r="6" fill="#e8c56a" stroke="#3d3020" stroke-width="1.5"/>
     <!-- ラベル(箱で背景を白くして可読性確保) -->
-    <rect x="200" y="120" width="140" height="46" fill="#faf8f3" stroke="#c8bfaa"/>
-    <text x="270" y="138" text-anchor="middle" font-family="Source Sans 3" font-size="11" font-weight="700" fill="#1a1208">Δ = 45°</text>
-    <text x="270" y="155" text-anchor="middle" font-family="Source Sans 3" font-size="10" fill="#7a6a55">古典との差が最大</text>
+    <rect x="230" y="60" width="140" height="46" fill="#faf8f3" stroke="#c8bfaa"/>
+    <text x="300" y="78" text-anchor="middle" font-family="Source Sans 3" font-size="11" font-weight="700" fill="#1a1208">Δ = 22.5°</text>
+    <text x="300" y="95" text-anchor="middle" font-family="Source Sans 3" font-size="10" fill="#7a6a55">古典との差がほぼ最大</text>
     <!-- ハイライトから箱への引き出し線 -->
-    <line x1="270" y1="166" x2="270" y2="225" stroke="#7a6a55" stroke-width="0.6" stroke-dasharray="1.5,2.5"/>
+    <line x1="230" y1="98" x2="201" y2="121" stroke="#7a6a55" stroke-width="0.6" stroke-dasharray="1.5,2.5"/>
 
     <!-- 凡例ボックス(右上) -->
     <rect x="555" y="92" width="160" height="56" fill="#faf8f3" stroke="#c8bfaa"/>
@@ -1022,7 +1146,9 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <line x1="568" y1="134" x2="600" y2="134" stroke="#8b1a1a" stroke-width="2.5"/>
     <text x="608" y="138" font-family="Source Sans 3" font-size="11" fill="#3d3020">量子: E = cos(2Δ)</text>
   </svg>
-  <p class="svg-fig-cap fade">角度差Δごとの相関値。古典の隠れ変数モデルで作れる相関は"折れ線"の範囲内に収まるが、量子はcos曲線で描ける。差が最大になる Δ=45° が、ベル不等式を破る"スイートスポット"。4つの角度をうまく選ぶとCHSH値 S=2√2≈2.828 を引き出せる。</p>
+  <p class="svg-fig-cap fade">角度差Δごとの相関値。古典の隠れ変数モデルで作れる相関は"折れ線"の範囲内に収まるが、量子はcos曲線で描ける。差がほぼ最大になる Δ=22.5° が、ベル不等式を破る"スイートスポット"。4つの角度をうまく選ぶとCHSH値 S=2√2≈2.828 を引き出せる。</p>
+
+  <p class="body-text fade">量子情報の研究者チャールズ・ベネットは、この奇妙さをこう言い表した。</p>
 
   <div class="pull fade">
     <p class="pull-q">"It's spooky, but it's <em>not</em> action at a distance."<br><span style="font-size:.7em;color:#7a6a55;font-style:normal;">不気味だ。しかし、<em>遠隔の作用ではない</em>。</span></p>
@@ -1353,19 +1479,20 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     <strong>この記事について</strong><br>
     EPR論文・ベル論文・アスペ論文・ベネット論文・Hensen et al. および2022年ノーベル賞発表文書に基づいて構成している。シミュレーターは<span class="tip">CHSH不等式<span class="tip-box"><strong>CHSH不等式</strong><br>クラウザー・ホーン・シモニー・ホルトによる、ベル不等式のうち実験で最も扱いやすい形。S=E(a,b)−E(a,b′)+E(a′,b)+E(a′,b′)の絶対値が古典的には2以下になるが、量子では最大 2√2 まで到達する。</span></span>の標準的な定式化に従い、もつれペアとして偏光相関状態 |HH⟩+|VV⟩ を仮定して実装した。実験値(アスペ 1982 は 2.697±0.015)と理論最大(2√2≈2.828)の違いは、実装の単純化によるものではなく、実験の現実的ノイズを反映したもの。文化登場項目は作品内の描写の事実確認で記述。</p>
   </div>
-
-  <div class="credits-box fade">
-    <strong>画像クレジット</strong><br>
-    · Einstein (1921): <strong>F. Schmutzer</strong>, restored by Adam Cuerden — <strong>Public Domain</strong>. <a href="https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg" target="_blank" rel="noopener">Commons</a><br>
-    · Schrödinger (1933): <strong>Nobel Foundation</strong> — <strong>Public Domain</strong>. <a href="https://commons.wikimedia.org/wiki/File:Erwin_Schr%C3%B6dinger_(1933).jpg" target="_blank" rel="noopener">Commons</a><br>
-    · J. S. Bell (1982): <strong>© CERN</strong> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>(リサイズのみ). <a href="https://commons.wikimedia.org/wiki/File:Physicist_John_Bell_at_CERN,_June_1982.png" target="_blank" rel="noopener">Commons</a><br>
-    · A. Aspect: <strong>Easy n</strong> — <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener">Public Domain</a>(リサイズのみ). <a href="https://commons.wikimedia.org/wiki/File:Alain_Aspect_in_Tel_Aviv_University.jpg" target="_blank" rel="noopener">Commons</a><br>
-    · A. Zeilinger (2021): <strong>Jaqueline Godany</strong> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>(トリミング・リサイズ). <a href="https://commons.wikimedia.org/wiki/File:A._Zeilinger_(cropped).jpg" target="_blank" rel="noopener">Commons</a><br>
-    · もつれ光子対生成装置 (DEF CON 17, 2009): <strong>Nate Grigg</strong> — <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>(リサイズのみ). <a href="https://commons.wikimedia.org/wiki/File:Quantum_Entangled_Photon_Generator_-_DEF_CON_17_-_Aug._2009.jpg" target="_blank" rel="noopener">Commons</a><br>
-    · もつれ光子のスピン反相関 (SVG): 角運動量保存則に基づく自作模式図<br>
-    · SPDC実験の模式図 (SVG): SPDC標準セットアップに基づく自作模式図<br>
-    · NIST ゲート式光子源 (2010): <strong>Brida / INRIM</strong> via <strong>NIST</strong> — <strong>Public Domain</strong>(US Federal Government work、リサイズ済). <a href="https://commons.wikimedia.org/wiki/File:Photon_Source_(5941055810).jpg" target="_blank" rel="noopener">Commons</a>
-  </div>
+  <details class="credits-fold fade">
+    <summary>画像クレジット</summary>
+    <div class="credits-list">
+      <p>Einstein (1921): <strong>F. Schmutzer</strong>, restored by Adam Cuerden — <strong>Public Domain</strong>. <a href="https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg" target="_blank" rel="noopener">Commons</a></p>
+      <p>Schrödinger (1933): <strong>Nobel Foundation</strong> — <strong>Public Domain</strong>. <a href="https://commons.wikimedia.org/wiki/File:Erwin_Schr%C3%B6dinger_(1933).jpg" target="_blank" rel="noopener">Commons</a></p>
+      <p>J. S. Bell (1982): <strong>© CERN</strong> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>(リサイズのみ). <a href="https://commons.wikimedia.org/wiki/File:Physicist_John_Bell_at_CERN,_June_1982.png" target="_blank" rel="noopener">Commons</a></p>
+      <p>A. Aspect: <strong>Easy n</strong> — <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener">Public Domain</a>(リサイズのみ). <a href="https://commons.wikimedia.org/wiki/File:Alain_Aspect_in_Tel_Aviv_University.jpg" target="_blank" rel="noopener">Commons</a></p>
+      <p>A. Zeilinger (2021): <strong>Jaqueline Godany</strong> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>(トリミング・リサイズ). <a href="https://commons.wikimedia.org/wiki/File:A._Zeilinger_(cropped).jpg" target="_blank" rel="noopener">Commons</a></p>
+      <p>もつれ光子対生成装置 (DEF CON 17, 2009): <strong>Nate Grigg</strong> — <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>(リサイズのみ). <a href="https://commons.wikimedia.org/wiki/File:Quantum_Entangled_Photon_Generator_-_DEF_CON_17_-_Aug._2009.jpg" target="_blank" rel="noopener">Commons</a></p>
+      <p>もつれ光子のスピン反相関 (SVG): 角運動量保存則に基づく自作模式図</p>
+      <p>SPDC実験の模式図 (SVG): SPDC標準セットアップに基づく自作模式図</p>
+      <p>NIST ゲート式光子源 (2010): <strong>Brida / INRIM</strong> via <strong>NIST</strong> — <strong>Public Domain</strong>(US Federal Government work、リサイズ済). <a href="https://commons.wikimedia.org/wiki/File:Photon_Source_(5941055810).jpg" target="_blank" rel="noopener">Commons</a></p>
+    </div>
+  </details>
 
   <p class="signature">e. Tamaki</p>
 
@@ -1456,13 +1583,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="related fade">
   <p class="related-label">次に読む</p>
   <div class="related-grid">
-    <a class="related-card" href="https://qualiajournal.com/double_slit/">
+    <a class="related-card has" href="https://qualiajournal.com/double_slit/"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/double_slit.webp" alt=""><img class="b" src="/assets/top/double_slit_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">物理・宇宙</p>
       <p class="related-card-title">二重スリット実験 — 観測が現実を変える</p>
       <p class="related-card-desc">光子1個でも干渉縞ができる。しかし観測した瞬間、縞は消える。量子の"測定"が何をしているかを、もつれの背景と対照して読むと深まる。</p>
       <p class="related-card-arrow">読む →</p>
     </a>
-    <a class="related-card" href="https://qualiajournal.com/many_worlds/">
+    <a class="related-card has" href="https://qualiajournal.com/many_worlds/"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/many_worlds.webp" alt=""><img class="b" src="/assets/top/many_worlds_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">物理・宇宙</p>
       <p class="related-card-title">多世界解釈 — 測定したら世界が分かれる?</p>
       <p class="related-card-desc">もつれを"崩壊"ではなく"分岐"として読み替える解釈。ベル不等式の結果を局所実在論を捨てるか、実在を捨てるかの選択として見る。</p>
@@ -1893,12 +2020,12 @@ const tObs=new IntersectionObserver(entries=>{
 tObs.observe(document.getElementById('terminalBlock'));
 
 // SHARED HEADER
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
   document.getElementById('menuPanel').classList.remove('open');
   document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-  document.getElementById('menuPanel').classList.add('open');
+  document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
   document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
@@ -1922,5 +2049,14 @@ sInput.addEventListener('input',function(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverlay.classList.remove('open');}});
 </script>
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 用語の説明を開いたとき、道具の絵と行き先を足す
+document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListener('click',function(){
+  if(!t.classList.contains('open'))return;
+  var d=t.dataset,a=document.createElement('a'),s=document.createElement('span');a.className='dg';a.href=d.go;
+  if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
+  s.textContent=d.say;a.appendChild(s);document.getElementById('tipToastBody').appendChild(a);
+})});
+</script>
 </body>
 </html>

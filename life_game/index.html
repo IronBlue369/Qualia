@@ -51,6 +51,7 @@ h2{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,28px);font-we
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -140,6 +141,126 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ライフゲーム——4つのルールが宇宙を作る","description":"設計者なしに移動体・自己複製・コンピュータが出現する。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"image":"https://qualiajournal.com/ogp/default.png","mainEntityOfPage":"https://qualiajournal.com/life_game/","inLanguage":"ja"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qualia Journal","item":"https://qualiajournal.com/"},{"@type":"ListItem","position":2,"name":"数学・論理","item":"https://qualiajournal.com/#articles"},{"@type":"ListItem","position":3,"name":"ライフゲーム——4つのルールが宇宙を作る"}]}</script>
+<style>
+/* 本文の「図」の印と、その絵。ふだんは段落の下、広い画面で横の余白が空いていれば .sd で横に出す */
+.mk{border-bottom:2px solid #17375e;color:#17375e;font-weight:600;cursor:pointer}
+.mk i{display:inline-block;font:700 13px/1 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;background:#17375e;padding:4px 5px;margin-left:5px;vertical-align:3px}
+.tl-desc .mk i,.person-block-desc .mk i,.mis-text .mk i,.diagram-choice-caption .mk i,.step-summary .mk i{font-size:11px;padding:3px 4px;margin-left:4px;vertical-align:1px}
+.mk:hover{background:#dfe7f1}.mk:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.mw{position:relative}
+.pn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 28px;padding:12px;background:#fff;border-left:4px solid #17375e;color:#3d3020;font-family:'Source Serif 4','Hiragino Mincho ProN',serif;font-style:normal;text-align:left;scroll-margin:110px 0 40px}
+.pn img{display:block;width:100%;height:auto;background:#fff}
+.pn b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#1a1208;text-wrap:balance;word-break:auto-phrase}
+.pn span{display:block;font-size:14.5px;line-height:1.7;margin:4px 0 8px}
+.pn a{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;border-bottom:1px solid #17375e;text-decoration:none;word-break:auto-phrase}
+.pn a:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.pn small{display:block;margin-top:8px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#6b5d48}
+.pn.hv{background:#dfe7f1}
+.pn.sd{display:block;position:absolute;top:0;width:240px;margin:0;padding:12px 0 0;background:none;border-left:0;border-top:2px solid #17375e}
+.pn.sd img{margin-bottom:10px;border:1px solid #e0d8c8;box-sizing:border-box}
+.pn.sd.hv{background:#dfe7f1}
+@media(max-width:700px){.pn{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pn b{font-size:16px}.pn span{font-size:14px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -154,7 +275,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -164,6 +285,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -206,7 +337,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 </header>
 
 <div id="prog"></div>
-<div class="cover fade"><div class="cover-left"><p class="cover-kicker">数学 × 創発</p><h1>4つのルールが<em>宇宙</em>を作る</h1><p class="cover-deck">生きるか死ぬか。たった4つの条件を並べただけで、そこに移動する物体が現れ、自己複製する機械が生まれ、やがて「コンピュータ」すら出現する。設計者は、誰もいない。</p><div class="cover-byline"><span>QUALIA JOURNAL</span><span>PROFILE</span></div></div><div class="cover-right"><div class="est-card"><span class="est-label">Est.</span><span class="est-year">1970</span><p class="est-event">Scientific American 10月号にて、Martin Gardnerのコラムでライフゲームが初公開された。</p><p class="est-context">同年の世界：Apollo 13号が酸素タンク爆発を経て奇跡的に帰還。ビートルズが解散。初の「アースデイ」が開催された。</p></div><p class="cover-aside">コンウェイが碁盤の上で始めた実験は、<strong>半世紀以上にわたって人工生命・複雑系科学・哲学の議論</strong>を駆動し続けている。</p></div></div>
+<div class="cover has fade">
+  <div class="kk-e" aria-hidden="true"><img class="a" src="/assets/top/life_game.webp" alt=""><img class="b" src="/assets/top/life_game_b.webp" alt="" loading="lazy"></div><div class="cover-left"><p class="cover-kicker">数学 × 創発</p><h1>4つのルールが<em>宇宙</em>を作る</h1><p class="cover-deck">生きるか死ぬか。たった4つの条件を並べただけで、そこに移動する物体が現れ、自己複製する機械が生まれ、やがて「コンピュータ」すら出現する。設計者は、誰もいない。</p><div class="cover-byline"><span>QUALIA JOURNAL</span><span>PROFILE</span></div></div><div class="cover-right"><div class="est-card"><span class="est-label">Est.</span><span class="est-year">1970</span><p class="est-event">Scientific American 10月号にて、Martin Gardnerのコラムでライフゲームが初公開された。</p><p class="est-context">同年の世界：Apollo 13号が酸素タンク爆発を経て奇跡的に帰還。ビートルズが解散。初の「アースデイ」が開催された。</p></div><p class="cover-aside">コンウェイが碁盤の上で始めた実験は、<strong>半世紀以上にわたって人工生命・複雑系科学・哲学の議論</strong>を駆動し続けている。</p></div></div>
 
 <div class="scenario fade"><div class="scenario-inner"><p>街を歩いていると、ふとムクドリの群れが空に渦を描くのを見る。何百羽もの鳥が、ぶつかることなく一斉に向きを変え、まるで一つの巨大な生き物のように空を流れていく。誰が指揮しているのか、と思う。</p><p>あるいは、渋滞。前の車がブレーキを踏み、その後ろが踏み、そのまた後ろが踏む。やがて何キロも離れた場所で車が止まる。最初にブレーキを踏んだ車はもう走り去っているのに、「渋滞」だけがそこに残り続ける。指揮者のいない秩序。原因のない結果。</p><p>1970年、ケンブリッジの数学者が碁盤の上で証明した。たった4つのルールだけで、秩序は勝手に生まれる。</p></div></div>
 
@@ -221,7 +353,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
 <p class="body-text fade">1968年のケンブリッジ大学。午後のティータイムに、数学者たちが囲碁盤を囲んでいた。ただし囲碁を打っているわけではない。黒と白の石を並べ、紙に書いたルールに従って石を置いたり取ったりする。それを何時間も、何日も繰り返す。中心にいたのは<span class="tip" onclick="toggleTip(this)">ジョン・ホートン・コンウェイ<span class="tip-box"><strong>ジョン・コンウェイ（John Horton Conway, 1937–2020）</strong><br>イギリスの数学者。群論、結び目理論、数論など幅広い分野に貢献。遊び心に満ちた研究スタイルで知られた。</span></span>。彼の目的は、ある古い問いに答えることだった——<em>最も単純なルールから、自分自身を複製する機械を作れるか。</em></p>
 
-<!-- Photo: Thane Plambeck, CC BY 2.0, via Wikimedia Commons --><div class="person-block fade"><div class="person-block-img"><img src="img_conway.jpg" alt="ジョン・ホートン・コンウェイ"></div><div class="person-block-body"><p class="person-block-name">ジョン・ホートン・コンウェイ</p><p class="person-block-role">John Horton Conway, 1937–2020</p><p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/%E3%82%B8%E3%83%A7%E3%83%B3%E3%83%BB%E3%83%9B%E3%83%BC%E3%83%88%E3%83%B3%E3%83%BB%E3%82%B3%E3%83%B3%E3%82%A6%E3%82%A7%E3%82%A4" target="_blank" rel="noopener">Wikipedia</a></p><p class="person-block-desc">ケンブリッジ大学、のちにプリンストン大学の数学者。「数学界で最も遊び好きな天才」と呼ばれた。ライフゲームのほか、超現実数やコンウェイ群の発見でも知られる。2020年、COVID-19により逝去。</p></div></div>
+<!-- Photo: Thane Plambeck, CC BY 2.0, via Wikimedia Commons --><div class="person-block fade"><div class="person-block-img"><img src="img_conway.jpg" alt="ジョン・ホートン・コンウェイ"></div><div class="person-block-body"><p class="person-block-name">ジョン・ホートン・コンウェイ</p><p class="person-block-role">John Horton Conway, 1937–2020</p><p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/%E3%82%B8%E3%83%A7%E3%83%B3%E3%83%BB%E3%83%9B%E3%83%BC%E3%83%88%E3%83%B3%E3%83%BB%E3%82%B3%E3%83%B3%E3%82%A6%E3%82%A7%E3%82%A4" target="_blank" rel="noopener">Wikipedia</a></p><p class="person-block-desc">ケンブリッジ大学、のちにプリンストン大学の数学者。「数学界で最も遊び好きな天才」と呼ばれた。ライフゲームのほか、超現実数やコンウェイ群の発見でも知られる。2020年、COVID-19により逝去。</p><p class="kk-cred">写真: Thane Plambeck / <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></p></div></div>
 
 <p class="body-text fade">この問いの原型は1940年代にさかのぼる。<span class="tip" onclick="toggleTip(this)">ジョン・フォン・ノイマン<span class="tip-box"><strong>ジョン・フォン・ノイマン（1903–1957）</strong><br>ハンガリー出身の数学者。コンピュータ・量子力学・ゲーム理論など20世紀の科学に計り知れない影響を与えた。</span></span>が「自己複製する機械は理論的に可能か」を考え、29の状態を持つ<span class="tip" onclick="toggleTip(this)">セルオートマトン<span class="tip-box"><strong>セルオートマトン（cellular automaton）</strong><br>格子状に並んだ「セル」が、隣のセルの状態に応じて自分の状態を変えていく数学モデル。各セルはルールに従うだけだが、全体として複雑な振る舞いが生まれる。</span></span>のモデルで証明した。しかしフォン・ノイマンのモデルは膨大で、約20万個のセルが必要だった。コンウェイの野望は、それをもっと単純にすることだった。</p>
 
@@ -285,7 +417,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
 <p class="body-text fade">グライダーを眺めていると、それが「移動している」ように見える。しかし実際には、セルが生まれては死んでいるだけだ。パターンが「動いた」と言えるのはなぜだろう？ 7年で全身の細胞が入れ替わる私たちの身体もまた、「パターンの連続性」だけで成り立っている。</p>
 
-<div class="pull fade"><p class="pull-q">"It provides an example of <em>emergence</em> and self-organization. The game can serve as a didactic analogy, used to convey the somewhat counterintuitive notion that 'design' and 'organization' can spontaneously emerge in the absence of a designer."</p><p style="font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:300;color:#7a6a55;line-height:1.7;margin-top:10px;padding-left:12px;border-left:1px solid #c8bfaa;">ライフゲームは創発と自己組織化の一例である。設計者がいなくても「設計」と「秩序」は自発的に生じうるという反直感的な概念を伝える教育的な比喩として使える。</p><p class="pull-attr">— Wikipedia, "Conway's Game of Life" 複数の研究者の見解を要約した記述</p></div>
+<div class="pull fade"><p class="pull-q gen">"It provides an example of <em>emergence</em> and self-organization. […] The game can also serve as a didactic analogy, used to convey the somewhat counter-intuitive notion that design and organization can spontaneously emerge in the absence of a designer."</p><p style="font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:300;color:#7a6a55;line-height:1.7;margin-top:10px;padding-left:12px;border-left:1px solid #c8bfaa;">ライフゲームは創発と自己組織化の一例である。［…］設計者がいなくても、設計と秩序が自発的に生じうるという反直感的な概念を伝える教育的な比喩としても使える。</p><p class="pull-attr">— Wikipedia, "Conway's Game of Life"</p></div>
 
 <hr class="art-rule">
 
@@ -318,7 +450,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
 <div class="diagram-wrap fade"><svg viewBox="0 0 520 150" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="15" width="230" height="120" rx="4" fill="white" stroke="#c8bfaa"/><text x="125" y="40" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="12" font-weight="600" fill="#1a1208">決定論的</text><text x="125" y="60" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#7a6a55">ルールは完全に確定</text><text x="125" y="76" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#7a6a55">ランダム要素ゼロ</text><text x="125" y="92" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#7a6a55">同じ初期配置→必ず同じ結果</text><text x="125" y="114" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" font-weight="600" fill="#1a5a30">＝ 自由意志はない？</text><text x="260" y="78" text-anchor="middle" font-family="Playfair Display,serif" font-size="14" font-style="italic" fill="#8b1a1a">しかし</text><rect x="280" y="15" width="230" height="120" rx="4" fill="#f3efe6" stroke="#8b1a1a"/><text x="395" y="40" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="12" font-weight="600" fill="#8b1a1a">予測不能</text><text x="395" y="60" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#7a6a55">結果を知るには走らせるしかない</text><text x="395" y="76" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#7a6a55">近道はない（停止問題）</text><text x="395" y="92" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" fill="#7a6a55">決定されているのに「知りえない」</text><text x="395" y="114" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="10" font-weight="600" fill="#8b1a1a">＝ 自由意志は不要？</text></svg><p class="diagram-caption">完全に決定論的だが結果を予測する近道は存在しない。「決まっている」と「知っている」はまったく別のことだ。</p></div>
 
-<p class="body-text fade">「局所的な単純ルールから、設計者なしに全体の秩序が生まれる」——この原理はライフゲームだけの話ではない。同じ構造を持つ現象が、数学にも生物学にも散らばっている。ただし入口は似ていても、出口はそれぞれ違う。</p>
+<div class="mw"><p class="body-text fade">「局所的な単純ルールから、設計者なしに全体の秩序が生まれる」——この原理はライフゲームだけの話ではない。同じ構造を持つ現象が、数学にも<span class="mk" role="button" tabindex="0" aria-controls="pn1">生<span style="white-space:nowrap">物学<i>図</i></span></span>にも散らばっている。ただし入口は似ていても、出口はそれぞれ違う。</p><div class="pn" id="pn1"><img src="/nature_shapes/art/p_zebra.jpg" width="640" height="640" alt="シマウマの横腹のしま"><div><b>近くと、少し離れた所への働きかけ</b><span>近くは同じ色に、少し離れた所は反対の色になる。それだけで、しまができるという考えがある。ライフゲームとは別の決まりで、シマウマの体で直接確かめられたわけではない。</span><a href="/nature_shapes/#zebra">シマウマに、しまができるわけ</a><small>写真：Servali／CC BY 4.0（切り取り）</small></div></div></div>
 
 <div class="diagram-wrap fade"><svg viewBox="0 0 540 330" style="max-width:540px;height:auto;" xmlns="http://www.w3.org/2000/svg">
 <!-- Center hub -->
@@ -359,7 +491,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
 <p class="body-text fade">ライフゲームが教えてくれるのは、複雑さの出現に設計者は必要ないということだ。同時に、完全に決定論的な世界でも「近道のない複雑さ」は存在するということだ。ルールは4つしかない。しかしそこから生まれるパターンの全容を、ルールを書いた本人すら予測できなかった。</p>
 
-<div class="pull fade"><p class="pull-q">"I hate the Game of Life. It took over my <em>whole</em> life."</p><p style="font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:300;color:#7a6a55;line-height:1.7;margin-top:10px;padding-left:12px;border-left:1px solid #c8bfaa;">ライフゲームが憎い。私の人生を丸ごと乗っ取られた。</p><p class="pull-attr">— ジョン・コンウェイ、Numberphileインタビュー（2014年）</p></div>
+<div class="pull fade"><p class="pull-q gen">"I hate the Game of Life. It took over my <em>whole</em> life."</p><p style="font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:300;color:#7a6a55;line-height:1.7;margin-top:10px;padding-left:12px;border-left:1px solid #c8bfaa;">ライフゲームが憎い。私の人生を丸ごと乗っ取られた。</p><p class="pull-attr">— ジョン・コンウェイ、Numberphileインタビュー（2014年）</p></div>
 
 <div class="culture-block fade"><p class="culture-title">ダニエル・デネット『Freedom Evolves』（2003年）</p><p class="culture-desc">自由意志と決定論の両立を論じた哲学書。ライフゲームの「宇宙」を繰り返し引用し、単純なルールから複雑な振る舞いが創発する過程を意識の出現の比喩として使った。</p></div>
 <div class="culture-block fade"><p class="culture-title">Google Easter Egg（2012年）</p><p class="culture-desc">「Conway's Game of Life」と検索すると、検索結果ページの背景でライフゲームが動き出す。世界で最も多くの人がライフゲームを目にした瞬間かもしれない。</p></div>
@@ -387,9 +519,9 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
 <div class="terminal-label-wrap fade"><div class="terminal-label"><span class="terminal-label-text">▼ Internal Dialogue >> Active</span><span class="terminal-label-line"></span></div></div>
 
-<div class="terminal-wrap"><div class="terminal fade" id="terminalBlock"><div class="terminal-bar"><div class="terminal-dots"><div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div></div><span class="terminal-title">after.sh — 読後の対話ログ（架空）</span></div><div class="terminal-body"><span class="t-sys" id="ts0">// session started — ライフゲーム</span><div class="t-line" id="tl1"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;ルール4つしかないのに、なんであんなに複雑なものが出てくるの</span></div><span class="t-output" id="to1">ルール自体が複雑なんじゃなくて、<em>ルールが重なる回数</em>が複雑さを生んでる。1回の適用は単純でも、1000回繰り返すとわずかな初期配置の差がまったく別の結果になる。</span><hr class="t-divider"><div class="t-line" id="tl2"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;グライダーって「動いてる」って言っていいの？</span></div><span class="t-output" id="to2">難しいところ。物理的にはセルが生死を繰り返してるだけ。でも波もそうでしょう。海の波は水が横移動してるんじゃなくて振動が伝わってるだけ。私たちが「動く」と呼ぶのは、<em>パターンの連続性</em>を認識してるということかもしれない。</span><hr class="t-divider"><div class="t-line" id="tl3"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;この世界の物理法則も、こういう単純なルールなのかな</span></div><span class="t-output" id="to3">わからない。でもライフゲームは少なくとも一つ示してる——「ルールが単純だから結果も単純」とは限らない。<strong>もし宇宙のルールが単純でも、そこから意識が出てくることは論理的に不思議じゃない。</strong></span><hr class="t-divider"><div class="t-line" id="tl4"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;コンウェイは自分のライフゲームをどう思ってたの</span></div><span class="t-output" id="to4">「憎い」って言ってた。自分の数学的業績で最も重要でないものが最も有名になってしまった、と。群論やシュール数のほうが大事だったのに、会う人みんなにライフゲームの話をされる。愛憎半ばする関係だったみたい。</span><hr class="t-divider"><div class="t-line t-exit" id="tl5"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;exit</span><span class="t-comment">&nbsp;# しばらく眺めてよ</span></div></div></div></div>
+<div class="terminal-wrap"><div class="terminal fade" id="terminalBlock"><div class="terminal-bar"><div class="terminal-dots"><div class="terminal-dot red"></div><div class="terminal-dot yellow"></div><div class="terminal-dot green"></div></div><span class="terminal-title">after.sh — 読後の対話ログ（架空）</span></div><div class="terminal-body"><span class="t-sys" id="ts0">// session started — ライフゲーム</span><div class="t-line" id="tl1"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;ルール4つしかないのに、なんであんなに複雑なものが出てくるの</span></div><span class="t-output" id="to1">ルール自体が複雑なんじゃなくて、<em>ルールが重なる回数</em>が複雑さを生んでる。1回の適用は単純でも、1000回繰り返すとわずかな初期配置の差がまったく別の結果になる。</span><hr class="t-divider"><div class="t-line" id="tl2"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;グライダーって「動いてる」って言っていいの？</span></div><span class="t-output" id="to2">難しいところ。物理的にはセルが生死を繰り返してるだけ。でも波もそうでしょう。海の波は水が横移動してるんじゃなくて振動が伝わってるだけ。私たちが「動く」と呼ぶのは、<em>パターンの連続性</em>を認識してるということかもしれない。</span><hr class="t-divider"><div class="t-line" id="tl3"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;この世界の物理法則も、こういう単純なルールなのかな</span></div><span class="t-output" id="to3">わからない。でもライフゲームは少なくとも一つ示してる——「ルールが単純だから結果も単純」とは限らない。<strong>もし宇宙のルールが単純でも、そこから意識が出てくることは論理的に不思議じゃない。</strong></span><hr class="t-divider"><div class="t-line" id="tl4"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;コンウェイは自分のライフゲームをどう思ってたの</span></div><span class="t-output" id="to4">「憎い」って言ってた。自分の数学的業績で最も重要でないものが最も有名になってしまった、と。群論や超現実数のほうが大事だったのに、会う人みんなにライフゲームの話をされる。愛憎半ばする関係だったみたい。</span><hr class="t-divider"><div class="t-line t-exit" id="tl5"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;exit</span><span class="t-comment">&nbsp;# しばらく眺めてよ</span></div></div></div></div>
 
-<div class="related fade"><p class="related-label">次に読む</p><div class="related-grid"><a class="related-card" href="/langton_ant"><p class="related-card-tag">数学 × 創発</p><p class="related-card-title">ラングトンのアリ</p><p class="related-card-desc">2つのルールだけ。混沌から突然、秩序が現れる。ライフゲームとは別のアプローチで「単純から複雑へ」を示す。</p><p class="related-card-arrow">読む →</p></a><a class="related-card" href="/boids"><p class="related-card-tag">創発 × 生物</p><p class="related-card-title">ボイドと群れの知能</p><p class="related-card-desc">ライフゲームが「計算の創発」なら、ボイドは「行動の創発」。同じ原理の、別の帰結。</p><p class="related-card-arrow">読む →</p></a></div></div>
+<div class="related fade"><p class="related-label">次に読む</p><div class="related-grid"><a class="related-card has" href="/langton_ant"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/langton_ant.webp" alt=""><img class="b" src="/assets/top/langton_ant_b.webp" alt="" loading="lazy"></div><p class="related-card-tag">数学 × 創発</p><p class="related-card-title">ラングトンのアリ</p><p class="related-card-desc">2つのルールだけ。混沌から突然、秩序が現れる。ライフゲームとは別のアプローチで「単純から複雑へ」を示す。</p><p class="related-card-arrow">読む →</p></a><a class="related-card has" href="/boids"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/boids.webp" alt=""><img class="b" src="/assets/top/boids_b.webp" alt="" loading="lazy"></div><p class="related-card-tag">創発 × 生物</p><p class="related-card-title">ボイドと群れの知能</p><p class="related-card-desc">ライフゲームが「計算の創発」なら、ボイドは「行動の創発」。同じ原理の、別の帰結。</p><p class="related-card-arrow">読む →</p></a></div></div>
 
 <!-- BACK TO TOC -->
 <div class="toc-back fade">
@@ -430,12 +562,12 @@ draw();
 const tseq=[{id:'ts0',delay:300},{id:'tl1',delay:800},{id:'to1',delay:1400},{id:'tl2',delay:2300},{id:'to2',delay:2900},{id:'tl3',delay:3900},{id:'to3',delay:4500},{id:'tl4',delay:5200},{id:'to4',delay:5800},{id:'tl5',delay:6800}];let tStarted=false;tseq.forEach(s=>{const el=document.getElementById(s.id);if(el)el.style.opacity='0';});const tObs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!tStarted){tStarted=true;tseq.forEach(s=>{setTimeout(()=>{const el=document.getElementById(s.id);if(el){el.style.transition='opacity .25s ease';el.style.opacity='1';}},s.delay);});}},{threshold:0.2});tObs.observe(document.getElementById('terminalBlock'));
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
 document.getElementById('menuPanel').classList.remove('open');
 document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
 document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
@@ -492,5 +624,35 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
 </footer>
 
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 「図」の絵の置き場所を決める。横の余白が空いていれば横へ、だめなら段落の下のまま
+(function(){
+  var P=[].slice.call(document.querySelectorAll('.pn')),M=document.querySelector('.article-main'),S=document.querySelector('.article-side'),H=0;
+  function clip(e){for(;e&&e!==M;e=e.parentElement)if(getComputedStyle(e).overflowX!=='visible')return true;return false}
+  function lay(){
+    P.forEach(function(p){p.classList.remove('sd');p.style.left=''});
+    var m=M.getBoundingClientRect(),s=S?S.getBoundingClientRect():null;
+    if(s&&s.left>m.right){
+      var low=s.top;[].forEach.call(S.children,function(c){low=Math.max(low,c.getBoundingClientRect().bottom)});
+      P.forEach(function(p){
+        var w=p.parentElement;if(!p.offsetParent||clip(w))return;
+        p.classList.add('sd');p.style.left=(s.left-w.getBoundingClientRect().left)+'px';
+        var r=p.getBoundingClientRect();
+        if(r.top<low+32||r.bottom>M.getBoundingClientRect().bottom){p.classList.remove('sd');p.style.left=''}else low=r.bottom;
+      });
+    }
+    H=M.offsetHeight;
+  }
+  lay();addEventListener('load',lay);addEventListener('resize',lay);
+  if(window.ResizeObserver)new ResizeObserver(function(){if(M.offsetHeight!==H)requestAnimationFrame(lay)}).observe(M);
+  [].forEach.call(document.querySelectorAll('.mk'),function(k){
+    var p=document.getElementById(k.getAttribute('aria-controls'));
+    function on(){p.classList.add('hv')}function off(){p.classList.remove('hv')}
+    k.addEventListener('mouseenter',on);k.addEventListener('mouseleave',off);
+    k.addEventListener('click',function(){on();p.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(off,1500)});
+    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k.click()}});
+  });
+})();
+</script>
 </body>
 </html>

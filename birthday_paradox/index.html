@@ -20,10 +20,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script type='text/javascript' src='https://api.netlify.com/UF2PpEhQsWQsImCXHTqwEHpcE7Mdp-m7fkyeEGzvKAcygyWWxnYmEHMwvMb_hzn_CqEEMY7Miu0zC5jWuneJV1ccaztLOHCdRnlTed4Nuj7p36qVObbWc3g_Axs_xm_uQnDy6MAcCDhkOfVyGWZ9jOZgElvpEkF7uA7hoUG8Kwqtz2fIbc2Y6fWBDONTgBvW4mfxLjD5DSso0lCr05Z4R7UO55FLT0m9slOTyEC8CdwHTj-1hp20jhHZSpxzXpfkFMnNngAO029tQGlrOoWkbiPAtVLLcO3L_PTG6lKkybJiPouKZa72tfEsQ4jGAiAFbGgjauhQWX-uVX40xy7ieexnk9topAeqQuGz67Ui_EoKK66Qi_c2-ZGdp1pwHI2D6IXsw97KJmvgyT-VhKCVY-NGbXmSrXyGMotgDKFcGkdsY0ke1VSP2X4qDz2HHbamLC4jPk10dhalDpX89bx94qcqyZoIGY97_O53ucnd8LRJGwmLHknN7gBUZWcKElDTssfTuLJDAc2rVXc2y4msfpRuf9tAmb1vnTI'></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"誕生日のパラドックス","description":"23人集まれば、同じ誕生日のペアがいる確率は50%を超える。直感を完全に裏切る確率の世界をシミュレーションで体験。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"mainEntityOfPage":"https://qualiajournal.com/birthday_paradox/","inLanguage":"ja"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"誕生日のパラドックス","description":"23人集まれば、同じ誕生日のペアがいる確率は50%を超える。直感を完全に裏切る確率の世界をシミュレーションで体験。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"mainEntityOfPage":"https://qualiajournal.com/birthday_paradox/","inLanguage":"ja"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qualia Journal","item":"https://qualiajournal.com/"},{"@type":"ListItem","position":2,"name":"数学・論理","item":"https://qualiajournal.com/#articles"},{"@type":"ListItem","position":3,"name":"誕生日のパラドックス"}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -344,6 +342,7 @@ h2{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,28px);font-we
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -420,6 +419,106 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 @media(max-width:860px){.toc-back{padding:22px 20px;}}
 </style>
 <script src="https://qualiajournal.com/articles.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -434,7 +533,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -444,6 +543,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -567,12 +676,12 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   <p class="body-text fade">ただし、フォン・ミーゼスが扱ったのは「一致ペアの期待値」であり、今日よく知られる「何人で50%を超えるか」という形の問題そのものではなかった。そちらは、イギリスの数学者<span class="tip" onclick="toggleTip(this)">ハロルド・ダヴェンポート<span class="tip-box"><strong>Harold Davenport（1907–1969）</strong><br>イギリスの数学者。数論の分野で重要な業績を残した。誕生日問題の着想者と見なされているが、本人は「自分が最初だとは信じられない」として公式には発表しなかった。</span></span>が1927年頃にすでに着想していたとされる。ダヴェンポートは公式には発表しなかった。「こんな単純なことを、誰も先に言っていないはずがない」と思ったからだ。</p>
 
   <div class="quote-block fade">
-    <p class="quote-en">"Davenport did not claim to be its discoverer because he could not believe that it had not been stated earlier."</p>
-    <p class="quote-ja">「ダヴェンポートはこの問題の発見者を自称しなかった。こんなことが以前に述べられていないとは信じられなかったからだ。」</p>
-    <p class="quote-attr">— David Singmaster, <em>Chronology of Recreational Mathematics</em></p>
+    <p class="quote-en">"…my husband did not claim to have been the 'discoverer' of it because he could not believe that it had not been stated earlier."</p>
+    <p class="quote-ja">「夫は、自分がこの問題の『発見者』だとは言いませんでした。それまでにだれも述べていないとは、信じられなかったからです。」</p>
+    <p class="quote-attr">— ダヴェンポートの妻アン（Anne Davenport）、数学者デイヴィッド・シングマスターへの手紙（1984年）</p>
   </div>
 
-  <p class="body-text fade">こうして、着想はダヴェンポートに遡り、最初の出版はフォン・ミーゼスに帰せられる。その後、確率論の大家<span class="tip" onclick="toggleTip(this)">ウィリアム・フェラー<span class="tip-box"><strong>William Feller（1906–1970）</strong><br>クロアチア出身の数学者。著書『確率論とその応用』は確率論の教科書として20世紀で最も影響力があったとされる。</span></span>が1957年の教科書『確率論とその応用』で取り上げたことで、この問題は世界中の教室に広まった。</p>
+  <p class="body-text fade">こうして、着想はダヴェンポートだとも言われ、最初の出版はフォン・ミーゼスに帰せられる。その後、確率論の大家<span class="tip" onclick="toggleTip(this)">ウィリアム・フェラー<span class="tip-box"><strong>William Feller（1906–1970）</strong><br>クロアチア出身の数学者。著書『確率論とその応用』は確率論の教科書として20世紀で最も影響力があったとされる。</span></span>が1957年の教科書『確率論とその応用』で取り上げたことで、この問題は世界中の教室に広まった。</p>
 
   <div class="img-placeholder fade">
     <img src="img_birthday_cake.jpg" alt="誕生日ケーキを囲む人々" loading="lazy" style="width:100%;display:block;">
@@ -685,10 +794,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     </div>
   </div>
 
-  <div class="pull fade">
-    <p class="pull-q">直感は「<em>ありえない</em>」と言う。<br>シミュレーションは「<em>当たり前だ</em>」と答える。</p>
-    <p class="pull-attr">— 誕生日のパラドックスの核心</p>
-  </div>
+  <p class="body-text fade">直感は「ありえない」と言い、シミュレーターは「当たり前だ」と答える。なぜ、これほど食い違うのか。</p>
 
   <hr class="art-rule">
 
@@ -731,7 +837,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <span class="step-arr">▼</span>
       </div>
       <div class="step-body">
-        <p>人数が1人増えるとペア数は「今の人数ぶん」増える。5人目が入ると4本、6人目で5本、23人目で22本。これが積み重なり、合計 n(n-1)/2 になる。<strong>人数は線形に増えるが、ペア数は二次関数的に増える。</strong>SNSの友達が倍になると、タイムラインの情報量が4倍になるのと同じ構造だ。</p>
+        <p>人数が1人増えるとペア数は「今の人数ぶん」増える。5人目が入ると4本、6人目で5本、23人目で22本。これが積み重なり、合計 n(n-1)/2 になる。<strong>人数は線形に増えるが、ペア数は二次関数的に増える。</strong>SNSの友達が倍になると、友達どうしの組み合わせがおよそ4倍になるのと同じ構造だ。</p>
       </div>
     </div>
     <div class="step-card" id="sc3">
@@ -851,12 +957,12 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   <p class="body-text fade">同窓会で「同じ映画を先週観ていた」人がいると驚く。会社の歓迎会で「出身地が同じ」人がいると運命を感じる。だが、20人の集まりで「共通点が何もない」方がはるかに珍しい。比較するペアの数は190通りあり、共通点の種類（誕生月、出身県、好きな映画……）は無数にある。「驚くべき偶然」は、ペアと属性の掛け算で必然に変わる。</p>
 
   <div class="quote-block fade">
-    <p class="quote-en">"It is not so much that the birthday paradox is astonishing — it is that our intuition about probability is astonishingly poor."</p>
-    <p class="quote-ja">「誕生日のパラドックスが驚くべきなのではない。確率に対する私たちの直感が、驚くほど貧弱なのだ。」</p>
+    <p class="quote-en">"With a large enough sample, any outrageous thing is likely to happen."</p>
+    <p class="quote-ja">「標本が十分に大きければ、どんなとんでもないことも起こりうる。」</p>
     <p class="quote-attr">— Persi Diaconis &amp; Frederick Mosteller, "Methods for Studying Coincidences" (1989)</p>
   </div>
 
-  <p class="body-text fade">暗号の世界では、この直感の甘さが致命的になる。ハッシュ関数の設計者が「128ビットの出力なら衝突は事実上起こらない」と思っていても、バースデーアタックはその半分の64ビット相当の試行数で衝突を見つけてしまう。2004年にMD5が破られたのは、この数学を過小評価した結果だ。</p>
+  <p class="body-text fade">暗号の世界では、この数を甘く見ることが致命的になる。ハッシュ関数の設計者が「128ビットの出力なら衝突は事実上起こらない」と思っていても、バースデーアタックはその半分の64ビット相当の試行数で衝突を見つけてしまう。2004年にMD5が破られたのは、この数学を過小評価した結果だ。</p>
 
   <p class="body-text fade">では、日常で私たちにできることはあるだろうか。いくつかの手がかりはある。ひとつは、<span class="tip" onclick="toggleTip(this)">フェルミ推定<span class="tip-box"><strong>フェルミ推定（Fermi estimation）</strong><br>おおまかな見積もりを桁数レベルで素早く行う手法。正確な答えを求めるのではなく、「桁が合っているか」を確かめるのに有用。</span></span>的に「比較対象はいくつあるか」を先に数えることだ。20人の集まりならペアは190組。その数を頭に置くだけで、「偶然の一致」に対する驚きの閾値が変わる。もうひとつは、<span class="tip" onclick="toggleTip(this)">基準率<span class="tip-box"><strong>基準率（base rate）</strong><br>ある事象が「何もしなくても」起こる確率。特定の条件をつけずに計算した、ベースラインとしての確率のこと。</span></span>を意識すること。「その偶然が起きる確率」だけでなく、「その偶然が起きない確率」を裏返して考える。23人で全員バラバラである確率はたった49.3%——半分を切っている。偶然に驚く前に、裏側の数字を見る習慣だ。</p>
 
@@ -869,7 +975,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
   <div class="img-placeholder fade">
     <img src="img_birthday_party.jpg" alt="誕生日パーティーに集まった人々" loading="lazy" style="width:100%;display:block;">
-    <p class="img-caption">パーティーに20人以上が集まれば、同じ誕生日のペアがいる確率は50%を超える（イメージ）</p>
+    <p class="img-caption">パーティーに23人以上が集まれば、同じ誕生日のペアがいる確率は50%を超える（イメージ）</p>
   </div>
 
   <hr class="art-rule">
@@ -1012,13 +1118,13 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="related fade">
   <p class="related-label">次に読む</p>
   <div class="related-grid">
-    <a class="related-card" href="/monty_hall">
+    <a class="related-card has" href="/monty_hall"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/monty_hall.webp" alt=""><img class="b" src="/assets/top/monty_hall_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">確率論 × 意思決定</p>
       <p class="related-card-title">モンティ・ホール問題</p>
       <p class="related-card-desc">選び直した方が2倍有利——世界中の数学者が「間違いだ」と叫んだ確率の罠。</p>
       <p class="related-card-arrow">読む →</p>
     </a>
-    <a class="related-card" href="/base_rate_neglect">
+    <a class="related-card has" href="/base_rate_neglect"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/base_rate_neglect.webp" alt=""><img class="b" src="/assets/top/base_rate_neglect_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">認知バイアス × 確率</p>
       <p class="related-card-title">基準率の無視（ベイズの定理）</p>
       <p class="related-card-desc">検査で陽性——本当に病気である確率は、直感よりはるかに低い。</p>
@@ -1233,12 +1339,12 @@ const tObs=new IntersectionObserver(entries=>{
 tObs.observe(document.getElementById('terminalBlock'));
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
 document.getElementById('menuPanel').classList.remove('open');
 document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
 document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);

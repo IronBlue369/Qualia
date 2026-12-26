@@ -20,10 +20,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script type='text/javascript' src='https://api.netlify.com/5td5Ys3nZ8S8Y96jCScoimpO--ZF9Zov4RPCoPz_4AcXYcZ8RjTlC8g3JWx2wRwvW2ljCQ65J6HOXHUKwhpGujHKyA1bVPqOo-4id_kfmsooZcxmITDzYGUhqHjKwKhnzElTOQlG12-YDATiUur9mUTCvAjx_zwUrE1rhaBZpKMC3KceGTmtk6rDBfh8mvdnjDGM_WThPl3f5X1YSUVOlykA2AXr_pq7qj-pCsqD6m43FC3-cqr-D0URWP32acH8_NJQmTdYzigc0DEngaCAan3CNJrJDC5OkprdTEk07Ii5XHQ7DCvd_UaSFz9mVqPtYONtVNFITBqH9AFR1fI12XSvRV2NHkbroxaB9QI4JtjD_ozAq_aLdRk_68mEzRTvCii1nN0cqv2ViQKX0lgXGUjt3fETlj1onG0jc-5bUj4J5vMb-IEtwotj7CkCSmMLXoibH3GYOkE_trR-ivG7WHVgfvHdIyAhuV7HQiasPiji5t3RAfDCyvy6_hFBTa05-Mtyfcmcp38gkzl9K9GcjMJ0FE0lrA'></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"なぜピアノは12音なのか","description":"ピタゴラスの音律から平均律まで。なぜ1オクターブが12等分されたのか。数学的妥協の歴史を音で体験する。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"mainEntityOfPage":"https://qualiajournal.com/twelve_tones/","inLanguage":"ja"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"なぜピアノは12音なのか","description":"ピタゴラスの音律から平均律まで。なぜ1オクターブが12等分されたのか。数学的妥協の歴史を音で体験する。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"mainEntityOfPage":"https://qualiajournal.com/twelve_tones/","inLanguage":"ja"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qualia Journal","item":"https://qualiajournal.com/"},{"@type":"ListItem","position":2,"name":"知覚・錯覚","item":"https://qualiajournal.com/#articles"},{"@type":"ListItem","position":3,"name":"なぜピアノは12音なのか"}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{background:#faf8f3;color:#1a1208;font-family:'Source Serif 4',serif;}
@@ -86,6 +84,7 @@ h2{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,28px);font-we
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -164,6 +163,116 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 .related-card.related-soon .related-card-arrow{color:#8a7d66}
 </style>
 <script src="https://qualiajournal.com/articles.js" defer></script>
+<style>
+/* 用語の説明から道具へ */
+.dg{display:flex;gap:16px;align-items:center;margin-top:14px;text-decoration:none}
+.dg img{flex:none;width:132px;height:96px;object-fit:contain;background:#faf8f3;padding:8px;box-sizing:border-box}
+.dg span{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;border-bottom:1px solid #e8c56a;word-break:auto-phrase}
+/* 人物は縦長の写真 */
+.dg img[src*="person_"]{width:84px;height:104px;object-fit:cover;object-position:50% 20%;padding:0}
+.dg small{display:block;margin-top:6px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#b8ac98}
+.dg:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -178,7 +287,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -188,6 +297,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -231,7 +350,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
 <div id="prog"></div>
 
-<div class="cover fade"><div class="cover-left"><p class="cover-kicker">知覚・錯覚</p><h1>なぜピアノの鍵盤は<br><em>12音</em>で一巡するのか</h1><p class="cover-deck">ピタゴラスの弦、中国の竹管、バッハの鍵盤。2500年かけて人類がたどり着いた答えは「完璧な音律は存在しない」だった。</p><div class="cover-byline"><span>QUALIA JOURNAL</span><span>DEEP DIVE</span></div></div><div class="cover-right"><div class="est-card"><span class="est-label">Est.</span><span class="est-year">1584</span><p class="est-event">明代の王族・朱載堉が十二平均律の精密な数学的解法を世界で初めて発表。</p><p class="est-context">同年の世界：オラニエ公ウィレム1世暗殺。エリザベス女王がローリーにヴァージニア植民特許状を交付。</p></div><p class="cover-aside"><strong>同時期のヨーロッパでは</strong>、ガリレオの父ヴィンチェンツォ・ガリレイがリュートの平均律を独自に提唱。東西の数学者がほぼ同時に同じ答えにたどり着いた。</p></div></div>
+<div class="cover has fade">
+  <div class="kk-e" aria-hidden="true"><img class="a" src="/assets/top/twelve_tones.webp" alt=""><img class="b" src="/assets/top/twelve_tones_b.webp" alt="" loading="lazy"></div><div class="cover-left"><p class="cover-kicker">知覚・錯覚</p><h1>なぜピアノの鍵盤は<br><em>12音</em>で一巡するのか</h1><p class="cover-deck">ピタゴラスの弦、中国の竹管、バッハの鍵盤。2500年かけて人類がたどり着いた答えは「完璧な音律は存在しない」だった。</p><div class="cover-byline"><span>QUALIA JOURNAL</span><span>DEEP DIVE</span></div></div><div class="cover-right"><div class="est-card"><span class="est-label">Est.</span><span class="est-year">1584</span><p class="est-event">明代の王族・朱載堉が十二平均律の精密な数学的解法を世界で初めて発表。</p><p class="est-context">同年の世界：オラニエ公ウィレム1世暗殺。エリザベス女王がローリーにヴァージニア植民特許状を交付。</p></div><p class="cover-aside"><strong>同時期のヨーロッパでは</strong>、ガリレオの父ヴィンチェンツォ・ガリレイがリュートの平均律を独自に提唱。東西の数学者がほぼ同時に同じ答えにたどり着いた。</p></div></div>
 
 <div class="scenario fade"><div class="scenario-inner"><p>ピアノの前に座って、白と黒の鍵盤をドから順に弾いていく。12個目を過ぎたところで、最初の「ド」がもう一度聞こえる。高い「ド」。同じ音なのに、明らかに違う。でも、確かに同じだ。</p><p>なぜ13でも10でもなく12なのか。ギターのフレットも、木琴の板も、スマホの着信音も、すべて同じ12音に従っている。この数字は空気のように日常に溶けている。</p><p>12音は自然が決めた数ではない。人類が2500年かけてたどり着いた、数学的な妥協の産物である。</p></div></div>
 
@@ -381,7 +501,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
   <hr class="art-rule">
   <h2 class="fade">弦を半分にしたら、同じ音が鳴った。</h2>
-  <p class="body-text fade">紀元前6世紀のエーゲ海沿岸。<span class="tip" onclick="toggleTip(this)">ピタゴラス<span class="tip-box"><strong>ピタゴラス（紀元前570頃–495頃）</strong><br>古代ギリシャの数学者・哲学者。三平方の定理で有名だが、音と数の関係を体系的に研究した最初の人物。</span></span>は一本の弦を使って音の秘密を探っていた。</p>
+  <p class="body-text fade">紀元前6世紀のエーゲ海沿岸。<span class="tip" onclick="toggleTip(this)" data-go="/thinkers/#pythagoras" data-say="孔子やブッダも、同じ時代の人。年表で見る" data-pic="/thinkers/person_pythagoras_s.jpg">ピタゴラス<span class="tip-box"><strong>ピタゴラス（紀元前570頃–495頃）</strong><br>古代ギリシャの数学者・哲学者。三平方の定理で有名だが、音と数の関係を体系的に研究した最初の人物。</span></span>は一本の弦を使って音の秘密を探っていた。</p>
 
   <div class="diagram-wrap fade">
     <svg viewBox="0 0 520 230" width="520" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
@@ -409,7 +529,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 
   <div class="diagram-wrap fade">
     <canvas id="fifthsCircle" width="380" height="380" style="max-width:100%;height:auto;"></canvas>
-    <p class="diagram-caption">五度圏（Circle of Fifths）。12回の五度でCに戻る…が<strong style="color:#c4392a;">23.5セント足りない</strong>（赤い隙間＝ピタゴラスコンマ）。</p>
+    <p class="diagram-caption">五度圏（Circle of Fifths）。12回の五度でCに戻る…が<strong style="color:#c4392a;">23.5セント行きすぎる</strong>（赤い隙間＝ピタゴラスコンマ）。</p>
   </div>
 
   <p class="body-text fade">(3/2)<sup>12</sup> ≈ 129.75。7オクターヴは 2<sup>7</sup> = 128。差が約23.5セント、<span class="tip" onclick="toggleTip(this)">ピタゴラスコンマ<span class="tip-box"><strong>ピタゴラスコンマ</strong><br>完全五度を12回重ねたときに生じるオクターヴとのずれ。約23.46セント＝半音の約1/4。</span></span>だ。<strong>完全五度を積み重ねてもオクターヴに帰ってこない。</strong>この「閉じない円」をどう処理するかが、2500年にわたる音律の歴史の核心になる。</p>
@@ -501,7 +621,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
     </div>
   </div>
 
-  <div class="pull fade"><p class="pull-q">平均律はすべての音を<em>均等にわずかに不純</em>にする。その代わりに、どの調に移動しても音楽の「形」が崩れない。</p><p class="pull-src">— カラオケのキー変更ボタンが機能するのは、この妥協のおかげだ</p></div>
+  <p class="body-text fade">平均律は、すべての音を少しずつ不純にする。その代わり、どの調に移っても音楽の形は崩れない。カラオケのキー変更は、この妥協の上で動いている。</p>
 
   <hr class="art-rule">
 
@@ -511,7 +631,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   <p class="body-text fade">なぜ11でも13でもなく12か。<span class="tip" onclick="toggleTip(this)">連分数<span class="tip-box"><strong>連分数（Continued Fraction）</strong><br>無理数を分数の連鎖で近似する手法。「ある無理数にいちばん近い分数はどれか」を体系的に求められる。</span></span>で log₂(3/2) ≈ 0.585 を近似すると、分母は 2, 5, <strong>12</strong>, 41, 53… と並ぶ。5音＝ペンタトニック（童謡の音階）、53音＝トルコ音楽の理論。12は「精度と実用性のバランスが最も良い」分割数だ。</p>
   <div class="steps-wrap fade">
     <p class="steps-head">12が選ばれた3つの理由</p>
-    <div class="step-card" id="sc1"><div class="step-hd" onclick="tog(1)"><div class="step-nb">1</div><div class="step-tw"><div class="step-title">五度の収束がちょうどいい</div><div class="step-sub">精度と扱いやすさのバランス</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>12回の五度で7オクターヴにほぼ等しい。ずれは約23セント。5音だと90セント、53音なら0.07セントだが鍵盤53個は非現実的。<strong>12は絶妙なバランス。</strong></p></div></div>
+    <div class="step-card" id="sc1"><div class="step-hd" onclick="tog(1)"><div class="step-nb">1</div><div class="step-tw"><div class="step-title">五度の収束がちょうどいい</div><div class="step-sub">精度と扱いやすさのバランス</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>12回の五度で7オクターヴにほぼ等しい。ずれは約23セント。5音だと90セント、53音なら約3.6セントだが鍵盤53個は非現実的。<strong>12は絶妙なバランス。</strong></p></div></div>
     <div class="step-card" id="sc2"><div class="step-hd" onclick="tog(2)"><div class="step-nb">2</div><div class="step-tw"><div class="step-title">12は割りやすい</div><div class="step-sub">対称的な音楽構造が作れる</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>12=2×2×3。約数が豊富で、2等分・3等分・4等分・6等分が可能。11や13は素数で対称構造が生まれない。全音音階もこの性質に依存する。</p></div></div>
     <div class="step-card" id="sc3"><div class="step-hd" onclick="tog(3)"><div class="step-nb">3</div><div class="step-tw"><div class="step-title">楽器が先に12を選んだ</div><div class="step-sub">理論と実践の収束</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>紀元前5世紀の中国・曾侯乙墓の65個の青銅編鐘は中央音域で12音をカバー。リュート奏者はフレット間隔から自然に均等配置を導いた。理論より先に手と耳が12を発見していた。</p></div></div>
     <div class="step-summary"><p>12は精度・対称性・実用性の三拍子がそろった稀有な数字。完璧ではないが「ちょうどいい」。</p></div>
@@ -808,12 +928,12 @@ function playMelody(type){
 }
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
 document.getElementById('menuPanel').classList.remove('open');
 document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
 document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
@@ -870,5 +990,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
 </footer>
 
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 用語の説明を開いたとき、道具の絵と行き先を足す
+document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListener('click',function(){
+  if(!t.classList.contains('open'))return;
+  var d=t.dataset,a=document.createElement('a'),s=document.createElement('span');a.className='dg';a.href=d.go;
+  if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
+  s.textContent=d.say;var w=document.createElement('div');w.appendChild(s);if(d.cr){var c=document.createElement('small');c.textContent='写真：'+d.cr;w.appendChild(c)}a.appendChild(w);document.getElementById('tipToastBody').appendChild(a);
+})});
+</script>
 </body>
 </html>

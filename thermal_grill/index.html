@@ -60,6 +60,7 @@ h2{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,28px);font-we
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -149,6 +150,133 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"サーマルグリル錯覚","description":"温かいものと冷たいものを交互に触ると「熱い痛み」を感じる。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"image":"https://qualiajournal.com/ogp/default.png","mainEntityOfPage":"https://qualiajournal.com/thermal_grill/","inLanguage":"ja"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qualia Journal","item":"https://qualiajournal.com/"},{"@type":"ListItem","position":2,"name":"知覚・錯覚","item":"https://qualiajournal.com/#articles"},{"@type":"ListItem","position":3,"name":"サーマルグリル錯覚"}]}</script>
+<style>
+/* 用語の説明から道具へ */
+.dg{display:flex;gap:16px;align-items:center;margin-top:14px;text-decoration:none}
+.dg img{flex:none;width:132px;height:96px;object-fit:contain;background:#faf8f3;padding:8px;box-sizing:border-box}
+.dg span{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;border-bottom:1px solid #e8c56a;word-break:auto-phrase}
+.dg:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+</style>
+<style>
+/* 本文の「図」の印と、その絵。ふだんは段落の下、広い画面で横の余白が空いていれば .sd で横に出す */
+.mk{border-bottom:2px solid #17375e;color:#17375e;font-weight:600;cursor:pointer}
+.mk i{display:inline-block;font:700 13px/1 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;background:#17375e;padding:4px 5px;margin-left:5px;vertical-align:3px}
+.tl-desc .mk i,.person-block-desc .mk i,.mis-text .mk i,.diagram-choice-caption .mk i,.step-summary .mk i{font-size:11px;padding:3px 4px;margin-left:4px;vertical-align:1px}
+.mk:hover{background:#dfe7f1}.mk:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.mw{position:relative}
+.pn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 28px;padding:12px;background:#fff;border-left:4px solid #17375e;color:#3d3020;font-family:'Source Serif 4','Hiragino Mincho ProN',serif;font-style:normal;text-align:left;scroll-margin:110px 0 40px}
+.pn img{display:block;width:100%;height:auto;background:#fff}
+.pn b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#1a1208;text-wrap:balance;word-break:auto-phrase}
+.pn span{display:block;font-size:14.5px;line-height:1.7;margin:4px 0 8px}
+.pn a{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;border-bottom:1px solid #17375e;text-decoration:none;word-break:auto-phrase}
+.pn a:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.pn small{display:block;margin-top:8px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#6b5d48}
+.pn.hv{background:#dfe7f1}
+.pn.sd{display:block;position:absolute;top:0;width:240px;margin:0;padding:12px 0 0;background:none;border-left:0;border-top:2px solid #17375e}
+.pn.sd img{margin-bottom:10px;border:1px solid #e0d8c8;box-sizing:border-box}
+.pn.sd.hv{background:#dfe7f1}
+@media(max-width:700px){.pn{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pn b{font-size:16px}.pn span{font-size:14px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -163,7 +291,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -173,6 +301,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -215,7 +353,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 </header>
 
 <div id="prog"></div>
-<div class="cover fade"><div class="cover-left"><p class="cover-kicker">知覚と錯覚</p><h1>温かいと冷たいが、<em>痛み</em>を生む</h1><p class="cover-deck">40℃のお湯も20℃の水も、単独では痛くない。だが交互に並べて手を置くと、脳は「焼けるように熱い」と叫ぶ。——痛みとは何か。それは本当に、体の中で起きていることなのか。</p><div class="cover-byline"><span>QUALIA JOURNAL</span><span>PHENOMENON</span></div></div><div class="cover-right"><div class="est-card"><span class="est-label">Est.</span><span class="est-year">1896</span><p class="est-event">スウェーデンの生理学者トルステン・トゥンベリが、温水管と冷水管を交互に配置した装置で「灼熱の痛み」が生じることを発見・報告。</p><p class="est-context">同年、アテネで第1回近代オリンピックが開催。ヘンリー・フォードが最初の自動車クアドリサイクルを完成させた年でもある。</p></div><p class="cover-aside"><strong>五感シリーズ D-04。</strong>「色は存在しない」「音は存在しない」「チェッカーシャドウ錯視」に続く知覚と錯覚の記事。触覚と痛覚の境界を探る。</p></div></div>
+<div class="cover has fade">
+  <div class="kk-e" aria-hidden="true"><img class="a" src="/assets/top/thermal_grill.webp" alt=""><img class="b" src="/assets/top/thermal_grill_b.webp" alt="" loading="lazy"></div><div class="cover-left"><p class="cover-kicker">知覚と錯覚</p><h1>温かいと冷たいが、<em>痛み</em>を生む</h1><p class="cover-deck">40℃のお湯も20℃の水も、単独では痛くない。だが交互に並べて手を置くと、脳は「焼けるように熱い」と叫ぶ。——痛みとは何か。それは本当に、体の中で起きていることなのか。</p><div class="cover-byline"><span>QUALIA JOURNAL</span><span>PHENOMENON</span></div></div><div class="cover-right"><div class="est-card"><span class="est-label">Est.</span><span class="est-year">1896</span><p class="est-event">スウェーデンの生理学者トルステン・トゥンベリが、温水管と冷水管を交互に配置した装置で「灼熱の痛み」が生じることを発見・報告。</p><p class="est-context">同年、アテネで第1回近代オリンピックが開催。ヘンリー・フォードが最初の自動車クアドリサイクルを完成させた年でもある。</p></div><p class="cover-aside"><strong>五感シリーズ D-04。</strong>「色は存在しない」「音は存在しない」「チェッカーシャドウ錯視」に続く知覚と錯覚の記事。触覚と痛覚の境界を探る。</p></div></div>
 <div class="scenario fade"><div class="scenario-inner"><p>冬の朝、冷えた手を蛇口のぬるま湯で温めたことがあるだろう。そのとき一瞬、指先にぴりっとした痛みが走った——あの感覚を覚えているだろうか。お湯は40℃にも届かない。火傷するはずがない。なのに脳は「熱い、痛い」と報告した。</p><p>あの一瞬の痛みを、ほとんどの人は気のせいだと片づける。水温が変わったから。血流が戻ったから。合理的な説明はいくらでも見つかる。だが、あの感覚が「錯覚」として120年以上研究され続けていると聞いたら、どうだろう。</p><p>温かいものと冷たいものを交互に並べるだけで、脳は存在しない痛みを作り出す。これは<span class="tip" onclick="toggleTip(this)">サーマルグリル錯覚<span class="tip-box"><strong>サーマルグリル錯覚（TGI）</strong><br>無害な温度の温かいものと冷たいものを交互に配置して同時に触れると、「焼けるような痛み」を感じる知覚現象。1896年にトゥンベリが発見。</span></span>と呼ばれ、痛みが「体の損傷の報告」ではなく「脳の解釈」であることを示す、最も直接的な証拠のひとつである。</p></div></div>
 <div class="meta-bar fade"><div class="meta-item"><span class="meta-label">難易度</span><div class="difficulty-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div><span class="difficulty-text">中級 — 医学の知識は不要</span></div><div class="meta-sep"></div><div class="meta-item"><span class="meta-label">読了時間</span><span class="read-time"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#7a6a55" stroke-width="1.2"/><path d="M6 3v3l2 1.5" stroke="#7a6a55" stroke-width="1.2" stroke-linecap="round"/></svg>約 18 分</span></div><div class="meta-dates"><div class="date-item"><span class="meta-label">Published</span><span class="date-value">2026-03-25</span></div><div class="date-item"><span class="meta-label">Updated</span><span class="date-value">2026-03-30</span></div></div></div>
 <div class="summary-box fade"><div class="summary-inner"><span class="summary-icon">要点</span><p class="summary-text">この記事では、無害な温度の組み合わせが脳に「痛み」を知覚させるメカニズムを掘り下げる。手のシミュレーション、信号経路の追体験、温度差と痛みの関係、体の部位による錯覚の違いを通じて、<strong>痛みという感覚がいかに脳の構築物であるか</strong>を体感する。</p></div></div>
@@ -232,7 +371,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <svg viewBox="0 0 580 120" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;"><text x="30" y="18" font-family="'Source Sans 3',sans-serif" font-size="10" font-weight="600" fill="#7a6a55" letter-spacing=".1em">温度スケール（体感の目安）</text><rect x="30" y="32" width="156" height="24" rx="3" fill="#c4d9ed"/><rect x="186" y="32" width="104" height="24" fill="#dde8e8"/><rect x="290" y="32" width="104" height="24" fill="#f0e4d4"/><rect x="394" y="32" width="104" height="24" fill="#f5dac4"/><rect x="498" y="32" width="52" height="24" rx="3" fill="#e8a8a0"/><text x="108" y="48" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#3d3020">冷たい</text><text x="238" y="48" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#3d3020">ひんやり</text><text x="342" y="48" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#3d3020">ぬるい</text><text x="446" y="48" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#3d3020">温かい</text><text x="524" y="48" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#3d3020">痛い</text><line x1="238" y1="58" x2="238" y2="76" stroke="#3d6a90" stroke-width="2"/><circle cx="238" cy="78" r="4" fill="#3d6a90"/><text x="238" y="96" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" font-weight="600" fill="#3d6a90">20℃</text><text x="238" y="110" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a6a55">水道水</text><line x1="446" y1="58" x2="446" y2="76" stroke="#b05030" stroke-width="2"/><circle cx="446" cy="78" r="4" fill="#b05030"/><text x="446" y="96" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" font-weight="600" fill="#b05030">40℃</text><text x="446" y="110" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a6a55">お風呂の温度</text><line x1="498" y1="28" x2="498" y2="56" stroke="#8b1a1a" stroke-width="1" stroke-dasharray="3,3"/><text x="498" y="22" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" font-weight="600" fill="#8b1a1a">痛みの閾値 ≈ 45℃</text></svg>
 <p class="diagram-caption">20℃と40℃は痛みの閾値（約45℃）に遠く及ばない。それでも組み合わせると「焼けるような痛み」が生まれる。</p></div>
 <p class="body-text fade">ところが、この2つの温度を<em>交互に並べて同時に触れる</em>と、事態が変わる。温かい棒と冷たい棒を交互に配置した格子（グリル）に手を載せると、被験者は「焼けるように熱い」「ヒリヒリする」「刺すような痛み」を報告する。</p>
-<div class="quote-block fade"><p class="quote-en">"A sensation of strong, often painful heat is elicited by touching interlaced warm and cool bars to the skin."</p><p class="quote-ja">温かい棒と冷たい棒を交互に並べて皮膚に当てると、強い、しばしば痛みを伴う熱の感覚が生じる。</p><p class="quote-attr">— A. D. Craig &amp; M. C. Bushnell, <em>Science</em>, 1994</p></div>
+<div class="quote-block fade"><p class="quote-en">"…a sensation of strong, often painful heat is elicited by touching interlaced warm and cool bars to the skin."</p><p class="quote-ja">温かい棒と冷たい棒を交互に並べて皮膚に当てると、強い、しばしば痛みを伴う熱の感覚が生じる。</p><p class="quote-attr">— A. D. Craig &amp; M. C. Bushnell, <em>Science</em>, 1994</p></div>
 <div class="misconception fade"><div class="misconception-header"><span class="misconception-hl">読む前に確認 — よくある誤解</span></div><div class="misconception-body"><div class="misconception-item"><div class="misconception-q"><p class="mis-label wrong">✗ よくある誤解</p><p class="mis-text">温度が混ざって「中間の温度」として熱く感じる</p></div><div class="misconception-a"><p class="mis-label right">✓ 実際は</p><p class="mis-text">40℃と20℃が混ざれば約30℃——むしろぬるい。脳の中で信号が混線している</p></div></div><div class="misconception-item"><div class="misconception-q"><p class="mis-label wrong">✗ よくある誤解</p><p class="mis-text">注意深い人なら錯覚が起きない</p></div><div class="misconception-a"><p class="mis-label right">✓ 実際は</p><p class="mis-text">痛覚研究者でも錯覚は生じる。脊髄レベルの自動処理であり、意識では消せない</p></div></div><div class="misconception-item"><div class="misconception-q"><p class="mis-label wrong">✗ よくある誤解</p><p class="mis-text">皮膚に実際のダメージが起きている</p></div><div class="misconception-a"><p class="mis-label right">✓ 実際は</p><p class="mis-text">組織の損傷は一切ない。痛みの「原因」は体の中ではなく、脳の中にある</p></div></div></div></div>
 <hr class="art-rule">
 <div class="sec-rule fade"><span class="sec-label">体験する</span><div class="sec-line"></div></div>
@@ -373,8 +512,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="sec-rule fade"><span class="sec-label">つまり</span><div class="sec-line"></div></div>
 <h2 class="fade">痛みは脳が「作る」もの</h2>
 <p class="body-text fade">サーマルグリル錯覚が教えてくれるのは、単に「温冷の組み合わせで痛みが生じる」という面白いトリビアではない。これは<em>痛みという感覚の本質</em>に関わる話だ。</p>
-<p class="body-text fade">通常、痛みは「体が壊れている」という警告信号だと理解されている。だがサーマルグリル錯覚では体はどこも壊れていない。20℃も40℃も安全だ。なのに脳は「痛い」と報告する。——つまり、痛みの存在にとって、体の損傷は<em>必要条件ですらない</em>。</p>
-<div class="pull fade"><p class="pull-q">痛みは、体の中で「発見」されるのではない。脳の中で<em>「構築」</em>される。サーマルグリル錯覚は、その構築現場を覗き見る窓だ。</p></div>
+<div class="mw"><p class="body-text fade">通常、<span class="mk" role="button" tabindex="0" aria-controls="pn1"><span style="white-space:nowrap">痛み<i>図</i></span></span>は「体が壊れている」という警告信号だと理解されている。だがサーマルグリル錯覚では体はどこも壊れていない。20℃も40℃も安全だ。なのに脳は「痛い」と報告する。——つまり、痛みの存在にとって、<span class="tip" onclick="toggleTip(this)" data-go="/molecules/#capsaicin" data-say="カプサイシンの分子を回して見る" data-pic="/molecules/pic/capsaicin.svg">体の損傷<span class="tip-box"><strong>傷がなくても痛い、もう一つの例</strong>唐辛子を食べると、口の中が焼けるように痛む。カプサイシンという分子が、熱さを受け取る仕組みを動かすためで、やけどはしていない。サーマルグリル錯覚とは、別の仕組みで起きる。</span></span>は<em>必要条件ですらない</em>。</p><div class="pn" id="pn1"><img src="/brain_map/pic/ins.jpg" width="640" height="458" alt="脳を輪切りにした図。左右のこめかみの奥に色がついている"><div><b>痛みや、体の内側のようすを感じとる、島皮質</b><span>こめかみの奥、溝の内側にかくれた場所。心臓のどきどきや、おなかの具合も、ここで受け取る。</span><a href="/brain_map/#hot">熱いなべにさわってから「痛い」と感じるまで</a></div></div></div>
+<p class="body-text fade">痛みは、体の中で見つかるのではない。脳の中で作られる。この錯覚は、その現場をのぞく窓だ。</p>
 <p class="body-text fade">この知見は臨床的にも大きな意味を持つ。線維筋痛症の患者はサーマルグリル錯覚への反応が増強されることが2023年に報告されている。<span class="tip" onclick="toggleTip(this)">中枢性感作<span class="tip-box"><strong>中枢性感作</strong><br>脊髄や脳の神経系が過敏になり、通常は痛くない刺激でも痛みを感じる状態。慢性疼痛の重要なメカニズム。</span></span>を評価する新しいツールとして注目されている。</p>
 <p class="body-text fade">私は、この錯覚について調べながら、何度もチェッカーシャドウ錯視のことを思い出していた。あれは「脳は光を見ているのではなく、物体の色を推測している」という話だった。サーマルグリル錯覚は、それと同じ構造を痛覚の領域で示している。推測が外れたとき、私たちは存在しない痛みを「感じる」。</p>
 <p class="body-text fade">怖い話だと思う。いや、怖いというのは少し違う。——自分の感じている「痛み」が、体の報告ではなく脳の解釈だと知ったとき、痛みとの付き合い方が少しだけ変わるかもしれない。少なくとも、そう思いたい。</p>
@@ -413,8 +552,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <div class="t-line t-exit" id="tl5"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;exit</span><span class="t-comment">&nbsp;# ふーん、なるほどね</span></div>
 </div></div></div>
 <div class="related fade"><p class="related-label">次に読む</p><div class="related-grid">
-<a class="related-card" href="/checker_shadow"><p class="related-card-tag">知覚と錯覚 × 視覚</p><p class="related-card-title">チェッカーシャドウ錯視</p><p class="related-card-desc">同じ色の2マスが影の文脈で全く異なる色に見える。脳が世界を「構築」していることの証拠。</p><p class="related-card-arrow">読む →</p></a>
-<a class="related-card" href="/color"><p class="related-card-tag">知覚と錯覚 × 視覚</p><p class="related-card-title">色は存在しない</p><p class="related-card-desc">波長はあるが「赤さ」は脳の産物。色の正体を波長スライダーで操作して体感する。</p><p class="related-card-arrow">読む →</p></a>
+<a class="related-card has" href="/checker_shadow"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/checker_shadow.webp" alt=""><img class="b" src="/assets/top/checker_shadow_b.webp" alt="" loading="lazy"></div><p class="related-card-tag">知覚と錯覚 × 視覚</p><p class="related-card-title">チェッカーシャドウ錯視</p><p class="related-card-desc">同じ色の2マスが影の文脈で全く異なる色に見える。脳が世界を「構築」していることの証拠。</p><p class="related-card-arrow">読む →</p></a>
+<a class="related-card has" href="/color"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/color.webp" alt=""><img class="b" src="/assets/top/color_b.webp" alt="" loading="lazy"></div><p class="related-card-tag">知覚と錯覚 × 視覚</p><p class="related-card-title">色は存在しない</p><p class="related-card-desc">波長はあるが「赤さ」は脳の産物。色の正体を波長スライダーで操作して体感する。</p><p class="related-card-arrow">読む →</p></a>
 </div></div>
 
 <!-- BACK TO TOC -->
@@ -458,12 +597,12 @@ var tio2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInt
 function animT(){['ts0','tl1','to1','tl2','to2','tl3','to3','tl4','to4','tl5'].forEach(function(id,i){var el=document.getElementById(id);if(el){el.style.opacity='0';setTimeout(function(){el.style.transition='opacity .5s';el.style.opacity='1';},i*600);}});}
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
 document.getElementById('menuPanel').classList.remove('open');
 document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
 document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
@@ -520,4 +659,43 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
 </footer>
 
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 用語の説明を開いたとき、道具の絵と行き先を足す
+document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListener('click',function(){
+  if(!t.classList.contains('open'))return;
+  var d=t.dataset,a=document.createElement('a'),s=document.createElement('span');a.className='dg';a.href=d.go;
+  if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
+  s.textContent=d.say;a.appendChild(s);document.getElementById('tipToastBody').appendChild(a);
+})});
+</script>
+<script>
+// 「図」の絵の置き場所を決める。横の余白が空いていれば横へ、だめなら段落の下のまま
+(function(){
+  var P=[].slice.call(document.querySelectorAll('.pn')),M=document.querySelector('.article-main'),S=document.querySelector('.article-side'),H=0;
+  function clip(e){for(;e&&e!==M;e=e.parentElement)if(getComputedStyle(e).overflowX!=='visible')return true;return false}
+  function lay(){
+    P.forEach(function(p){p.classList.remove('sd');p.style.left=''});
+    var m=M.getBoundingClientRect(),s=S?S.getBoundingClientRect():null;
+    if(s&&s.left>m.right){
+      var low=s.top;[].forEach.call(S.children,function(c){low=Math.max(low,c.getBoundingClientRect().bottom)});
+      P.forEach(function(p){
+        var w=p.parentElement;if(!p.offsetParent||clip(w))return;
+        p.classList.add('sd');p.style.left=(s.left-w.getBoundingClientRect().left)+'px';
+        var r=p.getBoundingClientRect();
+        if(r.top<low+32||r.bottom>M.getBoundingClientRect().bottom){p.classList.remove('sd');p.style.left=''}else low=r.bottom;
+      });
+    }
+    H=M.offsetHeight;
+  }
+  lay();addEventListener('load',lay);addEventListener('resize',lay);
+  if(window.ResizeObserver)new ResizeObserver(function(){if(M.offsetHeight!==H)requestAnimationFrame(lay)}).observe(M);
+  [].forEach.call(document.querySelectorAll('.mk'),function(k){
+    var p=document.getElementById(k.getAttribute('aria-controls'));
+    function on(){p.classList.add('hv')}function off(){p.classList.remove('hv')}
+    k.addEventListener('mouseenter',on);k.addEventListener('mouseleave',off);
+    k.addEventListener('click',function(){on();p.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(off,1500)});
+    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k.click()}});
+  });
+})();
+</script>
 </body></html>

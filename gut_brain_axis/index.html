@@ -19,6 +19,7 @@ a{color:inherit;text-decoration:none;}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -497,6 +498,142 @@ img,canvas,svg,video{max-width:100%;height:auto;}
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"腸脳相関(第二の脳)","description":"腹の中に五億個の神経細胞。脳とは独立に思考している。","author":{"@type":"Person","name":"e. Tamaki"},"publisher":{"@type":"Organization","name":"Qualia Journal","url":"https://qualiajournal.com"},"image":"https://qualiajournal.com/ogp/default.png","mainEntityOfPage":"https://qualiajournal.com/gut_brain_axis/","inLanguage":"ja"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Qualia Journal","item":"https://qualiajournal.com/"},{"@type":"ListItem","position":2,"name":"脳と意識","item":"https://qualiajournal.com/#articles"},{"@type":"ListItem","position":3,"name":"腸脳相関(第二の脳)"}]}</script>
+<style>
+.sq-four{display:none;margin-top:18px}.sq-result.show+.sq-four{display:block}
+.sq-four p{font:600 15px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#1a1208;margin:0 0 10px}
+.sq-four div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sq-four a{display:block;background:#fff;border:1px solid #c8bfaa;padding:10px;text-decoration:none}.sq-four a:hover,.sq-four a:focus-visible{border-color:#17375e}
+.sq-four img{display:block;width:100%;height:96px;object-fit:contain}
+.sq-four b{display:block;font:600 15px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;margin-top:8px}
+.sq-four span{display:block;font:400 13px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#3d3020;word-break:auto-phrase}
+</style>
+<style>
+/* 用語の説明から道具へ */
+.dg{display:flex;gap:16px;align-items:center;margin-top:14px;text-decoration:none}
+.dg img{flex:none;width:132px;height:96px;object-fit:contain;background:#faf8f3;padding:8px;box-sizing:border-box}
+.dg span{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;border-bottom:1px solid #e8c56a;word-break:auto-phrase}
+.dg:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+</style>
+<style>
+/* 本文の「図」の印と、その絵。ふだんは段落の下、広い画面で横の余白が空いていれば .sd で横に出す */
+.mk{border-bottom:2px solid #17375e;color:#17375e;font-weight:600;cursor:pointer}
+.mk i{display:inline-block;font:700 13px/1 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;background:#17375e;padding:4px 5px;margin-left:5px;vertical-align:3px}
+.tl-desc .mk i,.person-block-desc .mk i,.mis-text .mk i,.diagram-choice-caption .mk i,.step-summary .mk i{font-size:11px;padding:3px 4px;margin-left:4px;vertical-align:1px}
+.mk:hover{background:#dfe7f1}.mk:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.mw{position:relative}
+.pn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 28px;padding:12px;background:#fff;border-left:4px solid #17375e;color:#3d3020;font-family:'Source Serif 4','Hiragino Mincho ProN',serif;font-style:normal;text-align:left;scroll-margin:110px 0 40px}
+.pn img{display:block;width:100%;height:auto;background:#fff}
+.pn b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#1a1208;text-wrap:balance;word-break:auto-phrase}
+.pn span{display:block;font-size:14.5px;line-height:1.7;margin:4px 0 8px}
+.pn a{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;border-bottom:1px solid #17375e;text-decoration:none;word-break:auto-phrase}
+.pn a:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.pn small{display:block;margin-top:8px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#6b5d48}
+.pn.hv{background:#dfe7f1}
+.pn.sd{display:block;position:absolute;top:0;width:240px;margin:0;padding:12px 0 0;background:none;border-left:0;border-top:2px solid #17375e}
+.pn.sd img{margin-bottom:10px;border:1px solid #e0d8c8;box-sizing:border-box}
+.pn.sd.hv{background:#dfe7f1}
+@media(max-width:700px){.pn{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pn b{font-size:16px}.pn span{font-size:14px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 新聞広告風（記事ページ共通） */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+.cover{border-bottom:3px solid #2b2014;box-shadow:0 4px 0 -1px #faf8f3,0 5px 0 -1px #2b2014;max-width:804px;padding:52px 0 40px;}
+.cover{position:relative;grid-template-columns:minmax(0,1fr) 280px;}
+.cover>*{position:relative;}
+.cover>.kk-e{position:absolute;left:128px;top:24px;width:370px;height:300px;opacity:.13;pointer-events:none;}
+.kk-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.kk-e .b{display:none;}
+.cover-kicker{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.04em;}
+.cover-kicker::after{display:none;}
+.cover h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.38;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.cover h1 em,h2 em{font-style:normal;color:#8b1a1a;}
+.cover-deck{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;border-left:0;padding-left:0;}
+.cover-byline{font-size:12px;color:#6a5a45;border-top:1px solid #a8987c;}
+.est-card{display:block;position:relative;background:none;border:0;border-top:3px solid #2b2014;padding:14px 0 0;margin:0;text-align:left;}
+.est-card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.est-label{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:17px;line-height:1.2;letter-spacing:0;text-transform:none;color:#2b2014;margin:0;}
+.est-year{display:block;font-family:'Abril Fatface','Playfair Display',serif;font-weight:400;font-size:62px;line-height:1;letter-spacing:0;color:#8b1a1a;margin:0 0 12px;white-space:nowrap;}
+.est-year.naga{font-size:46px;}
+.est-event{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.75;color:#2b2014;margin:0;}
+.est-context,.cover-aside{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;line-height:1.75;color:#4a3c2a;border-top:1px solid #cbbfa6;padding-top:10px;margin:10px 0 0;}
+.cover-aside strong{color:#2b2014;font-weight:700;}
+.scenario-inner{position:relative;background:none;border:0;padding:26px 0 10px;}
+.scenario-inner::before{display:none;}
+.scenario-inner::after{content:'§';position:absolute;right:20px;top:-10px;bottom:auto;left:auto;width:auto;height:auto;background:none;border:0;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;font-style:normal;letter-spacing:normal;color:#cbbfa6;opacity:.35;line-height:1;pointer-events:none;}
+.scenario-num{display:none;}
+.scenario-wrap{padding-top:0;}
+.scenario-inner{margin:20px 0 0;}
+.scenario-inner p:last-child{border-top:0;padding-top:0;}
+.scenario-inner p{font-style:normal;font-weight:400;font-size:16.5px;line-height:2;position:relative;z-index:1;}
+.scenario-inner p:last-child{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;}
+.meta-bar{max-width:804px;padding:14px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;margin-top:18px;}
+.meta-label,.difficulty-text,.read-time,.date-value{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;letter-spacing:0;color:#4a3c2a;text-transform:none;}
+.dot{border:1px solid #2b2014;background:none;}
+.dot.on{background:#2b2014;}
+.meta-sep{background:#a8987c;}
+.summary-inner{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border-left:4px solid #8b1a1a;}
+.summary-icon{font:700 14px/1.9 'Shippori Mincho B1',serif;letter-spacing:.06em;padding-top:1px;}
+.summary-text{font-weight:400;line-height:1.9;color:#2b2014;}
+.summary-text strong{font-weight:700;color:#8b1a1a;}
+.sec-label,.related-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:#2b2014;border-right:0;text-transform:none;}
+.sec-line,.related-label::after{height:5px;background:none;border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;margin-left:0;}
+.article h2{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.5;letter-spacing:0;color:#2b2014;text-wrap:balance;word-break:auto-phrase;}
+.body-text{font-weight:400;color:#2f2417;border-left-color:#cbbfa6;}
+.pull{border-top:3px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pull-q:not(.gen):not(.gen ~ *){font-family:'Kaisei Tokumin',serif;font-weight:800;font-style:normal;line-height:1.7;color:#2b2014;word-break:auto-phrase;text-wrap:balance;}
+.pull-q:not(.gen):not(.gen ~ *) em{font-style:normal;}
+.step-arr{padding:0 18px;}
+.sidebar-label{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;letter-spacing:.04em;color:#2b2014;text-transform:none;border-bottom:0;border-top:3px solid #2b2014;padding:9px 0 0;box-shadow:none;margin-bottom:8px;}
+.sidebar-block{border-bottom:0;padding-bottom:0;}
+.sidebar-text{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;line-height:1.85;color:#4a3c2a;}
+.sidebar-text strong{color:#2b2014;font-weight:700;}
+.img-caption,.fig-caption,figcaption{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:12.5px;color:#5a4a36;}
+/* 次に読む */
+.related{border-top:0;}
+.related-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.related-card{position:relative;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-8px;padding:22px;text-align:center;color:#2b2014;}
+.related-card:hover{background-color:#f7f1e3;border-color:#8b1a1a;}
+.related-card.has{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;}
+.related-card.has .rc-p{grid-row:1/span 5;position:relative;height:150px;}
+.rc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.rc-p .b,.related-card:is(:hover,:focus-visible) .a{opacity:0;}
+.related-card:is(:hover,:focus-visible) .b{opacity:1;}
+.related-card-tag{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;letter-spacing:0;text-transform:none;color:#2b2014;margin-bottom:2px;}
+.related-card-title{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:21px;line-height:1.3;color:#2b2014;padding-bottom:9px;margin-bottom:8px;border-bottom:3px solid #2b2014;word-break:auto-phrase;text-wrap:balance;}
+.related-card-desc{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13px;color:#2b2014;word-break:auto-phrase;}
+.related-card-arrow{display:none;}
+.related-card:is(.related-soon,.placeholder){border-width:1px;outline:0;background:none;display:flex;flex-direction:column;justify-content:center;}
+.related-card:is(.related-soon,.placeholder) .related-card-arrow{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:12.5px;}
+.toc-back{border-top-color:#a8987c;border-bottom:0;}
+.toc-back a{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+@media(min-width:721px){.cover h1.ko{font-size:min(4.4vw,37px);}.cover h1.ko2{font-size:min(4.4vw,33px);}}
+@media(max-width:900px){.cover,.meta-bar{margin-left:48px;margin-right:48px;}}
+@media(max-width:720px){
+.related-grid{grid-template-columns:minmax(0,1fr);}
+.sec-label{white-space:normal;}
+.scenario-inner{padding:22px 0 8px;}
+.scenario-inner::after{font-size:90px;}
+.cover,.meta-bar{margin-left:20px;margin-right:20px;}
+.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:22px 0 26px;}
+.cover h1{font-size:28px;margin-bottom:14px;}
+.cover-deck{font-size:15.5px;margin-bottom:18px;}
+.related-card.has .rc-p{height:128px;}
+.cover>.kk-e{left:0;width:100%;}
+}
+/* 画像クレジット（折りたたみ） */
+.credits-fold{margin:24px 0;border-top:1px solid #a8987c;border-bottom:1px solid #a8987c;}
+.credits-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:13.5px;color:#4a3c2a;}
+.credits-fold summary::-webkit-details-marker{display:none;}
+.credits-fold summary::after{content:'＋';font-size:14px;color:#6a5a45;}
+.credits-fold[open] summary::after{content:'－';}
+.credits-fold summary:hover{color:#8b1a1a;}
+.credits-list{padding:0 0 14px;}
+.credits-list p{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;line-height:1.75;color:#6a5a45;margin:0 0 5px;overflow-wrap:anywhere;}
+.credits-list strong{font-weight:600;color:#4a3c2a;}
+.credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
+.kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
+</style>
 </head>
 <body>
 <div id="prog"></div>
@@ -513,7 +650,7 @@ img,canvas,svg,video{max-width:100%;height:auto;}
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -523,6 +660,16 @@ img,canvas,svg,video{max-width:100%;height:auto;}
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -565,7 +712,8 @@ img,canvas,svg,video{max-width:100%;height:auto;}
 </header>
 
 <!-- COVER -->
-<div class="cover fade">
+<div class="cover has fade">
+  <div class="kk-e" aria-hidden="true"><img class="a" src="/assets/top/gut_brain_axis.webp" alt=""><img class="b" src="/assets/top/gut_brain_axis_b.webp" alt="" loading="lazy"></div>
   <div class="cover-left">
     <p class="cover-kicker">身体と脳</p>
     <h1>その決断は、本当に<em>脳が下したのか</em></h1>
@@ -680,11 +828,11 @@ img,canvas,svg,video{max-width:100%;height:auto;}
       <div class="person-block-name">ウィリアム・ベイリス</div>
       <div class="person-block-role">William Bayliss (1860–1924)</div>
       <p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/ウィリアム・ベイリス" target="_blank" rel="noopener">Wikipedia</a></p>
-      <p class="person-block-desc">イギリスの生理学者。スターリングとの共同研究で、腸が中枢神経なしに自律的に運動することを示した「腸の法則」を1899年に発表。後にホルモン概念の発見にも関与する。</p>
+      <p class="person-block-desc">イギリスの生理学者。スターリングとの共同研究で、腸が中枢神経なしに自律的に運動することを示した「腸の法則」を1899年に発表。後にホルモン概念の発見にも関与する。</p><p class="kk-cred">写真: Wellcome Collection / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
     </div>
   </div>
 
-  <div class="person-block fade">
+  <div class="mw"><div class="person-block fade">
     <div class="person-block-img">
       <img src="./person_starling.jpg" alt="アーネスト・スターリングの肖像画" style="width:100%;height:auto;">
     </div>
@@ -692,9 +840,9 @@ img,canvas,svg,video{max-width:100%;height:auto;}
       <div class="person-block-name">アーネスト・スターリング</div>
       <div class="person-block-role">Ernest Starling (1866–1927)</div>
       <p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/アーネスト・スターリング" target="_blank" rel="noopener">Wikipedia</a></p>
-      <p class="person-block-desc">ベイリスの義弟であり共同研究者。1902年にセクレチンを発見し「ホルモン」という語を提唱。心臓の機能法則にも名を残すが、このページでは腸の法則の共著者として登場する。</p>
+      <p class="person-block-desc">ベイリスの義弟であり共同研究者。1902年に<span class="mk" role="button" tabindex="0" aria-controls="pn2">セクレ<span style="white-space:nowrap">チン<i>図</i></span></span>を発見し「ホルモン」という語を提唱。心臓の機能法則にも名を残すが、このページでは腸の法則の共著者として登場する。</p>
     </div>
-  </div>
+  </div><div class="pn" id="pn2"><img src="/body_map/pic/secretin.jpg" width="640" height="683" alt="体の中の図。すい臓と腸に色がついている"><div><b>神経を切っても、合図は届いた</b><span>小腸に酸が入ると、すい臓が消化液を出す。小腸につながる神経を切った犬でも、そうなった。合図は、血にのった物質でも届くとわかった。</span><a href="/body_map/#secretin">この実験の話を、体の中の図といっしょに読む</a></div></div></div>
 
   <p class="body-text fade">彼らが覗き込んだ腸の壁には、肉眼では見えない二層のネットワークが走っていた。粘膜の直下には、栄養の吸収や分泌を調節する<strong>マイスナー<ruby>叢<rt>そう</rt></ruby>（<ruby>粘膜下神経叢<rt>ねんまくかしんけいそう</rt></ruby>）</strong>。その外側、筋肉の層の間には、<span class="tip"><ruby>蠕動<rt>ぜんどう</rt></ruby><span class="tip-box"><strong>蠕動（Peristalsis）</strong>消化管の筋肉が波のように次々と収縮し、内容物を一方向へ押し流していく運動。腸管神経系が中枢の指示なしに駆動しており、脳との接続を切っても止まらない。</span></span>運動そのものを駆動する<strong>アウエルバッハ<ruby>叢<rt>そう</rt></ruby>（<ruby>筋層間神経叢<rt>きんそうかんしんけいそう</rt></ruby>）</strong>。この二つの神経網が、腸管を端から端まで覆っている。</p>
 
@@ -771,13 +919,15 @@ img,canvas,svg,video{max-width:100%;height:auto;}
 
   <p class="body-text fade">この二層は、単なる配線ではない。記憶も学習もする。繰り返し同じ食物が通過すれば、<ruby>蠕動<rt>ぜんどう</rt></ruby>の強さや速度を調整する。腸炎を起こせば過敏さを増し、治ってもその痕跡を残す。脳の神経細胞とほぼ同じ種類の神経伝達物質を、同じ方式で使っている。違うのは配置だけだ。</p>
 
-  <p class="body-text fade">だから、<em>腹の中には脳の出張所があるのではない。もう一つの脳がある</em>。——こう言い切ったのが、1998年にコロンビア大学の解剖学者マイケル・ガーション（Michael D. Gershon）が出版した一般向け書籍『The Second Brain』だった。タイトルはやがて一人歩きし、メディアを通じて広く浸透した。</p>
+  <p class="body-text fade">だから、<em>腹の中には脳の出張所があるのではない。もう一つの脳がある</em>。——こう言い切ったのが、1998年にコロンビア大学の解剖学者マイケル・ガーション（Michael D. Gershon）が出版した一般向け書籍『The Second Brain』だった。タイトルはやがて一人歩きし、メディアを通じて広く浸透した。頭の脳との分担を、ガーションは雑誌の取材でこう語っている。</p>
 
   <div class="quote-block fade">
-    <p class="quote-en">"The gut has a mind of its own, the enteric nervous system. Just like the larger brain in the head, researchers say, this system sends and receives impulses, records experiences and responds to emotions."</p>
-    <p class="quote-ja">腸には腸独自の心がある。それが腸管神経系だ。頭の中の大きな脳と同じように、このシステムは信号を送受信し、経験を記録し、感情に応答する。</p>
-    <p class="quote-attr">— Michael D. Gershon『The Second Brain』(1998) — および彼の New York Times 寄稿の要約から</p>
+    <p class="quote-en">"The brain in the head doesn't need to get its hands dirty with the messy business of digestion, which is delegated to the brain in the gut."</p>
+    <p class="quote-ja">頭の脳は、消化という面倒でよごれる仕事に手を出さなくていい。それは腸の脳にまかされている。</p>
+    <p class="quote-attr">— マイケル・ガーション、Adam Hadhazy "Think Twice: How the Gut's 'Second Brain' Influences Mood and Well-Being," Scientific American（2010年2月12日）より</p>
   </div>
+
+  <p class="body-text fade">まかされた腸は、頭の指示を待たずに動ける。</p>
 
   <div class="person-block fade" style="grid-template-columns:1fr;">
     <div class="person-block-body" style="border-left:none;">
@@ -797,7 +947,7 @@ img,canvas,svg,video{max-width:100%;height:auto;}
       <div class="misconception-item">
         <div class="misconception-q">
           <p class="mis-label wrong">よくある誤解</p>
-          <p class="mis-text">腸内環境を整えれば、幸福ホルモンであるセロトニンが増えて気分が良くなる。</p>
+          <p class="mis-text">腸内環境を整えれば、幸福ホルモンである<span class="tip" data-go="/molecules/#serotonin" data-say="セロトニンの分子を回して見る" data-pic="/molecules/pic/serotonin.svg">セロトニン<span class="tip-box"><strong>セロトニン（Serotonin）</strong>神経どうしの信号を伝える物質のひとつ。脳では気分や睡眠、食欲に関わり、腸では消化管の動きを調節する。</span></span>が増えて気分が良くなる。</p>
         </div>
         <div class="misconception-a">
           <p class="mis-label right">実際は</p>
@@ -880,7 +1030,7 @@ img,canvas,svg,video{max-width:100%;height:auto;}
 
   <p class="body-text fade">腸管神経系が独立している、と言っても、脳とまったく切れているわけではない。両者の間には<span class="tip">迷走神経<span class="tip-box"><strong>迷走神経（Vagus Nerve）</strong>首から腹まで伸びる、人体で最も長い脳神経。心臓・肺・胃・腸と脳をつなぎ、呼吸や消化、心拍の無意識的な制御を担う。「迷走」の名は、走り方が複雑で行き先を辿りにくいことに由来する。</span></span>という太い情報路が通っている。首を下りて、心臓と肺の裏を通り、胃と腸まで這うように届く、人体で最も長い脳神経だ。</p>
 
-  <p class="body-text fade">多くの人はこの神経を、<strong>脳が腸に指示を出すためのケーブル</strong>だと思っている。緊張すれば胃が縮む。怒れば腹が立つ。確かにそういう方向の信号もある。だが、実際の神経線維の内訳はそうではない。下のビジュアライザーで、方向別の信号量を眺めてみてほしい。</p>
+  <div class="mw"><p class="body-text fade">多くの人はこの神経を、<strong>脳が腸に指示を出すためのケーブル</strong>だと思っている。緊張すれば<span class="mk" role="button" tabindex="0" aria-controls="pn1">胃が<span style="white-space:nowrap">縮む<i>図</i></span></span>。怒れば腹が立つ。確かにそういう方向の信号もある。だが、実際の神経線維の内訳はそうではない。下のビジュアライザーで、方向別の信号量を眺めてみてほしい。</p><div class="pn" id="pn1"><img src="/body_map/pic/stomach.jpg" width="640" height="711" alt="体の中の図。心臓と胃に色がついている"><div><b>緊張すると、胃の動きはおさえられる</b><span>「胃が縮む」と感じるときも、食べたものを送り出す胃の動きは、にぶくなっている。心臓は速く強く打つ。胃とは逆に、大腸の動きは強まることがある。</span><a href="/body_map/#nervous">緊張したとき、体の中で起きていること</a></div></div></div>
 
   <!-- Interactive 2: Vagus Visualizer -->
   <div class="vv-wrap fade" id="vvWrap">
@@ -1113,13 +1263,14 @@ img,canvas,svg,video{max-width:100%;height:auto;}
         <button class="sq-btn" data-v="4">④ オキシトシン</button>
       </div>
       <div class="sq-result" id="sqResult"></div>
+      <div class="sq-four"><p>選択肢の4つは、こんな形をしている</p><div><a href="/molecules/#dopamine"><img src="/molecules/pic/dopamine.svg" alt="ドーパミンの分子の形" loading="lazy"><b>ドーパミン</b><span>やる気や、ごほうびへの期待に関わる</span></a><a href="/molecules/#serotonin"><img src="/molecules/pic/serotonin.svg" alt="セロトニンの分子の形" loading="lazy"><b>セロトニン</b><span>気分や睡眠、食欲に関わる</span></a><a href="/molecules/#gaba"><img src="/molecules/pic/gaba.svg" alt="GABAの分子の形" loading="lazy"><b>GABA</b><span>神経の興奮をしずめる側にはたらく</span></a><a href="/molecules/#oxytocin"><img src="/molecules/pic/oxytocin.svg" alt="オキシトシンの分子の形" loading="lazy"><b>オキシトシン</b><span>人と人とのつながりに関わる</span></a></div></div>
     </div>
   </div>
 
   <p class="body-text fade">答えは<strong>セロトニン</strong>だ。ここで思考停止すると、「腸活でセロトニンを増やせば幸せになる」という短絡が生まれる。だが先に書いたとおり、<em>腸で作られたセロトニンは脳に届かない</em>。血液脳関門が分子を遮断する。脳と腸はそれぞれ独自のセロトニン・プールを持ち、機能的にも別物だ。腸が脳の気分に影響するのは、あくまで<strong>迷走神経と免疫と代謝を経由した間接的な経路</strong>で、である。</p>
 
   <div class="pull fade">
-    <p class="pull-q">"The microbiome-gut-brain axis is a <em>bidirectional</em> communication system — but we have only just begun to decipher its language."</p>
+    <p class="pull-q gen">"The microbiome-gut-brain axis is a <em>bidirectional</em> communication system — but we have only just begun to decipher its language."</p>
     <p style="font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:300;color:#7a6a55;line-height:1.7;margin-top:10px;padding-left:12px;border-left:1px solid #c8bfaa;">微生物叢-腸-脳の軸は双方向の通信系だ。だがその言語の解読は、ようやく始まったばかりである。</p>
     <p class="pull-attr">— John F. Cryan et al., "The Microbiota-Gut-Brain Axis", Physiological Reviews (2019)</p>
   </div>
@@ -1201,10 +1352,13 @@ img,canvas,svg,video{max-width:100%;height:auto;}
     <strong>📌 この記事について</strong><br>
     腸管神経系の解剖学・迷走神経の線維比率・セロトニン生成比率は、複数の総説論文および生理学教科書で一貫して記載されている。一方、細菌叢と精神的健康との因果関係については、動物モデルでは強い証拠があるが、人間での二重盲検試験はまだ限定的で、効果量も個人差が大きい。本文ではこの温度差を明示するよう努めた。数字は代表値で、文献による振れ幅がある点は本文中に記した。
   </div>
-
-  <p class="fade" style="margin:12px 0 0;font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:300;color:#b0a090;line-height:1.7;">
-    画像クレジット: William Bayliss 肖像 — Wellcome Collection, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:#b0a090;">CC BY 4.0</a>(リサイズ) ／ Ernest Starling 肖像 — Images from the History of Medicine (NLM), Public Domain.
-  </p>
+  <details class="credits-fold fade">
+    <summary>画像クレジット</summary>
+    <div class="credits-list">
+      <p>William Bayliss 肖像 — Wellcome Collection, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>(リサイズ)</p>
+      <p>Ernest Starling 肖像 — Images from the History of Medicine (NLM), Public Domain.</p>
+    </div>
+  </details>
 
   <div class="signature fade">e. Tamaki</div>
 
@@ -1291,13 +1445,13 @@ img,canvas,svg,video{max-width:100%;height:auto;}
 <div class="related fade">
   <p class="related-label">次に読む</p>
   <div class="related-grid">
-    <a class="related-card" href="https://qualiajournal.com/happiness_chemicals">
+    <a class="related-card has" href="https://qualiajournal.com/happiness_chemicals"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/happiness_chemicals.webp" alt=""><img class="b" src="/assets/top/happiness_chemicals_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">行動心理学 × 神経科学</p>
       <p class="related-card-title">幸福を作る4つの物質</p>
       <p class="related-card-desc">「幸せ」は一つの状態ではなく、4つのまったく異なる化学物質の状態。腸で作られるセロトニンは、そのうちの一つにすぎない。</p>
       <p class="related-card-arrow">読む →</p>
     </a>
-    <a class="related-card" href="https://qualiajournal.com/dopamine_starvation">
+    <a class="related-card has" href="https://qualiajournal.com/dopamine_starvation"><div class="rc-p" aria-hidden="true"><img class="a" src="/assets/top/dopamine_starvation.webp" alt=""><img class="b" src="/assets/top/dopamine_starvation_b.webp" alt="" loading="lazy"></div>
       <p class="related-card-tag">行動心理学 × 脳科学</p>
       <p class="related-card-title">ネズミはドーパミンを選んで餓死した</p>
       <p class="related-card-desc">1954年、快楽中枢への電極。食事も睡眠も放棄した実験。「脳が報酬を決めている」という見方の、別の側面。</p>
@@ -1702,7 +1856,7 @@ tog(1);
     if(v===correct){
       result.innerHTML='<strong>正解。</strong>体内のセロトニンの約90%は腸のクロム親和細胞が作っている。だがここから先に落とし穴がある。<strong>腸のセロトニンは血液脳関門を越えない</strong>。だから「腸でセロトニンを増やす＝脳内セロトニンが増える」ではない。影響はあるが、間接的で、ルートが違う。';
     } else {
-      result.innerHTML='<strong>正解はセロトニン。</strong>体内のセロトニンの約90%は腸のクロム親和細胞で作られている。ただし、それは<strong>脳には直接届かない</strong>。血液脳関門が分子を遮る。腸のセロトニンが気分に影響するのは、迷走神経や免疫を経由した間接的な経路でである。「腸活でセロトニンが増えて幸せになる」は、ここを飛ばした短絡になりやすい。';
+      result.innerHTML='<strong>正解はセロトニン。</strong>体内のセロトニンの約90%は腸のクロム親和細胞で作られている。ただし、それは<strong>脳には直接届かない</strong>。血液脳関門が分子を遮る。腸のセロトニンが気分に影響するのは、迷走神経や免疫を経由した間接的な経路である。「腸活でセロトニンが増えて幸せになる」は、ここを飛ばした短絡になりやすい。';
     }
     result.classList.add('show');
   }));
@@ -1731,12 +1885,12 @@ const tObs=new IntersectionObserver(entries=>{
 tObs.observe(document.getElementById('terminalBlock'));
 
 // === SHARED HEADER JS ===
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
   document.getElementById('menuPanel').classList.remove('open');
   document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-  document.getElementById('menuPanel').classList.add('open');
+  document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
   document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
@@ -1766,5 +1920,44 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
   <div class="tip-toast-body" id="tipToastBody"></div>
 </div>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 用語の説明を開いたとき、道具の絵と行き先を足す
+document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListener('click',function(){
+  if(!t.classList.contains('open'))return;
+  var d=t.dataset,a=document.createElement('a'),s=document.createElement('span');a.className='dg';a.href=d.go;
+  if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
+  s.textContent=d.say;a.appendChild(s);document.getElementById('tipToastBody').appendChild(a);
+})});
+</script>
+<script>
+// 「図」の絵の置き場所を決める。横の余白が空いていれば横へ、だめなら段落の下のまま
+(function(){
+  var P=[].slice.call(document.querySelectorAll('.pn')),M=document.querySelector('.article-main'),S=document.querySelector('.article-side'),H=0;
+  function clip(e){for(;e&&e!==M;e=e.parentElement)if(getComputedStyle(e).overflowX!=='visible')return true;return false}
+  function lay(){
+    P.forEach(function(p){p.classList.remove('sd');p.style.left=''});
+    var m=M.getBoundingClientRect(),s=S?S.getBoundingClientRect():null;
+    if(s&&s.left>m.right){
+      var low=s.top;[].forEach.call(S.children,function(c){low=Math.max(low,c.getBoundingClientRect().bottom)});
+      P.forEach(function(p){
+        var w=p.parentElement;if(!p.offsetParent||clip(w))return;
+        p.classList.add('sd');p.style.left=(s.left-w.getBoundingClientRect().left)+'px';
+        var r=p.getBoundingClientRect();
+        if(r.top<low+32||r.bottom>M.getBoundingClientRect().bottom){p.classList.remove('sd');p.style.left=''}else low=r.bottom;
+      });
+    }
+    H=M.offsetHeight;
+  }
+  lay();addEventListener('load',lay);addEventListener('resize',lay);
+  if(window.ResizeObserver)new ResizeObserver(function(){if(M.offsetHeight!==H)requestAnimationFrame(lay)}).observe(M);
+  [].forEach.call(document.querySelectorAll('.mk'),function(k){
+    var p=document.getElementById(k.getAttribute('aria-controls'));
+    function on(){p.classList.add('hv')}function off(){p.classList.remove('hv')}
+    k.addEventListener('mouseenter',on);k.addEventListener('mouseleave',off);
+    k.addEventListener('click',function(){on();p.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(off,1500)});
+    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k.click()}});
+  });
+})();
+</script>
 </body>
 </html>

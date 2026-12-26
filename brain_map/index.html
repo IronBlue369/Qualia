@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脳の地図 — Qualia Journal</title>
+<link rel="canonical" href="https://qualiajournal.com/brain_map/">
+<meta name="description" content="本を読む、自転車に乗る、ケーキをがまんする。何かをしているとき、脳のどこがはたらいているのかを、4枚の解剖図で眺める。">
+<meta property="og:title" content="脳の地図 — Qualia Journal">
+<meta property="og:description" content="本を読む、自転車に乗る、ケーキをがまんする。何かをしているとき、脳のどこがはたらいているのかを、4枚の解剖図で眺める。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qualiajournal.com/brain_map/">
+<meta property="og:image" content="https://qualiajournal.com/ogp/default.png">
+<meta property="og:site_name" content="Qualia Journal">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="脳の地図 — Qualia Journal">
+<meta name="twitter:description" content="本を読む、自転車に乗る、ケーキをがまんする。何かをしているとき、脳のどこがはたらいているのかを、4枚の解剖図で眺める。">
+<meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f3;color:#3d3020;font-family:'Zen Kaku Gothic New',sans-serif;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 20px 60px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,.card h2,.one,.steps strong,.role h3{color:#1a1208}
+h1{font-family:'Shippori Mincho',serif;font-size:34px;margin:0;font-weight:700;letter-spacing:.06em}
+.lead{margin:2px 0 18px;color:#5a4a38;font-size:14.5px}
+.views{display:flex;flex-wrap:wrap;margin:0 0 14px;border-bottom:1px solid #1a1208}
+.views button{font-size:16px;background:none;border:0;border-bottom:3px solid transparent;padding:7px 18px 6px;color:#7a6a55;margin-bottom:-1px}
+.views button[aria-pressed=true]{color:#1a1208;font-weight:700;border-bottom-color:#1a1208}
+.pick{margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{font-size:14.5px;background:#fff;border:1px solid #c8bfaa;padding:5px 13px;border-radius:2px;text-align:left;line-height:1.5}
+.chips button:hover{border-color:#1a1208}
+.chips button[aria-pressed=true]{background:#1a1208;border-color:#1a1208;color:#fff}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}
+.role h3{margin:0 0 6px;font-size:14px;font-weight:700;border-left:12px solid var(--c);padding-left:8px;line-height:1.4}
+.role .chips button{padding:3px 10px;font-size:14px}
+.list .role h3{border-left:0;padding:0 0 6px;margin:0;border-bottom:1px solid #1a1208}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e0d8c8;padding:8px;font-size:15px;line-height:1.45}
+.list button:hover{background:#fff}.list button[aria-pressed=true]{background:#1a1208;color:#fff}
+.list button span{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;color:#7a6a55;line-height:1.3}.list button[aria-pressed=true] span{color:#e0d8c8}
+.list i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:start}
+.fig{position:relative;aspect-ratio:1/0.765;overflow:hidden;background:#fff}
+.inner{position:absolute}
+.inner img{display:block;width:100%;height:auto;filter:grayscale(.8) brightness(1.1)}
+.inner svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pt{position:absolute;inset:0;mix-blend-mode:multiply;background:var(--c);opacity:.46;transition:opacity .25s;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;pointer-events:none}
+.pt.on{opacity:.92}.pt.no{opacity:0}.pt.hv{opacity:.6}
+#hit polygon{fill:transparent;cursor:pointer}
+#ln{pointer-events:none}#ln line{vector-effect:non-scaling-stroke}
+#ln .h{stroke:#fff;stroke-width:3.5}#ln .k{stroke:#8a8a8a;stroke-width:1}#ln .on.k{stroke:#111;stroke-width:1.6}
+.lb{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;background:#fff;border:1px solid transparent;color:#444;padding:1px 8px;white-space:nowrap;border-radius:2px;line-height:1.5}
+.lb:hover{border-color:#999;color:#000}.lb.on{background:#1a1208;border-color:#1a1208;color:#fff}
+.lb i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c)}
+.lb i.n{width:17px;height:17px;font:700 11px/17px 'Zen Kaku Gothic New',sans-serif;text-align:center;color:#fff}
+.mini{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.mini button{background:none;border:0;border-top:2px solid #e0d8c8;padding:6px 0 0;font-size:12px;color:#7a6a55;text-align:center;line-height:1.5}
+.mini button[aria-pressed=true]{border-color:#1a1208;color:#1a1208;font-weight:700}
+.mini button.off .fig{opacity:.4}
+.left{background:#fff;border:1px solid #e0d8c8;padding:14px 16px 16px}
+.card{border-top:3px solid #1a1208;padding-top:14px}
+.where{font-size:13px;color:#7a6a55;margin:0}
+.card h2{font-family:'Shippori Mincho',serif;font-size:28px;margin:7px 0 10px;font-weight:700;letter-spacing:.04em;line-height:1.5}
+.card h2 rt{font-size:12px;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:500;letter-spacing:.1em}
+.one{font-family:'Shippori Mincho',serif;font-size:19px;font-weight:700;margin:0 0 12px;line-height:1.65}
+.txt{margin:0 0 16px;font-size:15px}
+.case{background:#f0ebe0;padding:12px 16px;margin:0 0 18px}
+.case b{display:block;font-size:12.5px;letter-spacing:.08em;color:#8b1a1a;margin-bottom:2px}
+.case p{margin:0;font-size:14.5px}
+.arts{margin-top:18px}
+.arts b{display:block;font-size:12.5px;letter-spacing:.08em;margin-bottom:4px}
+.arts button{display:flex;width:100%;justify-content:space-between;gap:10px;background:none;border:0;border-bottom:1px solid #e0d8c8;padding:7px 2px;font-size:14.5px;text-align:left}.arts button span{color:#7a6a55}.arts button:hover{color:#8b1a1a}
+.arts a{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding:9px 12px;border:1px solid #d9d0bf;border-left:3px solid #8b1a1a;background:#fff;color:#1a1208;text-decoration:none;font-size:14px;line-height:1.5}.arts a span{flex:none;color:#8b1a1a}
+.arts a:hover{border-color:#1a1208;border-left-color:#8b1a1a}
+.tool{display:grid;grid-template-columns:132px minmax(0,1fr);background:#fff;border:1px solid #c8bfaa;color:#1a1208;text-decoration:none;margin-top:16px;transition:border-color .2s}.tool:hover{border-color:#8b1a1a}
+.tool img{display:block;width:100%;height:100%;min-height:84px;object-fit:cover}.tool>span{padding:10px 14px;align-self:center;line-height:1.5}.tool small{display:block;font-size:12px;color:#8b1a1a}.tool b{display:block;font:700 17px/1.45 'Shippori Mincho',serif}.tool:hover b{color:#8b1a1a}.tool em{display:block;font-style:normal;font-size:13px;color:#5a4a38}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 0 4px 40px}
+.steps li:not(:last-child)::before{content:'';position:absolute;left:14px;top:32px;bottom:-6px;border-left:2px solid #e0d8c8}
+.steps .go{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 8px 8px;border-radius:3px}
+.steps .go:hover{background:#f4f0e6}
+.steps li.on .go{background:#f0ebe0}
+.steps i{position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--c);color:#1a1208;font:700 14px/26px 'Zen Kaku Gothic New',sans-serif;text-align:center}
+.steps li.on i{background:var(--c);color:#fff}
+.steps strong{display:block;font-size:16px;line-height:1.6}
+.steps .d{display:block;font-size:14.5px;line-height:1.7;color:#3d3020}
+.more{background:none;border:0;border-bottom:1px solid #999;padding:0;margin:0 0 8px 8px;font-size:13px;color:#5a4a38}
+.more:hover{color:#8b1a1a;border-color:#8b1a1a}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 6px}.nav[hidden],.say[hidden]{display:none}
+.nav p{margin:0;width:11em;text-align:center;line-height:1.4}.nav p span{display:block;font-size:12px;color:#7a6a55}.nav p strong{font-size:16px}
+.nav button{background:#1a1208;color:#fff;border:1px solid #1a1208;border-radius:2px;padding:8px 18px;font-size:15px;white-space:nowrap}.nav button:hover{background:#444}.nav #prev{background:#fff;color:#1a1208}.nav #prev:hover{background:#f0ebe0}.nav button:disabled{opacity:.25;cursor:default}
+.say{display:none}.face{position:absolute;left:0;bottom:3%;width:min-content;line-height:1.5;font-size:12px;color:#7a6a55}.dir{position:absolute;top:45%;width:7%;text-align:center;font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap;color:#1a1208}.dir.f{left:0}.dir.b{right:0}.dir small{display:block;font-size:10px;font-weight:500;color:#7a6a55}.cor .dir{display:none}
+.face{white-space:nowrap}.ax{display:flex;justify-content:space-between;font-size:11px;font-weight:500;color:#5a4a38;line-height:1.4;min-height:1.4em;padding:0 4px}.flip{position:relative}.flip.f{transform:scaleX(-1)}
+.note{font-size:12.5px;color:#7a6a55;line-height:1.8;margin:34px 0 0}
+.sm{font-size:12.5px;color:#7a6a55;margin:10px 0 0;line-height:1.7}
+ruby{white-space:nowrap}.txt rt,.case rt,.one rt,.where rt{font-size:9px}
+:focus-visible{outline:2px solid #1a1208;outline-offset:2px}
+@media(max-width:900px){.grid{gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.nav{gap:6px}.nav p{width:8em}.nav button{padding:7px 12px;font-size:14px}.lb{font-size:12px;padding:1px 5px}}
+@media(max-width:660px){.stick .fig{width:min(100%,440px);margin:0 auto}.wrap{padding-top:22px}.grid{grid-template-columns:minmax(0,1fr);gap:14px}h1{font-size:27px}.card h2{font-size:24px}.lb{font-size:11px;padding:0 4px}
+ .views button{padding:6px 11px 5px;font-size:15px}.chips button{font-size:14px;padding:4px 10px}.roles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.list button{font-size:14px;padding:7px 5px 6px}
+ .left{display:contents}.stick{position:sticky;top:54px;z-index:5;background:#fff;border:1px solid #e0d8c8;margin:0 -12px;padding:6px 11px 0}.mini{gap:6px;margin:-14px -12px 0;padding:10px 11px;background:#fff;border:1px solid #e0d8c8;border-top:0}.mini button{font-size:10.5px}.nav{justify-content:space-between;gap:6px;margin:2px 0 4px}.nav p{width:auto}.nav button{padding:7px 13px;font-size:14px}.say{display:block;margin:0;padding:0 2px 8px;font-size:14px;line-height:1.6;min-height:5.2em}.face{font-size:11px}.dir{font-size:11px}.dir small{font-size:9px}.ax{font-size:10px;padding:0}}
+@media(prefers-reduced-motion:reduce){.pt{transition:none}}
+/* サイト共通の帯（周期表と同じもの）。図鑑の書式とぶつからないよう、帯の中だけ初期化する */
+:where(header.mh,.menu-panel,.s-overlay,footer) *{margin:0;padding:0;box-sizing:border-box}
+:where(header.mh,.menu-panel,.s-overlay,footer) a{text-decoration:none;color:inherit}
+:where(header.mh,.menu-panel,.s-overlay) button{font:inherit;color:inherit}
+/* ── SLIDE MENU / SEARCH / HEADER / FOOTER(サイト共通) ── */
+.menu-backdrop{display:none;position:fixed;inset:0;background:rgba(26,18,8,.35);z-index:300;transition:opacity .3s;}
+.menu-backdrop.open{display:block;}
+.menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
+.menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
+.menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
+.menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
+.menu-head-name span{color:#8b1a1a;}
+.menu-close-btn{background:none;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:500;color:#7a6a55;letter-spacing:.08em;padding:4px 8px;transition:color .2s;}
+.menu-close-btn:hover{color:#8b1a1a;}
+.menu-body{padding:28px 28px 48px;}
+.menu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px;}
+.menu-sec-lbl{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.22em;color:#b0a090;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e0d8c8;}
+.menu-sec a{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;color:#3d3020;padding:5px 0;border-bottom:1px solid #f0ebe0;transition:color .18s;}
+.menu-sec a:last-child{border-bottom:none;}
+.menu-sec a:hover{color:#8b1a1a;}
+.menu-sec a .msub{display:block;font-size:10px;font-weight:300;color:#b0a090;margin-top:1px;}
+.menu-cats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:1px solid #e0d8c8;padding-top:20px;}
+.menu-cats-lbl{grid-column:1/3;font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.22em;color:#b0a090;text-transform:uppercase;margin-bottom:10px;}
+.menu-cats a{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;color:#3d3020;padding:5px 0;border-bottom:1px solid #f0ebe0;transition:color .18s;display:block;}
+.menu-cats a:hover{color:#8b1a1a;}
+.s-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(26,18,8,.72);}
+.s-overlay.open{display:block;}
+.s-box{max-width:580px;margin:80px auto 0;background:#faf8f3;border-top:3px solid #1a1208;padding:22px;}
+.s-top{display:flex;gap:10px;align-items:center;margin-bottom:16px;}
+.s-input{flex:1;font-family:'Playfair Display',serif;font-size:18px;color:#1a1208;background:transparent;border:none;border-bottom:1px solid #c8bfaa;padding:5px 0;outline:none;}
+.s-input::placeholder{color:#c8bfaa;font-weight:300;}
+.s-close{background:none;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:11px;color:#7a6a55;padding:4px 8px;white-space:nowrap;}
+.s-res{max-height:420px;overflow-y:auto;}
+.s-empty{font-family:'Source Sans 3',sans-serif;font-size:12px;color:#b0a090;padding:6px 0;}
+.s-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #e0d8c8;cursor:pointer;text-decoration:none;}
+.s-item:last-child{border-bottom:none;}
+.s-item:hover .s-tt{color:#8b1a1a;}
+.s-cat{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;color:#8b1a1a;white-space:nowrap;padding-top:2px;min-width:72px;text-transform:uppercase;}
+.s-tt{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#1a1208;margin-bottom:2px;transition:color .2s;}
+.s-dk{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#7a6a55;line-height:1.4;}
+header.mh{background:#faf8f3;border-bottom:3px double #1a1208;padding:0 32px;height:54px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:200;}
+.mh-left{display:flex;align-items:center;gap:16px;}
+.mh-burger{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:6px;}
+.mh-burger span{display:block;width:20px;height:1.5px;background:#1a1208;transition:background .2s;}
+.mh-burger:hover span{background:#8b1a1a;}
+.mh-center{text-align:center;}
+.mh-name{font-family:'Playfair Display',serif;font-size:11px;font-weight:400;letter-spacing:.28em;color:#7a6a55;text-transform:uppercase;display:block;line-height:1.1;}
+.mh-name:hover{color:#8b1a1a;}
+.mh-right{display:flex;align-items:center;gap:14px;}
+.mh-search{background:none;border:none;cursor:pointer;padding:6px;color:#7a6a55;font-size:15px;line-height:1;transition:color .2s;}
+.mh-search:hover{color:#8b1a1a;}
+footer{background:#1a1208;padding:52px 32px 44px;}
+.footer-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:32px;}
+.f-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:#e8ddd0;letter-spacing:.05em;margin-bottom:6px;}
+.f-name em{color:#c8785a;font-style:normal;}
+.f-copy{font-family:'Source Sans 3',sans-serif;font-size:10px;color:#6a5848;}
+.fcol h3{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.2em;color:#9a8878;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #3a2a1a;}
+.fcol a{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:300;color:#c8b8a8;margin-bottom:7px;transition:color .2s;}
+.fcol a:hover{color:#f0e8dc;}
+.f-cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;}
+.f-name-link{display:inline-block;text-decoration:none;transition:opacity .2s;}
+.f-name-link:hover{opacity:.75;}
+@media(max-width:860px){
+header.mh{padding:0 20px;}
+.menu-cols{grid-template-columns:1fr 1fr;}
+.s-box{margin:40px 16px 0;}
+.footer-inner{grid-template-columns:1fr 1fr;gap:24px;}
+}
+@media(max-width:520px){
+.menu-cols{grid-template-columns:1fr;}
+.footer-inner{grid-template-columns:1fr;}
+}
+
+.src summary{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:8px 0;font-family:'Source Sans 3',sans-serif;font-size:13px;color:#5a4a36;cursor:pointer;list-style:none}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:'';flex:none;width:6px;height:6px;border-right:1.5px solid #8b1a1a;border-bottom:1.5px solid #8b1a1a;transform:rotate(-45deg);transition:transform .2s}
+.src[open] summary::before{transform:rotate(45deg)}
+.src summary:hover{color:#8b1a1a}
+.src-in{padding:6px 0 8px;overflow-wrap:anywhere}
+.mh{font-family:"Source Sans 3",sans-serif}
+</style>
+<script src="https://qualiajournal.com/articles.js" defer></script>
+<style>.tool em,.tool b{word-break:auto-phrase}.cc{font-size:11px!important;line-height:1.5;color:#6b5d48;margin:4px 0 14px!important}</style><link id="koukoku-f" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 資料室：どのページにも効く部分（帯・題名・地・下の「ほかにも」） */
+html body{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;color:#2f2417;}
+html body header.mh{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;}
+html body .tl-bar{background:none;border-bottom:1px solid #2b2014;font:600 14.5px/1.4 'Shippori Mincho B1',serif;}
+html body .tl-bar a{color:#4a3c2a;border-bottom-width:3px;padding:12px 2px 9px;}
+html body .tl-bar a[aria-current]{color:#2b2014;border-color:#8b1a1a;font-weight:700;}
+html body .tl-bar .nm{color:#8b1a1a;font-weight:700;}
+html body .tl-bar a:hover{color:#8b1a1a;}
+html body .tl-bar .br{display:none}
+/* 幅1500までは2行。左に「資料室」、右に7個と6個 */
+@media(max-width:1500px){
+html body .tl-bar{display:grid;grid-template-columns:auto repeat(7,auto);justify-content:center;align-items:center;justify-items:start;column-gap:26px;row-gap:0;overflow:visible;padding:5px 16px 6px;font-size:14.5px}
+html body .tl-bar a{padding:7px 0 4px;border-bottom-width:3px}
+html body .tl-bar .nm{grid-row:1/3;padding-right:24px}
+html body .tl-bar .nm:after{top:-14px;height:62px;border-color:#a8987c}
+}
+@media(max-width:900px){html body .tl-bar{column-gap:16px}html body .tl-bar .nm{padding-right:16px}}
+@media(max-width:840px){html body .tl-bar{column-gap:9px;font-size:13px;padding-left:10px;padding-right:10px}}
+/* スマホは短い名前で、行ごとに端から端まで広げる */
+@media(max-width:760px){
+html body .tl-bar .lg{display:none}
+html body .tl-bar{display:flex;flex-wrap:wrap;position:relative;justify-content:space-between;column-gap:6px;max-width:460px;margin:0 auto;padding:4px 14px 5px 74px;font-size:14px;border-bottom:0}
+html body .tl-bar a{padding:9px 0 5px}
+html body .tl-bar .nm{position:absolute;left:14px;top:50%;transform:translateY(-50%);padding-right:0}
+html body .tl-bar .nm:after{right:-10px;top:-10px;height:56px}
+html body .tl-bar .br{display:block;flex:0 0 100%;height:0}
+html body .tl-bar::after{content:"";position:absolute;bottom:0;left:50%;width:100vw;margin-left:-50vw;border-bottom:1px solid #2b2014}
+}
+@media(max-width:415px){html body .tl-bar{column-gap:3px;font-size:13px;padding-left:68px}}
+@media(max-width:340px){html body .tl-bar{column-gap:2px;font-size:12.5px;padding-left:66px}}
+html body :is(h1,h2,h3,h4){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;}
+html body footer h3{font-family:'Source Sans 3',sans-serif;font-weight:600;color:#9a8878;letter-spacing:.2em;}
+.rl{border-top:3px solid #2b2014;position:relative;}
+.rl::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+/* 絵の入った項目（一覧と、各ページの下で同じもの） */
+html body .it{display:block;color:#2b2014;text-decoration:none;}
+html body .pz{position:relative;display:block;aspect-ratio:27/16;border:1px solid #2b2014;padding:5px;background:#f7f1e3;}
+html body .pz img{display:block;width:100%;height:100%;object-fit:cover;}
+html body .pz .o{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);opacity:0;transition:opacity .25s;}
+html body .it:is(:hover,:focus-visible) .o{opacity:1;}
+html body .it b{display:block;font-family:'Kaisei Tokumin',serif;font-weight:800;line-height:1.45;word-break:auto-phrase;text-wrap:balance;transition:color .15s;}
+html body .it:is(:hover,:focus-visible) b{color:#8b1a1a;}
+html body .it .d{display:block;font-family:'Shippori Mincho B1',serif;font-weight:600;color:#4a3c2a;line-height:1.75;word-break:auto-phrase;text-wrap:pretty;}
+html body .it:focus-visible{outline:3px solid #8b1a1a;outline-offset:5px;}
+/* 中の10ページに共通：題名、押しわけるボタン、箱、下の「ほかのページ」 */
+html body :is(.wrap,.page-header) h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:44px;line-height:1.3;letter-spacing:0;color:#2b2014;text-align:left;margin:0;}
+html body :is(.lead0,.page-subtitle,.sub0){font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16px;line-height:1.85;color:#2b2014;text-align:left;max-width:none;margin:8px 0 22px;padding-bottom:20px;border-bottom:3px solid #2b2014;position:relative;word-break:auto-phrase;text-wrap:pretty;}
+html body :is(.lead0,.page-subtitle,.sub0)::after{content:'';position:absolute;left:0;right:0;bottom:2px;border-bottom:1px solid #2b2014;}
+html body .src summary{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:14px;color:#4a3c2a;}
+.hoka{max-width:1180px;margin:56px auto 0;padding:0 20px 80px;}
+html body .hoka h3{font-size:24px;margin:0;padding:20px 0 18px;}
+.hoka>div+div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 16px;}
+.hoka .it b{font-size:16px;margin-top:9px;}html body .hoka .pz{padding:3px;box-sizing:border-box;}html body .hoka .pz .o{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);}
+.pz,.pz *{box-sizing:border-box;}
+@media(max-width:760px){html body :is(.wrap,.page-header) h1{font-size:33px;}html body :is(.lead0,.page-subtitle,.sub0){font-size:15px;}.hoka{padding:0 16px 60px;}.hoka>div+div{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;}}
+html body :is(.wrap,.page-header) h1{word-break:auto-phrase;text-wrap:balance;}.nb{display:inline-block;}
+html body :is(.views,.tabs){border-color:#2b2014;}html body :is(.views,.tabs) button{font:600 17px/1.6 'Shippori Mincho B1',serif;color:#4a3c2a;}
+html body .views button[aria-pressed=true],html body .tabs button[aria-selected=true]{color:#8b1a1a;font-weight:700;border-color:#8b1a1a;}
+html body :is(.role h3,.pick h3){font:700 15px/1.5 'Shippori Mincho B1',serif;color:#2b2014;}
+html body :is(.list .role h3,.pick.list h3){border-bottom-color:#2b2014;}
+html body :is(.chips button,.pick.org button){background:#f7f1e3;border-color:#a8987c;border-radius:0;font-family:'Shippori Mincho B1',serif;font-weight:600;color:#2b2014;}html body :is(.chips button,.pick.org button):hover{border-color:#2b2014;}
+html body :is(.list button,.pick.list button){border-color:#cbbfa6;font-family:'Shippori Mincho B1',serif;font-weight:600;color:#2b2014;}html body :is(.list button,.pick.list button):hover{background:#f1ead9;}
+html body :is(.list button span,.pick small){color:#4a3c2a;}
+html body :is(.chips,.list,.pick) button[aria-pressed=true]{background:#2b2014!important;border-color:#2b2014;color:#f7f1e3;}html body :is(.list,.pick) [aria-pressed=true] :is(span,small){color:#cbbfa6;}
+html body :is(.left,.wrap .grid>.fig){border:1px solid #2b2014;outline:1px solid #2b2014;outline-offset:4px;}
+html body .card{border-top:3px solid #2b2014;position:relative;padding-top:22px;}html body .card::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+html body .card h2{font-size:32px;letter-spacing:0;}html body .one{font-family:'Shippori Mincho B1',serif;font-weight:700;color:#2b2014;font-size:18px!important;}
+html body :is(.where,.sm,.rel,.arts b){font-family:'Shippori Mincho B1',serif;font-weight:600;color:#4a3c2a;}
+html body :is(.case,.fact){background:#f7f1e3;border:1px solid #a8987c;border-left:3px solid #8b1a1a;}html body :is(.case,.fact) b{font:700 14px/1.6 'Shippori Mincho B1',serif;letter-spacing:.04em;}
+html body :is(.arts a,.lnk,.tool){background:#f7f1e3;border-color:#a8987c;font-family:'Shippori Mincho B1',serif;font-weight:600;}html body :is(.arts a,.lnk){border-left-color:#8b1a1a;}html body .tool b{font-family:'Kaisei Tokumin',serif;font-weight:800;}
+html body :is(.steps strong,.steps b){font-family:'Shippori Mincho B1',serif;font-weight:700;color:#2b2014;}html body .steps li.on .go,html body .steps [aria-current=true]{background:#ece3cf;}html body .steps .go:hover{background:#f1ead9;}
+html body .nav button{border-radius:0;background:#2b2014;border-color:#2b2014;font-family:'Shippori Mincho B1',serif;font-weight:700;color:#f7f1e3;}html body :is(.nav #prev,.nav button:first-child){background:#faf8f3;color:#2b2014;}
+html body .note{border-color:#a8987c;}
+@media(max-width:660px){html body .left{border:0;outline:0;}html body .stick,html body .mini{border-color:#2b2014;}html body .card h2{font-size:26px;}html body .views button{font-size:15px;}}
+@media(max-width:760px){html body .tabs button{font-size:14.5px;}}
+</style>
+</head>
+<body>
+<!-- SLIDE MENU -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<div class="menu-panel" id="menuPanel">
+  <div class="menu-head">
+    <span class="menu-head-name"><span>Qualia</span> Journal</span>
+    <button class="menu-close-btn" id="menuClose">閉じる ✕</button>
+  </div>
+  <div class="menu-body">
+    <div class="menu-cols">
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">記事を読む</div>
+        <a href="https://qualiajournal.com/toc">順番に読む</a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/timeline/">知の年表</a>
+        <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      </div>
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">資料室</div>
+        <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
+        <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
+        <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
+      </div>
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">このサイトについて</div>
+        <a href="https://qualiajournal.com/about">About</a>
+        <a href="https://qualiajournal.com/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="menu-cats">
+      <div class="menu-cats-lbl">カテゴリから探す</div>
+      <a href="https://qualiajournal.com/?cat=認知バイアス">認知バイアス</a>
+      <a href="https://qualiajournal.com/?cat=行動心理学">行動心理学</a>
+      <a href="https://qualiajournal.com/?cat=社会心理学">社会心理学</a>
+      <a href="https://qualiajournal.com/?cat=知覚・錯覚">知覚・錯覚</a>
+      <a href="https://qualiajournal.com/?cat=脳と意識">脳と意識</a>
+      <a href="https://qualiajournal.com/?cat=数学・論理">数学・論理</a>
+      <a href="https://qualiajournal.com/?cat=思考実験・哲学">思考実験・哲学</a>
+      <a href="https://qualiajournal.com/?cat=物理・宇宙">物理・宇宙</a>
+      <a href="https://qualiajournal.com/?cat=生命・進化">生命・進化</a>
+      <a href="https://qualiajournal.com/?cat=科学と文化">科学と文化</a>
+    </div>
+  </div>
+</div>
+<div class="s-overlay" id="sOverlay">
+  <div class="s-box">
+    <div class="s-top">
+      <input class="s-input" id="sInput" type="text" placeholder="記事を検索…" autocomplete="off">
+      <button class="s-close" id="sClose">閉じる</button>
+    </div>
+    <div class="s-res" id="sRes"><p class="s-empty">キーワードを入力してください。</p></div>
+  </div>
+</div>
+<header class="mh">
+  <div class="mh-left"><button class="mh-burger" id="burgerBtn" aria-label="メニュー"><span></span><span></span><span></span></button></div>
+  <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
+  <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+</header>
+<nav class="tl-bar" aria-label="資料室"><a class="nm" href="/tools/">資料室</a><a href="/periodic_table/">周期表</a><a href="/molecules/">分子<span class="lg">図鑑</span></a><a href="/minerals/">鉱物<span class="lg">図鑑</span></a><a href="/pigments/"><span class="lg">名画の</span>絵の具<span class="lg">図鑑</span></a><a href="/nature_shapes/"><span class="lg">自然の</span>形</a><a href="/scale_universe/">宇宙<span class="lg">のスケール</span></a><i class="br"></i><a href="/space_photos/">宇宙の写真<span class="lg">図鑑</span></a><a href="/brain_map/" aria-current="page">脳<span class="lg">の地図</span></a><a href="/body_map/">体<span class="lg">の中</span></a><a href="/body_cells/">細胞<span class="lg">の図鑑</span></a><a href="/animal_senses/"><span class="lg">生きものの</span>感覚</a><a href="/creatures/"><span class="lg">不思議な</span>生き物</a><a href="/thinkers/">思想家</a></nav>
+<div class="wrap">
+  <h1>脳の地図</h1>
+  <p class="lead lead0">何かをしているとき、脳のどこが<span class="nb">はたらいているのかを</span>眺める。</p>
+  <div class="views" id="modes" role="group" aria-label="見かたを選ぶ">
+    <button data-m="scene">こんなとき</button><button data-m="role">はたらき</button><button data-m="story">実際にあった話</button>
+  </div>
+  <div class="pick" id="pick"></div>
+  <div class="grid">
+    <div class="left">
+      <div class="stick"><div class="fig" id="stage"><div class="inner" id="fig"></div><span class="dir f">前<small>顔側</small></span><span class="dir b">後ろ</span><span class="face" id="face">顔と平行に<br>切った面</span></div>
+      <div class="nav" id="nav"><button id="prev">← 戻る</button><p><span id="num"></span><strong id="now"></strong></p><button id="next">次へ →</button></div><p class="say" id="say"></p></div>
+      <div class="mini" id="mini" role="group" aria-label="図を選ぶ"></div>
+    </div>
+    <div class="card" id="card" aria-live="polite"></div>
+  </div>
+  <div class="note"><details class="src"><summary>図の出典と、色や範囲について</summary><div class="src-in">図：ヨハネス・ゾボッタ『人体解剖学図譜』（1908年、英語版）より。輪切りの「こめかみの位置」だけは1911年版の図です。パブリックドメイン。外から見た図は、左の脳を左から見たもので、左が顔の側です。まん中で切った図は、顔の向きがそろうように、もとの図の左右を裏返しています。輪切りは、脳を顔と平行に切った断面です。4枚とも同じ一つの脳に見えるように、縮尺をそろえて並べています。もとの図にあった英語の書き込みと、部位を指す点線は消し、色合いもそろえています。塗った色は、はたらきの種類を表すもので、実際の脳の色ではありません。ふちがぼけているところは、図に境目がはっきり見えず、おおよその範囲です。場面ごとの番号は、わかりやすく並べたおおまかな流れです。説明は、ウィキペディアや論文などで確かめたものです。</div></details></div>
+</div>
+<script>
+var A={flavor_nose:'味は鼻で感じている',cellular_turnover:'細胞は数年で入れ替わる',memory_reconsolidation:'記憶は毎回「再構築」される',real_self:'「本当のその人」はどこにあるのか',marshmallow_test:'マシュマロ実験の再解釈',trolley_problem:'トロッコ問題',
+ blind_spot:'盲点は脳が補完している',color:'色は存在しない',checker_shadow:'チェッカーシャドウ錯視',change_blindness:'変化の見落とし',now_is_always_past:'「今」は常に過去',
+ split_brain:'分離脳と二つの意識',proprioception:'プロプリオセプション',
+ sound_does_not_exist:'音は存在しない',mcgurk_effect:'マクガーク効果',shepard_tone:'シェパードトーン',libet_free_will:'自由意志への疑問（リベット実験）',rubber_hand:'ラバーハンド錯覚',thermal_grill:'サーマルグリル錯覚',hard_problem:'意識のハードプロブレム',gut_brain_axis:'腸脳相関（第二の脳）',saussure_language_divides:'言語が世界を切り分ける',
+ reward_prediction_error:'報酬予測誤差とドーパミン',dopamine_starvation:'ネズミはドーパミンを選んで餓死した',skinner_box:'スキナー箱',dark_patterns:'ダークパターンと報酬系ハック'};
+var R=[
+ {id:'amy',view:'front',nm:'<ruby>扁桃体<rt>へんとうたい</rt></ruby>',plain:'扁桃体',where:'こめかみの奥、左右に一つずつ',
+  pts:'420,780 422,773 427,766 433,761 440,758 447,756 456,755 464,755 472,755 481,756 489,756 497,757 506,758 514,758 522,759 529,760 537,762 545,764 552,766 559,768 565,772 571,778 576,784 577,791 575,800 571,807 565,812 558,815 550,818 543,821 536,824 529,827 521,829 512,832 504,834 496,834 489,834 481,833 474,831 467,828 460,825 454,821 448,817 442,811 437,806 432,800 427,794 422,787|941,805 944,798 950,792 956,786 962,781 969,778 976,777 984,775 992,773 1001,771 1009,769 1017,768 1026,767 1034,767 1041,766 1049,766 1057,766 1064,766 1073,768 1080,771 1085,777 1088,785 1089,792 1089,799 1088,807 1086,816 1081,823 1073,826 1065,830 1058,833 1051,837 1044,840 1036,842 1029,843 1021,844 1014,845 1006,845 997,844 989,842 981,840 973,837 965,833 959,829 953,824 948,819 943,812',
+  one:'危ないものに気づき、体を身構えさせる。',
+  txt:'アーモンドほどの大きさのかたまりで、名前も、形がアーモンド（昔の呼び名で扁桃）に似ていることから来ている。怖い顔や危ない物を見たとき、体を身構えさせるのに関わり、強い感情をともなう出来事を記憶に残りやすくする。意識するより先にはたらくという説もあるが、まだ議論が続いている。',
+  cs:['ふしぎな例','病気で左右の扁桃体が傷ついた女性（研究では「S.M.」と呼ばれる）は、ヘビやクモを前にしても、こわがる様子をほとんど見せなかった。2011年に報告され、「恐怖を感じない女性」として知られるようになった。ただ、のちの実験で、息が苦しくなる気体を吸ったときには、強い恐怖を感じている。'],
+  arts:['memory_reconsolidation','trolley_problem']},
+ {id:'str',view:'front',nm:'<ruby>線条体<rt>せんじょうたい</rt></ruby>',plain:'線条体',where:'脳の奥、左右に一つずつ',
+  pts:'470,473 478,474 485,478 490,483 491,491 496,498 503,503 510,508 516,513 521,519 527,525 533,531 541,536 547,541 547,546 543,552 538,558 533,563 527,569 522,575 517,582 513,589 510,597 508,605 506,613 504,622 503,630 502,638 501,645 501,653 501,660 502,669 503,677 499,683 490,687 484,688 476,688 468,687 460,686 452,684 445,682 437,679 430,676 423,672 416,667 411,661 406,655 401,649 398,642 395,635 393,628 392,620 391,613 391,605 391,597 392,590 393,582 394,575 396,567 398,560 400,552 403,545 406,538 408,530 411,523 415,517 420,510 425,504 430,498 435,492 441,487 447,482 454,478 462,474|1000,476 1007,474 1016,474 1025,475 1032,478 1039,482 1045,487 1050,492 1055,498 1060,505 1065,512 1069,519 1073,526 1077,534 1080,541 1084,549 1087,557 1090,564 1093,572 1095,580 1097,588 1099,595 1100,603 1100,610 1100,618 1099,625 1097,633 1095,640 1092,647 1089,655 1084,662 1080,668 1075,674 1069,679 1063,684 1057,688 1050,691 1042,694 1035,695 1027,695 1018,694 1010,692 1003,689 995,685 990,680 985,673 984,665 987,659 993,653 997,647 1000,640 1003,632 1005,625 1006,617 1006,609 1004,602 1001,595 997,588 992,582 986,576 980,570 973,565 967,559 960,555 950,551 949,547 957,543 965,538 971,533 977,528 982,521 985,513 988,505 990,497 992,490 995,482|587,412 592,416 597,422 603,427 609,431 616,436 623,440 630,445 637,450 643,455 649,460 655,466 660,472 665,478 670,484 675,491 679,498 683,505 686,512 688,520 689,527 690,535 690,543 690,551 689,558 690,566 691,574 693,582 696,589 699,596 702,604 706,613 709,621 709,627 703,631 695,634 687,637 678,638 673,635 672,628 672,618 672,610 672,602 673,594 671,586 668,579 664,572 660,565 655,558 651,552 645,545 640,539 634,534 629,528 623,523 617,517 611,512 605,507 598,502 591,498 584,495 577,492 570,488 564,483 558,478 552,473 547,466 543,458 541,450 542,442 546,433 551,427 557,422 565,418 572,415 580,412|905,438 912,437 920,436 928,436 935,437 944,440 951,445 953,450 948,458 944,465 938,470 931,472 923,473 915,474 907,475 899,477 891,480 885,485 880,492 879,500 876,509 873,517 868,524 864,532 860,539 855,545 848,550 842,556 838,562 835,569 831,577 826,584 822,592 819,599 815,605 812,612 808,620 805,628 800,633 790,633 783,628 785,621 790,612 794,605 798,597 802,589 804,581 805,574 805,566 806,559 806,551 807,544 808,536 809,529 811,521 814,514 817,507 820,500 824,493 828,487 833,481 838,475 844,470 851,465 858,460 865,455 873,450 880,446 887,443 894,441 901,439',
+  one:'「うまくいきそう」を感じとり、行動をくり返させる。',
+  txt:'中脳から届くドーパミンを受け取る、おもな場所だ。ごほうびを期待したり、思ったよりうまくいったりしたときに強く働き、その行動をくり返すように背中を押す。くり返した行動が、考えなくてもできる「くせ」になるのにも関わっている。',
+  cs:null,arts:['reward_prediction_error','dark_patterns','skinner_box']},
+ {id:'ins',view:'front',nm:'<ruby>島皮質<rt>とうひしつ</rt></ruby>',plain:'島皮質',where:'こめかみの奥、溝の内側にかくれている',
+  pts:'318,468 325,467 334,465 343,464 352,463 359,464 364,466 367,473 367,481 365,488 360,494 355,500 349,504 342,507 335,509 326,511 318,514 311,519 306,526 305,535 304,544 307,552 314,558 319,562 325,567 330,573 335,580 338,588 338,596 334,605 329,610 322,613 314,614 305,614 295,612 288,611 292,618 298,625 305,629 310,636 313,645 313,653 313,662 316,669 320,676 324,683 328,690 332,697 335,704 338,711 340,718 340,726 338,735 334,740 330,739 324,734 317,728 310,720 303,712 297,706 292,701 286,697 282,692 278,684 275,677 272,669 270,662 268,655 266,646 262,639 258,632 254,625 250,618 247,611 244,603 241,596 239,589 242,583 250,578 257,573 262,566 264,558 264,549 265,541 267,532 269,524 272,516 275,508 278,501 281,494 285,488 290,482 297,476 303,472 310,470|1155,480 1148,476 1139,470 1132,466 1127,466 1126,472 1129,481 1132,490 1135,497 1139,505 1143,512 1146,520 1149,527 1152,535 1154,543 1155,551 1158,559 1162,567 1168,573 1173,577 1180,581 1188,583 1196,585 1204,587 1210,590 1216,595 1219,603 1219,611 1216,618 1209,624 1202,627 1194,628 1186,628 1179,626 1172,626 1165,629 1160,635 1156,642 1152,651 1150,659 1149,667 1150,675 1153,684 1159,690 1166,694 1166,701 1165,710 1164,718 1162,726 1162,734 1161,741 1163,750 1168,757 1171,755 1176,749 1181,741 1186,731 1191,723 1194,716 1197,708 1200,700 1205,693 1210,687 1215,680 1218,673 1220,665 1223,658 1228,652 1232,645 1236,638 1241,632 1245,625 1248,617 1251,609 1253,601 1254,594 1253,587 1248,581 1243,575 1238,569 1233,563 1227,557 1220,552 1213,547 1207,541 1202,535 1198,529 1194,522 1190,514 1186,507 1181,500 1176,495 1170,490 1164,486 1158,482',
+  one:'体の内側のようすと、味を感じとる。',
+  txt:'外からは見えず、深い溝の内側にしまいこまれた皮質だ。心臓のどきどき、おなかの具合、のどのかわきなど、体の内側で起きていることを受け取る。味を最初に受け取る場所も、ここにある。',
+  cs:null,arts:['flavor_nose','dark_patterns']},
+ {id:'hip',view:'back',nm:'<ruby>海馬<rt>かいば</rt></ruby>',plain:'海馬',where:'耳の奥、左右に一つずつ',
+  pts:'271,509 280,499 299,496 351,503 389,511 398,523 400,534 395,543 374,551 338,562 308,556 291,546 278,531 271,514|653,509 648,500 637,496 614,496 545,511 526,522 522,533 528,543 556,557 575,562 607,560 628,552 643,539 653,522',
+  one:'その日のできごとを、記憶として残す。',
+  txt:'断面では、くるりと巻いた形に見える。名前は、形がタツノオトシゴ（海馬）に似ていることから来ている。いま起きたことを、あとで思い出せる記憶に変える入口で、道や場所をおぼえるのにも働いている。',
+  cs:['有名な例','1953年、てんかんの手術で左右の海馬の多くと、そのまわりを取りのぞかれた男性（研究では「H.M.」と呼ばれた）は、手術のあと、新しいことをおぼえられなくなった。ずっと昔の記憶や、手先でおぼえる技は残っていた。記憶にはいくつも種類があることが、ここからわかった。'],
+  arts:['memory_reconsolidation','cellular_turnover']},
+ {id:'thl',view:'back',nm:'<ruby>視床<rt>ししょう</rt></ruby>',plain:'視床',where:'脳のまん中、左右に一つずつ',
+  pts:'360,352 374,343 399,338 415,341 430,351 443,366 452,385 455,416 451,431 442,441 428,444 399,438 376,426 366,413 357,392 356,364|556,352 542,343 518,338 501,341 486,351 473,366 464,385 461,416 465,431 474,441 488,444 517,438 540,426 550,413 559,392 560,364',
+  one:'目や耳や皮ふから届いた信号を、大脳へ中継する。',
+  txt:'見る・聞く・触るなどの信号は、ほとんどがいったんここに集まり、仕分けられてから大脳の受け持ちの場所へ送られる。におい（嗅覚）だけは例外で、ここを通らずに届く。',
+  cs:null,arts:['flavor_nose']},
+ {id:'m1',view:'side',nm:'<ruby>運動野<rt>うんどうや</rt></ruby>',plain:'運動野',where:'頭のてっぺんから耳のほうへ、帯のように',
+  pts:'457,430 456,438 456,447 455,455 454,464 454,473 454,481 456,486 461,486 468,482 476,477 484,475 492,474 501,473 509,471 518,470 527,468 532,463 536,457 539,449 541,441 544,434 546,426 548,418 549,411 549,403 550,395 551,387 552,378 552,370 552,362 552,353 552,345 552,336 552,328 553,320 555,313 558,306 562,300 568,296 575,291 579,285 582,277 584,269 586,261 589,253 592,245 596,237 600,230 604,224 609,218 615,212 621,207 628,203 634,200 641,197 649,195 657,195 666,195 674,194 683,192 690,188 696,183 701,178 706,171 710,164 714,157 718,151 726,148 735,147 742,146 749,146 757,145 765,145 773,145 781,145 789,145 796,145 804,146 813,148 821,149 829,149 838,147 846,144 850,140 850,136 847,132 843,126 837,120 830,114 823,108 815,101 807,95 800,90 794,86 788,82 781,78 774,73 766,69 759,65 751,61 743,58 735,54 728,51 720,48 713,45 706,42 700,40 691,37 682,34 672,31 664,29 656,28 650,28 645,30 642,36 642,44 643,54 643,62 642,71 641,78 638,86 634,92 628,98 622,103 616,108 609,111 601,112 592,112 584,113 576,115 569,119 563,123 557,128 551,134 545,140 540,145 535,151 530,157 525,163 520,169 514,175 508,179 500,181 492,182 485,184 478,189 473,195 475,201 477,209 479,216 480,225 480,233 479,242 477,250 474,257 470,263 466,270 463,278 461,286 459,294 459,302 459,310 459,317 459,325 459,332 459,340 459,348 459,355 458,363 458,370 457,378 457,385 456,392 456,400 456,408 457,415 457,423',
+  one:'体を動かす命令を、筋肉へ向けて出す。',
+  txt:'頭のてっぺんから耳のほうへ下りる細い帯で、おおまかに足・胴・手・顔の順に、体のどこを動かすかの受け持ちが並んでいる。左の脳は体の右側を、右の脳は体の左側を動かす。',
+  cs:['有名な例','1930年代、カナダの脳外科医ペンフィールドは、てんかんの手術で頭を開いた患者の脳を、電気で少しずつ刺激した。すると場所ごとに、指や唇など体の決まったところが動いたり、触られた感じがしたりした。こうして「体の地図」が描かれた。'],
+  arts:['libet_free_will','rubber_hand']},
+ {id:'s1',view:'side',nm:'<ruby>体性感覚野<rt>たいせいかんかくや</rt></ruby>',plain:'体性感覚野',where:'運動野のすぐうしろ',
+  pts:'530,466 531,461 536,453 540,445 543,438 545,430 547,422 548,414 549,407 550,399 550,391 551,382 552,374 552,366 552,358 552,349 552,341 552,332 552,324 554,316 556,309 560,303 565,298 572,293 577,288 580,281 583,273 585,265 588,257 590,249 594,241 598,234 602,227 607,221 612,215 618,210 625,205 631,201 638,198 645,196 653,195 662,196 670,195 679,193 686,190 693,186 698,181 703,175 708,167 712,160 716,154 721,149 730,148 738,147 746,146 753,145 761,145 769,145 777,145 785,145 793,145 800,145 809,147 818,149 825,149 832,143 837,136 838,137 836,147 837,155 841,162 846,168 851,174 856,179 860,186 864,194 865,202 865,210 860,214 853,215 845,215 837,217 830,219 825,225 822,234 818,240 812,245 804,245 795,243 787,240 779,237 771,236 764,239 757,241 750,243 742,246 735,248 727,250 719,253 712,256 707,261 703,268 702,276 702,285 700,292 697,300 692,306 685,311 678,315 672,321 668,328 664,335 662,343 661,351 660,360 660,369 660,378 661,385 665,393 670,398 676,403 682,408 687,414 691,421 693,429 695,438 692,443 686,444 678,445 668,445 660,446 652,448 644,449 636,451 629,453 621,453 613,453 604,453 596,453 588,454 580,455 572,456 564,457 556,459 546,462 538,465 532,467',
+  one:'体のどこに、何がどうさわったかを感じとる。',
+  txt:'運動野のすぐうしろに、同じように帯になって並んでいる。皮ふや筋肉から届いた信号を受け取り、体のどこで何が起きたかを知らせる。受け持ちの広さは体の大きさと比例せず、指先や唇のように細かく感じる場所ほど広くとられている。',
+  cs:['見てわかる例','受け持ちの広さに合わせて人の形を描き直すと、手と唇がとても大きく、胴が小さい小人になる。この絵は「ホムンクルス（小人）」と呼ばれる。'],
+  arts:['rubber_hand','proprioception','thermal_grill','hard_problem']},
+ {id:'a1',view:'side',nm:'<ruby>聴覚野<rt>ちょうかくや</rt></ruby>',plain:'聴覚野',where:'こめかみの奥（<ruby>側頭葉<rt>そくとうよう</rt></ruby>の上のふち）',
+  pts:'518,482 525,477 533,474 540,473 548,472 556,471 564,469 572,468 580,467 588,465 596,464 604,462 612,461 620,460 628,458 636,457 644,455 652,454 660,452 668,451 676,450 684,449 692,448 700,447 708,447 716,446 724,446 732,444 739,443 747,443 753,446 760,450 767,456 772,463 775,470 775,477 773,484 770,492 765,499 760,505 755,509 748,512 741,515 733,517 725,519 716,521 708,523 700,525 692,527 684,528 676,530 668,531 660,532 652,533 644,534 636,536 628,537 620,538 611,539 603,540 595,540 588,540 580,540 572,539 564,538 556,536 548,534 541,531 535,528 528,523 521,516 515,510 511,503 510,496 513,488',
+  one:'耳から届いた空気のふるえを、「音」として聞きはじめる。',
+  txt:'耳の奥で信号に変えられた空気のふるえは、ここに届いて、高さや大きさ、長さが、さらにくわしく聞き分けられる。中心になる部分は、図に見えている面から溝の奥へ少し入ったところにある。すぐ近くでは、目から届いた情報とも合わさる。',
+  cs:null,arts:['sound_does_not_exist','mcgurk_effect','shepard_tone']},
+ {id:'br',view:'side',nm:'ブローカ<ruby>野<rt>や</rt></ruby>',plain:'ブローカ野',where:'左の脳、こめかみの少し前',
+  pts:'457,430 457,423 457,415 456,408 456,400 456,392 457,385 457,378 458,370 458,362 459,355 459,347 459,340 459,331 458,323 457,315 455,306 452,298 447,292 439,287 431,285 423,285 414,286 406,288 399,290 392,292 385,295 378,298 371,301 365,305 358,310 353,317 348,324 344,332 341,340 339,348 338,357 337,365 337,374 338,382 338,390 336,399 331,404 324,406 315,409 308,412 300,414 293,418 287,423 283,432 283,440 287,445 293,449 301,453 308,457 316,460 324,463 331,465 339,469 345,472 352,476 358,480 366,483 373,486 380,489 388,491 396,492 403,492 411,491 419,490 426,489 434,488 443,488 451,487 456,484 458,478 457,469 455,459 455,451 456,443 457,434',
+  one:'話す言葉を組み立てる。',
+  txt:'多くの人では、左の脳のこの場所が、話すための言葉の組み立てに深く関わっている。ここが傷つくと、言葉の意味はわかっていても、なめらかに話せなくなることがある。',
+  cs:['名前の由来','1861年、フランスの医師ブローカは、ほとんど「タン」としか言えなくなった患者を診ていた。患者が亡くなったあと脳を調べると、左の前のこの場所が傷ついていた。のちに調べ直すと、傷はもっと奥まで広がっていた。'],
+  arts:[]},
+ {id:'pfc',view:'mid',nm:'<ruby>前頭前野<rt>ぜんとうぜんや</rt></ruby>',plain:'前頭前野',where:'おでこのすぐ奥',
+  pts:'1290,90 1282,90 1273,90 1265,92 1257,94 1249,97 1241,100 1234,104 1228,109 1222,114 1218,120 1215,125 1214,131 1213,138 1212,145 1213,153 1213,161 1214,170 1216,178 1217,187 1219,196 1220,205 1221,213 1222,222 1222,230 1222,238 1222,246 1222,254 1221,262 1221,270 1220,278 1220,286 1219,294 1219,302 1219,310 1218,319 1218,327 1218,334 1218,342 1218,350 1218,358 1218,367 1218,376 1218,385 1218,394 1219,403 1219,412 1219,420 1220,428 1221,436 1222,442 1224,448 1226,453 1232,460 1238,465 1245,470 1250,476 1255,482 1260,489 1265,495 1270,501 1276,506 1282,512 1287,517 1293,523 1299,529 1304,535 1310,541 1315,548 1320,555 1325,562 1329,569 1333,576 1337,583 1340,590 1343,597 1346,604 1349,611 1351,619 1353,627 1354,634 1355,642 1355,650 1355,658 1354,666 1353,674 1351,681 1349,689 1346,697 1342,704 1338,712 1335,719 1331,726 1327,733 1323,740 1318,747 1314,753 1309,760 1305,766 1300,773 1295,779 1290,785 1285,792 1280,799 1274,806 1269,812 1262,816 1255,817 1247,816 1239,814 1231,812 1223,811 1215,811 1208,813 1200,816 1193,821 1187,825 1181,830 1175,835 1169,841 1164,847 1160,854 1157,861 1153,868 1151,875 1149,883 1148,890 1147,897 1147,904 1147,912 1145,920 1142,928 1140,937 1140,945 1142,952 1144,960 1148,968 1153,975 1158,981 1164,985 1172,988 1181,991 1189,993 1197,997 1203,1002 1207,1008 1210,1016 1214,1023 1220,1030 1225,1034 1231,1038 1237,1043 1243,1047 1251,1051 1258,1055 1266,1058 1274,1062 1283,1065 1291,1068 1300,1070 1307,1071 1314,1073 1321,1074 1328,1075 1336,1076 1344,1076 1352,1077 1360,1077 1368,1077 1376,1077 1385,1077 1393,1077 1401,1076 1410,1076 1418,1075 1426,1074 1434,1073 1442,1071 1450,1070 1458,1069 1466,1067 1474,1065 1482,1064 1490,1062 1498,1060 1507,1058 1515,1056 1523,1053 1531,1051 1539,1048 1547,1045 1554,1042 1562,1038 1569,1034 1576,1030 1582,1026 1589,1021 1595,1016 1600,1010 1604,1005 1608,999 1612,994 1616,987 1619,981 1623,974 1626,967 1629,960 1631,952 1634,945 1636,937 1639,929 1641,921 1643,912 1645,904 1646,895 1648,887 1649,878 1651,870 1652,861 1653,853 1655,844 1656,836 1657,828 1658,820 1659,812 1660,804 1660,796 1661,788 1662,780 1662,772 1663,764 1663,756 1663,748 1664,740 1664,733 1664,725 1663,717 1663,709 1663,701 1662,693 1662,685 1661,677 1660,669 1659,661 1658,653 1657,645 1656,637 1655,629 1654,621 1652,612 1651,604 1649,596 1648,589 1647,582 1645,574 1643,566 1642,559 1640,551 1638,543 1637,535 1635,528 1633,520 1631,512 1629,504 1627,496 1624,488 1622,480 1620,472 1617,464 1615,456 1612,448 1610,441 1607,433 1604,425 1601,418 1598,410 1595,403 1592,395 1589,388 1586,381 1582,374 1579,367 1575,360 1572,353 1568,346 1564,340 1560,333 1555,326 1550,319 1546,312 1541,306 1536,299 1531,293 1526,286 1520,280 1515,274 1510,268 1504,262 1499,256 1493,250 1487,244 1482,238 1476,232 1470,227 1465,221 1459,216 1453,210 1448,205 1442,200 1436,195 1431,190 1425,185 1420,180 1414,174 1407,168 1400,162 1394,156 1387,151 1380,145 1374,139 1367,133 1360,128 1353,122 1347,117 1340,113 1333,108 1327,104 1320,100 1314,97 1308,95 1302,92 1296,91',
+  one:'計画を立てる、がまんする、場面に合わせてふるまいを変える。',
+  txt:'脳のいちばん前にあり、人間では、サルやチンパンジーより大きな割合を占めている。目の前の欲しいものより、あとの得を選ぶとき。相手の気持ちを考えて、言い方を変えるとき。そうした「ブレーキ」と「段取り」に関わっている。',
+  cs:['有名な例','1848年、アメリカの鉄道工事の現場で、フィニアス・ゲージの頭を鉄の棒が突き抜けた。左の<ruby>前頭葉<rt>ぜんとうよう</rt></ruby>の多くが傷ついたが、命は助かった。そのあと人柄が変わり、しばらくのあいだ、友人たちから「もうゲージではない」と言われた。'],
+  arts:['real_self','marshmallow_test','trolley_problem']},
+ {id:'v1',view:'mid',nm:'<ruby>視覚野<rt>しかくや</rt></ruby>',plain:'視覚野',where:'頭のうしろ（<ruby>後頭葉<rt>こうとうよう</rt></ruby>）',
+  pts:'120,660 123,653 127,646 132,639 137,633 143,627 148,622 154,616 160,611 165,605 170,599 176,593 181,587 187,581 192,575 198,570 204,565 210,560 217,556 223,552 231,549 238,545 245,542 253,540 260,537 268,535 276,533 283,531 291,529 298,528 306,526 314,525 322,524 330,524 338,524 346,524 354,524 362,524 370,525 378,526 386,528 393,530 400,532 407,535 414,539 421,543 427,547 433,552 439,558 445,564 450,570 455,576 459,583 464,591 468,600 473,608 477,617 480,626 484,634 486,641 487,648 488,653 486,660 480,666 473,668 465,668 458,667 450,665 442,662 434,659 426,655 418,652 410,647 403,644 396,639 389,635 382,635 375,638 368,644 362,650 357,656 352,662 348,669 343,674 337,678 329,680 322,681 314,682 307,683 299,683 292,685 285,689 278,693 272,697 265,702 259,706 253,711 247,716 241,721 235,727 230,733 225,740 220,746 215,753 210,760 205,767 200,774 195,782 190,789 184,795 178,799 172,800 165,800 158,798 150,795 142,790 134,785 128,780 122,773 119,767 116,761 114,755 113,747 112,739 111,730 111,722 111,713 112,704 112,695 114,686 115,678 117,670 119,663',
+  one:'目から届いた信号を、最初に受け取って「見える」をつくりはじめる。',
+  txt:'目に入った光は、信号になって頭のうしろまで運ばれる。ここで線の向きや明るさの差が取り出され、その先で、形・色・動きが組み立てられる。私たちが「見ている」世界は、目ではなく、ここから先で作られている。',
+  cs:['ふしぎな例','ここが傷つくと、見えない範囲ができる。ところが、見えていないはずの物の場所を当てずっぽうで指させと言われると、当たってしまう人がいる。1974年に「<ruby>盲視<rt>もうし</rt></ruby>」と名づけられた。'],
+  arts:['blind_spot','color','checker_shadow','change_blindness','now_is_always_past']},
+ {id:'cc',view:'mid',nm:'<ruby>脳梁<rt>のうりょう</rt></ruby>',plain:'脳梁',where:'左右の脳のあいだ',
+  pts:'679,626 687,608 698,593 713,580 731,568 752,556 775,546 799,538 822,531 845,525 869,520 894,517 919,515 944,515 969,515 994,517 1019,519 1044,523 1069,528 1094,534 1119,542 1143,552 1167,564 1189,578 1210,594 1229,611 1246,630 1260,650 1270,672 1278,694 1280,716 1278,736 1273,752 1264,764 1252,773 1237,780 1214,784 1187,786 1159,788 1137,788 1135,783 1148,772 1160,761 1169,747 1177,730 1183,710 1186,689 1184,668 1178,651 1166,636 1148,621 1125,608 1101,598 1076,591 1048,587 1017,584 984,585 949,587 918,589 888,593 861,600 838,610 819,623 804,637 791,652 778,667 764,679 748,687 732,692 715,693 700,688 687,677 679,662 676,644',
+  one:'左の脳と右の脳をつなぐ、太い橋。',
+  txt:'2億〜3億本の神経の線維が束になったもので、長さは10センチほどある。左右の脳は、ここを通して、見たものや考えたことをたえずやりとりしている。',
+  cs:['有名な例','てんかんの発作を止めるために、脳梁を切る手術を受けた人たちがいた。1960年代に、スペリーとガザニガがその人たちを調べると、左右の脳が別々に考えているように見える場面があった。スペリーは1981年にノーベル賞を受けた。'],
+  arts:['split_brain']},
+ {id:'mb',view:'mid',nm:'<ruby>中脳<rt>ちゅうのう</rt></ruby>',plain:'中脳',where:'脳の奥、<ruby>脳幹<rt>のうかん</rt></ruby>のいちばん上',
+  pts:'716,806 715,797 714,789 712,782 710,775 707,767 706,760 707,752 709,743 712,735 716,729 722,722 729,717 735,712 742,708 749,706 756,704 764,702 771,702 779,702 786,702 794,704 801,708 808,712 815,716 822,720 828,724 835,728 841,731 848,735 855,739 863,743 870,747 878,751 885,755 892,759 899,763 906,767 913,771 919,775 925,780 930,785 935,792 940,800 944,808 947,816 949,823 948,828 943,831 935,832 926,832 918,833 910,834 903,836 897,840 891,844 885,850 880,856 875,862 871,870 867,877 862,882 856,886 849,888 841,889 833,888 824,886 816,886 809,886 801,887 794,888 786,890 778,893 771,896 763,899 756,904 749,910 742,912 738,909 734,904 731,896 727,887 724,878 722,870 720,863 719,854 718,846 718,837 717,828 717,820 717,813',
+  one:'ドーパミンを作る細胞が集まっている。',
+  txt:'ドーパミンは、「うまくいきそう」という期待や、やる気、体の動きの調整に関わる物質だ。それを作る細胞の多くが、この小さな場所（<ruby>黒質<rt>こくしつ</rt></ruby>と、そのすぐそばの部分）にあり、脳の前のほうへ線維をのばしている。',
+  cs:['関係する病気','<ruby>黒質<rt>こくしつ</rt></ruby>のドーパミンを作る細胞が失われていくと、パーキンソン病になり、体が思うように動かなくなる。'],
+  arts:['reward_prediction_error','dopamine_starvation','skinner_box','dark_patterns']},
+ {id:'cb',view:'mid',nm:'<ruby>小脳<rt>しょうのう</rt></ruby>',plain:'小脳',where:'頭のうしろの下',
+  pts:'256,787 262,785 269,782 277,779 285,776 292,773 300,770 307,768 315,766 322,764 330,762 338,759 345,757 353,754 360,751 368,748 375,745 383,742 390,738 397,734 404,730 410,725 417,721 423,716 430,712 437,708 444,703 450,699 457,694 464,690 470,686 477,682 484,677 491,673 497,669 503,664 509,660 515,655 522,651 529,648 537,644 545,641 552,638 559,635 566,632 574,630 581,629 589,628 596,629 604,630 612,632 619,635 627,638 633,642 640,646 646,651 652,656 657,662 661,669 665,676 669,684 672,691 675,699 679,706 682,714 685,722 688,730 690,738 690,746 689,753 690,761 694,768 697,775 698,783 698,792 697,800 695,808 692,816 688,822 682,826 675,830 668,833 661,836 654,839 647,842 640,846 633,851 627,856 620,861 615,866 608,870 601,875 601,879 607,883 615,887 622,892 626,899 629,907 630,915 630,923 628,932 625,940 622,947 618,953 614,960 610,966 605,972 601,978 595,985 590,990 585,996 579,1002 573,1008 566,1014 560,1020 554,1025 548,1029 542,1034 536,1038 529,1043 523,1048 517,1053 511,1058 504,1063 498,1068 492,1074 486,1079 480,1085 474,1091 468,1097 462,1103 456,1109 450,1115 444,1120 438,1125 432,1129 425,1133 419,1136 412,1139 404,1141 397,1142 389,1143 381,1144 373,1144 364,1144 356,1143 348,1140 343,1136 338,1132 334,1126 330,1119 327,1112 324,1104 320,1096 317,1088 313,1080 309,1073 305,1066 300,1060 294,1055 288,1050 282,1046 275,1042 268,1039 261,1035 253,1032 246,1028 239,1024 232,1020 226,1015 220,1010 215,1005 209,999 203,993 198,986 193,980 187,973 182,966 178,959 173,952 170,945 166,938 163,930 161,923 159,916 158,908 157,899 157,890 158,881 159,872 160,864 162,856 164,848 167,841 170,835 175,828 181,822 188,817 195,812 202,808 209,804 217,800 225,798 232,795 240,793 248,790',
+  one:'体の動きをなめらかにし、バランスをとる。',
+  txt:'歩く、自転車に乗る、字を書く。くり返して「体で覚える」動きは、小脳が細かく調整している。脳全体の体積の1割ほどしかないのに、神経細胞の数は、脳のほかの部分をすべて合わせたより多いと言われている。',
+  cs:null,arts:['proprioception']},
+ {id:'wer',view:'side',nm:'ウェルニッケ<ruby>野<rt>や</rt></ruby>',plain:'ウェルニッケ野',where:'左の脳、耳の少し上のうしろ寄り',
+  pts:'665,570 672,571 681,569 690,567 697,567 705,566 712,566 720,566 728,566 736,567 744,567 752,567 759,566 767,564 775,560 781,555 786,549 792,543 798,537 803,532 809,526 814,521 820,515 825,510 832,504 838,498 842,492 846,484 849,476 851,468 849,462 843,457 836,453 828,449 820,445 813,442 806,439 798,437 790,435 783,433 776,430 767,427 760,425 754,427 750,433 747,440 743,447 741,455 738,462 735,470 731,477 727,483 723,490 718,497 713,503 707,508 701,513 694,518 688,523 683,528 677,533 669,540 663,546 660,552 660,560 663,568',
+  one:'言葉の意味をとらえるのに関わる。',
+  txt:'多くの人では、左の脳の、聴覚野のすぐうしろのあたりにある。言葉の意味をとらえる場所として知られてきた。ただ、どこからどこまでかは研究者のあいだでも決まっておらず、いまは、もっと広い場所が一緒にはたらいて言葉を理解していると考えられている。',
+  cs:['名前の由来','1874年、ドイツの医師ウェルニッケが、左の脳のこのあたりが傷ついた患者について報告した。話し方はなめらかなのに、中身は意味が通らず、相手の言葉もよく理解できなかった。'],
+  arts:['saussure_language_divides','mcgurk_effect']},
+ {id:'ppc',view:'side',nm:'<ruby>頭頂連合野<rt>とうちょうれんごうや</rt></ruby>',plain:'頭頂連合野',where:'頭のてっぺんの、うしろ寄り',
+  pts:'838,135 835,143 836,152 839,159 844,165 848,171 853,176 858,182 862,190 865,198 865,206 863,213 857,215 849,215 841,216 833,218 827,221 824,230 820,237 815,243 808,246 799,244 791,242 783,238 775,236 768,237 760,240 753,242 746,244 739,247 731,249 723,251 715,254 709,259 705,265 702,272 702,281 701,289 699,296 695,303 689,308 682,313 675,318 670,324 666,331 663,339 661,347 660,356 660,364 660,373 660,381 663,389 668,396 673,401 679,405 684,411 689,418 692,425 692,434 694,441 700,443 708,442 716,441 724,439 731,436 739,433 746,430 752,426 759,426 765,429 771,434 779,440 786,444 793,447 801,447 809,447 817,446 826,446 833,446 840,448 847,452 852,457 857,462 863,468 868,474 873,480 878,486 883,492 888,498 894,503 900,508 907,512 914,515 922,518 930,520 937,522 945,522 953,521 960,520 968,518 976,515 983,511 990,508 997,504 1004,500 1011,495 1017,490 1022,485 1027,479 1032,473 1036,466 1039,459 1042,452 1045,445 1047,438 1049,430 1050,423 1051,415 1053,407 1055,400 1059,393 1063,387 1069,381 1074,375 1078,368 1080,360 1081,354 1081,347 1080,339 1079,331 1078,323 1076,315 1073,307 1071,298 1068,290 1065,282 1062,274 1058,267 1055,259 1052,252 1048,245 1044,238 1040,231 1036,224 1031,217 1027,211 1022,204 1016,198 1011,192 1006,186 1000,180 994,175 988,169 981,164 975,158 968,153 960,148 953,143 946,139 938,134 931,131 924,127 917,124 910,122 903,121 896,120 887,119 877,120 868,122 859,124 851,127 845,130 840,133',
+  one:'物がどこにあるか、自分の体がどこにあるかをつかむ。',
+  txt:'目・耳・皮ふから届いた情報を合わせて、物の位置と、自分の体の位置をつかむ。コップに手をのばすとき、手をどこへ動かすかを決めるのにも関わる。どこに注意を向けるかにも関わっている。',
+  cs:['ふしぎな例','右の脳の同じあたり（図は左の脳）が傷つくと、目は見えているのに、左側にあるものに気づかなくなることがある。お皿の左半分の料理を残したり、時計の絵をかくと、数字を片側だけに書いたりする。「<ruby>半側空間無視<rt>はんそくくうかんむし</rt></ruby>」と呼ばれる。'],
+  arts:['rubber_hand','proprioception','change_blindness']},
+ {id:'tem',view:'side',nm:'<ruby>側頭連合野<rt>そくとうれんごうや</rt></ruby>',plain:'側頭連合野',where:'耳の上から、こめかみの下のほう',
+  pts:'383,610 389,605 396,602 403,599 410,596 418,593 426,591 434,589 443,588 450,587 458,587 466,587 474,586 482,586 490,586 498,586 506,586 515,586 522,585 530,585 537,583 544,581 551,578 559,576 566,573 574,570 581,568 589,567 596,566 604,565 612,565 620,565 628,566 636,566 644,567 651,569 659,570 668,572 676,573 683,573 688,568 694,565 700,564 708,564 717,564 726,564 734,564 742,564 751,563 759,563 767,564 773,566 779,570 784,576 789,582 793,588 796,595 799,602 802,610 804,617 806,625 808,633 809,642 810,650 810,657 810,665 809,673 808,681 807,689 806,696 804,704 803,711 801,719 800,726 798,734 796,741 794,749 793,757 792,766 792,774 790,783 787,790 783,797 778,801 774,804 769,806 763,808 756,809 749,811 742,811 734,812 726,812 717,813 708,813 699,813 690,812 680,812 671,812 661,811 652,811 643,811 634,810 625,810 616,810 608,810 600,810 592,810 583,811 575,811 566,811 557,812 549,812 540,812 532,813 523,813 515,813 507,813 499,813 491,813 483,813 476,813 469,812 462,812 456,811 450,810 440,808 432,806 424,803 416,800 410,797 403,792 397,788 392,782 387,776 383,769 378,762 375,754 371,747 368,740 365,732 362,725 360,717 358,709 357,701 356,694 356,686 356,678 357,670 359,662 361,654 363,646 366,638 370,630 374,623 378,616',
+  one:'見たものが何か、だれの顔かを見分ける。',
+  txt:'視覚野で取り出された線や形の情報を受け取り、「りんご」「いす」のように、それが何かを見分ける。顔を見分けるのにとくに関わる場所は、この図では見えない、脳の底の面にある。',
+  cs:['ふしぎな例','脳のこのあたりから底の面が傷つくと、知っている人の顔を見ても、だれだかわからなくなることがある。家族や、自分の顔でも起こる。1947年、ドイツの医師ボーダマーが「<ruby>相貌失認<rt>そうぼうしつにん</rt></ruby>」と名づけた。'],
+  arts:['color','change_blindness']},
+ {id:'acc',view:'mid',nm:'<ruby>前帯状皮質<rt>ぜんたいじょうひしつ</rt></ruby>',plain:'前帯状皮質',where:'脳梁の前のほうを、えりのように囲むところ',
+  pts:'1060,398 1067,397 1075,400 1084,404 1092,407 1100,409 1108,412 1116,414 1124,418 1131,422 1138,426 1145,431 1151,436 1158,441 1164,447 1171,451 1179,454 1187,455 1195,456 1203,456 1211,454 1219,454 1227,457 1233,462 1239,468 1245,474 1250,480 1255,486 1261,493 1266,499 1272,504 1278,510 1284,516 1290,522 1296,528 1302,534 1308,539 1313,545 1319,551 1324,558 1330,565 1334,572 1339,579 1342,586 1346,593 1348,600 1351,608 1353,615 1354,623 1355,631 1355,639 1355,647 1355,655 1354,663 1353,670 1352,677 1350,685 1347,692 1343,698 1339,705 1334,711 1330,718 1327,726 1325,733 1323,741 1322,749 1320,756 1316,763 1312,770 1308,777 1303,784 1297,791 1291,796 1285,800 1277,803 1266,804 1256,805 1247,805 1241,803 1240,800 1246,794 1255,787 1261,781 1266,775 1271,768 1275,762 1278,755 1281,749 1283,741 1284,734 1285,726 1285,718 1285,711 1285,703 1284,695 1283,687 1282,680 1280,672 1278,664 1275,657 1272,650 1268,643 1264,636 1259,630 1255,623 1250,617 1245,612 1239,606 1234,601 1228,595 1222,590 1216,584 1209,579 1203,575 1196,570 1189,566 1182,562 1175,558 1167,555 1160,552 1153,549 1145,546 1137,543 1129,540 1122,538 1114,535 1106,533 1098,531 1091,530 1084,528 1075,526 1066,525 1058,523 1053,518 1051,512 1050,504 1049,496 1049,487 1049,478 1050,468 1050,460 1050,452 1051,442 1051,433 1052,424 1053,415 1055,407 1057,402',
+  one:'迷いや間違いに気づく。',
+  txt:'したいことがぶつかったときや、間違えたときにはたらき、注意の向け方を切りかえるのに関わる。痛みでは、どれくらい痛いかよりも、「つらい」という気持ちのほうに関わると考えられている。',
+  cs:['試せる例','赤いインクで書かれた「あお」という字を見て、字ではなくインクの色を答える。すると、つい「あお」と言いそうになる。こういう食い違いが起きたときに、ここがよくはたらく。1935年の論文で知られる「ストループ課題」という実験だ。'],
+  arts:['thermal_grill','marshmallow_test']},
+ {id:'hyp',view:'mid',nm:'<ruby>視床下部<rt>ししょうかぶ</rt></ruby>',plain:'視床下部',where:'脳の奥、視床のすぐ下',
+  pts:'960,809 961,801 964,793 968,786 973,781 980,778 988,776 997,774 1005,774 1013,774 1021,774 1029,776 1036,778 1043,783 1050,789 1056,795 1061,801 1068,808 1073,814 1074,821 1074,828 1072,835 1070,843 1067,851 1064,860 1062,868 1060,876 1060,883 1057,889 1051,894 1042,891 1035,888 1028,889 1023,894 1018,902 1014,910 1012,921 1010,929 1008,929 1008,922 1007,913 1006,904 1003,897 999,890 995,883 991,876 986,870 982,863 977,857 973,851 969,843 965,836 962,828 960,820 960,813',
+  one:'空腹、のどのかわき、体温、眠りを調整する。',
+  txt:'アーモンドほどの大きさしかないが、体を一定の調子に保つ中心だ。すぐ下にぶら下がる<ruby>下垂体<rt>かすいたい</rt></ruby>へ合図を送り、体のあちこちにはたらくホルモンの量も調整している。',
+  cs:null,arts:['gut_brain_axis']},
+ {id:'bs',view:'mid',nm:'<ruby>橋<rt>きょう</rt></ruby>・<ruby>延髄<rt>えんずい</rt></ruby>',plain:'橋・延髄',where:'中脳の下から、首の<ruby>脊髄<rt>せきずい</rt></ruby>へつながるところ',
+  pts:'722,866 725,872 729,880 732,889 735,898 738,904 742,908 749,907 756,903 763,900 771,896 778,893 786,890 794,888 801,887 809,886 816,886 824,886 833,886 841,887 849,887 857,888 864,890 871,893 877,898 883,905 887,912 891,919 893,927 895,935 896,943 896,952 896,960 896,968 895,976 894,984 892,992 890,1000 887,1008 884,1016 880,1024 876,1030 871,1037 867,1043 861,1049 856,1055 850,1061 843,1067 837,1073 831,1078 824,1082 818,1087 811,1091 803,1095 796,1098 788,1101 780,1103 772,1105 763,1107 755,1108 747,1108 740,1109 732,1108 725,1108 717,1107 710,1105 703,1102 696,1096 691,1094 690,1099 690,1108 689,1117 685,1124 681,1131 675,1137 669,1142 661,1147 655,1150 648,1154 640,1157 632,1161 624,1164 617,1168 610,1171 603,1175 596,1178 589,1182 582,1186 575,1190 569,1194 562,1197 555,1202 548,1206 541,1210 534,1215 527,1219 520,1224 513,1228 506,1232 499,1237 492,1242 484,1247 476,1252 469,1256 462,1260 455,1264 449,1267 443,1269 434,1271 427,1271 420,1269 413,1266 406,1260 400,1255 394,1249 388,1243 383,1237 378,1230 373,1222 370,1215 368,1207 368,1200 370,1193 374,1185 378,1178 383,1172 388,1166 394,1161 400,1155 406,1150 412,1145 419,1140 425,1135 431,1129 437,1124 443,1118 449,1113 455,1107 461,1102 466,1096 471,1091 477,1086 483,1081 490,1076 497,1071 504,1066 511,1062 519,1058 526,1053 534,1048 541,1044 548,1042 556,1045 563,1047 568,1044 572,1039 577,1032 582,1024 587,1016 592,1008 597,1002 603,996 608,989 613,983 618,977 624,970 629,964 634,958 639,951 644,944 648,938 653,932 658,925 662,919 667,912 672,905 676,899 681,892 685,886 690,878 695,870 699,863 704,857 708,855 715,858',
+  one:'呼吸や心臓の動きを、休みなく調整する。',
+  txt:'<ruby>脳幹<rt>のうかん</rt></ruby>の下のほうにあたり、脳と脊髄をつないでいる。眠っているあいだも、息と心臓の動きを調整しつづける。飲みこむ、せきをする、くしゃみをする、といった動きも、ここがまとめている。',
+  cs:null,arts:['gut_brain_axis']}];
+var V={front:{src:'brain_front.jpg',w:1600,h:1097,bb:[21,21,1460,1039],span:'wid',alt:'脳を顔と平行に、こめかみの位置で輪切りにした断面の解剖図',first:'amy'},back:{src:'brain_back.jpg',w:917,h:731,bb:[32,30,885,701],span:'wid',alt:'脳を顔と平行に、耳の位置で輪切りにした断面の解剖図',first:'hip'},mid:{src:'brain_mid.jpg',w:1800,h:1304,bb:[151,92,1609,1271],span:'len',alt:'脳をまん中で縦に切った断面の解剖図',first:'pfc'},side:{src:'brain_side.jpg',w:1109,h:827,bb:[30,30,1079,797],span:'len',alt:'左の脳を外から見た解剖図',first:'m1'}};
+var L={m1:{l:[790,28],t:[[650,130]],c:'#ea5f49'},s1:{l:[985,104],t:[[770,190]],c:'#e0a21b'},br:{l:[135,660],t:[[375,450]],c:'#3fb088'},a1:{l:[125,790],t:[[560,495]],c:'#5590e6'},
+ v1:{l:[215,215],t:[[270,585]],c:'#5590e6'},cb:{l:[175,1190],t:[[290,960]],c:'#3fb088'},mb:{l:[995,1235],t:[[830,820]],c:'#ea5f49'},cc:{l:[1190,1230],t:[[1235,740]],c:'#e0a21b'},pfc:{l:[1525,112],t:[[1400,330]],c:'#a678d6'},
+ amy:{l:[745,1190],t:[[510,800],[1015,810]],c:'#ea5f49'},str:{l:[-95,190],t:[[445,550],[610,460]],c:'#5590e6'},ins:{l:[1530,190],t:[[1190,555]],c:'#3fb088'},
+ hip:{l:[457,830],t:[[335,535],[582,535]],c:'#e0a21b'},thl:{l:[-50,150],t:[[385,375]],c:'#a678d6'},
+ wer:{l:[900,858],t:[[760,520]]},ppc:{l:[985,96],t:[[800,320]]},tem:{l:[470,850],t:[[570,680]]},acc:{l:[1500,1110],t:[[1300,620]]},hyp:{l:[1360,1220],t:[[1015,840]]},bs:{l:[630,1240],t:[[600,1120]]}};
+
+/* はたらきの分類。色はこの分類を表す */
+var G=[{n:'感覚を受け取る',c:'#4f8ae0',r:['v1','a1','s1','ins','thl']},{n:'意味や位置をつかむ',c:'#17a2a8',r:['wer','tem','ppc']},{n:'体を動かす・話す',c:'#e8604a',r:['m1','cb','br']},{n:'記憶と感情',c:'#2fa57a',r:['hip','amy']},
+ {n:'やる気とごほうび',c:'#e0a21b',r:['mb','str']},{n:'考えて決める',c:'#9b6bd0',r:['pfc','acc']},{n:'体の調子を保つ',c:'#93b02c',r:['hyp','bs']},{n:'左右の脳をつなぐ',c:'#d9689f',r:['cc']}];
+/* 場面：脳の場所を、はたらく順に並べる */
+var S=[
+ {id:'read',t:'本を読む',l:'文字を見て、言葉として受け取り、おぼえておくまで。',st:[['v1','目から届いた信号を受け取り、線の向きや、明るいところと暗いところの差を取り出す。'],['tem','文字の形を見分ける。中心になるのは、この図では見えない、脳の底の面。'],['wer','言葉の意味をとらえるのに関わる。'],['br','声に出さずに読んでいても、話すための場所がはたらくことがある。'],['hip','読んだことを、あとで思い出せるように残す。']],arts:['saussure_language_divides']},
+ {id:'hot',t:'熱いなべにさわる',l:'手は、考えるより先に引っこむ。その命令を出すのは、脳ではなく、背骨の中を通る<ruby>脊髄<rt>せきずい</rt></ruby>だ。ここで見るのは、そのあと「熱い」「痛い」と感じるまで。',st:[['thl','指先から届いた信号を中継する。'],['s1','体のどこで、何が起きたかを知らせる。'],['ins','どれくらい痛いかを感じるのに関わる。'],['acc','「つらい、いやだ」という気持ちに関わる。'],['amy','「これは危ない」と結びつけて、おぼえる。']],arts:['thermal_grill','hard_problem']},
+ {id:'cake',t:'ケーキをがまんする',l:'「食べたい」と思ってから、「やめておこう」と決めるまで。',st:[['hyp','おなかがすいていれば、それを知らせる。'],['mb','ごほうびがもらえそうだとわかると、ドーパミンを出す細胞がはたらく。'],['str','ドーパミンを受け取り、「食べたい」へ背中を押す。'],['acc','「食べたい」と「やめておこう」のぶつかり合いに気づく。'],['pfc','あとのことまで考えて、どうするかを決める。がまんにも関わると考えられている。']],arts:['marshmallow_test','reward_prediction_error','dopamine_starvation']},
+ {id:'bike',t:'自転車に乗る',l:'考えながら乗っていたのが、考えなくても乗れるようになるまで。',st:[['pfc','習いはじめは、手順をひとつずつ意識する。'],['ppc','自分の体と、ハンドルやペダル、道の位置をつかむ。'],['m1','足や手を動かす命令を出す。'],['cb','バランスをとりながら、思った動きと、実際の動きのずれを直していく。'],['str','くり返すうちに、考えなくてもできる動きにしていく。']],arts:['proprioception','skinner_box']},
+ {id:'song',t:'なつかしい曲を聞く',l:'曲が聞こえてから、昔のできごとや気持ちがよみがえるまで。',st:[['a1','音の高さや長さを聞き分ける。'],['hip','その曲を聞いていたころのできごとを思い出すのに関わる。'],['amy','曲で心が動くことに関わる。'],['pfc','曲と思い出と気持ちを結びつけるのに、関わると考えられている。']],arts:['sound_does_not_exist','memory_reconsolidation','shepard_tone']},
+ {id:'name',t:'名前を呼ばれて返事をする',l:'声が聞こえてから、「はい」と言うまで。',st:[['a1','声を、音として聞き分ける。'],['wer','言葉の意味をとらえるのに関わる。'],['br','返す言葉を組み立てる。'],['m1','口やのどを動かす命令を出す。']],arts:['now_is_always_past','mcgurk_effect']},
+ {id:'eat',t:'好きなものを食べる',l:'舌で味を受け取ってから、「また食べたい」と思うまで。',st:[['thl','舌から届いた味の信号を中継する。においだけは、ここを通らずに大脳へ届く。'],['ins','甘い、塩からいなどの味を受け取る。'],['bs','かんだものを飲みこむ動きをまとめる。'],['mb','思ったよりおいしいと、ドーパミンを出す細胞が強くはたらく。'],['str','おいしかったことをもとに、「また食べたい」と思わせる。']],arts:['flavor_nose','reward_prediction_error']},
+ {id:'both',t:'両手でピアノをひく',l:'左右の手の動きを、ひとつの曲に合わせるまで。',st:[['m1','右手は左の脳が、左手は右の脳が動かす。'],['cc','左右の脳がやりとりして、両手の動きを合わせる。'],['cb','タイミングのずれを直す。'],['a1','出た音を聞く。']],arts:['split_brain','proprioception']},
+ {id:'face',t:'人ごみで友だちを見つける',l:'顔が目に入ってから、声をかけようと決めるまで。',st:[['v1','目から届いた信号から、線の向きや明るさの差を取り出す。'],['ppc','人ごみの中で、どこに注意を向けるかに関わる。'],['tem','だれの顔かを見分ける。中心になるのは、この図では見えない、脳の底の面。'],['hip','前に会ったときのことを思い出すのに関わる。'],['pfc','声をかけるかどうかを決める。']],arts:['change_blindness','memory_reconsolidation']},
+ {id:'run',t:'走って汗をかく',l:'走りだしてから、体の熱を冷まそうとするまで。',st:[['m1','足を動かす命令を出す。'],['bs','呼吸と心臓の動きを調整する。'],['ins','心臓のどきどきを感じとる。'],['hyp','体が熱くなると、汗を出して冷まそうとする。のどのかわきにも関わる。']],arts:['proprioception']}];
+/* 実際にあった話：本文は部位の説明にあるものを使う */
+var T=[['hip','新しいことをおぼえられなくなった人'],['amy','こわがる様子を見せない人'],['pfc','人柄が変わった人'],['br','「タン」としか言えなくなった人'],['wer','すらすら話せるのに、言葉の意味がつかめなくなった人'],['ppc','左側にあるものに気づかなくなった人'],['tem','家族の顔がわからなくなった人'],['cc','左右の脳のつながりを切る手術を受けた人'],['v1','見えないはずの物を、指させる人'],['m1','手術中、脳を刺激すると指が動いた人']];
+/* 選ぶところの見出しと並び */
+var SG=[['読む・聞く・話す',['read','name','song']],['体を動かす',['bike','both','run']],['食べる',['eat','cake']],['気づく・感じる',['hot','face']]];
+var TG=[['言葉',['br','wer']],['見る・気づく',['ppc','tem','v1']],['記憶・感情・人柄',['hip','amy','pfc']],['手術でわかったこと',['cc','m1']]];
+var $=function(i){return document.getElementById(i)},by={},col={},VN={side:'外から見た図',mid:'まん中で切った図',front:'輪切り<br>（こめかみの位置）',back:'輪切り<br>（耳の位置）'};
+R.forEach(function(r){by[r.id]=r});G.forEach(function(g){g.r.forEach(function(i){col[i]=g.c})});
+var LEN=0.86,WID=LEN*0.8,TOP=0.035,SH=0.765;
+function place(o){var b=o.bb,f=(o.span=='len'?LEN:WID)/(b[2]-b[0]);return 'width:'+o.w*f*100+'%;left:'+(0.5-(b[0]+b[2])/2*f)*100+'%;top:'+(TOP-b[1]*f)/SH*100+'%'}
+var mode='scene',sid='read',step=0,pid='v1',tid='br',cv='mid';
+/* まん中で切った図は、外から見た図と顔の向きがそろうよう、左右を裏返して見せる */
+var FL={mid:1};V.mid.bb=[V.mid.w-V.mid.bb[2],V.mid.bb[1],V.mid.w-V.mid.bb[0],V.mid.bb[3]];
+function X(v,x){return FL[v]?V[v].w-x:x}
+function scene(){return S.find(function(s){return s.id==sid})}
+/* いま色をつける場所と、濃くする場所 */
+function lit(){if(mode=='scene')return scene().st.map(function(s){return s[0]});if(mode=='story')return [tid];return G.find(function(g){return g.r.indexOf(pid)>=0}).r}
+function cur(){return mode=='scene'?scene().st[step][0]:mode=='story'?tid:pid}
+function layers(v,all){var l=lit(),c=cur();return R.filter(function(r){return r.view==v}).map(function(r){return '<div class="pt '+(l.indexOf(r.id)<0?'no':(r.id==c||all)?'on':'')+'" data-id="'+r.id+'" style="--c:'+col[r.id]+';--m:url(mask/'+r.id+'.png)"></div>'}).join('')}
+function img(v,alt){var o=V[v];return '<img src="'+o.src+'" width="'+o.w+'" height="'+o.h+'" alt="'+(alt?o.alt:'')+'">'}
+function drawFig(){var o=V[cv],l=lit(),c=cur(),f=$('fig'),rs=R.filter(function(r){return r.view==cv}),a='',b='';f.style.cssText=place(o);
+ var show=rs.filter(function(r){return l.indexOf(r.id)>=0});
+ show.forEach(function(r){var q=L[r.id],on=r.id==c;q.t.forEach(function(t){var z='x1="'+X(cv,q.l[0])+'" y1="'+q.l[1]+'" x2="'+X(cv,t[0])+'" y2="'+t[1]+'"',y='<line class="h" '+z+'/><line class="k'+(on?' on':'')+'" '+z+'/>'+(on?'<circle cx="'+X(cv,t[0])+'" cy="'+t[1]+'" r="'+o.w/230+'" fill="#111" stroke="#fff" stroke-width="'+o.w/600+'"/>':'');if(on)b+=y;else a+=y})});
+ $('face').hidden=o.span=='len';$('stage').classList.toggle('cor',o.span!='len');
+ var vb=' viewBox="0 0 '+o.w+' '+o.h+'"';
+ var HIT='<svg id="hit" aria-hidden="true"'+vb+'>'+rs.map(function(r){return r.pts.split('|').map(function(p){return '<polygon data-id="'+r.id+'" points="'+p+'"><title>'+r.plain+'</title></polygon>'}).join('')}).join('')+'</svg>';
+ f.innerHTML=box(cv,img(cv,1)+layers(cv)+HIT)+'<svg id="ln" aria-hidden="true"'+vb+'>'+a+b+'</svg>'+
+ show.map(function(r){var q=L[r.id].l,n=mode=='scene'?l.indexOf(r.id)+1:'';return '<button class="lb'+(r.id==c?' on':'')+'" data-id="'+r.id+'" style="--c:'+col[r.id]+';left:'+X(cv,q[0])/o.w*100+'%;top:'+q[1]/o.h*100+'%"><i'+(n?' class="n"':'')+'>'+n+'</i>'+r.plain+'</button>'}).join('')}
+function box(v,h){return '<div class="flip'+(FL[v]?' f':'')+'">'+h+'</div>'}
+function drawMini(){var l=lit();$('mini').innerHTML=['side','mid','front','back'].map(function(v){var h=R.some(function(r){return r.view==v&&l.indexOf(r.id)>=0});return '<button data-v="'+v+'" class="'+(h?'':'off')+'" aria-pressed="'+(v==cv)+'"><div class="fig"><div class="inner" style="'+place(V[v])+'">'+box(v,img(v)+layers(v,1))+'</div></div><span class="ax">'+(V[v].span=='len'?'<span>前</span><span>後ろ</span>':'')+'</span>'+VN[v]+'</button>'}).join('')}
+function arts(a){return a.length?'<div class="arts"><b>関連する記事</b>'+a.map(function(k){return '<a href="../'+k+'/">'+A[k]+'<span>→</span></a>'}).join('')+'</div>':''}
+/* 体のページへの絵つきカード。左は場面か部位、右は[体のページの場面, 説明] */
+var BODY={cake:['hungry','おなかがすいたとき、胃や肝臓が何をしているのかを見る'],eat:['meal','飲みこんだあと、栄養が体に入るまでを見る'],run:['run','走ったとき、心臓や肺が何をしているのかを見る'],
+ hyp:['thirst','のどがかわいたとき、腎臓などが何をしているのかを見る'],bs:['run','走ったとき、心臓や肺が何をしているのかを見る'],amy:['nervous','緊張したとき、心臓や胃が何をしているのかを見る']};
+function body(k){var b=BODY[k];return b?'<a class="tool" href="/body_map/#'+b[0]+'"><img src="/tools/card_body.jpg" alt=""><span><small>資料室</small><b>体の中で起きていること</b><em>'+b[1]+'</em></span></a>':''}
+var CE={"hip": ["hip", "海馬の、新しい神経", "大人でも生まれるのか、論争が続く細胞を見る", "Jason Snyder / CC BY 2.0（切り取り）"], "cb": ["pur", "小脳で枝を広げる、プルキンエ細胞", "体の動きを整える細胞を見る", "BrainsRusDC（アメリカ国立衛生研究所） / CC BY 4.0（切り取り）"], "v1": ["rgc", "ここへ届く合図の出発点、網膜の細胞", "目の奥にいる、神経節細胞を見る", "Richard Wingate / CC BY 4.0（切り取り）"], "a1": ["ohc", "聞く手前で音を強める、耳の細胞", "V字にならぶ、外有毛細胞の毛を見る", "Andrew Forge / CC BY 4.0（切り取り）"]};
+function cell(k){var c=CE[k];return c?'<a class="tool" href="/body_cells/#'+c[0]+'"><img src="/body_cells/pic/t_'+c[0]+'.jpg" alt=""><span><small>資料室　体の細胞の図鑑</small><b>'+c[1]+'</b><em>'+c[2]+'</em></span></a><p class="cc">写真: '+c[3].replace('（切り取り）','<span style="white-space:nowrap">（切り取り）</span>')+'</p>':''}
+function when(id){var s=S.filter(function(s){return s.st.some(function(x){return x[0]==id})});return '<div class="arts"><b>ここがはたらくとき</b>'+s.map(function(x){return '<button data-s="'+x.id+'" data-p="'+id+'">'+x.t+'<span>→</span></button>'}).join('')+'</div>'}
+function drawCard(){var h='',r;
+ if(mode=='scene'){var s=scene();h='<h2>'+s.t+'</h2><p class="txt">'+s.l+'</p><ol class="steps">'+s.st.map(function(x,i){return '<li class="'+(i==step?'on':'')+'" style="--c:'+col[x[0]]+'"><button class="go" data-i="'+i+'"><i>'+(i+1)+'</i><strong>'+by[x[0]].plain+'</strong><span class="d">'+x[1]+'</span></button>'+(i==step?'<button class="more" data-p="'+x[0]+'">'+by[x[0]].plain+'をくわしく</button>':'')+'</li>'}).join('')+'</ol><p class="sm">番号は、おおまかな流れ。実際にはほぼ同時に、ここにない場所も一緒にはたらく。</p>'+arts(s.arts)+body(sid)}
+ else if(mode=='story'){r=by[tid];h='<p class="where">'+r.plain+'　'+r.where+'</p><h2>'+T.find(function(t){return t[0]==tid})[1]+'</h2><p class="txt">'+r.cs[1]+'</p><div class="case"><b>この場所のはたらき</b><p>'+r.one+'</p></div><button class="more" style="margin-left:0" data-p="'+tid+'">'+r.plain+'をくわしく</button>'+arts(r.arts)}
+ else{r=by[pid];h='<p class="where">'+r.where+'</p><h2>'+r.nm+'</h2><p class="one">'+r.one+'</p><p class="txt">'+r.txt+'</p>'+(r.cs?'<div class="case"><b>'+r.cs[0]+'</b><p>'+r.cs[1]+'</p></div>':'')+cell(pid)+when(pid)+arts(r.arts)+body(pid)}
+ $('card').innerHTML=h}
+function drawPick(){var h;if(mode=='role')h='<div class="roles">'+G.map(function(g){return '<div class="role" style="--c:'+g.c+'"><h3>'+g.n+'</h3><div class="chips">'+g.r.map(function(i){return '<button data-p="'+i+'" aria-pressed="'+(i==pid)+'">'+by[i].plain+'</button>'}).join('')+'</div></div>'}).join('')+'</div>';
+ else h='<div class="roles list">'+(mode=='scene'?SG:TG).map(function(g){return '<div class="role"><h3>'+g[0]+'</h3>'+g[1].map(function(k){var on,t,sub;
+  if(mode=='scene'){var x=S.find(function(x){return x.id==k});on=k==sid;t=x.t;sub=''}
+  else{on=k==tid;t=T.find(function(x){return x[0]==k})[1];sub='<i style="--c:'+col[k]+'"></i>'+by[k].plain}
+  return '<button data-'+(mode=='scene'?'s':'t')+'="'+k+'" aria-pressed="'+on+'">'+t+(sub?'<span>'+sub+'</span>':'')+'</button>'}).join('')+'</div>'}).join('')+'</div>';
+ $('pick').innerHTML=h;[].forEach.call($('modes').children,function(b){b.setAttribute('aria-pressed',b.dataset.m==mode)})}
+function drawNav(){var on=mode=='scene';$('nav').hidden=$('say').hidden=!on;if(on){var s=scene(),x=s.st[step];$('num').textContent=(step+1)+' / '+s.st.length;$('now').textContent=by[x[0]].plain;$('say').textContent=x[1];$('prev').disabled=!step;$('next').disabled=step==s.st.length-1}}
+function go(full){cv=by[cur()].view;if(full)drawPick();drawNav();drawFig();drawMini();drawCard()}
+function part(id){mode='role';pid=id;go(1)}
+document.querySelector('.wrap').addEventListener('click',function(e){var b=e.target.closest('button,polygon');if(!b)return;var d=b.dataset;
+ if(d.m){mode=d.m;go(1)}
+ else if(d.s){mode='scene';sid=d.s;step=d.p?Math.max(0,scene().st.findIndex(function(x){return x[0]==d.p})):0;go(1)}
+ else if(d.t){tid=d.t;go(1)}
+ else if(d.i){step=+d.i;go()}
+ else if(d.v){cv=d.v;drawFig();drawMini()}
+ else if(b.id=='prev'||b.id=='next'){step+=b.id=='next'?1:-1;go()}
+ else if(d.p){part(d.p)}
+ else if(d.id){var k=mode=='scene'?lit().indexOf(d.id):-1;if(k>=0){step=k;go()}else if(!(mode=='story'&&d.id==tid))part(d.id)}});
+$('fig').addEventListener('mouseover',function(e){var p=e.target.closest('polygon');[].forEach.call(this.querySelectorAll('.pt'),function(l){l.classList.toggle('hv',!!p&&l.dataset.id==p.dataset.id&&!l.classList.contains('on'))})});
+/* 番地で開く: #hip=場所、#hot=場面、#story-hip=実際にあった話 */
+function from(){var k=location.hash.slice(1),t=k.replace(/^story-/,'');if(S.some(function(x){return x.id==k})){mode='scene';sid=k;step=0}else if(t!=k&&T.some(function(x){return x[0]==t})){mode='story';tid=t}else if(R.some(function(r){return r.id==k})){mode='role';pid=k}go(1)}
+window.addEventListener('hashchange',from);from();
+</script>
+<section id="toolStrip"></section>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="https://qualiajournal.com/" class="f-name-link"><p class="f-name"><em>Qualia</em> Journal</p></a>
+      <p class="f-copy">&copy; 2025 Qualia Journal. All rights reserved.</p>
+    </div>
+    <div class="fcol">
+      <h3>ナビゲーション</h3>
+      <a href="https://qualiajournal.com/toc">順番に読む</a>
+      <a href="https://qualiajournal.com/#articles">記事一覧</a>
+      <a href="https://qualiajournal.com/timeline/">知の年表</a>
+      <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      <a href="https://qualiajournal.com/tools/">資料室</a>
+      <a href="https://qualiajournal.com/about">About</a>
+      <a href="https://qualiajournal.com/contact/">Contact</a>
+    </div>
+    <div class="fcol">
+      <h3>カテゴリ</h3>
+      <div class="f-cat-grid">
+        <a href="https://qualiajournal.com/?cat=認知バイアス">認知バイアス</a>
+        <a href="https://qualiajournal.com/?cat=行動心理学">行動心理学</a>
+        <a href="https://qualiajournal.com/?cat=社会心理学">社会心理学</a>
+        <a href="https://qualiajournal.com/?cat=知覚・錯覚">知覚・錯覚</a>
+        <a href="https://qualiajournal.com/?cat=脳と意識">脳と意識</a>
+        <a href="https://qualiajournal.com/?cat=数学・論理">数学・論理</a>
+        <a href="https://qualiajournal.com/?cat=思考実験・哲学">思考実験・哲学</a>
+        <a href="https://qualiajournal.com/?cat=物理・宇宙">物理・宇宙</a>
+        <a href="https://qualiajournal.com/?cat=生命・進化">生命・進化</a>
+        <a href="https://qualiajournal.com/?cat=科学と文化">科学と文化</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+/* ───────── メニュー・検索(サイト共通) ───────── */
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
+document.getElementById('menuPanel').classList.remove('open');
+document.getElementById('menuBackdrop').classList.remove('open');
+}
+document.getElementById('burgerBtn').addEventListener('click',function(){
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
+document.getElementById('menuBackdrop').classList.add('open');
+});
+document.getElementById('menuClose').addEventListener('click',closeMenu);
+document.getElementById('menuBackdrop').addEventListener('click',closeMenu);
+var sOverlay=document.getElementById('sOverlay');
+var sInput=document.getElementById('sInput');
+document.getElementById('searchBtn').addEventListener('click',function(){sOverlay.classList.add('open');setTimeout(function(){sInput.focus()},80);});
+document.getElementById('sClose').addEventListener('click',function(){sOverlay.classList.remove('open')});
+sOverlay.addEventListener('click',function(e){if(e.target===sOverlay)sOverlay.classList.remove('open');});
+sInput.addEventListener('input',function(){
+var q=this.value.trim(),ql=q.toLowerCase();
+var res=document.getElementById('sRes');
+if(!q){res.innerHTML='<p class="s-empty">キーワードを入力してください。</p>';return;}
+if(typeof ARTICLES==='undefined'){res.innerHTML='<p class="s-empty">記事一覧を読み込み中です。</p>';return;}
+var hits=ARTICLES.filter(function(a){return a.tt.includes(q)||a.cat.includes(q)||a.dk.includes(q)||a.tt.toLowerCase().includes(ql)});
+res.innerHTML=hits.length
+?hits.map(function(a){return '<a class="s-item" href="'+a.slug+'"><span class="s-cat">'+a.cat+'</span><div><p class="s-tt">'+a.tt+'</p><p class="s-dk">'+a.dk+'</p></div></a>'}).join('')
+:'<p class="s-empty">「'+q+'」に一致する記事は見つかりませんでした。</p>';
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeMenu();sOverlay.classList.remove('open');}
+});
+</script>
+<script src="../tools/tools.js" data-here="brain_map"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

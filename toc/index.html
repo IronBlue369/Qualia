@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>通読する — Qualia Journal</title>
+<title>順番に読む — Qualia Journal</title>
 <link rel="canonical" href="https://qualiajournal.com/toc/">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://qualiajournal.com/articles.js" defer></script>
@@ -19,6 +19,7 @@ a{color:inherit;text-decoration:none;}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -66,125 +67,6 @@ header.mh{background:#faf8f3;border-bottom:3px double #1a1208;padding:0 32px;hei
 .mh-search{background:none;border:none;cursor:pointer;padding:6px;color:#7a6a55;font-size:15px;line-height:1;transition:color .2s;}
 .mh-search:hover{color:#8b1a1a;}
 
-/* ================================
-   TOC HEADER
-   ================================ */
-.toc-header{max-width:860px;margin:0 auto;padding:88px 48px 24px;text-align:center;}
-.toc-kicker{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:600;letter-spacing:.28em;color:#8b1a1a;text-transform:uppercase;margin-bottom:28px;display:inline-flex;align-items:center;gap:14px;}
-.toc-kicker::before,.toc-kicker::after{content:'';display:block;width:36px;height:1px;background:#c8bfaa;}
-.toc-h1{font-family:'Playfair Display',serif;font-size:clamp(30px,4.2vw,46px);font-weight:900;line-height:1.2;letter-spacing:-.015em;color:#1a1208;margin-bottom:22px;}
-.toc-h1 em{font-style:italic;color:#8b1a1a;font-weight:700;}
-.toc-lede{font-family:'Source Serif 4',serif;font-size:15px;font-weight:300;color:#7a6a55;line-height:1.8;max-width:560px;margin:0 auto;}
-
-/* epigraph */
-.epigraph{max-width:720px;margin:56px auto 48px;padding:0 48px;text-align:center;}
-.epigraph-rule{border:none;border-top:1px solid #c8bfaa;width:60px;margin:0 auto 28px;}
-.epigraph p{font-family:'Source Serif 4',serif;font-size:17px;font-weight:300;font-style:italic;color:#3d3020;line-height:2;letter-spacing:.005em;}
-.epigraph p + p{margin-top:6px;}
-.epigraph-rule-bottom{border:none;border-top:1px solid #c8bfaa;width:60px;margin:28px auto 0;}
-
-/* prologue card link */
-.prologue-card-wrap{max-width:720px;margin:0 auto 96px;padding:0 48px;}
-.prologue-card{display:block;border:1px solid #c8bfaa;background:#fff;padding:26px 30px;position:relative;transition:border-color .25s,box-shadow .3s,transform .3s;border-left:3px solid #8b1a1a;}
-.prologue-card:hover{border-color:#8b1a1a;box-shadow:0 8px 22px rgba(26,18,8,.08);}
-.prologue-card-kicker{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;color:#8b1a1a;text-transform:uppercase;margin-bottom:10px;}
-.prologue-card-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;color:#1a1208;line-height:1.25;margin-bottom:8px;letter-spacing:-.01em;}
-.prologue-card-lede{font-family:'Source Serif 4',serif;font-size:13.5px;font-style:italic;color:#7a6a55;line-height:1.65;margin-bottom:14px;}
-.prologue-card-foot{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:500;color:#8b1a1a;letter-spacing:.08em;display:flex;align-items:center;gap:8px;}
-.prologue-card-foot::before{content:'';display:block;width:20px;height:1px;background:#8b1a1a;}
-
-/* ================================
-   CHAPTERS
-   ================================ */
-.chapter{max-width:1080px;margin:0 auto 72px;padding:0 48px;}
-.chapter-header{margin-bottom:40px;padding-bottom:0;}
-.chapter-num{font-family:'Playfair Display',serif;font-size:12px;font-weight:400;letter-spacing:.24em;color:#8b1a1a;text-transform:uppercase;margin-bottom:10px;display:block;}
-.chapter-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.2;letter-spacing:-.015em;color:#1a1208;margin-bottom:14px;}
-.chapter-title em{font-style:italic;color:#8b1a1a;font-weight:700;}
-.chapter-title ruby rt{font-family:'Source Sans 3',sans-serif;font-size:.42em;font-weight:400;color:#7a6a55;letter-spacing:.05em;}
-.chapter-sub{font-family:'Source Serif 4',serif;font-size:17px;font-style:italic;font-weight:300;color:#7a6a55;line-height:1.7;margin-bottom:22px;max-width:640px;}
-.chapter-meta{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap;}
-.chapter-meta-count{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:500;color:#3d3020;letter-spacing:.05em;}
-.chapter-meta-count strong{color:#8b1a1a;font-weight:700;}
-.chapter-progress{height:1.5px;background:#ede5d0;position:relative;margin-bottom:4px;}
-.chapter-progress-fill{position:absolute;top:0;left:0;height:100%;background:#b8625e;}
-
-/* ================================
-   SECTION (§1.1 etc.)
-   ================================ */
-.section{margin-bottom:44px;}
-.section:last-child{margin-bottom:0;}
-.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid #e0d8c8;}
-.section-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;font-style:italic;color:#8b1a1a;letter-spacing:.02em;flex-shrink:0;}
-.section-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#1a1208;letter-spacing:-.005em;}
-
-/* article cards grid (done) */
-.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
-.card{
-  border:1px solid #c8bfaa;border-left:3px solid #c8bfaa;
-  background:#fff;padding:20px 20px 18px;
-  display:flex;flex-direction:column;
-  transition:border-color .25s,box-shadow .3s,transform .3s;
-}
-.card:hover{border-left-color:#8b1a1a;border-color:#8b1a1a;box-shadow:0 8px 22px rgba(26,18,8,.08);}
-.card-cat{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.16em;color:#7a6a55;text-transform:uppercase;margin-bottom:6px;}
-.card-tt{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#1a1208;line-height:1.3;margin-bottom:8px;letter-spacing:-.005em;}
-.card-dk{font-family:'Source Sans 3',sans-serif;font-size:11.5px;font-weight:300;color:#7a6a55;line-height:1.65;flex:1;}
-.card-xref{display:block;font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:400;font-style:italic;color:#b0a090;margin-top:10px;padding-top:8px;border-top:1px solid #f0ebe0;}
-
-/* coming soon row list */
-.cs-list{margin-top:18px;border-top:1px dashed #c8bfaa;border-bottom:1px dashed #c8bfaa;padding:12px 4px;}
-details.cs-list summary{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:500;letter-spacing:.22em;color:#b8a890;text-transform:uppercase;padding:0 4px;cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:8px;}
-details.cs-list summary::-webkit-details-marker{display:none;}
-details.cs-list summary::before{content:'▸';font-size:10px;color:#b8a890;display:inline-block;transition:transform .2s;}
-details.cs-list[open] summary::before{transform:rotate(90deg);}
-details.cs-list .cs-rows{margin-top:10px;}
-.cs-list-head-count{font-weight:400;color:#c8bfaa;letter-spacing:.1em;}
-.cs-row{display:flex;align-items:baseline;gap:12px;padding:5px 4px;font-family:'Source Serif 4',serif;font-size:14px;font-weight:300;font-style:italic;color:#a89880;line-height:1.6;}
-.cs-row-dot{font-family:'Source Sans 3',sans-serif;font-size:10px;color:#d4c8b0;flex-shrink:0;min-width:10px;}
-.cs-row-name{flex:1;}
-
-/* section with only coming soon (no done cards) — used for Ch.5 potential sections */
-.section-cs-only .cs-list{margin-top:0;}
-
-/* Ch.5 tentative section (visible title only, no cards) */
-.section-tentative .section-head{opacity:.7;}
-.section-tentative .section-num{color:#b8a890;}
-.section-tentative .section-name{color:#7a6a55;font-weight:400;font-style:italic;}
-.section-tentative-note{font-family:'Source Serif 4',serif;font-size:12.5px;font-weight:300;font-style:italic;color:#b8a890;padding:4px 4px 0;letter-spacing:.01em;}
-
-/* xref hint on a card (for §5.4 相関は因果ではない) */
-.card-xref-note{display:block;font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:400;font-style:italic;color:#b8a890;margin-top:10px;padding-top:8px;border-top:1px solid #f0ebe0;letter-spacing:.02em;}
-
-/* ================================
-   EPILOGUE epigraph + coming soon card
-   ================================ */
-.epilogue-wrap{max-width:720px;margin:64px auto 24px;padding:0 48px;}
-.epilogue-card-wrap{max-width:720px;margin:24px auto 72px;padding:0 48px;}
-.cs-card-big{border:2px dashed #c8bfaa;background:transparent;padding:40px 40px;text-align:center;}
-.cs-card-big-kicker{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;color:#b8a890;text-transform:uppercase;margin-bottom:16px;}
-.cs-card-big-label{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:500;letter-spacing:.22em;color:#a89880;text-transform:uppercase;padding:6px 14px;border:1px solid #c8bfaa;display:inline-block;}
-
-/* ================================
-   APPENDIX
-   ================================ */
-.appendix-intro{max-width:860px;margin:36px auto 36px;padding:0 48px;text-align:center;}
-.appendix-intro-rule{border:none;border-top:1px solid #c8bfaa;width:60px;margin:0 auto 28px;}
-.appendix-intro-label{font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:600;letter-spacing:.28em;color:#8b1a1a;text-transform:uppercase;margin-bottom:14px;}
-.appendix-intro-text{font-family:'Source Serif 4',serif;font-size:14px;font-weight:300;font-style:italic;color:#7a6a55;line-height:1.8;max-width:500px;margin:0 auto;}
-
-.appendix{max-width:1080px;margin:0 auto 64px;padding:0 48px;}
-.appendix-header{margin-bottom:32px;}
-.appendix-label{font-family:'Playfair Display',serif;font-size:12px;font-weight:400;letter-spacing:.24em;color:#8b1a1a;text-transform:uppercase;margin-bottom:8px;display:block;}
-.appendix-title{font-family:'Playfair Display',serif;font-size:clamp(22px,2.8vw,30px);font-weight:900;line-height:1.25;letter-spacing:-.01em;color:#1a1208;margin-bottom:14px;}
-.appendix-title em{font-style:italic;color:#8b1a1a;font-weight:700;}
-.appendix-meta{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap;}
-.appendix-meta-count{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:500;color:#3d3020;}
-.appendix-meta-count strong{color:#8b1a1a;font-weight:700;}
-
-/* ================================
-   FOOTER
-   ================================ */
 footer{background:#1a1208;padding:52px 32px 44px;margin-top:80px;}
 .footer-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:32px;}
 .f-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:#e8ddd0;letter-spacing:.05em;margin-bottom:6px;}
@@ -205,24 +87,6 @@ footer{background:#1a1208;padding:52px 32px 44px;margin-top:80px;}
   .menu-cols{grid-template-columns:1fr 1fr;}
   .s-box{margin:40px 16px 0;}
   .footer-inner{grid-template-columns:1fr 1fr;gap:24px;}
-  .cg{grid-template-columns:1fr;}
-}
-@media(max-width:720px){
-  .toc-header{padding:56px 22px 20px;}
-  .toc-kicker::before,.toc-kicker::after{width:22px;}
-  .epigraph{padding:0 22px;margin:40px auto 32px;}
-  .epigraph p{font-size:15px;}
-  .prologue-card-wrap{padding:0 22px;margin-bottom:64px;}
-  .prologue-card{padding:22px 22px;}
-  .prologue-card-title{font-size:19px;}
-  .chapter{padding:0 22px;margin-bottom:56px;}
-  .appendix{padding:0 22px;margin-bottom:48px;}
-  .appendix-intro{padding:0 22px;}
-  .epilogue-wrap,.epilogue-card-wrap{padding:0 22px;}
-  .cs-card-big{padding:30px 24px;}
-  .section-name{font-size:16px;}
-  .card{padding:18px 18px 16px;}
-  .card-tt{font-size:15px;}
 }
 @media(max-width:520px){
   .menu-cols{grid-template-columns:1fr;}
@@ -236,7 +100,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 .f-name-link:hover{opacity:.75;}
 </style>
 <meta property="og:title" content="順番に読む — Qualia Journal">
-<meta property="og:description" content="97本の記事を、一冊の本として読むための道筋">
+<meta property="og:description" content="99本の記事を、一冊の本として読むための道筋">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qualiajournal.com/toc/">
 <meta property="og:image" content="https://qualiajournal.com/ogp/default.png">
@@ -244,9 +108,101 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="順番に読む — Qualia Journal">
-<meta name="twitter:description" content="97本の記事を、一冊の本として読むための道筋">
+<meta name="twitter:description" content="99本の記事を、一冊の本として読むための道筋">
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"順番に読む — Qualia Journal","description":"97本の記事を、一冊の本として読むための道筋","url":"https://qualiajournal.com/toc","inLanguage":"ja"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"順番に読む — Qualia Journal","description":"99本の記事を、一冊の本として読むための道筋","url":"https://qualiajournal.com/toc","inLanguage":"ja"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="mokuji">
+/* 順番に読む：本の目次 */
+body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
+body{color:#2f2417;}
+.wd{max-width:920px;margin:0 auto;padding:0 28px;}
+.ks{font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;}
+.mn{font-family:'Shippori Mincho B1',serif;font-weight:600;}
+.ks,.mn{word-break:auto-phrase;overflow-wrap:anywhere;}
+.wd em{font-style:normal;color:#8b1a1a;}
+.ruled{position:relative;border-top:3px solid #2b2014;}
+.ruled::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+/* 表紙 */
+.th{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:58px;padding-bottom:44px;}
+.th h1{font-size:clamp(30px,4.6vw,48px);line-height:1.4;}
+.th h1 span{display:inline-block;}
+.th p{font-size:16.5px;line-height:2;margin-top:20px;color:#2b2014;text-wrap:pretty;}
+.pic{position:relative;display:block;}
+.pic img{display:block;width:100%;height:100%;object-fit:contain;}
+.pic .b{position:absolute;inset:0;opacity:0;}
+:is(a.pic,.jp a,.tb):is(:hover,:focus-visible) .a,.ugoku .a{opacity:0;}
+:is(a.pic,.jp a,.tb):is(:hover,:focus-visible) .b,.ugoku .b{opacity:1;}
+.th .pic{height:270px;}
+/* 5つの章へ */
+.jp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #2b2014;padding-top:4px;}
+.jp a{display:block;text-align:center;padding:18px 8px 16px;border-left:1px solid #cbbfa6;}
+.jp a:first-child{border-left:0;}
+.jp .pic{height:92px;margin:0 8px 10px;}
+.jp small{display:block;font-size:13px;color:#4a3c2a;}
+.jp b{display:block;font-size:16.5px;line-height:1.5;margin-top:1px;}
+.jp a:hover b{color:#8b1a1a;}
+.kt{text-align:center;padding-top:60px;padding-bottom:56px;}
+.kt p{font-size:clamp(17px,2.3vw,21px);line-height:2.1;text-wrap:balance;}
+.kt span{display:inline-block;}.it .nb{display:inline;white-space:nowrap;font-size:inherit;}
+/* 章 */
+.ch{padding-top:76px;scroll-margin-top:40px;}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center;padding:40px 0 34px;}
+.tb .pic{height:290px;}
+.tb .n{font-size:17px;font-weight:700;color:#2b2014;}
+.tb h2{font-size:clamp(34px,5vw,52px);line-height:1.35;margin:4px 0 14px;}
+.tb rt{font-family:'Shippori Mincho B1',serif;font-size:.3em;font-weight:700;color:#4a3c2a;}
+.tb .s{font-size:17px;line-height:1.9;color:#2b2014;text-wrap:balance;}
+.sc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;border-top:1px solid #2b2014;padding:20px 0 28px;}
+.sc h3{font-size:18px;line-height:1.6;padding-top:13px;}
+.sc ol{list-style:none;}
+.sc li+li{border-top:1px solid #cbbfa6;}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:13px 0 14px;align-items:baseline;}
+.it i{font-family:'Abril Fatface',serif;font-style:normal;font-weight:400;font-size:23px;line-height:1;color:#2b2014;text-align:right;}
+.it b{display:block;font-size:18.5px;line-height:1.55;transition:color .15s;}
+.it span span{display:block;font-size:14.5px;line-height:1.75;color:#4a3c2a;margin-top:2px;text-wrap:pretty;}
+.it:is(:hover,:focus-visible) :is(b,i){color:#8b1a1a;}
+.it.re i{color:#a8987c;}
+.it.re em{font-size:13px;color:#6a5a45;}
+.jb{border-top:1px solid #2b2014;}
+.jb summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:14px 0;font-size:14.5px;font-weight:700;color:#4a3c2a;}
+.jb summary::-webkit-details-marker{display:none;}
+.jb summary::after{content:'開く';color:#8b1a1a;}
+.jb[open] summary::after{content:'閉じる';}
+.jb summary:hover{color:#8b1a1a;}
+.jb ul{list-style:none;columns:2;column-gap:36px;padding:2px 0 20px;}
+.jb li{font-size:14px;line-height:1.7;color:#4a3c2a;padding:5px 0;break-inside:avoid;}
+/* はじめに・あとがき */
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:26px 0 24px;border-bottom:1px solid #2b2014;}
+.pr small{font-size:15px;font-weight:700;color:#2b2014;padding-top:4px;}
+.pr b{display:block;font-size:clamp(20px,2.8vw,26px);line-height:1.5;}
+.pr p{font-size:14.5px;line-height:1.8;color:#4a3c2a;margin-top:4px;}
+a.pr:hover b{color:#8b1a1a;}
+/* 付録 */
+.ap{padding-top:84px;padding-bottom:90px;}
+.ap-h{padding:34px 0 26px;}
+.ap-h h2{font-size:clamp(28px,4vw,40px);line-height:1.4;}
+.ap-h p{font-size:16px;line-height:1.9;margin-top:8px;color:#2b2014;}
+.ap .sc{scroll-margin-top:60px;}
+:is(.jp a,.it,a.pr,.jb summary):focus-visible{outline:2px solid #8b1a1a;outline-offset:2px;}
+@media(max-width:720px){
+.wd{padding:0 20px;}
+.th{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:36px;padding-bottom:30px;}.th .pic{height:190px;}.th p{font-size:15.5px;}
+.jp{grid-template-columns:minmax(0,1fr);}
+.jp a{display:grid;grid-template-columns:84px 58px minmax(0,1fr);align-items:center;text-align:left;border-left:0;border-top:1px solid #cbbfa6;padding:9px 0;gap:10px;}.jp a:first-child{border-top:0;}
+.jp .pic{height:56px;margin:0;}.jp b{margin:0;font-size:18px;}
+.kt{padding-top:44px;padding-bottom:42px;}
+.ch{padding-top:60px;}
+.tb{grid-template-columns:minmax(0,1fr);gap:20px;padding:26px 0 26px;}.tb .pic{height:220px;}
+.sc,.pr{grid-template-columns:minmax(0,1fr);gap:4px;}.sc{padding:12px 0 18px;}.sc h3{padding-top:4px;color:#8b1a1a;}
+.it{grid-template-columns:32px minmax(0,1fr);gap:12px;}.it i{font-size:20px;}.it b{font-size:17.5px;}
+.jb ul{columns:1;}
+}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1!important;transform:none!important;transition:none!important}}
+.jp{grid-template-columns:repeat(7,minmax(0,1fr));}.jp a{padding:16px 5px 14px;}.jp .pic{height:74px;margin:0 5px 9px;}.jp b{font-size:15px;text-wrap:balance;}
+@media(max-width:720px){.jp{grid-template-columns:minmax(0,1fr);}.jp a{padding:9px 0;}.jp .pic{height:56px;margin:0;}.jp b{font-size:18px;}}
+</style>
+<noscript><style>.fade{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div id="prog"></div>
@@ -263,7 +219,7 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -273,6 +229,16 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -314,1177 +280,200 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
   <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
 </header>
 
-<!-- ======================================== TOC HEADER ======================================== -->
-<div class="toc-header fade">
-  <div class="toc-kicker">Reading Path</div>
-  <h1 class="toc-h1">Qualia Journal を、<br><em>いちばん面白く読むために</em></h1>
-  <p class="toc-lede">97本の記事を、一冊の本として読むための道筋。<br>五感を疑うことから始まり、最後に言葉そのものを疑う場所に着く。</p>
-</div>
+<main>
+<div class="th wd fade"><div><h1 class="ks"><span>Qualia Journal を、</span><br><em>いちばん面白く読むために</em></h1><p class="mn">99本の記事を、一冊の本として読むための道筋。<br>五感を疑うことから始まり、最後に言葉そのものを疑う場所に着く。</p></div><div class="pic"><img class="a" src="/assets/top/junban.webp" alt=""><img class="b" src="/assets/top/junban_b.webp" alt=""></div></div>
+<nav class="wd" aria-label="章へ飛ぶ"><div class="jp ruled"><a href="#ch1"><span class="pic"><img class="a" src="/assets/top/toc_1.webp" alt=""><img class="b" src="/assets/top/toc_1_b.webp" alt=""></span><small class="mn">第一章</small><b class="ks">五感のからくり</b></a><a href="#ch2"><span class="pic"><img class="a" src="/assets/top/toc_2.webp" alt=""><img class="b" src="/assets/top/toc_2_b.webp" alt=""></span><small class="mn">第二章</small><b class="ks">思考の轍</b></a><a href="#ch3"><span class="pic"><img class="a" src="/assets/top/toc_3.webp" alt=""><img class="b" src="/assets/top/toc_3_b.webp" alt=""></span><small class="mn">第三章</small><b class="ks">報酬という重力</b></a><a href="#ch4"><span class="pic"><img class="a" src="/assets/top/toc_4.webp" alt=""><img class="b" src="/assets/top/toc_4_b.webp" alt=""></span><small class="mn">第四章</small><b class="ks">自己の縫い目</b></a><a href="#ch5"><span class="pic"><img class="a" src="/assets/top/toc_5.webp" alt=""><img class="b" src="/assets/top/toc_5_b.webp" alt=""></span><small class="mn">第五章</small><b class="ks">指揮者のいない世界</b></a><a href="#ch6"><span class="pic"><img class="a" src="/assets/top/toc_6.webp" alt=""><img class="b" src="/assets/top/toc_6_b.webp" alt=""></span><small class="mn">第六章</small><b class="ks">確かなはずの世界</b></a><a href="#ch7"><span class="pic"><img class="a" src="/assets/top/toc_7.webp" alt=""><img class="b" src="/assets/top/toc_7_b.webp" alt=""></span><small class="mn">第七章</small><b class="ks">世界のほつれ</b></a></div></nav>
+<div class="kt wd fade"><p class="ks"><span>五感を疑い、</span><span>判断を疑い、</span><span>自分を疑い、</span><span>世界を疑い、</span><span>最後に言葉そのものを疑う。</span></p><p class="ks"><span>道は並べてある。</span><span>歩くのは、</span><span>あなただ。</span></p></div>
+<div class="wd"><a class="pr ruled fade" href="https://qualiajournal.com/prologue"><small class="mn">はじめに</small><div><b class="ks">知る前の自分には、もう会えない</b><p class="mn">どういう場所で、どうして始まったのか</p></div></a></div>
 
-<!-- ======================================== PROLOGUE epigraph ======================================== -->
-<div class="epigraph fade">
-  <hr class="epigraph-rule">
-  <p>五感を疑い、判断を疑い、自分を疑い、最後に言葉そのものを疑う。</p>
-  <p>道は並べてある。歩くのは、あなただ。</p>
-  <hr class="epigraph-rule-bottom">
-</div>
+<section class="ch wd" id="ch1"><div class="tb ruled fade"><div class="pic"><img class="a" src="/assets/top/toc_1.webp" alt="虫眼鏡でのぞくと、まっすぐな赤い糸が曲がって見える"><img class="b" src="/assets/top/toc_1_b.webp" alt=""></div><div><p class="n mn">第一章</p><h2 class="ks">五感の<em>からくり</em></h2><p class="s mn">私の見ているものは、本当に世界だろうか</p></div></div>
+<div class="sc"><h3 class="ks">見えるということ</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/checker_shadow"><i>1</i><span><b class="ks">チェッカーシャドウ錯視</b><span class="mn">同じ色なのに、なぜ違って見えるのか。脳の補正が見せる嘘。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/color"><i>2</i><span><b class="ks">色は存在しない</b><span class="mn">波長はあるが「赤さ」は脳の産物。世界に色はない。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/color_primaries"><i>3</i><span><b class="ks">色の三原色 vs 光の三原色</b><span class="mn">絵の具と光では混ぜ方が逆になる。なぜか。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/change_blindness"><i>4</i><span><b class="ks">変化の見落とし(チェンジ・ブラインドネス)</b><span class="mn">目の前の大きな変化に気づかない。「見ていた」の解像度は粗い。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/blind_spot"><i>5</i><span><b class="ks">盲点は脳が補完している</b><span class="mn">視野の中の見えない領域。脳はそこを周囲から推測して埋めている。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">聞こえるということ</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/sound_does_not_exist"><i>6</i><span><b class="ks">音は存在しない</b><span class="mn">空気の振動が存在するだけ。「音」は脳の解釈。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/twelve_tones"><i>7</i><span><b class="ks">なぜピアノは12音なのか</b><span class="mn">ピタゴラスの音律から平均律まで。数学的妥協の歴史。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/mcgurk_effect"><i>8</i><span><b class="ks">マクガーク効果</b><span class="mn">音声「ba」と口の動き「ga」。耳に届いた音は、顔を見ると書き換わる。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/shepard_tone"><i>9</i><span><b class="ks">シェパードトーン</b><span class="mn">永遠に上昇し続ける音。脳のオクターブ判定が外れる場所。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">触れる、味わう</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/flavor_nose"><i>10</i><span><b class="ks">味は鼻で感じている</b><span class="mn">舌で分かるのは5種類だけ。「味」の大部分は嗅覚が担う。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/thermal_grill"><i>11</i><span><b class="ks">サーマルグリル錯覚</b><span class="mn">温かいものと冷たいものを交互に触ると「熱い痛み」を感じる。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">世界を描こうとした人たち</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/perspective"><i>12</i><span><b class="ks">「正しく見える」は発明だった</b><span class="mn">三次元を二次元に移す数学的方法の発明。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/impressionism_divisionism"><i>13</i><span><b class="ks">なぜ絵の具を混ぜないのか</b><span class="mn">網膜の上で色を混ぜる。筆触分割の科学と直感。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/cubism"><i>14</i><span><b class="ks">なぜ絵画を壊したのか</b><span class="mn">500年続いた遠近法を破壊した2人の画家。多視点から再構築する実験。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/mondrian_reductionism"><i>15</i><span><b class="ks">モンドリアンと還元主義</b><span class="mn">35年かけて、赤い樹から直線と原色だけの世界へ。</span></span></a></li>
+</ol></div>
+<details class="jb mn"><summary>準備中の記事　8本</summary><ul><li>テトラクロマシー(4色型色覚)</li><li>なぜ空は青いのか</li><li>不協和音はなぜ不快か</li><li>イヤーワーム</li><li>絶対音感は才能か訓練か</li><li>ASMR</li><li>触覚のホムンクルス</li><li>タコの色覚</li></ul></details></section>
 
-<!-- ======================================== PROLOGUE card link ======================================== -->
-<div class="prologue-card-wrap fade">
-  <a class="prologue-card" href="https://qualiajournal.com/prologue">
-    <div class="prologue-card-kicker">Qualia Journal / Foreword</div>
-    <div class="prologue-card-title">知る前の自分には、もう会えない</div>
-    <div class="prologue-card-lede">どういう場所で、どうして始まったのか</div>
-    <div class="prologue-card-foot">Prologue を読む</div>
-  </a>
-</div>
+<section class="ch wd" id="ch2"><div class="tb ruled fade"><div class="pic"><img class="a" src="/assets/top/toc_2.webp" alt="赤い線路の上を、ぐるぐる回る汽車"><img class="b" src="/assets/top/toc_2_b.webp" alt=""></div><div><p class="n mn">第二章</p><h2 class="ks">思考の<em><ruby>轍<rt>わだち</rt></ruby></em></h2><p class="s mn">自分の決断が、自分のものでないとしたら</p></div></div>
+<div class="sc"><h3 class="ks">数字に裏切られる</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/monty_hall"><i>16</i><span><b class="ks">モンティ・ホール問題</b><span class="mn">選び直した方が確率2倍。直感に反するこの答え。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/birthday_paradox"><i>17</i><span><b class="ks">誕生日のパラドックス</b><span class="mn">23人集まれば50%の確率で同じ誕生日が。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/gamblers_fallacy"><i>18</i><span><b class="ks">ギャンブラーの誤謬</b><span class="mn">ルーレットに記憶はない。それでも脳は次こそ赤が「来る」と叫ぶ。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/base_rate_neglect"><i>19</i><span><b class="ks">基準率の無視(ベイズの定理)</b><span class="mn">検査陽性でも、病気とは限らない。確率の罠。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/galton_board"><i>20</i><span><b class="ks">正規分布と「平均的な人間」</b><span class="mn">釘に弾かれるだけの玉が、なぜ毎回同じ山を作るのか。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/benford_law"><i>21</i><span><b class="ks">ベンフォードの法則</b><span class="mn">自然のデータで先頭の「1」は30%以上出現する。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">物語をほしがる</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/barnum_effect"><i>22</i><span><b class="ks">バーナム効果</b><span class="mn">全員に同じ文面。85%が「自分のことだ」と感じた。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/confirmation_bias"><i>23</i><span><b class="ks">確証バイアス</b><span class="mn">あなたはもう答えを決めている。<span class="nb">2-4-6課題</span>が暴く推論の歪み。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/survivorship_bias"><i>24</i><span><b class="ks">生存者バイアス</b><span class="mn">見えているデータだけで判断している。帰ってこなかった飛行機の話。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/narrative_fallacy"><i>25</i><span><b class="ks">ナラティブの誤謬</b><span class="mn">乱数のチャートにも、脳は必ず物語を読み取ってしまう。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">最初のひとつに引きずられる</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/anchoring_effect"><i>26</i><span><b class="ks">アンカリング効果</b><span class="mn">最初に見た数字が判断を書き換える。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/framing_effect"><i>27</i><span><b class="ks">フレーミング効果</b><span class="mn">同じ内容でも、表現の仕方で選択が変わる。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/hallo_effect"><i>28</i><span><b class="ks">ハロー効果</b><span class="mn">たった一つの印象が、その人の「すべて」を書き換える。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">失うことを恐れすぎる</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/loss_aversion"><i>29</i><span><b class="ks">損失回避</b><span class="mn">得る喜びと失う痛み。同じ金額なのに非対称。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/sunk_cost_fallacy"><i>30</i><span><b class="ks">サンクコスト錯誤</b><span class="mn">もう戻らない投資が、未来の判断を歪める。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">自分を見誤る</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/dunning_kruger"><i>31</i><span><b class="ks">ダニング＝クルーガー効果</b><span class="mn">能力の低い人ほど自分を過大評価する。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/hindsight_bias"><i>32</i><span><b class="ks">後知恵バイアス</b><span class="mn">結果を見た後なら誰もが予言者になれる。感覚が記憶を書き換える。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">他人がいるだけで変わる</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/asch_conformity"><i>33</i><span><b class="ks">同調圧力(アッシュの実験)</b><span class="mn">明らかに間違った答えに、人は合わせてしまう。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/bystander_effect"><i>34</i><span><b class="ks">傍観者効果</b><span class="mn">38人の目撃者の話は誤報だった。それでも効果は実在する。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/foot_in_the_door"><i>35</i><span><b class="ks">フット・イン・ザ・ドア</b><span class="mn">小さな要請を受け入れると、大きな要請も断れなくなる。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/milgram_experiment"><i>36</i><span><b class="ks">服従のメカニズム(ミルグラム実験)</b><span class="mn">イェール大の地下室で、65%が命じられるまま最大電圧を押した。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/prisoners_dilemma"><i>37</i><span><b class="ks">囚人のジレンマ</b><span class="mn">協力と裏切り。最適戦略は存在するか。</span></span></a></li>
+</ol></div>
+<details class="jb mn"><summary>準備中の記事　9本</summary><ul><li>共時性と確率の錯覚</li><li>テスラ──天才と神話の境界</li><li>黄金比の神話と現実</li><li>正常性バイアス</li><li>ピーク・エンドの法則</li><li>スポットライト効果</li><li>返報性の原理</li><li>社会的証明(バンドワゴン効果)</li><li>権威のシンボルと服従</li></ul></details></section>
 
-<!-- ========================================
-     CHAPTER 1 — 五感のからくり
-     ======================================== -->
-<section class="chapter fade" id="ch1">
-  <div class="chapter-header">
-    <span class="chapter-num">Chapter 1</span>
-    <h2 class="chapter-title">五感のからくり</h2>
-    <p class="chapter-sub">— 私の見ているものは、本当に世界だろうか</p>
-    <div class="chapter-meta">
-      <span class="chapter-meta-count">公開済み <strong>15</strong> 本 / 全 21 本</span>
-    </div>
-    <div class="chapter-progress"><div class="chapter-progress-fill" style="width:71.4%;"></div></div>
-  </div>
+<section class="ch wd" id="ch3"><div class="tb ruled fade"><div class="pic"><img class="a" src="/assets/top/toc_3.webp" alt="棒の先に赤い糸で吊るされた、にんじん"><img class="b" src="/assets/top/toc_3_b.webp" alt=""></div><div><p class="n mn">第三章</p><h2 class="ks">報酬という<em>重力</em></h2><p class="s mn">何が私を動かしているのか</p></div></div>
+<div class="sc"><h3 class="ks">ランダムが人を動かす</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/skinner_box"><i>38</i><span><b class="ks">スキナー箱</b><span class="mn">ランダムな報酬にもっとも強く反応する脳の構造。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/reward_prediction_error"><i>39</i><span><b class="ks">報酬予測誤差とドーパミン</b><span class="mn">ドーパミンは快楽ではなく「予測との差」を伝える。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/dark_patterns"><i>40</i><span><b class="ks">ダークパターンと報酬系ハック</b><span class="mn">「掴めそう」の一瞬が、脳を本物の勝利と同じ明るさで燃やす。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">幸せのありか</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/dopamine_starvation"><i>41</i><span><b class="ks">ネズミはドーパミンを選んで餓死した</b><span class="mn">1954年、快楽中枢への電極。食事も睡眠も放棄した。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/happiness_chemicals"><i>42</i><span><b class="ks">幸福を作る4つの物質</b><span class="mn">「幸せ」は4つのまったく異なる化学物質の状態。単数形ではない。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">環境が行動を決める</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/marshmallow_test"><i>43</i><span><b class="ks">マシュマロ実験の再解釈</b><span class="mn">自制心ではなく、信頼と環境の問題だった。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/paradox_of_choice"><i>44</i><span><b class="ks">選択のパラドックス(ジャムの実験)</b><span class="mn">6種と24種のジャム、10倍の差。だが10年後の追試は平均効果ゼロ。</span></span></a></li>
+</ol></div>
+<details class="jb mn"><summary>準備中の記事　1本</summary><ul><li>ランナーズハイの正体</li></ul></details></section>
 
-  <!-- §1.1 見えるということ -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§1.1</span>
-      <span class="section-name">見えるということ</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/color">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">色は存在しない</div>
-        <div class="card-dk">波長はあるが「赤さ」は脳の産物。世界に色はない。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/checker_shadow">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">チェッカーシャドウ錯視</div>
-        <div class="card-dk">同じ色なのに、なぜ違って見えるのか。脳の補正が見せる嘘。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/color_primaries">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">色の三原色 vs 光の三原色</div>
-        <div class="card-dk">絵の具と光では混ぜ方が逆になる。なぜか。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/change_blindness">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">変化の見落とし(チェンジ・ブラインドネス)</div>
-        <div class="card-dk">目の前の大きな変化に気づかない。「見ていた」の解像度は粗い。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/blind_spot">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">盲点は脳が補完している</div>
-        <div class="card-dk">視野の中の見えない領域。脳はそこを周囲から推測して埋めている。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">2 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">テトラクロマシー(4色型色覚)</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">なぜ空は青いのか</span></div>
-      </div>
-    </details>
-  </div>
+<section class="ch wd" id="ch4"><div class="tb ruled fade"><div class="pic"><img class="a" src="/assets/top/toc_4.webp" alt="赤い糸で左右を縫い合わせた、ぬいぐるみのくま"><img class="b" src="/assets/top/toc_4_b.webp" alt=""></div><div><p class="n mn">第四章</p><h2 class="ks">自己の<em>縫い目</em></h2><p class="s mn">私はどこから始まり、どこで終わるのか</p></div></div>
+<div class="sc"><h3 class="ks">身体という境界</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/rubber_hand"><i>45</i><span><b class="ks">ラバーハンド錯覚</b><span class="mn">テーブルのゴムの手が、5分後には「私の手」になる。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/proprioception"><i>46</i><span><b class="ks">プロプリオセプション</b><span class="mn">目を閉じても自分の指先がわかる。失って初めて気づく感覚。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/gut_brain_axis"><i>47</i><span><b class="ks">腸脳相関(第二の脳)</b><span class="mn">腹の中に五億個の神経細胞。脳とは独立に思考している。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">時間のなかの私</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/now_is_always_past"><i>48</i><span><b class="ks">「今」は常に過去</b><span class="mn">「今」は80〜120ミリ秒前の世界だ。リアルタイム知覚は存在しない。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/memory_reconsolidation"><i>49</i><span><b class="ks">記憶は毎回「再構築」される</b><span class="mn">想起するたびに書き換わる。記憶はビデオではない。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/time_speeds_up_with_age"><i>50</i><span><b class="ks">なぜ歳を取ると時間が速く感じるか</b><span class="mn">小学生の夏は無限、大人の夏は瞬間。主観時間の1/n則。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">体験という壁</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/butterfly_dream"><i>51</i><span><b class="ks">胡蝶の夢(荘子)</b><span class="mn">私は蝶の夢を見た人か、人の夢を見ている蝶か。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/plato_cave"><i>52</i><span><b class="ks">プラトンの洞窟の比喩</b><span class="mn">地下の洞窟、縛られた囚人、壁にちらつく影。2400年前の思考実験。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/mary_room"><i>53</i><span><b class="ks">マリーの部屋</b><span class="mn">すべてを知っていた彼女が、何も知らなかった可能性。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/hard_problem"><i>54</i><span><b class="ks">意識のハードプロブレム</b><span class="mn">脳を全部説明しても、「赤の赤さ」は残る。30年解けない問い。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">私を決めているもの</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/mbti_science"><i>55</i><span><b class="ks">MBTIはなぜ科学者に嫌われるのか</b><span class="mn">5週間後に半数が別タイプに。それでも数億人が4文字に自分を重ねる。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/structuralism"><i>56</i><span><b class="ks">構造主義──「自由」の檻</b><span class="mn">「私」はどこから来たのか。1960年代パリの思想が問いかけた。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/existentialism"><i>57</i><span><b class="ks">自由の刑に処せられている</b><span class="mn">誰にも命じられず選んでいる。それがサルトルの言う「刑」。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">正しさを決める私</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/trolley_problem"><i>58</i><span><b class="ks">トロッコ問題</b><span class="mn">5人を救うためにレバーを引くか。同じ算数なのに直感が割れる。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/veil_of_ignorance"><i>59</i><span><b class="ks">無知のヴェール</b><span class="mn">性別も才能も収入も知らないまま、社会の仕組みを選べ。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">「私」は続いているのか</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/ship_of_theseus"><i>60</i><span><b class="ks">テセウスの船</b><span class="mn">すべての部品を取り替えた後も、同じ船か。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/cellular_turnover"><i>61</i><span><b class="ks">細胞は数年で入れ替わる</b><span class="mn">「七年で別人」は半分しか正しくない。変わるものと変わらないもの。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/real_self"><i>62</i><span><b class="ks">「本当のその人」はどこにあるのか</b><span class="mn">鉄棒が脳を貫いた男は別人になった。「芯」と呼ぶものはどこにある。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">自由意志の影</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/libet_free_will"><i>63</i><span><b class="ks">自由意志への疑問(リベット実験)</b><span class="mn">意識的「決断」の0.3秒前に脳が動いている。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/split_brain"><i>64</i><span><b class="ks">分離脳と二つの意識</b><span class="mn">脳梁を切った患者。「見えない」と言ったその左手が、迷わずカギを指す。</span></span></a></li>
+</ol></div>
+<details class="jb mn"><summary>準備中の記事　22本</summary><ul><li>脳は予測機械</li><li>睡眠中の記憶整理</li><li>デフォルトモードネットワーク</li><li>感情は後付けの解釈</li><li>ファントム・バイブレーション</li><li>ゲートコントロール理論(痛みは脳が作る)</li><li>利き手はなぜ存在するか</li><li>鏡像自己認知</li><li>水槽の脳</li><li>哲学的ゾンビ</li><li>クオリア反転問題</li><li>中国語の部屋</li><li>汎心論(パンプシキズム)</li><li>統合情報理論(トノーニ)</li><li>経験機械(ノージック)</li><li>色即是空と物理学</li><li>無常と進化論</li><li>ストア哲学とコントロールの二分法</li><li>危険な場面で時間がスローモーションになる</li><li>ビッグファイブ</li><li>神経細胞は一生交換されない</li><li>功利主義の計算は本当にできるか</li></ul></details></section>
 
-  <!-- §1.2 聞こえるということ -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§1.2</span>
-      <span class="section-name">聞こえるということ</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/sound_does_not_exist">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">音は存在しない</div>
-        <div class="card-dk">空気の振動が存在するだけ。「音」は脳の解釈。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/twelve_tones">
-        <div class="card-cat">数学・論理</div>
-        <div class="card-tt">なぜピアノは12音なのか</div>
-        <div class="card-dk">ピタゴラスの音律から平均律まで。数学的妥協の歴史。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/mcgurk_effect">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">マクガーク効果</div>
-        <div class="card-dk">音声「ba」と口の動き「ga」。耳に届いた音は、顔を見ると書き換わる。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/shepard_tone">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">シェパードトーン</div>
-        <div class="card-dk">永遠に上昇し続ける音。脳のオクターブ判定が外れる場所。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">4 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">不協和音はなぜ不快か</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">イヤーワーム</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">絶対音感は才能か訓練か</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ASMR</span></div>
-      </div>
-    </details>
-  </div>
+<section class="ch wd" id="ch5"><div class="tb ruled fade"><div class="pic"><img class="a" src="/assets/top/toc_5.webp" alt="赤い糸で吊られた、六つの枝をもつ雪の結晶"><img class="b" src="/assets/top/toc_5_b.webp" alt=""></div><div><p class="n mn">第五章</p><h2 class="ks"><em>指揮者</em>のいない世界</h2><p class="s mn">誰も命じていないのに、なぜ形が生まれるのか</p></div></div>
+<div class="sc"><h3 class="ks">単純な規則から</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/langton_ant"><i>65</i><span><b class="ks">ラングトンのアリ</b><span class="mn">単純な規則から突然の秩序が生まれる瞬間。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/life_game"><i>66</i><span><b class="ks">ライフゲーム</b><span class="mn">設計者なしに移動体・自己複製・コンピュータが出現する。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/mandelbrot_set"><i>67</i><span><b class="ks">マンデルブロ集合</b><span class="mn">単純な式から生まれる無限の複雑さ。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/fibonacci"><i>68</i><span><b class="ks">フィボナッチ数列と自然のパターン</b><span class="mn">ひまわりの種、貝の螺旋。自然は数列を知っていた。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">群れと街</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/boids"><i>69</i><span><b class="ks">群れに指揮者はいない</b><span class="mn">3つの単純なルールで数千の個体が一糸乱れぬ動きを見せる。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/schelling_segregation"><i>70</i><span><b class="ks">シェリングの分居モデル</b><span class="mn">全員が寛容でも街は分かれていく。創発的分断のシミュレーター。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/small_world"><i>71</i><span><b class="ks">六次の隔たり</b><span class="mn">友達の友達は友達。それでも世界の誰にでも数ステップで届く。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/self_organized_criticality"><i>72</i><span><b class="ks">自己組織化臨界現象(砂山モデル)</b><span class="mn">書類の山が崩れるのと、地震と、神経の発火は、同じ形をしている。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">生きもののやり方</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/slime_mold_intelligence"><i>73</i><span><b class="ks">脳がなくても、考えられる——粘菌の知性</b><span class="mn">脳も神経も持たない単細胞生物が、迷路を解き、鉄道網を設計する。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/plant_communication"><i>74</i><span><b class="ks">植物は会話しているかもしれない</b><span class="mn">傷ついた植物が放つ分子が隣の植物の防御遺伝子を起動する。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/naked_mole_rat"><i>75</i><span><b class="ks">ハダカデバネズミと老化の謎</b><span class="mn">哺乳類で唯一「死の法則」を破った生き物。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/evolution_no_purpose"><i>76</i><span><b class="ks">進化に目的はない</b><span class="mn">進化は坂道を登っているのではない。壁ぎわの酔っ払い歩行だった。</span></span></a></li>
+</ol></div>
+<details class="jb mn"><summary>準備中の記事　19本</summary><ul><li>黄金比は本当に美しいか</li><li>フラクタルと海岸線のパラドックス</li><li>べき乗則とスケールフリーネットワーク</li><li>弱い紐帯の強さ</li><li>細菌の方が多い</li><li>ミトコンドリアはもと別の生物</li><li>ジャンクDNA</li><li>ウイルスは生物か</li><li>ヒトゲノムの8%はウイルス由来</li><li>老化はプログラムか偶然か</li><li>鳥のさえずりと方言</li><li>イルカの名前呼び</li><li>テロメアと老化時計</li><li>クマムシの不死性</li><li>不老不死のクラゲ</li><li>CRISPR</li><li>収斂進化</li><li>赤の女王仮説</li><li>カンブリア爆発</li></ul></details></section>
 
-  <!-- §1.3 触れる、味わう -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§1.3</span>
-      <span class="section-name">触れる、味わう</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/flavor_nose">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">味は鼻で感じている</div>
-        <div class="card-dk">舌で分かるのは5種類だけ。「味」の大部分は嗅覚が担う。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/thermal_grill">
-        <div class="card-cat">知覚・錯覚</div>
-        <div class="card-tt">サーマルグリル錯覚</div>
-        <div class="card-dk">温かいものと冷たいものを交互に触ると「熱い痛み」を感じる。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">1 article</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">触覚のホムンクルス</span></div>
-      </div>
-    </details>
-  </div>
+<section class="ch wd" id="ch6"><div class="tb ruled fade"><div class="pic"><img class="a" src="/assets/top/toc_6.webp" alt="赤い糸で吊られた5つの玉。端の玉が振れて、反対の端がはね上がる"><img class="b" src="/assets/top/toc_6_b.webp" alt=""></div><div><p class="n mn">第六章</p><h2 class="ks"><em>確かな</em>はずの世界</h2><p class="s mn">動きも、未来も、物質も、どこまで当てにできるのか</p></div></div>
+<div class="sc"><h3 class="ks">動きと未来</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/three_body_problem"><i>77</i><span><b class="ks">三体問題と決定論的カオス</b><span class="mn">ニュートンは正しかった。それでも天体を一つ増やすと、未来は読めない。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/ship_and_bucket"><i>78</i><span><b class="ks">動いているとは何か</b><span class="mn">ガリレオの船とニュートンのバケツ。「動く」の定義が400年揺れている。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">時間と重力</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/time_dilation"><i>79</i><span><b class="ks">時間は、一人に一つずつある</b><span class="mn">旅から帰ると、兄だけが年をとっていた。速く動くと、時間は遅れる。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/gravity_and_time"><i>80</i><span><b class="ks">りんごは、時間の遅い方へ落ちる</b><span class="mn">高い所の時計は、少し速く進む。その差が、りんごを落とす。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">観測すると変わる</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/double_slit"><i>81</i><span><b class="ks">二重スリット実験</b><span class="mn">観測するだけで、粒子の振る舞いが変わる。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/many_worlds"><i>82</i><span><b class="ks">多世界解釈</b><span class="mn">波動関数は収縮しない——と決めた時、物理学に何が起きたか。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/quantum_entanglement"><i>83</i><span><b class="ks">量子もつれ</b><span class="mn">瞬時に決まるのに信号は送れない。相関と通信は別物。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/quantum_computer"><i>84</i><span><b class="ks">量子コンピューターは「速い」のではない</b><span class="mn">「間違った答えを打ち消す」装置。速さではなく問いの立て方が違う。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">物質と情報</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/piezoelectric_quartz"><i>85</i><span><b class="ks">石を押すと、電気が生まれる</b><span class="mn">圧電効果がデジタル機器の心臓を動かしている。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/maxwell_demon"><i>86</i><span><b class="ks">悪魔は記憶している</b><span class="mn">情報を消すには熱がかかる。150年の悪魔がついに退治された日。</span></span></a></li>
+</ol></div>
+<details class="jb mn"><summary>準備中の記事　15本</summary><ul><li>シュレーディンガーの猫</li><li>硬さにも種類がある</li><li>原子はほぼ空っぽ</li><li>光速は上限</li><li>宇宙の95%は正体不明</li><li>あなたは星のかけら</li><li>プランクスケール</li><li>トンネル効果</li><li>ホログラフィック原理</li><li>液晶は固体でも液体でもない</li><li>メートルの定義は7回変わった</li><li>1秒はセシウム原子が決めている</li><li>キログラムの再定義</li><li>蒸気機関は改良の連鎖</li><li>フェルミのパラドックス</li></ul></details></section>
 
-  <!-- §1.4 世界を描こうとした人たち -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§1.4</span>
-      <span class="section-name">世界を描こうとした人たち</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/perspective">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">「正しく見える」は発明だった</div>
-        <div class="card-dk">三次元を二次元に移す数学的方法の発明。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/impressionism_divisionism">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">なぜ絵の具を混ぜないのか</div>
-        <div class="card-dk">網膜の上で色を混ぜる。筆触分割の科学と直感。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/cubism">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">なぜ絵画を壊したのか</div>
-        <div class="card-dk">500年続いた遠近法を破壊した2人の画家。多視点から再構築する実験。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/mondrian_reductionism">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">モンドリアンと還元主義</div>
-        <div class="card-dk">35年かけて、赤い樹から直線と原色だけの世界へ。</div>
-      </a>
-    </div>
-  </div>
-</section>
+<section class="ch wd" id="ch7"><div class="tb ruled fade"><div class="pic"><img class="a" src="/assets/top/toc_7.webp" alt="赤い糸になってほどけていく地球儀"><img class="b" src="/assets/top/toc_7_b.webp" alt=""></div><div><p class="n mn">第七章</p><h2 class="ks">世界の<em>ほつれ</em></h2><p class="s mn">言葉にしなかった世界は、どこにあるのか</p></div></div>
+<div class="sc"><h3 class="ks">情報の網のなか</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/filter_bubble"><i>87</i><span><b class="ks">フィルターバブルとエコーチェンバー</b><span class="mn">同じ検索語でも、返ってくる結果は隣の人と違う。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/attention_economy"><i>88</i><span><b class="ks">アテンション・エコノミー</b><span class="mn">情報ではなく注意が希少資源になった。予言が日常になった。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/skeuomorphism"><i>89</i><span><b class="ks">スキューモーフィズム</b><span class="mn">カメラのシャッター音。存在しないはずの音が必要な理由。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">科学の足元</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/correlation_causation"><i>90</i><span><b class="ks">相関は因果ではない</b><span class="mn">数字が一緒に動くだけでは、原因とは言えない。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/replication_crisis"><i>91</i><span><b class="ks">再現性の危機</b><span class="mn">心理学100本中、追試で再現できたのは36本。科学は自己訂正しているか。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/black_swan"><i>92</i><span><b class="ks">黒い白鳥</b><span class="mn">999日の正常が1000日目に裏切る。帰納法の限界。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">数という道具</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/positional_notation"><i>93</i><span><b class="ks">位取り記数法の革命</b><span class="mn">ローマ数字で38×17を計算してみればわかる。位取りが何を変えたか。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/why_base"><i>94</i><span><b class="ks">なぜ10進数なのか</b><span class="mn">数学的に最適な基数は10ではない。指が10本あるという偶然。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/why_binary"><i>95</i><span><b class="ks">なぜ2進数か</b><span class="mn">ライプニッツからシャノンまで。2進数が選ばれた300年の必然。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">論理の届かぬ場所</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/hilbert_hotel"><i>96</i><span><b class="ks">満室のホテル、だが客はまだ泊まれる</b><span class="mn">満室でも無限の客が入れる。無限を操作してみる思考実験。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/godel_incompleteness"><i>97</i><span><b class="ks">ゲーデルの不完全性定理</b><span class="mn">数学を完璧に基礎づける30年の夢を、25歳の男が25ページで終わらせた。</span></span></a></li>
+<li><a class="it" href="https://qualiajournal.com/turing_test"><i>98</i><span><b class="ks">チューリングテストの限界</b><span class="mn">75年前のテストは、AI時代にもまだ意味を持つのか。</span></span></a></li>
+</ol></div>
+<div class="sc"><h3 class="ks">言葉の切れ目</h3><ol>
+<li><a class="it" href="https://qualiajournal.com/saussure_language_divides"><i>99</i><span><b class="ks">言語が世界を切り分ける</b><span class="mn">青信号はなぜ青か。言語の線引きは、世界を切り分けている。</span></span></a></li>
+</ol></div>
+<details class="jb mn"><summary>準備中の記事　21本</summary><ul><li>観察者のパラドックス(ラボフ)</li><li>言語が思考を制約するか(サピア=ウォーフ仮説)</li><li>ピダハン語</li><li>時制のない言語と時間感覚</li><li>手話は完全な言語</li><li>絵文字は言語か</li><li>数学は発見か発明か</li><li>地図は領土ではない(コージブスキー)</li><li>二重盲検法はなぜ必要か</li><li>水の結晶実験はなぜ科学ではないか</li><li>無限にも大きさがある(カントール)</li><li>バナッハ=タルスキーの逆説</li><li>オイラーの等式</li><li>コラッツ予想</li><li>ラムジー理論</li><li>ゼロの発明</li><li>虚数はなぜ実在するか</li><li>印刷革命</li><li>標準時の発明</li><li>ムーアの法則の終焉</li><li>P≠NP問題</li></ul></details></section>
 
-<!-- ========================================
-     CHAPTER 2 — 思考の轍(わだち)
-     ======================================== -->
-<section class="chapter fade" id="ch2">
-  <div class="chapter-header">
-    <span class="chapter-num">Chapter 2</span>
-    <h2 class="chapter-title">思考の<ruby>轍<rt>わだち</rt></ruby></h2>
-    <p class="chapter-sub">— 自分の決断が、自分のものでないとしたら</p>
-    <div class="chapter-meta">
-      <span class="chapter-meta-count">公開済み <strong>24</strong> 本 / 全 31 本</span>
-    </div>
-    <div class="chapter-progress"><div class="chapter-progress-fill" style="width:77.4%;"></div></div>
-  </div>
+<div class="kt wd fade" style="padding-top:84px"><p class="ks"><span>どれも、</span><span>誰かが夢中になって追いかけてきたものだ。</span></p><p class="ks"><span>同じ世界を見ていたはずなのに、</span><span>見えていたものは、</span><span>ひとりひとり違っていた。</span></p><p class="ks"><span>いまあなたは、</span><span>ひとり、</span><span>その先にいる。</span></p></div>
+<div class="wd" style="padding-bottom:90px"><div class="pr ruled"><small class="mn">あとがき</small><p class="mn" style="margin:0">準備中</p></div></div>
 
-  <!-- §2.1 物語をほしがる -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§2.1</span>
-      <span class="section-name">物語をほしがる</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/confirmation_bias">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">確証バイアス</div>
-        <div class="card-dk">あなたはもう答えを決めている。2-4-6課題が暴く推論の歪み。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/barnum_effect">
-        <div class="card-cat">社会心理学</div>
-        <div class="card-tt">バーナム効果</div>
-        <div class="card-dk">全員に同じ文面。85%が「自分のことだ」と感じた。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/survivorship_bias">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">生存者バイアス</div>
-        <div class="card-dk">見えているデータだけで判断している。帰ってこなかった飛行機の話。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/narrative_fallacy">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">ナラティブの誤謬</div>
-        <div class="card-dk">乱数のチャートにも、脳は必ず物語を読み取ってしまう。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/black_swan">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">黒い白鳥</div>
-        <div class="card-dk">999日の正常が1000日目に裏切る。帰納法の限界。</div>
-        <span class="card-xref-note">※ Chapter 5 §5.4「科学の足元」でも扱う</span>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">3 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">共時性と確率の錯覚</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">テスラ──天才と神話の境界</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">黄金比の神話と現実</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §2.2 失うことを恐れすぎる -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§2.2</span>
-      <span class="section-name">失うことを恐れすぎる</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/loss_aversion">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">損失回避</div>
-        <div class="card-dk">得る喜びと失う痛み。同じ金額なのに非対称。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/sunk_cost_fallacy">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">サンクコスト錯誤</div>
-        <div class="card-dk">もう戻らない投資が、未来の判断を歪める。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/framing_effect">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">フレーミング効果</div>
-        <div class="card-dk">同じ内容でも、表現の仕方で選択が変わる。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">2 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">正常性バイアス</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ピーク・エンドの法則</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §2.3 自分を見誤る -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§2.3</span>
-      <span class="section-name">自分を見誤る</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/dunning_kruger">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">ダニング＝クルーガー効果</div>
-        <div class="card-dk">能力の低い人ほど自分を過大評価する。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/hallo_effect">
-        <div class="card-cat">社会心理学</div>
-        <div class="card-tt">ハロー効果</div>
-        <div class="card-dk">たった一つの印象が、その人の「すべて」を書き換える。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/hindsight_bias">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">後知恵バイアス</div>
-        <div class="card-dk">結果を見た後なら誰もが予言者になれる。感覚が記憶を書き換える。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">1 article</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">スポットライト効果</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §2.4 数字に裏切られる -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§2.4</span>
-      <span class="section-name">数字に裏切られる</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/monty_hall">
-        <div class="card-cat">数学・論理</div>
-        <div class="card-tt">モンティ・ホール問題</div>
-        <div class="card-dk">選び直した方が確率2倍。直感に反するこの答え。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/birthday_paradox">
-        <div class="card-cat">数学・論理</div>
-        <div class="card-tt">誕生日のパラドックス</div>
-        <div class="card-dk">23人集まれば50%の確率で同じ誕生日が。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/benford_law">
-        <div class="card-cat">数学・論理</div>
-        <div class="card-tt">ベンフォードの法則</div>
-        <div class="card-dk">自然のデータで先頭の「1」は30%以上出現する。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/base_rate_neglect">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">基準率の無視(ベイズの定理)</div>
-        <div class="card-dk">検査陽性でも、病気とは限らない。確率の罠。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/correlation_causation">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">相関は因果ではない</div>
-        <div class="card-dk">数字が一緒に動くだけでは、原因とは言えない。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/anchoring_effect">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">アンカリング効果</div>
-        <div class="card-dk">最初に見た数字が判断を書き換える。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/gamblers_fallacy">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">ギャンブラーの誤謬</div>
-        <div class="card-dk">ルーレットに記憶はない。それでも脳は次こそ赤が「来る」と叫ぶ。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/galton_board">
-        <div class="card-cat">数学・論理</div>
-        <div class="card-tt">正規分布と「平均的な人間」</div>
-        <div class="card-dk">釘に弾かれるだけの玉が、なぜ毎回同じ山を作るのか。</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- §2.5 他人がいるだけで変わる -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§2.5</span>
-      <span class="section-name">他人がいるだけで変わる</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/asch_conformity">
-        <div class="card-cat">社会心理学</div>
-        <div class="card-tt">同調圧力(アッシュの実験)</div>
-        <div class="card-dk">明らかに間違った答えに、人は合わせてしまう。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/foot_in_the_door">
-        <div class="card-cat">社会心理学</div>
-        <div class="card-tt">フット・イン・ザ・ドア</div>
-        <div class="card-dk">小さな要請を受け入れると、大きな要請も断れなくなる。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/prisoners_dilemma">
-        <div class="card-cat">行動心理学</div>
-        <div class="card-tt">囚人のジレンマ</div>
-        <div class="card-dk">協力と裏切り。最適戦略は存在するか。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/milgram_experiment">
-        <div class="card-cat">社会心理学</div>
-        <div class="card-tt">服従のメカニズム(ミルグラム実験)</div>
-        <div class="card-dk">イェール大の地下室で、65%が命じられるまま最大電圧を押した。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/bystander_effect">
-        <div class="card-cat">社会心理学</div>
-        <div class="card-tt">傍観者効果</div>
-        <div class="card-dk">38人の目撃者の話は誤報だった。それでも効果は実在する。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">3 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">返報性の原理</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">社会的証明(バンドワゴン効果)</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">権威のシンボルと服従</span></div>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ========================================
-     CHAPTER 3 — 報酬という重力
-     ======================================== -->
-<section class="chapter fade" id="ch3">
-  <div class="chapter-header">
-    <span class="chapter-num">Chapter 3</span>
-    <h2 class="chapter-title">報酬という<em>重力</em></h2>
-    <p class="chapter-sub">— 何が私を動かしているのか</p>
-    <div class="chapter-meta">
-      <span class="chapter-meta-count">公開済み <strong>7</strong> 本 / 全 8 本</span>
-    </div>
-    <div class="chapter-progress"><div class="chapter-progress-fill" style="width:87.5%;"></div></div>
-  </div>
-
-  <!-- §3.1 ランダムが人を動かす -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§3.1</span>
-      <span class="section-name">ランダムが人を動かす</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/skinner_box">
-        <div class="card-cat">行動心理学</div>
-        <div class="card-tt">スキナー箱</div>
-        <div class="card-dk">ランダムな報酬にもっとも強く反応する脳の構造。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/reward_prediction_error">
-        <div class="card-cat">行動心理学</div>
-        <div class="card-tt">報酬予測誤差とドーパミン</div>
-        <div class="card-dk">ドーパミンは快楽ではなく「予測との差」を伝える。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/dark_patterns">
-        <div class="card-cat">行動心理学</div>
-        <div class="card-tt">ダークパターンと報酬系ハック</div>
-        <div class="card-dk">「掴めそう」の一瞬が、脳を本物の勝利と同じ明るさで燃やす。</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- §3.2 幸せのありか -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§3.2</span>
-      <span class="section-name">幸せのありか</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/dopamine_starvation">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">ネズミはドーパミンを選んで餓死した</div>
-        <div class="card-dk">1954年、快楽中枢への電極。食事も睡眠も放棄した。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/happiness_chemicals">
-        <div class="card-cat">行動心理学</div>
-        <div class="card-tt">幸福を作る4つの物質</div>
-        <div class="card-dk">「幸せ」は4つのまったく異なる化学物質の状態。単数形ではない。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">1 article</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ランナーズハイの正体</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §3.3 環境が行動を決める -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§3.3</span>
-      <span class="section-name">環境が行動を決める</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/marshmallow_test">
-        <div class="card-cat">行動心理学</div>
-        <div class="card-tt">マシュマロ実験の再解釈</div>
-        <div class="card-dk">自制心ではなく、信頼と環境の問題だった。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/paradox_of_choice">
-        <div class="card-cat">行動心理学</div>
-        <div class="card-tt">選択のパラドックス(ジャムの実験)</div>
-        <div class="card-dk">6種と24種のジャム、10倍の差。だが10年後の追試は平均効果ゼロ。</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ========================================
-     CHAPTER 4 — 自己の縫い目
-     ======================================== -->
-<section class="chapter fade" id="ch4">
-  <div class="chapter-header">
-    <span class="chapter-num">Chapter 4</span>
-    <h2 class="chapter-title">自己の<em>縫い目</em></h2>
-    <p class="chapter-sub">— 私はどこから始まり、どこで終わるのか</p>
-    <div class="chapter-meta">
-      <span class="chapter-meta-count">公開済み <strong>20</strong> 本 / 全 41 本</span>
-    </div>
-    <div class="chapter-progress"><div class="chapter-progress-fill" style="width:48.8%;"></div></div>
-  </div>
-
-  <!-- §4.1 脳が作る「今」 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§4.1</span>
-      <span class="section-name">脳が作る「今」</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/memory_reconsolidation">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">記憶は毎回「再構築」される</div>
-        <div class="card-dk">想起するたびに書き換わる。記憶はビデオではない。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/now_is_always_past">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">「今」は常に過去</div>
-        <div class="card-dk">「今」は80〜120ミリ秒前の世界だ。リアルタイム知覚は存在しない。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">4 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">脳は予測機械</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">睡眠中の記憶整理</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">デフォルトモードネットワーク</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">感情は後付けの解釈</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §4.2 自由意志の影 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§4.2</span>
-      <span class="section-name">自由意志の影</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/libet_free_will">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">自由意志への疑問(リベット実験)</div>
-        <div class="card-dk">意識的「決断」の0.3秒前に脳が動いている。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/structuralism">
-        <div class="card-cat">思考実験・哲学</div>
-        <div class="card-tt">構造主義──「自由」の檻</div>
-        <div class="card-dk">「私」はどこから来たのか。1960年代パリの思想が問いかけた。</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- §4.3 身体という境界 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§4.3</span>
-      <span class="section-name">身体という境界</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/rubber_hand">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">ラバーハンド錯覚</div>
-        <div class="card-dk">テーブルのゴムの手が、5分後には「私の手」になる。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/gut_brain_axis">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">腸脳相関(第二の脳)</div>
-        <div class="card-dk">腹の中に五億個の神経細胞。脳とは独立に思考している。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/proprioception">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">プロプリオセプション</div>
-        <div class="card-dk">目を閉じても自分の指先がわかる。失って初めて気づく感覚。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">3 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ファントム・バイブレーション</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ゲートコントロール理論(痛みは脳が作る)</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">利き手はなぜ存在するか</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §4.4 「私」は続いているのか -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§4.4</span>
-      <span class="section-name">「私」は続いているのか</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/ship_of_theseus">
-        <div class="card-cat">思考実験・哲学</div>
-        <div class="card-tt">テセウスの船</div>
-        <div class="card-dk">すべての部品を取り替えた後も、同じ船か。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/split_brain">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">分離脳と二つの意識</div>
-        <div class="card-dk">脳梁を切った患者。「見えない」と言ったその左手が、迷わずカギを指す。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/real_self">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">「本当のその人」はどこにあるのか</div>
-        <div class="card-dk">鉄棒が脳を貫いた男は別人になった。「芯」と呼ぶものはどこにある。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">2 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">鏡像自己認知</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">水槽の脳</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §4.5 体験という壁 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§4.5</span>
-      <span class="section-name">体験という壁</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/mary_room">
-        <div class="card-cat">思考実験・哲学</div>
-        <div class="card-tt">マリーの部屋</div>
-        <div class="card-dk">すべてを知っていた彼女が、何も知らなかった可能性。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/hard_problem">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">意識のハードプロブレム</div>
-        <div class="card-dk">脳を全部説明しても、「赤の赤さ」は残る。30年解けない問い。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">6 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">哲学的ゾンビ</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">クオリア反転問題</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">中国語の部屋</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">汎心論(パンプシキズム)</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">統合情報理論(トノーニ)</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">経験機械(ノージック)</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §4.6 観測する私 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§4.6</span>
-      <span class="section-name">観測する私</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/double_slit">
-        <div class="card-cat">物理・宇宙</div>
-        <div class="card-tt">二重スリット実験</div>
-        <div class="card-dk">観測するだけで、粒子の振る舞いが変わる。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/many_worlds">
-        <div class="card-cat">物理・宇宙</div>
-        <div class="card-tt">多世界解釈</div>
-        <div class="card-dk">波動関数は収縮しない——と決めた時、物理学に何が起きたか。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">2 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">シュレーディンガーの猫</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">観察者のパラドックス(ラボフ)</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §4.7 哲学が触れた「私」 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§4.7</span>
-      <span class="section-name">哲学が触れた「私」</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/butterfly_dream">
-        <div class="card-cat">思考実験・哲学</div>
-        <div class="card-tt">胡蝶の夢(荘子)</div>
-        <div class="card-dk">私は蝶の夢を見た人か、人の夢を見ている蝶か。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/existentialism">
-        <div class="card-cat">思考実験・哲学</div>
-        <div class="card-tt">自由の刑に処せられている</div>
-        <div class="card-dk">誰にも命じられず選んでいる。それがサルトルの言う「刑」。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/plato_cave">
-        <div class="card-cat">思考実験・哲学</div>
-        <div class="card-tt">プラトンの洞窟の比喩</div>
-        <div class="card-dk">地下の洞窟、縛られた囚人、壁にちらつく影。2400年前の思考実験。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/trolley_problem">
-        <div class="card-cat">思考実験・哲学</div>
-        <div class="card-tt">トロッコ問題</div>
-        <div class="card-dk">5人を救うためにレバーを引くか。同じ算数なのに直感が割れる。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">3 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">色即是空と物理学</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">無常と進化論</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ストア哲学とコントロールの二分法</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §4.8 時間のなかの私 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§4.8</span>
-      <span class="section-name">時間のなかの私</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/time_speeds_up_with_age">
-        <div class="card-cat">脳と意識</div>
-        <div class="card-tt">なぜ歳を取ると時間が速く感じるか</div>
-        <div class="card-dk">小学生の夏は無限、大人の夏は瞬間。主観時間の1/n則。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">1 article</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">危険な場面で時間がスローモーションになる</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §4.9 分類されたい私 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§4.9</span>
-      <span class="section-name">分類されたい私</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/mbti_science">
-        <div class="card-cat">社会心理学</div>
-        <div class="card-tt">MBTIはなぜ科学者に嫌われるのか</div>
-        <div class="card-dk">5週間後に半数が別タイプに。それでも数億人が4文字に自分を重ねる。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">1 article</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ビッグファイブ</span></div>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ========================================
-     CHAPTER 5 — 世界のほつれ
-     ======================================== -->
-<section class="chapter fade" id="ch5">
-  <div class="chapter-header">
-    <span class="chapter-num">Chapter 5</span>
-    <h2 class="chapter-title">世界の<em>ほつれ</em></h2>
-    <p class="chapter-sub">— 言葉にしなかった世界は、どこにあるのか</p>
-    <div class="chapter-meta">
-      <span class="chapter-meta-count">公開済み <strong>10</strong> 本 / 全 21 本</span>
-    </div>
-    <div class="chapter-progress"><div class="chapter-progress-fill" style="width:47.6%;"></div></div>
-  </div>
-
-  <!-- §5.1 言葉の切れ目 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§5.1</span>
-      <span class="section-name">言葉の切れ目</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/saussure_language_divides">
-        <div class="card-cat">思考実験・哲学</div>
-        <div class="card-tt">言語が世界を切り分ける</div>
-        <div class="card-dk">青信号はなぜ青か。言語の線引きは、世界を切り分けている。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">5 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">言語が思考を制約するか(サピア=ウォーフ仮説)</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ピダハン語</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">時制のない言語と時間感覚</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">手話は完全な言語</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">絵文字は言語か</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §5.2 論理の届かぬ場所 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§5.2</span>
-      <span class="section-name">論理の届かぬ場所</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/godel_incompleteness">
-        <div class="card-cat">数学・論理</div>
-        <div class="card-tt">ゲーデルの不完全性定理</div>
-        <div class="card-dk">数学を完璧に基礎づける30年の夢を、25歳の男が数ページで終わらせた。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/turing_test">
-        <div class="card-cat">思考実験・哲学</div>
-        <div class="card-tt">チューリングテストの限界</div>
-        <div class="card-dk">75年前のテストは、AI時代にもまだ意味を持つのか。</div>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">2 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">数学は発見か発明か</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">地図は領土ではない(コージブスキー)</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §5.3 情報の網のなか -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§5.3</span>
-      <span class="section-name">情報の網のなか</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/skeuomorphism">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">スキューモーフィズム</div>
-        <div class="card-dk">カメラのシャッター音。存在しないはずの音が必要な理由。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/attention_economy">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">アテンション・エコノミー</div>
-        <div class="card-dk">情報ではなく注意が希少資源になった。予言が日常になった。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/filter_bubble">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">フィルターバブルとエコーチェンバー</div>
-        <div class="card-dk">同じ検索語でも、返ってくる結果は隣の人と違う。</div>
-      </a>
-    </div>
-  </div>
-
-  <!-- §5.4 科学の足元 -->
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">§5.4</span>
-      <span class="section-name">科学の足元</span>
-    </div>
-    <div class="cg">
-      <a class="card" href="https://qualiajournal.com/correlation_causation">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">相関は因果ではない</div>
-        <div class="card-dk">数字が一緒に動くだけでは、原因とは言えない。</div>
-        <span class="card-xref-note">※ Chapter 2 §2.4「数字に裏切られる」でも扱う</span>
-      </a>
-      <a class="card" href="https://qualiajournal.com/replication_crisis">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">再現性の危機</div>
-        <div class="card-dk">心理学100本中、追試で再現できたのは36本。科学は自己訂正しているか。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/black_swan">
-        <div class="card-cat">科学と文化</div>
-        <div class="card-tt">黒い白鳥</div>
-        <div class="card-dk">999日の正常が1000日目に裏切る。帰納法の限界。</div>
-      </a>
-      <a class="card" href="https://qualiajournal.com/narrative_fallacy">
-        <div class="card-cat">認知バイアス</div>
-        <div class="card-tt">ナラティブの誤謬</div>
-        <div class="card-dk">乱数のチャートにも、脳は必ず物語を読み取ってしまう。</div>
-        <span class="card-xref-note">※ Chapter 2 §2.1「物語をほしがる」でも扱う</span>
-      </a>
-    </div>
-    <details class="cs-list">
-      <summary>Coming Soon<span class="cs-list-head-count">2 articles</span></summary>
-      <div class="cs-rows">
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">二重盲検法はなぜ必要か</span></div>
-        <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">水の結晶実験はなぜ科学ではないか</span></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- §5.5 世界の縁(ふち) ※潜在小節(タイトルのみ表示) -->
-  <!-- POTENTIAL SECTION
-       §5.5 世界の縁(ふち)
-       完成0、Ch.5 特別ルールでタイトルのみ表示
-       立ち上げ条件:
-       - P-03 宇宙はシミュレーションかもしれない
-       - H-09 なぜ何もないのではないか
-       - O-11 ニュートンのバケツ
-       - O-09 無限ホテル(ヒルベルト)
-  -->
-  <div class="section section-tentative">
-    <div class="section-head">
-      <span class="section-num">§5.5</span>
-      <span class="section-name">世界の<ruby>縁<rt>ふち</rt></ruby></span>
-    </div>
-    <p class="section-tentative-note">この小節はまだ準備中です。</p>
-  </div>
-</section>
-
-<!-- ======================================== EPILOGUE epigraph ======================================== -->
-<div class="epilogue-wrap fade">
-  <div class="epigraph" style="margin:0 auto;padding:0;">
-    <hr class="epigraph-rule">
-    <p>どれも、誰かが夢中になって追いかけてきたものだ。</p>
-    <p>同じ世界を見ていたはずなのに、見えていたものは、ひとりひとり違っていた。</p>
-    <p>いまあなたは、ひとり、その先にいる。</p>
-    <hr class="epigraph-rule-bottom">
-  </div>
-</div>
-
-<!-- ======================================== EPILOGUE card (Coming Soon) ======================================== -->
-<div class="epilogue-card-wrap fade">
-  <div class="cs-card-big">
-    <div class="cs-card-big-kicker">Qualia Journal / Afterword</div>
-    <div class="cs-card-big-label">Coming Soon</div>
-  </div>
-</div>
-
-<!-- ======================================== APPENDIX intro ======================================== -->
-<div class="appendix-intro fade">
-  <hr class="appendix-intro-rule">
-  <div class="appendix-intro-label">Appendix</div>
-  <p class="appendix-intro-text">本編の外側に置かれた、博物館のような四つの部屋。数、生命、物質、そして答えのない問い。</p>
-</div>
-
-<!-- ========================================
-     APPENDIX I — 数の風景
-     ======================================== -->
-<section class="appendix fade" id="app1">
-  <div class="appendix-header">
-    <span class="appendix-label">Appendix I</span>
-    <h3 class="appendix-title">数の風景</h3>
-    <div class="appendix-meta">
-      <span class="appendix-meta-count">公開済み <strong>12</strong> 本 / 全 21 本</span>
-    </div>
-    <div class="chapter-progress"><div class="chapter-progress-fill" style="width:57.1%;"></div></div>
-  </div>
-  <div class="cg">
-    <a class="card" href="https://qualiajournal.com/fibonacci">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">フィボナッチ数列と自然のパターン</div>
-      <div class="card-dk">ひまわりの種、貝の螺旋。自然は数列を知っていた。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/mandelbrot_set">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">マンデルブロ集合</div>
-      <div class="card-dk">単純な式から生まれる無限の複雑さ。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/langton_ant">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">ラングトンのアリ</div>
-      <div class="card-dk">単純な規則から突然の秩序が生まれる瞬間。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/life_game">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">ライフゲーム</div>
-      <div class="card-dk">設計者なしに移動体・自己複製・コンピュータが出現する。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/why_base">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">なぜ10進数なのか</div>
-      <div class="card-dk">数学的に最適な基数は10ではない。指が10本あるという偶然。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/why_binary">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">なぜ2進数か</div>
-      <div class="card-dk">ライプニッツからシャノンまで。2進数が選ばれた300年の必然。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/boids">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">群れに指揮者はいない</div>
-      <div class="card-dk">3つの単純なルールで数千の個体が一糸乱れぬ動きを見せる。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/self_organized_criticality">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">自己組織化臨界現象(砂山モデル)</div>
-      <div class="card-dk">書類の山が崩れるのと、地震と、神経の発火は、同じ形をしている。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/small_world">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">六次の隔たり</div>
-      <div class="card-dk">友達の友達は友達。それでも世界の誰にでも数ステップで届く。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/positional_notation">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">位取り記数法の革命</div>
-      <div class="card-dk">ローマ数字で38×17を計算してみればわかる。位取りが何を変えたか。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/schelling_segregation">
-      <div class="card-cat">数学・論理</div>
-      <div class="card-tt">シェリングの分居モデル</div>
-      <div class="card-dk">全員が寛容でも街は分かれていく。創発的分断のシミュレーター。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/hilbert_hotel">
-      <div class="card-cat">思考実験・哲学</div>
-      <div class="card-tt">満室のホテル、だが客はまだ泊まれる</div>
-      <div class="card-dk">満室でも無限の客が入れる。無限を操作してみる思考実験。</div>
-    </a>
-  </div>
-  <details class="cs-list">
-    <summary>Coming Soon<span class="cs-list-head-count">11 articles</span></summary>
-    <div class="cs-rows">
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">無限にも大きさがある(カントール)</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">バナッハ=タルスキーの逆説</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">オイラーの等式</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">コラッツ予想</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ラムジー理論</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">黄金比は本当に美しいか</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ゼロの発明</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">フラクタルと海岸線のパラドックス</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">虚数はなぜ実在するか</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">べき乗則とスケールフリーネットワーク</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">弱い紐帯の強さ</span></div>
-    </div>
-  </details>
-</section>
-
-<!-- ========================================
-     APPENDIX II — 生命の風景
-     ======================================== -->
-<section class="appendix fade" id="app2">
-  <div class="appendix-header">
-    <span class="appendix-label">Appendix II</span>
-    <h3 class="appendix-title">生命の風景</h3>
-    <div class="appendix-meta">
-      <span class="appendix-meta-count">公開済み <strong>5</strong> 本 / 全 23 本</span>
-    </div>
-    <div class="chapter-progress"><div class="chapter-progress-fill" style="width:21.7%;"></div></div>
-  </div>
-  <div class="cg">
-    <a class="card" href="https://qualiajournal.com/plant_communication">
-      <div class="card-cat">生命・進化</div>
-      <div class="card-tt">植物は会話しているかもしれない</div>
-      <div class="card-dk">傷ついた植物が放つ分子が隣の植物の防御遺伝子を起動する。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/slime_mold_intelligence">
-      <div class="card-cat">生命・進化</div>
-      <div class="card-tt">脳がなくても、考えられる——粘菌の知性</div>
-      <div class="card-dk">脳も神経も持たない単細胞生物が、迷路を解き、鉄道網を設計する。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/naked_mole_rat">
-      <div class="card-cat">生命・進化</div>
-      <div class="card-tt">ハダカデバネズミと老化の謎</div>
-      <div class="card-dk">哺乳類で唯一「死の法則」を破った生き物。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/cellular_turnover">
-      <div class="card-cat">生命・進化</div>
-      <div class="card-tt">細胞は数年で入れ替わる</div>
-      <div class="card-dk">「七年で別人」は半分しか正しくない。変わるものと変わらないもの。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/evolution_no_purpose">
-      <div class="card-cat">生命・進化</div>
-      <div class="card-tt">進化に目的はない</div>
-      <div class="card-dk">進化は坂道を登っているのではない。壁ぎわの酔っ払い歩行だった。</div>
-    </a>
-  </div>
-  <details class="cs-list">
-    <summary>Coming Soon<span class="cs-list-head-count">18 articles</span></summary>
-    <div class="cs-rows">
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">細菌の方が多い</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ミトコンドリアはもと別の生物</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ジャンクDNA</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">神経細胞は一生交換されない</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">タコの色覚</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ウイルスは生物か</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ヒトゲノムの8%はウイルス由来</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">老化はプログラムか偶然か</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">鳥のさえずりと方言</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">イルカの名前呼び</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">テロメアと老化時計</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">クマムシの不死性</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">不老不死のクラゲ</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">CRISPR</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">収斂進化</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">赤の女王仮説</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">カンブリア爆発</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">硬さにも種類がある</span></div>
-    </div>
-  </details>
-</section>
-
-<!-- ========================================
-     APPENDIX III — 物質と物理の風景
-     ======================================== -->
-<section class="appendix fade" id="app3">
-  <div class="appendix-header">
-    <span class="appendix-label">Appendix III</span>
-    <h3 class="appendix-title">物質と物理の風景</h3>
-    <div class="appendix-meta">
-      <span class="appendix-meta-count">公開済み <strong>6</strong> 本 / 全 20 本</span>
-    </div>
-    <div class="chapter-progress"><div class="chapter-progress-fill" style="width:30.0%;"></div></div>
-  </div>
-  <div class="cg">
-    <a class="card" href="https://qualiajournal.com/piezoelectric_quartz">
-      <div class="card-cat">物理・宇宙</div>
-      <div class="card-tt">石を押すと、電気が生まれる</div>
-      <div class="card-dk">圧電効果がデジタル機器の心臓を動かしている。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/three_body_problem">
-      <div class="card-cat">物理・宇宙</div>
-      <div class="card-tt">三体問題と決定論的カオス</div>
-      <div class="card-dk">ニュートンは正しかった。それでも天体を一つ増やすと、未来は読めない。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/quantum_computer">
-      <div class="card-cat">物理・宇宙</div>
-      <div class="card-tt">量子コンピューターは「速い」のではない</div>
-      <div class="card-dk">「間違った答えを打ち消す」装置。速さではなく問いの立て方が違う。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/maxwell_demon">
-      <div class="card-cat">物理・宇宙</div>
-      <div class="card-tt">悪魔は記憶している</div>
-      <div class="card-dk">情報を消すには熱がかかる。150年の悪魔がついに退治された日。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/quantum_entanglement">
-      <div class="card-cat">物理・宇宙</div>
-      <div class="card-tt">量子もつれ</div>
-      <div class="card-dk">瞬時に決まるのに信号は送れない。相関と通信は別物。</div>
-    </a>
-    <a class="card" href="https://qualiajournal.com/ship_and_bucket">
-      <div class="card-cat">物理・宇宙</div>
-      <div class="card-tt">動いているとは何か</div>
-      <div class="card-dk">ガリレオの船とニュートンのバケツ。「動く」の定義が400年揺れている。</div>
-    </a>
-  </div>
-  <details class="cs-list">
-    <summary>Coming Soon<span class="cs-list-head-count">15 articles</span></summary>
-    <div class="cs-rows">
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">原子はほぼ空っぽ</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">光速は上限</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">時間は場所によって速さが違う</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">宇宙の95%は正体不明</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">あなたは星のかけら</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">プランクスケール</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">トンネル効果</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ホログラフィック原理</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">液晶は固体でも液体でもない</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">メートルの定義は7回変わった</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">1秒はセシウム原子が決めている</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">キログラムの再定義</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">蒸気機関は改良の連鎖</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">印刷革命</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">標準時の発明</span></div>
-    </div>
-  </details>
-</section>
-
-<!-- ========================================
-     APPENDIX IV — 答えのない問い
-     ======================================== -->
-<section class="appendix fade" id="app4">
-  <div class="appendix-header">
-    <span class="appendix-label">Appendix IV</span>
-    <h3 class="appendix-title">答えのない問い</h3>
-    <div class="appendix-meta">
-      <span class="appendix-meta-count">公開済み <strong>1</strong> 本 / 全 5 本</span>
-    </div>
-    <div class="chapter-progress"><div class="chapter-progress-fill" style="width:20.0%;"></div></div>
-  </div>
-  <div class="cg">
-    <a class="card" href="https://qualiajournal.com/veil_of_ignorance">
-      <div class="card-cat">思考実験・哲学</div>
-      <div class="card-tt">無知のヴェール</div>
-      <div class="card-dk">性別も才能も収入も知らないまま、社会の仕組みを選べ。</div>
-    </a>
-  </div>
-  <details class="cs-list">
-    <summary>Coming Soon<span class="cs-list-head-count">4 articles</span></summary>
-    <div class="cs-rows">
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">フェルミのパラドックス</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">ムーアの法則の終焉</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">P≠NP問題</span></div>
-      <div class="cs-row"><span class="cs-row-dot">·</span><span class="cs-row-name">功利主義の計算は本当にできるか</span></div>
-    </div>
-  </details>
-</section>
+</main>
 
 <!-- ======================================== FOOTER ======================================== -->
 <footer>
@@ -1550,12 +539,12 @@ document.addEventListener('click',e=>{if(!e.target.closest('.tip')&&!e.target.cl
 document.addEventListener('keydown',e=>{if(e.key==='Escape')_tipCloseToast();});
 
 // shared header js
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
   document.getElementById('menuPanel').classList.remove('open');
   document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-  document.getElementById('menuPanel').classList.add('open');
+  document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
   document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
@@ -1579,5 +568,6 @@ sInput.addEventListener('input',function(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverlay.classList.remove('open');}});
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>if(matchMedia('(hover:none)').matches){const o=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('ugoku',x.isIntersecting)),{rootMargin:'-35% 0px -40% 0px'});document.querySelectorAll('.tb').forEach(e=>o.observe(e))}</script>
 </body>
 </html>

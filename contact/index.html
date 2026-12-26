@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://qualiajournal.com/contact/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -103,6 +103,7 @@ a{color:inherit;text-decoration:none;}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -178,6 +179,39 @@ header.mh{padding:0 20px;}
 <meta name="twitter:description" content="Qualia Journalへの連絡先、プライバシーポリシー。">
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Contact — Qualia Journal","description":"お問い合わせ","url":"https://qualiajournal.com/contact","inLanguage":"ja"}</script>
+<link id="koukoku-f" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 残りの3ページ共通（帯・地・見出し・本文） */
+html body{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;color:#2f2417;}
+html body header.mh{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;}
+html body main#nk :is(h1,h2,h3){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;word-break:auto-phrase;text-wrap:balance;}
+html body main#nk h1 em{font-style:normal;color:#8b1a1a;}
+html body main#nk h2{font-size:clamp(23px,3vw,30px);line-height:1.5;margin-bottom:22px;}
+html body main{display:block;max-width:804px;margin:0 auto;}
+/* 太線と細線の組 */
+.about-section,.contact-section{position:relative;border:0!important;border-top:3px solid #2b2014!important;padding:34px 0 60px!important;}
+.about-section::before,.contact-section::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+.about-body,.contact-body{max-width:none;padding:0;}
+.sec-rule{display:none;}
+.about-text,.policy-text,html body .prose .body-text{font-family:'Source Serif 4',serif;font-size:17px;font-weight:400;line-height:2;color:#2f2417;border-left:2px solid #cbbfa6;padding-left:18px;}
+.about-text strong{color:#2b2014;font-weight:700;}
+.about-text em{font-style:normal;font-weight:600;}
+/* 押せる所（トップのボタンと同じ形） */
+.osu{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font:800 16px/1.4 'Kaisei Tokumin',serif;color:#2b2014;background:#f7f1e3;border:3px solid #2b2014;border-radius:0;box-shadow:inset 0 0 0 3px #f7f1e3,inset 0 0 0 4px #2b2014;padding:13px 30px 14px;letter-spacing:0;cursor:pointer;}
+.osu:hover{color:#f7f1e3;background:#2b2014;box-shadow:inset 0 0 0 3px #2b2014,inset 0 0 0 4px #f7f1e3;}
+main a:focus-visible,main button:focus-visible{outline:3px solid #8b1a1a;outline-offset:4px;}
+@media(max-width:900px){html body main{margin:0 48px;}}
+@media(max-width:720px){html body main{margin:0 20px;}.about-section,.contact-section{padding:26px 0 46px!important;}.about-text,.policy-text,html body .prose .body-text{font-size:16.5px;padding-left:16px;}}
+.contact-hero{max-width:none;border:3px solid #2b2014;outline:1px solid #2b2014;outline-offset:-9px;background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;margin:52px 0 60px;padding:38px 48px 38px 56px;display:grid;grid-template-columns:215px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:48px;}
+.hito{grid-row:1/5;width:100%;height:auto;display:block;}
+.contact-hero h1{grid-row:2;}#emailTarget{grid-row:3;}
+.contact-kicker{display:none;}
+.contact-hero h1{font-size:clamp(24px,3.6vw,36px);line-height:1.6;margin-bottom:28px;}
+.email-addr{font-family:'JetBrains Mono',monospace;font-size:18px;min-height:52px;display:flex;align-items:center;overflow-wrap:anywhere;}
+.contact-section:last-child{padding-bottom:90px!important;}
+.policy-text{font-size:16px;}
+@media(max-width:720px){.contact-hero{margin:28px 0 40px;padding:34px 24px 40px;grid-template-columns:minmax(0,1fr);grid-template-rows:none;justify-items:center;text-align:center;}.hito{grid-row:1;width:150px;margin-bottom:20px;}.email-addr{font-size:15px;}.contact-hero .osu{padding:13px 18px 14px;}}
+</style>
 </head>
 <body>
 
@@ -193,7 +227,7 @@ header.mh{padding:0 20px;}
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -203,6 +237,16 @@ header.mh{padding:0 20px;}
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -239,13 +283,15 @@ header.mh{padding:0 20px;}
   <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
   <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
 </header>
+<main id="nk">
 
 
 <div class="contact-hero fade">
+  <img class="hito" src="/assets/top/kangaeru.webp" width="462" height="715" alt="ロダンの「考える人」">
   <p class="contact-kicker">Contact</p>
   <h1>何かございましたら、こちらまで。</h1>
   <div id="emailTarget">
-    <button class="email-reveal-link" id="revealBtn">メールアドレスを表示 →</button>
+    <button class="osu" id="revealBtn">メールアドレスを表示 →</button>
   </div>
 </div>
 
@@ -258,7 +304,7 @@ header.mh{padding:0 20px;}
     </div>
     <h2>プライバシーポリシー</h2>
     <p class="policy-text">
-      当サイトでは現在、Cookieの発行、アクセス解析ツール、広告サービスの導入は行っていません。お問い合わせを通じていただいた情報は、返信・対応の目的にのみ使用します。これらのサービスを導入した場合は、本ページを更新します。
+      当サイトでは、閲覧状況を把握するために、アクセス解析サービス「Cloudflare Web Analytics」を利用しています。Cookieを使わずに、閲覧されたページや参照元などを集計するもので、個人を特定するためには使用しません。広告サービスの導入は行っていません。お問い合わせを通じていただいた情報は、返信・対応の目的にのみ使用します。利用するサービスを変更した場合は、本ページを更新します。
     </p>
   </div>
 
@@ -275,6 +321,7 @@ header.mh{padding:0 20px;}
 
 </div>
 
+</main>
 <footer>
   <div class="footer-inner">
     <div>
@@ -337,12 +384,12 @@ document.querySelectorAll('.fade').forEach(el=>io.observe(el));
   }
 })();
 
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
 document.getElementById('menuPanel').classList.remove('open');
 document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
 document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);

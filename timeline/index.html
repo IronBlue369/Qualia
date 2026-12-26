@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>年表 — Qualia Journal</title>
+<title>知の年表 — Qualia Journal</title>
 <link rel="canonical" href="https://qualiajournal.com/timeline/">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -92,6 +92,7 @@ a{text-decoration:none;color:inherit}
 .menu-backdrop.open{display:block;}
 .menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
 .menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
 .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
 .menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
 .menu-head-name span{color:#8b1a1a;}
@@ -190,6 +191,176 @@ header.mh{padding:0 20px;}
 <meta name="twitter:description" content="ひとつの発見は、別の問いの種だった">
 <meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"知の年表 — Qualia Journal","description":"ひとつの発見は、別の問いの種だった","url":"https://qualiajournal.com/timeline","inLanguage":"ja"}</script>
+<link id="koukoku-f" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 2ページ共通：地・題名・戻る案内 */
+html body{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;color:#2f2417;}
+html body header.mh{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;}
+html body .page-header{max-width:960px;padding:52px 28px 0;box-sizing:border-box;}
+html body .page-title{font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;font-size:clamp(36px,5.6vw,56px);line-height:1.3;letter-spacing:.08em;text-indent:.08em;margin:0;}
+html body .page-subtitle{font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16.5px;line-height:1.95;color:#2b2014;max-width:none;margin:14px 0 0;word-break:auto-phrase;text-wrap:balance;}
+html body .toc-back{max-width:960px;box-sizing:border-box;border:0;padding:20px 28px 64px;}
+html body .toc-back a{font:700 16px/1.6 'Shippori Mincho B1',serif;color:#8b1a1a;letter-spacing:0;border-bottom:1px solid #8b1a1a;}
+html body .toc-back svg{display:none;}
+.nb{white-space:nowrap;}
+@media(max-width:720px){html body .page-header{padding:34px 20px 0;}html body .page-subtitle{font-size:15px;}html body .toc-back{padding:16px 20px 48px;}}
+/* 絵の代わりの大きな文字 */
+.moji{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:27/16;font:400 42px/1 'Abril Fatface',serif;color:#2b2014;}
+.moji small{font:800 .42em/1 'Kaisei Tokumin',serif;color:#8b1a1a;margin-left:.1em;align-self:center;padding-top:.7em;}
+.moji.long{font-size:25px;}
+/* 案：時代ごとの新聞の一面 */
+#app{max-width:1120px;margin:44px auto 0;padding:0 28px 40px;}
+.men{background:#f7f1e3 url(/assets/top/kami.webp);background-size:512px;background-blend-mode:multiply;border:1px solid #2b2014;padding:20px 26px 30px;margin:0 0 46px;position:sticky;transform-origin:50% 38vh;box-shadow:5px 5px 0 #d9cdb2,6px 6px 0 #2b2014,0 -14px 34px rgba(43,32,20,.2);}
+.men:nth-child(even){transform:rotate(.35deg);}.men:nth-child(odd){transform:rotate(-.25deg);}
+.dai{display:flex;justify-content:space-between;align-items:baseline;gap:20px;font:700 15px/1.6 'Shippori Mincho B1',serif;color:#2b2014;border-bottom:3px double #2b2014;padding-bottom:8px;}
+.dai b{color:#8b1a1a;}
+/* 上段：縦の大見出し＋縦書きの記事＋主役の絵 */
+.ue{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 26px;min-height:520px;box-sizing:border-box;padding:20px 0 22px;border-bottom:3px solid #2b2014;}
+.midashi{writing-mode:vertical-rl;background:#2b2014 repeating-linear-gradient(180deg,rgba(247,241,227,.13) 0 1px,transparent 1px 4px);color:#f7f1e3;font:800 60px/1.25 'Kaisei Tokumin',serif;letter-spacing:.05em;padding:24px 16px;height:auto;grid-column:3;grid-row:1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;outline:1px solid #2b2014;outline-offset:3px;}
+html body .midashi{color:#f7f1e3;}
+.midashi.naga{font-size:48px;}
+.tate{writing-mode:vertical-rl;text-orientation:upright;font:600 16px/30px 'Shippori Mincho B1',serif;color:#2f2417;width:var(--tw);height:var(--th);box-sizing:border-box;margin:0;border-top:1px solid #a8987c;padding-top:12px;grid-column:2;grid-row:1;}
+.tate .y{text-combine-upright:none;letter-spacing:-.08em;}
+.shu{position:relative;grid-column:1/3;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) var(--tw);gap:26px;color:#2b2014;}
+.ji{align-self:end;padding-top:calc(var(--th) + 22px);}
+.shu .e{min-height:0;display:flex;align-items:center;justify-content:center;}.shu .e img{width:100%;max-height:560px;object-fit:contain;}.shu .moji{font-size:120px;width:auto;}
+.nen{font:400 76px/1 'Abril Fatface',serif;color:#8b1a1a;display:block;}.nen small{font:700 15px/1.3 'Shippori Mincho B1',serif;display:block;}
+.shu h3{font:800 31px/1.45 'Kaisei Tokumin',serif;color:#2b2014;margin:8px 0 6px;word-break:auto-phrase;text-wrap:balance;}
+.shu p{font:600 16px/1.8 'Shippori Mincho B1',serif;color:#2f2417;margin:0;}
+/* 下段：小さな記事を段で組む */
+.shita{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin:6px -13px 0;}
+.kj{grid-column:span 3;position:relative;padding:18px 13px 20px;border-bottom:1px solid #a8987c;color:#2b2014;}
+.kj::before{content:'';position:absolute;left:0;top:16px;bottom:16px;border-left:1px solid #a8987c;}
+.kj.hd::before{display:none;}
+.kj .nen{font-size:34px;color:#2b2014;}
+.kj .e{height:112px;margin:10px 0 8px;display:flex;align-items:center;justify-content:center;}.kj .e img{max-width:100%;max-height:112px;object-fit:contain;}.kj .e svg{width:100%;height:100%;}.kj .moji{font-size:52px;width:auto;}.kj .long{font-size:32px;}
+.kj h3{font:800 18.5px/1.5 'Kaisei Tokumin',serif;color:#2b2014;margin:0 0 4px;word-break:auto-phrase;}
+.kj p{font:600 14px/1.75 'Shippori Mincho B1',serif;color:#4a3c2a;margin:0;}
+.kj.w{grid-column:span 6;}.kj.w .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;}.kj.w .e{height:158px;}.kj.w .e img{max-height:158px;}.kj.w h3{font-size:23px;}
+.kj.t{grid-column:span 4;}
+.kj a::after,.shu a::after{content:'';position:absolute;inset:0;}.kj a,.shu a{color:inherit;}
+.kj:hover h3,.shu:hover h3{color:#8b1a1a;}.kj:has(a:focus-visible){outline:3px solid #8b1a1a;outline-offset:-3px;}
+.onaji{grid-column:1/-1;background:#2b2014;color:#f7f1e3;font:600 15.5px/1.85 'Shippori Mincho B1',serif;padding:12px 18px;margin:16px 13px 0;}
+.onaji b{font:400 22px/1 'Abril Fatface',serif;margin-right:12px;color:#e9c9a0;}
+.jun{font:700 13px/1.4 'Shippori Mincho B1',serif;border:1px solid #6a5a45;color:#6a5a45;padding:1px 7px;margin-left:8px;}
+@media(max-width:860px){#app{padding:0 14px 20px;margin-top:28px;}.men{padding:14px 14px 18px;margin-bottom:30px;}.dai{font-size:13px;}
+.ue{gap:0 14px;grid-template-columns:minmax(0,1fr) auto;min-height:0;}.ji{padding:0;align-self:auto;}.midashi,.midashi.naga{font-size:33px;padding:14px 9px;height:360px;}.shu{grid-column:1;grid-row:1;grid-template-columns:minmax(0,1fr);gap:8px;align-content:center;}.midashi{grid-column:2;grid-row:1;}.shu .e{height:130px;}.shu .e img{max-height:130px;}.shu .moji{font-size:64px;}.nen{font-size:46px;}.shu h3{font-size:21px;margin:4px 0;}.shu p{font-size:13.5px;}
+.tate{grid-column:1/-1;grid-row:2;width:auto;line-height:1.9;writing-mode:horizontal-tb;height:auto;font-size:15px;margin-top:16px;justify-self:auto;}
+.kj,.kj.t{grid-column:span 6;}.kj.w{grid-column:1/-1;}.kj .nen{font-size:28px;}.kj h3{font-size:16.5px;}.kj.w h3{font-size:19px;}.kj p{font-size:13px;}.kj .e{height:92px;}.kj .e img{max-height:92px;}.onaji{font-size:14px;padding:10px 13px;}}
+/* 時代の帯 */
+.jidai{position:sticky;bottom:0;z-index:5;display:flex;margin:0 calc(50% - 50vw);background:#2b2014;border-top:1px solid #2b2014;overflow-x:auto;scrollbar-width:none;}
+.jidai button{flex:1 0 auto;background:none;border:0;border-left:1px solid #5a4a35;color:#eadfc6;font:700 14px/1.4 'Shippori Mincho B1',serif;padding:12px 14px;cursor:pointer;white-space:nowrap;}
+.jidai button:first-child{border:0;}.jidai button[aria-current=true]{background:#8b1a1a;color:#fff6e0;}.jidai button:hover:not([aria-current=true]){background:#46361f;}.jidai button:focus-visible{outline:2px solid #f0c987;outline-offset:-4px;}
+html body{overflow-x:clip;}html{overflow-x:clip;}
+.kj p,.shu p{word-break:auto-phrase;text-wrap:pretty;}
+/* 案：大きな発見を軸にした年表（1時代） */
+.men{transform:none!important;position:relative!important;}
+.kasira2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;padding:26px 4px 26px 0;border-bottom:3px solid #2b2014;}
+.kasira2>div{align-self:center;}.kasira2 .midashi{grid-column:2;height:360px;font-size:62px;}
+.ichi2{font:800 46px/1.45 'Kaisei Tokumin',serif;color:#2b2014;margin:0 0 24px;}
+.san{list-style:none;margin:0;padding:0;border-top:1px solid #a8987c;}.san li{border-bottom:1px solid #a8987c;}.san a{display:flex;align-items:baseline;gap:18px;padding:8px 0;font:800 19px/1.5 'Kaisei Tokumin',serif;color:#2b2014;text-decoration:none;}.san b{font:400 19px/1 'Abril Fatface',serif;color:#8b1a1a;width:112px;flex:none;}.san a:hover{color:#8b1a1a;}
+/* 早見図 */
+.haya{position:relative;height:452px;margin:26px 0 8px;--L:104px;--W:calc(100% - 104px);}
+.haya i{font-style:normal;}
+.hk{position:absolute;top:26px;bottom:0;left:calc(var(--L) + var(--W)*var(--a));width:calc(var(--W)*(var(--z) - var(--a)));}.hk:nth-of-type(2){background:#ece0c6;}
+.hy{position:absolute;top:0;left:calc(var(--L) + var(--W)*var(--y));transform:translateX(-50%);font:400 15px/20px 'Abril Fatface',serif;color:#2b2014;}
+.hr{position:absolute;left:0;top:calc(66px + 84px*var(--r));transform:translateY(-50%);font:800 16.5px/1.4 'Kaisei Tokumin',serif;color:#2b2014;}
+.hl{position:absolute;left:var(--L);right:0;top:calc(65px + 84px*var(--r));height:2px;background:#2b2014;}
+.hp{position:absolute;left:calc(var(--L) + var(--W)*var(--y));top:calc(66px + 84px*var(--r));width:0;height:0;color:#2b2014;text-decoration:none;}
+.hp u{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#8b1a1a;border:3px solid #f7f1e3;box-sizing:border-box;box-shadow:0 0 0 2px #2b2014;}.hp.o u{left:-12px;top:-12px;width:24px;height:24px;}
+.hp span{position:absolute;top:12px;left:0;transform:translateX(-50%);white-space:nowrap;font:700 14.5px/1.4 'Shippori Mincho B1',serif;padding:2px 4px;}.hp.up span{top:auto;bottom:12px;}.hp.o span{font-weight:800;font-size:16px;}
+.hp:hover span,.hp:focus-visible span{background:#8b1a1a;color:#f7f1e3;}
+/* 期 */
+.ki{scroll-margin-top:70px;margin-top:38px;}
+.ki>header{background:#2b2014 repeating-linear-gradient(0deg,rgba(247,241,227,.1) 0 1px,transparent 1px 4px);color:#f7f1e3;padding:22px 26px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 34px;align-items:end;}
+.ki .kn{font:400 23px/1.3 'Abril Fatface',serif;color:#e9c9a0;grid-column:1;}html body .ki header h2{color:#f7f1e3;font:800 31px/1.45 'Kaisei Tokumin',serif;margin:0;grid-column:1;word-break:auto-phrase;text-wrap:balance;}
+html body .ki header p{color:#f7f1e3;font:600 15.5px/1.9 'Shippori Mincho B1',serif;margin:0;grid-column:2;grid-row:1/3;align-self:center;word-break:auto-phrase;}
+.yoo{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;border-bottom:1px solid #2b2014;padding:11px 4px;font:600 14.5px/1.6 'Shippori Mincho B1',serif;color:#4a3c2a;}.yoo b{color:#2b2014;}.yoo i{font:400 16px/1 'Abril Fatface',serif;color:#2b2014;margin-right:7px;}
+/* 発見 */
+.hk1{display:grid;grid-template-columns:168px minmax(0,1fr) 214px;gap:0 34px;padding:34px 0 34px;position:relative;scroll-margin-top:64px;}
+.hk1::before{content:'';position:absolute;left:182px;top:0;bottom:0;width:6px;background:#2b2014;}
+.hk1::after{content:'';position:absolute;left:175px;top:47px;width:20px;height:20px;box-sizing:border-box;border:5px solid #2b2014;border-radius:50%;background:#f7f1e3;}
+.hk1.big::after{background:#8b1a1a;width:28px;height:28px;left:171px;top:46px;}
+.hd1{text-align:right;padding-right:12px;}.hd1 .nen{font-size:54px;}.big .hd1 .nen{font-size:64px;}
+.hd1 figure{margin:14px 0 0;}.sya{display:block;width:128px;height:156px;margin-left:auto;overflow:hidden;border:1px solid #2b2014;background:#e8dcc0;}.big .sya{width:148px;height:184px;}
+.sya img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) sepia(.35) contrast(1.18) brightness(1.04);mix-blend-mode:multiply;}
+.hd1 figcaption{font:700 13px/1.5 'Shippori Mincho B1',serif;color:#2b2014;margin-top:5px;}
+.hn{padding-left:14px;}
+.hn h3{font:800 27px/1.45 'Kaisei Tokumin',serif;color:#2b2014;margin:4px 0 12px;word-break:auto-phrase;text-wrap:balance;}.big .hn h3{font-size:36px;margin-top:0;}
+.hn p{font:600 16px/1.9 'Shippori Mincho B1',serif;color:#2f2417;margin:0;word-break:auto-phrase;text-wrap:pretty;}
+.hn .mae{color:#5c4d39;font-size:15px;margin-bottom:10px;}.mae b{display:inline-block;font:700 13px/1.5 'Shippori Mincho B1',serif;border:1px solid #5c4d39;padding:0 7px;margin-right:9px;}
+.big .ima{font-size:17px;}
+.ato{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px;margin:20px 0 0;padding:0;}
+.ato li{position:relative;border-top:2px solid #8b1a1a;padding-top:10px;font:600 13.5px/1.65 'Shippori Mincho B1',serif;color:#2f2417;word-break:auto-phrase;}
+.ato li::before{content:'';position:absolute;left:0;top:-6px;width:10px;height:10px;border-radius:50%;background:#8b1a1a;}.ato li::after{content:'';position:absolute;right:-16px;top:-2px;width:16px;height:2px;background:#8b1a1a;}.ato li:last-child::after{right:-2px;top:-6px;width:0;height:0;background:none;border:5px solid transparent;border-left:9px solid #8b1a1a;border-right:0;}
+.ato b{display:block;font:400 18px/1.35 'Abril Fatface','Kaisei Tokumin',serif;color:#8b1a1a;}
+/* 記事 */
+.kk>p{font:700 13px/1.5 'Shippori Mincho B1',serif;color:#8b1a1a;margin:6px 0 0;padding-bottom:6px;border-bottom:1px solid #a8987c;}
+.kc{display:block;text-decoration:none;color:#2b2014;border-bottom:1px solid #a8987c;padding:10px 0;text-align:center;}
+.ke img{max-width:100%;height:92px;object-fit:contain;display:block;margin:0 auto;}
+.kt{display:block;font:800 15px/1.55 'Kaisei Tokumin',serif;word-break:auto-phrase;text-wrap:balance;margin-top:6px;}.kc:hover .kt,.oj a:hover b{color:#8b1a1a;}
+.kc:not(:nth-child(2)){display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;text-align:left;}.kc:not(:nth-child(2)) .ke img{height:52px;}.kc:not(:nth-child(2)) .kt{font-size:13.5px;margin:0;grid-column:2;}
+.oj{border-top:3px double #2b2014;border-bottom:1px solid #2b2014;padding:14px 0 18px;margin-top:6px;}.oj>p{font:800 18px/1.4 'Kaisei Tokumin',serif;color:#2b2014;margin:0 0 10px;}
+.oj>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 30px;}.oj a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;font:600 13.5px/1.65 'Shippori Mincho B1',serif;color:#4a3c2a;word-break:auto-phrase;}.oj .ke img{height:80px;}.oj i{font:400 17px/1.2 'Abril Fatface',serif;color:#8b1a1a;display:block;}.oj b{display:block;font:800 17px/1.5 'Kaisei Tokumin',serif;color:#2b2014;}
+.cre{font:600 12px/1.7 'Shippori Mincho B1',serif;color:#6a5a45;margin:18px 0 0;}
+.ue2{display:flex;justify-content:space-between;align-items:center;gap:20px;}.kao{display:flex;gap:18px;padding-right:18px;margin-bottom:18px;}.kao a{text-decoration:none;text-align:center;}.kao .sya{width:124px;height:152px;}.kao i{display:block;font:400 24px/1.4 'Abril Fatface',serif;color:#8b1a1a;}
+.nasi .hn{grid-column:2/4;}.nasi .kk{display:none;}
+.ke em{display:block;text-align:center;font:400 62px/80px 'Abril Fatface',serif;color:#2b2014;}
+@media(max-width:860px){
+.kasira2{gap:14px;padding:18px 3px 18px 0;}.kasira2 .midashi{height:auto;font-size:38px;padding:14px 9px;}.ichi2{font-size:28px;margin-bottom:14px;}.san a{display:block;font-size:15.5px;padding:6px 0;}.san b{display:block;font-size:14px;width:auto;}
+/* 早見図は縦向き */
+.haya{height:800px;margin:18px 0 4px;--C:calc((100% - 36px)/5);}
+.hk{left:0;right:0;width:auto;bottom:auto;top:calc(48px + 752px*var(--a));height:calc(752px*(var(--z) - var(--a)));}
+.hy{left:0;top:calc(48px + 752px*var(--y));transform:translateY(-50%);font-size:13px;}
+.hr{left:calc(36px + var(--C)*(var(--r) + .5));top:0;transform:translateX(-50%);width:3.1em;text-align:center;font-size:13.5px;line-height:1.35;}
+.hl{left:calc(36px + var(--C)*(var(--r) + .5) - 1px);right:auto;width:2px;top:46px;height:754px;}
+.hp{left:calc(36px + var(--C)*(var(--r) + .5));top:calc(48px + 752px*var(--y));}
+.hp span,.hp.o span,.hp.up span{top:9px;bottom:auto;font-size:12.5px;line-height:1.25;background:#f7f1e3;padding:1px 2px;}.hp.o span{top:13px;}
+.ki{margin-top:26px;}.ki>header{display:block;padding:16px 16px;}html body .ki header h2{font-size:23px;margin:4px 0 8px;}html body .ki header p{font-size:14.5px;}.yoo{display:block;padding:10px 2px;}.yoo b,.yoo span{display:block;}
+.hk1,.hk1.big{display:block;padding:22px 0 24px 24px;}.hk1::before{left:4px;width:5px;}.hk1::after{left:-2px;top:36px;width:17px;height:17px;border-width:4px;}.hk1.big::after{left:-4px;top:38px;width:21px;height:21px;}
+.hd1{display:flex;justify-content:space-between;align-items:flex-start;text-align:left;padding:0;gap:12px;}.hd1 .nen,.big .hd1 .nen{font-size:50px;}.hd1 figure{margin:0;text-align:right;}.sya{width:92px;height:112px;}.big .sya{width:112px;height:138px;}.hd1 figcaption{font-size:12px;}
+.hn{padding:0;}.hn h3{font-size:22px;}.big .hn h3{font-size:26px;}.hn p,.big .ima{font-size:15.5px;}.hn .mae{font-size:14.5px;}
+.ato{display:block;margin-top:14px;border-left:2px solid #8b1a1a;padding:2px 0 0 14px;}.ato li{border:0;padding:0 0 9px;font-size:14px;}.ato li::before{left:-20px;top:7px;}.ato li::after,.ato li:last-child::after{display:none;}.ato b{font-size:17px;}
+.kk>p{margin-top:12px;}.kc,.kc:not(:nth-child(2)){display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;text-align:left;}.kc .ke img,.kc:not(:nth-child(2)) .ke img{height:54px;}.kc .kt{margin:0;font-size:15px;grid-column:2;}.kc:not(:has(.ke)) .kt{grid-column:1/-1;}
+.oj>div{grid-template-columns:minmax(0,1fr);}.oj a{grid-template-columns:86px minmax(0,1fr);}.oj .ke img{height:66px;}
+.ue2{display:block;}.kao{margin:0 0 12px;gap:10px;}.kao .sya{width:78px;height:92px;}.kao i{font-size:18px;}.ke em{font-size:44px;line-height:66px;}
+.haya .hp.tg span{top:auto;bottom:10px;}.haya .hp.tg.o span{bottom:14px;}.hr{word-break:keep-all;width:max-content;max-width:3.3em;}.dai{gap:8px;font-size:12px;white-space:nowrap;}
+}
+/* 全7時代版で足す分（nenpyo_a.css・nenpyo_d.css のあとに読む） */
+.men{scroll-margin-top:70px;margin-bottom:54px;}
+html body .midashi{word-break:auto-phrase;}.midashi.naka{font-size:47px!important;letter-spacing:.03em;}.midashi.naga{font-size:46px!important;line-height:1.3;}
+.kasira2 .ue2{gap:26px;}.san a span{flex:1;}.san b{width:128px;}
+.hp span{transform:none!important;bottom:auto!important;}
+.nen small{display:block;font:700 17px/1.3 'Shippori Mincho B1',serif;margin-top:4px;}
+.nen.mae0{font-family:'Abril Fatface','Kaisei Tokumin',serif;}.hd1 .mae0,.big .hd1 .mae0{font-size:46px;white-space:nowrap;}
+.kao .sya.zu{background:none;border:0;display:flex;align-items:center;}.kao .zu img{height:auto;object-fit:contain;filter:none;}.kao .sya.zu{width:150px;}
+.kc:not(:nth-child(2)) .ke em{font:400 40px/54px 'Abril Fatface','Kaisei Tokumin',serif;}
+.hiraku{display:none;}
+/* 冒頭：七つの時代 */
+.nana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:0 0 46px;}
+.nana a{display:flex;flex-direction:column;text-decoration:none;color:#2b2014;background:#f7f1e3;border:1px solid #2b2014;}
+.nana b{writing-mode:vertical-rl;height:292px;box-sizing:border-box;padding:18px 0;display:flex;align-items:center;justify-content:center;text-align:center;background:#2b2014 repeating-linear-gradient(180deg,rgba(247,241,227,.13) 0 1px,transparent 1px 4px);color:#f7f1e3;font:800 28px/1.4 'Kaisei Tokumin',serif;letter-spacing:.05em;word-break:auto-phrase;}
+.nana span{padding:12px 11px 14px;font:700 14.5px/1.7 'Shippori Mincho B1',serif;text-wrap:pretty;}
+.nana i{display:block;font:400 15px/1.35 'Abril Fatface','Kaisei Tokumin',serif;color:#8b1a1a;margin-bottom:7px;}
+.nana a:hover b,.nana a:focus-visible b{background-color:#8b1a1a;}
+@media(max-width:860px){
+.midashi.naga,.midashi.naka{font-size:30px!important;}.kasira2 .midashi{min-height:250px;}.san a span{display:block;}.san b{width:auto;}
+.nana{grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:30px;}.nana a{display:grid;grid-template-columns:128px minmax(0,1fr);}.nana b{writing-mode:horizontal-tb;height:auto;padding:10px 8px;font-size:16.5px;}.nana span{padding:9px 11px;font-size:13.5px;line-height:1.55;}.nana i{font-size:13.5px;margin-bottom:2px;}
+.haya .hp span,.haya .hp.o span{width:max-content;max-width:5.7em;white-space:normal;text-align:center;line-height:1.2;word-break:auto-phrase;}
+.ichi2{font-size:26px;}.haya .hp span.kn1{white-space:nowrap;max-width:none;}.haya .hk.hk{background:none;}.haya .k1{border-top:1px dashed #a8987c;border-bottom:1px dashed #a8987c;box-sizing:border-box;}.haya .k1:last-of-type{border-bottom:0;}
+.haya{height:860px;}.hl{height:814px;}.hk{top:calc(48px + 812px*var(--a));height:calc(812px*(var(--z) - var(--a)));}.hy,.hp{top:calc(48px + 812px*var(--y));}
+.kao .sya.zu{width:86px;}.nen small{font-size:14px;display:inline;margin-left:4px;}.hd1 .mae0,.big .hd1 .mae0{font-size:42px;}
+/* 折りたたみ */
+.hk1 .mae,.hk1 .ato,.hk1 .kk{display:none;}.hk1.op .mae{display:block;}.hk1.op .ato{display:block;}.hk1.op:not(.nasi) .kk{display:block;}
+.hk1.op .hn{display:block;}
+.hiraku{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:46px;margin-top:14px;padding:8px 14px;background:none;border:1px solid #2b2014;color:#2b2014;font:700 14.5px/1.4 'Shippori Mincho B1',serif;text-align:left;cursor:pointer;}
+.hiraku::after{content:'';width:9px;height:9px;border:solid #8b1a1a;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);}.op .hiraku::after{transform:translateY(2px) rotate(225deg);}.op .hiraku span{font-size:0;}.op .hiraku span::after{content:'閉じる';font-size:14.5px;}
+.hiraku:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px;}
+}
+
+.hp span.ku1{word-break:keep-all;overflow-wrap:normal}
+.hp span wbr{display:none}@media(max-width:860px){.hp span wbr{display:inline}}
+</style>
 </head>
 <body>
 
@@ -205,7 +376,7 @@ header.mh{padding:0 20px;}
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">97 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -215,6 +386,16 @@ header.mh{padding:0 20px;}
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
       <div class="menu-sec">
         <div class="menu-sec-lbl">このサイトについて</div>
@@ -253,14 +434,8 @@ header.mh{padding:0 20px;}
 </header>
 
 
-<div class="page-header fade">
-  <h1 class="page-title">年表</h1>
-  <p class="page-subtitle">ひとつの発見は、別の問いの種だった。<br>時間の流れのなかで、知のつながりを眺める。</p>
-</div>
-
-<div class="controls-wrap fade" id="controls"></div>
-
-<div class="tl" id="tl"></div>
+<div class="page-header"><h1 class="page-title">知の年表</h1><p class="page-subtitle">ひとつの発見は、別の問いの種だった。<br>時間の流れのなかで、知のつながりを眺める。</p></div>
+<main id="app"></main>
 <noscript>
 <div class="noscript-fallback">
 <p class="noscript-note">※ JavaScriptが無効な環境向けの静的な記事一覧です。通常の閲覧環境では動的な年表が表示されます。</p>
@@ -292,7 +467,7 @@ header.mh{padding:0 20px;}
 </section>
 <section class="noscript-era">
 <h2>1848– 1939 — 測る時代</h2>
-<p class="noscript-narrative">19世紀後半、科学は「知覚」と「行動」を測定可能なものとして扱い始めた。1863年、ヘルムホルツは空気の振動を分解して「音」を数学的に記述し、1873年にはゴルトンが正規分布で「平均的な人間」を描いた。測定は人間そのものに向かいはじめる。1887年、ポアンカレは三体問題に決定論の限界を見つけ、1916年にソシュールが『一般言語学講義』で「言語が世界を切り分ける」と述べた——観察される側が観察の枠組みに規定されるという認識である。1930年、モンドリアンは35年かけて赤い樹を直線と原色へ還元し、翌1931年、25歳のゲーデルが数学の完全性という夢を数ページで終わらせた。1938年、スキナーが箱の中のネズミを、ベンフォードが数字の先頭桁を、それぞれ数えていた。1939年、A=440Hzが国際標準となり、誕生日のパラドックスが論文になった——同じ年に第二次世界大戦が始まっている。</p>
+<p class="noscript-narrative">19世紀後半、科学は「知覚」と「行動」を測定可能なものとして扱い始めた。1863年、ヘルムホルツは空気の振動を分解して「音」を数学的に記述し、1873年にはゴルトンが正規分布で「平均的な人間」を描いた。測定は人間そのものに向かいはじめる。1887年、ポアンカレは三体問題に決定論の限界を見つけ、1916年にソシュールが『一般言語学講義』で「言語が世界を切り分ける」と述べた——観察される側が観察の枠組みに規定されるという認識である。1930年、モンドリアンは35年かけて赤い樹を直線と原色へ還元し、翌1931年、25歳のゲーデルが数学の完全性という夢を25ページで終わらせた。1938年、スキナーが箱の中のネズミを、ベンフォードが数字の先頭桁を、それぞれ数えていた。1939年、A=440Hzが国際標準となり、誕生日のパラドックスが論文になった——同じ年に第二次世界大戦が始まっている。</p>
 <ul class="noscript-list">
 <li><strong>1848</strong> [脳と意識] <a href="/real_self">「本当のその人」はどこにあるのか</a> — 鉄棒が脳を貫いた男は別人になった。「芯」と呼ぶものはどこにある。</li>
 <li><strong>1863</strong> [知覚・錯覚] <a href="/sound_does_not_exist">音は存在しない</a> — 空気の振動が存在するだけ。「音」は脳の解釈。</li>
@@ -304,14 +479,16 @@ header.mh{padding:0 20px;}
 <li><strong>1887</strong> [物理・宇宙] <a href="/three_body_problem">三体問題と決定論的カオス</a> — ニュートンは正しかった。それでも天体を一つ増やすと、未来は読めない。</li>
 <li><strong>1896</strong> [科学と文化] <a href="/correlation_causation">相関は因果ではない</a> — ピアソンの相関係数。アイスと溺死者数は相関するが因果ではない。</li>
 <li><strong>1896</strong> [知覚・錯覚] <a href="/thermal_grill">サーマルグリル錯覚</a> — 温かいものと冷たいものを交互に触ると「熱い痛み」を感じる。</li>
+<li><strong>1905</strong> [物理・宇宙] <a href="/time_dilation">時間は、一人に一つずつある</a> — 旅から帰ると、兄だけが年をとっていた。速く動くと、時間は遅れる。</li>
 <li><strong>1906</strong> [脳と意識] <a href="/proprioception">プロプリオセプション</a> — 目を閉じても自分の指先がわかる。失って初めて気づく感覚。</li>
 <li><strong>1907</strong> [科学と文化] <a href="/cubism">なぜ絵画を壊したのか</a> — ピカソとキュビズム。写真の登場が「見る」の意味を変えた。</li>
+<li><strong>1907</strong> [物理・宇宙] <a href="/gravity_and_time">りんごは、時間の遅い方へ落ちる</a> — 高い所の時計は、少し速く進む。その差が、りんごを落とす。</li>
 <li><strong>1913</strong> [認知バイアス] <a href="/gamblers_fallacy">ギャンブラーの誤謬</a> — ルーレットに記憶はない。それでも脳は次こそ赤が「来る」と叫ぶ。</li>
 <li><strong>1916</strong> [思考実験・哲学] <a href="/saussure_language_divides">言語が世界を切り分ける</a> — 青信号はなぜ青か。言語の線引きは、世界を切り分けている。</li>
 <li><strong>1920</strong> [社会心理学] <a href="/hallo_effect">ハロー効果</a> — 容姿が良い人は性格も良いと推測する。ひとつの特徴が全体を引っ張る。</li>
 <li><strong>1924</strong> [思考実験・哲学] <a href="/hilbert_hotel">満室のホテル、だが客はまだ泊まれる</a> — 満室でも無限の客が入れる。無限を操作してみる思考実験。</li>
 <li><strong>1930</strong> [科学と文化] <a href="/mondrian_reductionism">モンドリアンと還元主義</a> — 35年かけて、赤い樹から直線と原色だけの世界へ。</li>
-<li><strong>1931</strong> [数学・論理] <a href="/godel_incompleteness">ゲーデルの不完全性定理</a> — 数学を完璧に基礎づける30年の夢を、25歳の男が数ページで終わらせた。</li>
+<li><strong>1931</strong> [数学・論理] <a href="/godel_incompleteness">ゲーデルの不完全性定理</a> — 数学を完璧に基礎づける30年の夢を、25歳の男が25ページで終わらせた。</li>
 <li><strong>1935</strong> [物理・宇宙] <a href="/quantum_entanglement">量子もつれ</a> — 瞬時に決まるのに信号は送れない。相関と通信は別物。</li>
 <li><strong>1938</strong> [行動心理学] <a href="/skinner_box">スキナー箱</a> — ランダム報酬が最も強い依存を生む。ガチャの源流。</li>
 <li><strong>1938</strong> [数学・論理] <a href="/benford_law">ベンフォードの法則</a> — 自然界の数値の先頭桁は「1」が最も多い。不正検出にも。</li>
@@ -357,7 +534,7 @@ header.mh{padding:0 20px;}
 <li><strong>1976</strong> [知覚・錯覚] <a href="/mcgurk_effect">マクガーク効果</a> — 音声「ba」と口の動き「ga」。耳に届いた音は、顔を見ると書き換わる。</li>
 <li><strong>1979</strong> [認知バイアス] <a href="/loss_aversion">損失回避</a> — 得る喜びより失う苦痛の方が約2倍大きい。</li>
 <li><strong>1980</strong> [数学・論理] <a href="/mandelbrot_set">マンデルブロ集合</a> — z=z²+c。単純な式が無限の複雑さを生む。</li>
-<li><strong>1980</strong> [科学と文化] <a href="/skeuomorphism">スキューモーフィズム</a> — デジカメのシャッター音。存在しないものを模倣して安心させる。</li>
+<li><strong>1980</strong> [科学と文化] <a href="/skeuomorphism">スキューモーフィズム</a> — 画面の中のごみ箱や紙の絵。なくてもいいものを模倣して安心させる。</li>
 <li><strong>1981</strong> [認知バイアス] <a href="/framing_effect">フレーミング効果</a> — 「200人が助かる」と「400人が死ぬ」は同じなのに選択が変わる。</li>
 <li><strong>1981</strong> [生命・進化] <a href="/naked_mole_rat">ハダカデバネズミと老化の謎</a> — 30年以上生存、がんにほぼならない。老化の常識を覆す。</li>
 <li><strong>1982</strong> [思考実験・哲学] <a href="/mary_room">マリーの部屋</a> — すべてを知る科学者が初めて赤を見たとき、知識は増えるか。</li>
@@ -405,12 +582,6 @@ header.mh{padding:0 20px;}
 </section>
 </div>
 </noscript>
-
-
-<div class="legend fade">
-  <div class="legend-item"><div class="legend-dot" style="background:#8b1a1a"></div>記事あり</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#c8bfaa"></div>準備中</div>
-</div>
 
 <footer>
   <div class="footer-inner">
@@ -497,7 +668,7 @@ const eras=[
 {
   yearLabel:'1848–\n1939',
   title:'測る時代',
-  narrative:'19世紀後半、科学は「知覚」と「行動」を測定可能なものとして扱い始めた。1863年、ヘルムホルツは空気の振動を分解して「音」を数学的に記述し、1873年にはゴルトンが正規分布で「平均的な人間」を描いた。測定は人間そのものに向かいはじめる。1887年、ポアンカレは三体問題に決定論の限界を見つけ、1916年にソシュールが『一般言語学講義』で「言語が世界を切り分ける」と述べた——観察される側が観察の枠組みに規定されるという認識である。1930年、モンドリアンは35年かけて赤い樹を直線と原色へ還元し、翌1931年、25歳のゲーデルが数学の完全性という夢を数ページで終わらせた。1938年、スキナーが箱の中のネズミを、ベンフォードが数字の先頭桁を、それぞれ数えていた。1939年、A=440Hzが国際標準となり、誕生日のパラドックスが論文になった——同じ年に第二次世界大戦が始まっている。',
+  narrative:'19世紀後半、科学は「知覚」と「行動」を測定可能なものとして扱い始めた。1863年、ヘルムホルツは空気の振動を分解して「音」を数学的に記述し、1873年にはゴルトンが正規分布で「平均的な人間」を描いた。測定は人間そのものに向かいはじめる。1887年、ポアンカレは三体問題に決定論の限界を見つけ、1916年にソシュールが『一般言語学講義』で「言語が世界を切り分ける」と述べた——観察される側が観察の枠組みに規定されるという認識である。1930年、モンドリアンは35年かけて赤い樹を直線と原色へ還元し、翌1931年、25歳のゲーデルが数学の完全性という夢を25ページで終わらせた。1938年、スキナーが箱の中のネズミを、ベンフォードが数字の先頭桁を、それぞれ数えていた。1939年、A=440Hzが国際標準となり、誕生日のパラドックスが論文になった——同じ年に第二次世界大戦が始まっている。',
   entries:[
     {year:1848,cat:'brain',title:'「本当のその人」はどこにあるのか',desc:'鉄棒が脳を貫いた男は別人になった。「芯」と呼ぶものはどこにある。',url:'/real_self',published:true},
     {year:1863,cat:'percep',title:'音は存在しない',desc:'空気の振動が存在するだけ。「音」は脳の解釈。',url:'/sound_does_not_exist',published:true},
@@ -509,14 +680,16 @@ const eras=[
     {year:1887,cat:'phys',title:'三体問題と決定論的カオス',desc:'ニュートンは正しかった。それでも天体を一つ増やすと、未来は読めない。',url:'/three_body_problem',published:true},
     {year:1896,cat:'culture',title:'相関は因果ではない',desc:'ピアソンの相関係数。アイスと溺死者数は相関するが因果ではない。',url:'/correlation_causation',published:true},
     {year:1896,cat:'percep',title:'サーマルグリル錯覚',desc:'温かいものと冷たいものを交互に触ると「熱い痛み」を感じる。',url:'/thermal_grill',published:true},
+    {year:1905,cat:'phys',title:'時間は、一人に一つずつある',desc:'旅から帰ると、兄だけが年をとっていた。速く動くと、時間は遅れる。',url:'/time_dilation',published:true},
     {year:1906,cat:'brain',title:'プロプリオセプション',desc:'目を閉じても自分の指先がわかる。失って初めて気づく感覚。',url:'/proprioception',published:true},
     {year:1907,cat:'culture',title:'なぜ絵画を壊したのか',desc:'ピカソとキュビズム。写真の登場が「見る」の意味を変えた。',url:'/cubism',published:true},
+    {year:1907,cat:'phys',title:'りんごは、時間の遅い方へ落ちる',desc:'高い所の時計は、少し速く進む。その差が、りんごを落とす。',url:'/gravity_and_time',published:true},
     {year:1913,cat:'cog',title:'ギャンブラーの誤謬',desc:'ルーレットに記憶はない。それでも脳は次こそ赤が「来る」と叫ぶ。',url:'/gamblers_fallacy',published:true},
     {year:1916,cat:'phil',title:'言語が世界を切り分ける',desc:'青信号はなぜ青か。言語の線引きは、世界を切り分けている。',url:'/saussure_language_divides',published:true},
     {year:1920,cat:'social',title:'ハロー効果',desc:'容姿が良い人は性格も良いと推測する。ひとつの特徴が全体を引っ張る。',url:'/hallo_effect',published:true},
     {year:1924,cat:'phil',title:'満室のホテル、だが客はまだ泊まれる',desc:'満室でも無限の客が入れる。無限を操作してみる思考実験。',url:'/hilbert_hotel',published:true},
     {year:1930,cat:'culture',title:'モンドリアンと還元主義',desc:'35年かけて、赤い樹から直線と原色だけの世界へ。',url:'/mondrian_reductionism',published:true},
-    {year:1931,cat:'math',title:'ゲーデルの不完全性定理',desc:'数学を完璧に基礎づける30年の夢を、25歳の男が数ページで終わらせた。',url:'/godel_incompleteness',published:true},
+    {year:1931,cat:'math',title:'ゲーデルの不完全性定理',desc:'数学を完璧に基礎づける30年の夢を、25歳の男が25ページで終わらせた。',url:'/godel_incompleteness',published:true},
     {year:1935,cat:'phys',title:'量子もつれ',desc:'瞬時に決まるのに信号は送れない。相関と通信は別物。',url:'/quantum_entanglement',published:true},
     {year:1938,cat:'behav',title:'スキナー箱',desc:'ランダム報酬が最も強い依存を生む。ガチャの源流。',url:'/skinner_box',published:true},
     {year:1938,cat:'math',title:'ベンフォードの法則',desc:'自然界の数値の先頭桁は「1」が最も多い。不正検出にも。',url:'/benford_law',published:true},
@@ -566,7 +739,7 @@ const eras=[
     {year:1976,cat:'percep',title:'マクガーク効果',desc:'音声「ba」と口の動き「ga」。耳に届いた音は、顔を見ると書き換わる。',url:'/mcgurk_effect',published:true},
     {year:1979,cat:'cog',title:'損失回避',desc:'得る喜びより失う苦痛の方が約2倍大きい。',url:'/loss_aversion',published:true},
     {year:1980,cat:'math',title:'マンデルブロ集合',desc:'z=z²+c。単純な式が無限の複雑さを生む。',url:'/mandelbrot_set',published:true},
-    {year:1980,cat:'culture',title:'スキューモーフィズム',desc:'デジカメのシャッター音。存在しないものを模倣して安心させる。',url:'/skeuomorphism',published:true},
+    {year:1980,cat:'culture',title:'スキューモーフィズム',desc:'画面の中のごみ箱や紙の絵。なくてもいいものを模倣して安心させる。',url:'/skeuomorphism',published:true},
     {year:1981,cat:'cog',title:'フレーミング効果',desc:'「200人が助かる」と「400人が死ぬ」は同じなのに選択が変わる。',url:'/framing_effect',published:true},
     {year:1981,cat:'life',title:'ハダカデバネズミと老化の謎',desc:'30年以上生存、がんにほぼならない。老化の常識を覆す。',url:'/naked_mole_rat',published:true},
     {year:1982,cat:'phil',title:'マリーの部屋',desc:'すべてを知る科学者が初めて赤を見たとき、知識は増えるか。',url:'/mary_room',published:true},
@@ -636,100 +809,215 @@ const simulNotes={
   '2000':'2000年。記憶の再構築理論の確立、主観時間の遅延(今は常に過去)、そしてジャムの実験——「今、私が選ぶ」という素朴な感覚が一斉に疑われた。',
 };
 
-/* ── RENDER ── */
-const activeCats=new Set(cats.map(c=>c.id));
+/* ==== 知の年表（_workspace/nenpyo_sakuin_proto/an/ から書き出し。ここは直接直さない） ==== */
+const MOJI={positional_notation:'XXXVIII',birthday_paradox:'23<small>人</small>',mbti_science:'INFP',barnum_effect:'85<small>%</small>',benford_law:'1'};const E=u=>MOJI[u]?`<span class="moji${MOJI[u].length>6&&MOJI[u][0]>'9'?' long':''}" aria-hidden="true">${MOJI[u]}</span>`:`<img src="/assets/top/${u}.webp" alt="" loading="lazy">`;
+/* 知の年表の中身（時代1・2）。ki=時期（a〜z が年の範囲、yo=世の中、o=同じころの記事）／d=発見：y年 yl年の見せ方 go=「ごろ」 k時期 r分野 m早見図の短い名前 b=それまで n=わかったこと s=その後 a=記事 p=写真 big=特に大きい */
+const J=x=>`/thinkers/person_${x}_s.jpg`;
+const JIDAI=[
+{id:'j1',t:'問いの始まり',r:'紀元前530〜1415年',h:'神話の代わりに、<br>理由をさがし<br>はじめた。',kao:['plato','daisu'],me:[[-500,'前500'],[-400,'前400'],[-300,'前300'],[1,'紀元1'],[250,'250'],[500,'500'],[750,'750'],[1000,'1000'],[1250,'1250']],
+ki:[{y:'前530〜前300',a:-610,z:-270,t:'神話の代わりに、理由をさがす',w:'病気や世界の成り立ちを、神々の物語ではなく理由で説明しようとする人たちが現れた。同じころ、見えている世界そのものを疑う問いも生まれる。',yo:[['前431','ギリシャの都市どうしの大戦争'],['前334','アレクサンドロスの東方遠征']],o:[]},
+{y:'前240〜150',a:-270,z:400,t:'世界の大きさと、星の動きを測る',w:'影や星を手がかりに、行ったことのない場所まで計算で描けるようになった。その答えのいくつかは、千年以上も信じられ続ける。',yo:[['前221','秦が中国を統一'],['前27','ローマ帝国の始まり']],o:[['75ごろ','部品をすべて取り替えた船は、まだ同じ船なのか。','ship_of_theseus']]},
+{y:'628〜1415',a:400,z:1480,t:'数と技術が、海と砂漠を越える',w:'インドの数字、バグダッドの計算、中国の磁石と活字。知識は人と本にのって運ばれ、別の土地で次の発見になった。',yo:[['794','平安京'],['1096','十字軍'],['1347','黒死病がヨーロッパに広がる']],o:[]}],
+d:[
+{id:'oto',y:-530,yl:'前530',go:1,k:0,r:4,m:'音と数',p:[J('pythagoras'),'ピタゴラス'],t:'美しい和音は、数の比でできている',b:'音の美しさは、感じるしかないものだった。',n:'弦の長さを半分にすると、1オクターブ高い音が出る。ピタゴラスと弟子たちは、きれいに響く音が簡単な数の比になることに気づいたと伝えられる。目に見えない音を、数で説明する始まりだった。',s:[['1636','音の高さが、弦のふるえる回数で決まるとまとめられる'],['1863','ヘルムホルツが、音をふるえの足し合わせとして説明する']],a:['twelve_tones','sound_does_not_exist']},
+{id:'atom0',y:-420,yl:'前420',go:1,k:0,r:0,m:'原子の考え',p:[J('democritus'),'デモクリトス'],t:'万物は、粒と空っぽでできている',b:'物のもとは、水や空気や火のような身近なものだ、という考えが並んでいた。',n:'デモクリトスが、世界はそれ以上分けられない粒（アトム）と、何もない空間でできていると説いた。実験で確かめたのではなく、考えぬいた末の答えだった。',s:[['1803','ドルトンが、化学の実験をもとに原子をよみがえらせる'],['1908','ペランの実験で、原子が本当にあると認められていく']],a:[]},
+{id:'yamai',y:-400,yl:'前400',go:1,k:0,r:2,m:'病気の原因',t:'病気は、神の罰ではない',b:'急に倒れてふるえる病気は、神が起こす「神聖な病」だとされていた。',n:'ヒポクラテスの名で伝わる医学書が、この病気にもほかと同じ自然の原因があり、もとは脳にあると書いた。',s:[['2世紀','ガレノスが古代の医学をまとめ、長く手本になる'],['1025ごろ','イブン・シーナーの『医学典範』が、東西の医学をまとめる'],['1876','コッホが、病気を起こす細菌を突き止める']],a:[]},
+{id:'plato',y:-375,yl:'前375',go:1,k:0,r:3,m:'見える世界',big:1,p:[J('plato'),'プラトン'],t:'見えているものは、本物なのか',b:'目に見えるものは、そのまま世界の姿だと思われがちだった。',n:'プラトンが、壁に映る影だけを見て育った囚人のたとえを書いた。影しか知らない人には、影が世界のすべてになる。よく似た問いは、少しあとの中国で、荘子の蝶の夢にも現れる。',s:[['1641','デカルトが、すべてを疑っても、疑う自分は残ると書く'],['1995','脳からなぜ「感じ」が生まれるのか、という問いになる']],a:['plato_cave','butterfly_dream']},
+{id:'ronri',y:-350,yl:'前350',go:1,k:0,r:4,m:'論理',p:[J('aristotle'),'アリストテレス'],t:'正しい考え方には、形がある',b:'議論の勝ち負けは、話のうまさで決まりがちだった。',n:'アリストテレスが、「AならばB、BならばC。だからAならばC」のように、中身に関係なく必ず正しくなる考えの運び方をまとめた。',s:[['1847','ブールが、論理を計算の式で書く'],['1937','シャノンが、論理をスイッチの回路で動かせると示す']],a:[]},
+{id:'genron',y:-300,yl:'前300',go:1,k:0,r:4,m:'証明',p:[J('euclid'),'エウクレイデス'],t:'少ない約束から、すべてを証明する',b:'図形の知識は、あちこちで別々に積み重ねられていた。',n:'エウクレイデス（ユークリッド）が『原論』で、わずかな約束ごとから図形の性質を順番に証明していった。正しさを積み上げるやり方の、手本になる。',s:[['19世紀','約束の一つを変えた、別の幾何学が生まれる'],['1915','その新しい幾何学が、重力の理論に使われる']],a:[]},
+{id:'chikyu',y:-240,yl:'前240',go:1,k:1,r:1,m:'地球の大きさ',big:1,t:'棒の影で、地球の大きさを測る',b:'地球が丸いことは知られていたが、どれくらい大きいのかは、はっきりしなかった。',n:'エラトステネスが、夏至の正午に二つの町で影の角度が違うことに目をつけた。角度の差と、町の間の距離から、地球一周の長さを計算する。使った長さの単位には諸説あるが、実際の値にかなり近かったとされる。',s:[['1492','コロンブスが、地球を小さく見積もったまま西へ向かう'],['1522','マゼランの船隊が、世界を一周して戻る']],a:[]},
+{id:'kami',y:105,k:1,r:0,m:'紙',t:'安く書けるものが、知識を運ぶ',b:'中国では、文字は竹や木の札か、高価な絹に書かれていた。',n:'役人だった蔡倫が、木の皮やぼろ布から紙を作る方法を改良したと伝えられる。軽くて安い紙は、東へも西へも広がっていく。',s:[['7世紀','日本に、紙の作り方が伝わったと記される'],['8世紀','イスラムの世界へ伝わる'],['1450ごろ','ヨーロッパで、印刷機と出会う']],a:[]},
+{id:'tendo',y:150,go:1,k:1,r:1,m:'天動説',t:'星の動きを、地球を中心に計算する',b:'惑星はときどき逆向きに動き、いつどこに見えるかを言い当てるのは難しかった。',n:'アレクサンドリアのプトレマイオスが、地球を中心に円をいくつも組み合わせ、惑星の位置を計算できる本を書いた。中心はまちがっていたが、役に立つほどよく当たった。',s:[['9世紀','アラビア語に訳され、観測でみがかれる'],['1543','コペルニクスが、中心を太陽に置きかえる']],a:[]},
+{id:'zero',y:628,k:2,r:4,m:'ゼロ',big:1,t:'「何もない」が、数になる',b:'ゼロは、位が空いていることを示す印として使われることが多かった。',n:'インドのブラーマグプタが、ゼロを足すとき、引くとき、かけるときの決まりを書いた。「何もない」が、ほかの数と同じように計算できる数になる。',s:[['820ごろ','フワーリズミーの本で、インドの数字が西へ伝わる'],['1202','フィボナッチが、ヨーロッパの商人に広める'],['1703','ライプニッツが、0と1だけの計算を発表する']],a:['positional_notation','fibonacci']},
+{id:'daisu',y:820,go:1,k:2,r:4,m:'代数',p:[J('khwarizmi'),'フワーリズミー'],t:'わからない数を、手順で求める',b:'計算の問題は、一つずつ別のやり方で解かれることが多かった。',n:'バグダッドのフワーリズミーが、わからない数を含む問題を、決まった手順で解く本を書いた。本の題名から「アルジェブラ（代数）」、本人の名前から「アルゴリズム」という言葉が生まれる。',s:[['1545','さらに難しい方程式の解き方が、本になる'],['1936','チューリングが、手順そのものを「機械」として考える']],a:[]},
+{id:'kogaku',y:1021,go:1,k:2,r:2,m:'見るしくみ',t:'目は、光を受けとっている',b:'目から光線のようなものが出て、物をとらえるという説が有力だった。',n:'イブン・アル＝ハイサムが、物から来た光が目に入るから見えるのだと、実験を重ねて論じた。',s:[['1200ごろ','ラテン語に訳され、ヨーロッパで読まれる'],['1604','ケプラーが、目の奥に像が映るしくみを説明する']],a:[]},
+{id:'jishaku',y:1088,k:2,r:0,m:'磁石と活字',t:'磁石の針が、向きを教える',b:'陸も星も見えない海の上では、進む向きがわからなかった。',n:'中国の沈括が『夢渓筆談』に、磁石の針が南を指し、しかも真の向きから少しずれることを書きとめた。同じ本には、畢昇が作った活字の印刷も記されている。',s:[['1187','ヨーロッパの本にも、磁石の針が現れる'],['1377','高麗で、金属の活字の本が刷られる'],['1600','ギルバートが、地球そのものが磁石だと説く']],a:[]},
+{id:'enkin',y:1415,go:1,k:2,r:3,m:'遠近法',t:'奥行きを、計算で描く',b:'絵の中の人の大きさは、見え方よりも、大切さで決められることが多かった。',n:'ブルネレスキが、線を一点に集めて描くと、平らな板の上に奥行きが現れることを実演した。',s:[['1435','アルベルティが、描き方を本にまとめる'],['1907','ピカソたちが、その決まりを壊しにかかる']],a:['perspective']}]},
+{id:'j2',t:'光と確率と記数法の世紀',r:'1450〜1831年',h:'地球は、<br>世界の中心では<br>なくなった。',kao:['chido','inryoku'],me:[1450,1500,1550,1600,1650,1700,1750,1800].map(y=>[y,y]),
+ki:[{y:'1450〜1628',a:1440,z:1633,t:'地球が、世界の中心ではなくなる',w:'印刷機が知識を広げ、望遠鏡が空を変えた。昔の本に書いてあるから正しい、という時代が終わりはじめる。',yo:[['1492','コロンブスが大西洋を渡る'],['1603','江戸に幕府がひらく']],o:[]},
+{y:'1637〜1703',a:1633,z:1719,t:'自然は、数式で書ける',w:'図形も、偶然も、星の動きも、同じ数学の言葉で書けるとわかってくる。見えないほど小さな世界への窓も開いた。',yo:[['1637','島原の乱'],['1666','ロンドンの大火'],['1707','富士山が噴火']],o:[]},
+{y:'1735〜1831',a:1719,z:1842,t:'分けて、名づけて、つなげる',w:'生き物や元素が整理され、電気が使えるものになっていく。発見は実験室を出て、工場や病気の予防を変えはじめた。',yo:[['1774','『解体新書』'],['1789','フランス革命'],['18世紀後半','工場と蒸気機関が広がる']],o:[]}],
+d:[
+{id:'insatu',y:1450,go:1,k:0,r:0,m:'印刷機',big:1,t:'本が、手書きでなくなる',b:'ヨーロッパの本は、一冊ずつ手で書き写すもので、とても高かった。',n:'グーテンベルクが、金属の活字とプレス機を組み合わせ、同じ本を速く何冊も刷れるようにした。活字そのものは東アジアの方が早かったが、この印刷機はヨーロッパ中に広がっていく。',s:[['1455ごろ','聖書を刷り終える'],['1500ごろ','200を超える町に、印刷所ができる'],['1517','宗教改革の文書が、印刷で一気に広まる']],a:[]},
+{id:'chido',y:1543,k:0,r:1,m:'地動説',big:1,p:[J('copernicus'),'コペルニクス'],t:'動いているのは、地球の方だ',b:'地球は宇宙の中心で止まっていて、太陽や星がその周りを回ると考えられていた。',n:'コペルニクスが、地球も惑星の一つとして太陽の周りを回るとする本を出した。その年のうちに、本人は亡くなる。',s:[['1609','ケプラーが、惑星の道すじは円ではなく、だ円だと示す'],['1838','星の位置のわずかなずれが測られ、地球が動く証拠になる']],a:[]},
+{id:'shosu',y:1585,k:0,r:4,m:'小数',t:'小数で、だれでも計算できる',b:'1より小さい数は、分母のばらばらな分数で計算することが多かった。',n:'ステヴィンが29ページの小冊子で、小数を10ごとの位で書く方法を広めた。商人や職人にも使える計算をめざしていた。',s:[['1617','ネイピアの本に、小数点が印刷される'],['1799','フランスで、10ごとにまとめる「メートル」の単位が決まる']],a:['why_base']},
+{id:'boen',y:1610,k:0,r:1,m:'望遠鏡',p:[J('galileo'),'ガリレオ'],t:'月はでこぼこで、木星にも月がある',b:'空の上のものは完全な球で、すべてが地球の周りを回ると考えられていた。',n:'ガリレオが自作の望遠鏡を空に向け、月の山と谷、そして木星の周りを回る四つの星を見つけた。地球を中心にしない動きが、目の前にあった。',s:[['1632','船の中では動きに気づけない、というたとえを書く'],['1633','裁判で、地球が動くという説を捨てさせられる']],a:['ship_and_bucket']},
+{id:'chi',y:1628,k:0,r:2,m:'血の巡り',t:'血は、体の中を回っている',b:'血は肝臓で作られ、体のすみずみで使い切られると考えられていた。',n:'イギリスの医師ハーヴィーが、心臓が送り出す血の量を計算した。使い切るには、多すぎる。血は、心臓から出て心臓へ戻っていた。',s:[['1661','動脈と静脈をつなぐ、細い血管が見つかる'],['1901','血液型が発表され、輸血が安全になっていく']],a:[]},
+{id:'zahyo',y:1637,k:1,r:4,m:'座標',p:[J('descartes'),'デカルト'],t:'図形を、式で書く',b:'図形の問題と、式の問題は、別の分野だった。',n:'デカルトが、曲線を式で表し、式から図形を調べる方法を示した。同じころ、フェルマーも別に同じ考えにたどり着いている。',s:[['1684','微積分の土台になる'],['いま','画面の絵も地図も、点の位置を数で表している']],a:[]},
+{id:'kakuritu',y:1654,k:1,r:4,m:'確率',big:1,p:[J('pascal'),'パスカル'],t:'まだ起きていないことを、計算する',b:'偶然は運や神の領分で、計算するものではないと思われがちだった。',n:'途中でやめた賭けの分け方をめぐって、パスカルとフェルマーが手紙をやりとりした。この先に起こりうる場合を数えれば、公平な分け方が決まる。',s:[['1713','ベルヌーイが、くり返すほど本当の割合に近づくと示す'],['1763','ベイズの遺稿が、結果から原因を求める方法を伝える'],['いま','保険も天気予報も、この考えの上にある']],a:['base_rate_neglect']},
+{id:'saibo',y:1665,k:1,r:2,m:'顕微鏡',t:'目に見えない世界が、開く',b:'目に見えないほど小さな生き物がいるとは、ほとんど知られていなかった。',n:'フックが顕微鏡でコルクの小さな部屋を見て「セル（細胞）」と名づけた。その約10年後、レーウェンフックが自作のレンズで、水の中を泳ぐ微生物を見つける。',s:[['1839','動物も植物も、細胞でできているとまとめられる'],['1876','小さな生き物が、病気を起こすとわかる']],a:[]},
+{id:'hikari',y:1666,k:1,r:0,m:'光と色',t:'白い光は、色の集まりだった',b:'白い光が本来の光で、色はそれが変化したものだと考えられていた。',n:'ニュートンがプリズムで白い光を分け、もう一度集めると白に戻ることを示した。色は、混ざっていた光が分かれたものだった。',s:[['1668','マリオットが、目の中に見えない場所があることを見つける'],['1672','ニュートンが、光と色の論文を発表する'],['1802','ヤングが、目は三つの色で見分けていると説く']],a:['color','color_primaries','blind_spot']},
+{id:'biseki',y:1684,k:1,r:4,m:'微積分',p:[J('leibniz'),'ライプニッツ'],t:'変わり続けるものを、計算する',b:'速さが刻々と変わる動きを、同じ方法でまとめて計算するのは難しかった。',n:'ライプニッツが、変化の割合を計算する新しい方法を発表した。ニュートンも先に同じ考えにたどり着いていて、どちらのものかをめぐる長い争いになる。',s:[['1822','フーリエが、熱の伝わり方を計算する'],['いま','橋の強さから感染の広がりまで、変化の計算に使われる']],a:[]},
+{id:'inryoku',y:1687,k:1,r:1,m:'万有引力',big:1,p:[J('newton'),'ニュートン'],t:'りんごも月も、同じ力で落ちている',b:'空の星と地上の物は、別の決まりで動くと考えられてきた。',n:'ニュートンが『プリンキピア』で、物が地面に落ちるのも、月が地球の周りを回るのも、同じ一つの力で説明した。空と地上の決まりが、一つになる。',s:[['1758','ハレーの予言どおり、彗星が戻ってくる'],['1846','計算が示した場所の近くに、海王星が見つかる'],['1915','アインシュタインが、重力を空間のゆがみとして説明し直す']],a:['ship_and_bucket']},
+{id:'nishin',y:1703,k:1,r:4,m:'2進法',t:'0と1だけで、すべての数を書く',b:'数は、10ごとにまとめるのが当たり前だった。',n:'ライプニッツが、0と1だけで数を表す方法を発表した。使う数字が減ると、計算の決まりはおどろくほど簡単になる。',s:[['1937','シャノンが、0と1の計算をスイッチの回路に結びつける'],['1940年代','電子計算機が作られはじめる']],a:['why_binary']},
+{id:'bunrui',y:1735,k:2,r:2,m:'生き物の分類',t:'すべての生き物に、居場所をつける',b:'同じ植物や動物が、国や学者ごとに別の長い名前で呼ばれていた。',n:'スウェーデンのリンネが、生き物を大きな仲間から小さな仲間へ、順に分ける表を作った。人間も、サルと同じ仲間に入れている。のちに、二つの語で呼ぶ学名も広める。',s:[['1758','人間に「ホモ・サピエンス」という学名をつける'],['1859','ダーウィンが、仲間分けの裏に枝分かれの歴史を見る']],a:[]},
+{id:'kagaku',y:1789,k:2,r:0,m:'化学',t:'燃えても、重さは消えない',b:'物が燃えると、「フロギストン」というものが抜け出すと考えられていた。',n:'フランスのラヴォアジエが、燃えるとは酸素と結びつくことで、変化の前とあとで全体の重さは変わらないとまとめた。本には、元素の一覧も載せている。',s:[['1794','革命のさなかに、本人は処刑される'],['1869','元素の一覧が、周期表になる']],a:[]},
+{id:'shuto',y:1796,k:2,r:2,m:'予防接種',big:1,t:'軽い病気で、重い病気を防ぐ',b:'天然痘は、多くの命をうばう、防ぐのが難しい病気だった。',n:'イギリスの医師ジェンナーが、牛の軽い病気「牛痘」のうみを少年にうえ、あとで天然痘にかからないことを確かめた。',s:[['1849','日本でも、種痘が広がりはじめる'],['1980','天然痘が、地球からなくなったと宣言される']],a:[]},
+{id:'denchi',y:1800,k:2,r:0,m:'電池',t:'電気を、流し続ける',b:'人が作れる電気は、ぱちっと一瞬で終わる火花のようなものだった。',n:'イタリアのボルタが、二種類の金属の板と、塩水をしみこませた布を積み重ねて、電気を流し続ける装置を作った。電池の始まりである。',s:[['1820','電流のそばで、磁石の針が動くとわかる'],['1831','ファラデーが、磁石から電気を作る']],a:[]},
+{id:'nami',y:1801,k:2,r:0,m:'光の波',t:'光は、波のように重なる',b:'ニュートンの影響で、光は粒だという見方が強かった。',n:'ヤングが、光も水の波のように、重なって強め合ったり消し合ったりすると論じた。やがて、二つのすき間を通った光のしま模様で示される。',s:[['1905','アインシュタインが、光は粒のようにもふるまうと考える'],['1927','電子も、波のように重なることが確かめられる']],a:['double_slit']},
+{id:'genshi',y:1803,k:2,r:0,m:'原子',t:'物質は、重さの決まった粒でできている',b:'原子は、古代から伝わる想像の話だった。',n:'ドルトンが、元素ごとに重さの決まった原子があり、簡単な数の組み合わせで結びつくと考えた。実験の数字が、原子で説明できるようになる。',s:[['1869','原子の重さの順から、周期表が生まれる'],['1897','原子より小さい「電子」が見つかる']],a:['molecules']},
+{id:'yudo',y:1831,k:2,r:0,m:'発電',big:1,t:'磁石を動かすと、電気が生まれる',b:'電気から磁石の力を作ることはできたが、その逆はうまくいっていなかった。',n:'ファラデーが、コイルのそばで磁石を動かすと、電気が流れることを見つけた。動きを電気に変える、発電のしくみになる。',s:[['1865','マクスウェルが、電気と磁気と光を一つにまとめる'],['1880年代','発電所が、町に電気を送りはじめる'],['いま','火力も水力も風力も、このしくみで電気を作る']],a:[]}]},
+];
+/* 時代3：測る時代 */
+JIDAI.push({"id":"j3","t":"測る時代","r":"1848〜1939年","h":"90年で、<br>世界の見え方が<br>つくり直された。","kao":["sinka","soutai"],"me":[[1850,1850],[1860,1860],[1870,1870],[1880,1880],[1890,1890],[1900,1900],[1910,1910],[1920,1920],[1930,1930],[1940,1940]],"ki":[{"id":"ki1","y":"1848〜1879","a":1848,"z":1883.5,"t":"自然の決まりが、次々に見つかる","w":"熱、生き物、光、元素。ばらばらに見えたものが、少ない決まりで説明できるようになった。測る相手は、病気や心にも広がっていく。","yo":[["1853","黒船が来る"],["1861","アメリカ南北戦争"],["1868","明治維新"]],"o":[["1874","写真の時代に、画家は「見え方」そのものを描きはじめた。","impressionism_divisionism"]]},
+{"id":"ki2","y":"1888〜1913","a":1883.5,"z":1914.5,"t":"見えない世界の中へ入る","w":"顕微鏡と装置と計算で、目に見えないものの中へ入っていった。すると、神経も原子も時間も、思っていた姿と違っていた。","yo":[["1889","エッフェル塔が建つ"],["1904","日露戦争"],["1912","明治が終わる"]],"o":[["1907","絵も、見える形をそのまま写すのをやめた。","cubism"],["1913","カジノで黒が26回続き、人は偶然を見あやまった。","gamblers_fallacy"]]},
+{"id":"ki3","y":"1914〜1939","a":1914.5,"z":1941,"t":"「確かなはず」が、ゆらぐ","w":"言葉、物質、宇宙、数学。当たり前だと思われていた土台が、次々に見直された。それでも発見は進み、その力は戦争に届いた。","yo":[["1914","第一次世界大戦"],["1923","関東大震災"],["1939","第二次世界大戦"]],"o":[["1930","絵は、直線と原色だけになった。","mondrian_reductionism"],["1938","数の先頭には、なぜか「1」が多い。","benford_law"],["1939","23人いれば、誕生日は重なる。","birthday_paradox"],["1939","楽器の音の高さが、世界でそろう。","twelve_tones"]]}],"d":[{"id":"netu","y":1850,"k":0,"r":0,"m":"熱の法則","t":"熱が流れる向きは、決まっている","b":"熱は、物から物へ移る目に見えない物質だ、という説が長く信じられていた。","n":"ドイツのクラウジウスが、熱のふるまいを二つの決まりにまとめた。エネルギーの量は変わらない。けれど熱は、ひとりでに冷たい方から熱い方へは流れない。","s":[["1865","後戻りできない度合いに「エントロピー」と名がつく"],["1867","マクスウェルが、決まりを破る「悪魔」を想像する"],["1877","ボルツマンが、確率で説明する"]],"a":["maxwell_demon"]},
+{"id":"sinka","y":1859,"k":0,"r":2,"m":"進化論","big":1,"p":["/thinkers/person_darwin_s.jpg","ダーウィン"],"t":"生き物は、姿を変えてきた","b":"生き物の種類は、はじめから今の姿で造られ、変わらないと広く考えられていた。","n":"ダーウィンが『種の起源』で、すべての生き物は共通の祖先から枝分かれしたと論じた。環境に合うものが多く生き残り、長い時間をかけて姿が変わっていく。","s":[["1871","ダーウィンが、人間の祖先についても本にする"],["1930年代","進化と遺伝が、一つの理論にまとまっていく"]],"a":["evolution_no_purpose"]},
+{"id":"nou","y":1861,"k":0,"r":2,"m":"脳の場所","p":["/real_self/person_phineas_gage.jpg","鉄棒が脳を貫いたゲージ","50% 38%",2.1],"t":"話す力には、脳の中に場所がある","b":"大脳は、全体で一つのはたらきをするという見方が強かった。","n":"フランスの医師ブローカが、「タン」としか言えなくなった患者の脳を、亡くなったあとに調べた。壊れていたのは、左前の一部だった。","s":[["1868","脳を鉄棒が貫いたゲージの、性格の変化が報告される"],["1874","言葉の理解にかかわる場所も見つかる"],["1909","大脳の表面を細かく分けた地図ができる"]],"a":["real_self","brain_map"]},
+{"id":"denji","y":1865,"k":0,"r":0,"m":"光の正体","big":1,"p":["/maxwell_demon/person_maxwell.jpg","マクスウェル"],"t":"光は、電気と磁気の波だった","b":"光は、電気や磁気とは別のものだと思われていた。","n":"マクスウェルが、電気と磁気の波が進む速さを計算した。答えは、光の速さとほぼ同じだった。別々に見えた三つが、一つの理論でつながった。","s":[["1888","ヘルツが、目に見えない波（電波）を実験で確かめる"],["1901","無線の信号が、大西洋を越える"],["いま","携帯電話もテレビも、この波で届く"]],"a":[]},
+{"id":"iden","y":1866,"k":0,"r":2,"m":"遺伝の規則","t":"親の特徴は、混ざらずに受けつがれる","b":"子の姿は、両親の特徴が絵の具のように混ざり合って決まると考えられがちだった。","n":"修道士のメンデルが、エンドウを何年もかけ合わせて数えた。子の代で消えたように見えた特徴が、孫の代で、およそ4本に1本の割合で戻ってくる。特徴は溶け合わず、粒のように受けつがれていた。ただ、この論文は長いあいだ、ほとんど注目されなかった。","s":[["1900","三人の植物学者が、同じ規則にたどり着き、論文が見直される"],["1903","その粒は細胞の中の「染色体」にある、という説が出される"],["1953","遺伝をになうDNAの形がわかる"]],"a":[]},
+{"id":"shuki","y":1869,"k":0,"r":0,"m":"周期表","t":"元素には、並び方がある","b":"60あまりの元素が知られていたが、全体をまとめる決まった並べ方はなかった。","n":"メンデレーエフが重さの順に並べると、似た性質がくり返し現れた。そして表の空いた所には、まだ見つかっていない元素が入ると予言した。","s":[["1875","予言した元素の一つ、ガリウムが見つかる"],["1886","ゲルマニウムも見つかる"],["1913","並び順を決めているのは重さではなく、原子核の電気の量だとわかる"]],"a":["periodic_table"]},
+{"id":"kin","y":1876,"k":0,"r":2,"m":"病原菌","t":"病気には、それぞれの犯人がいる","b":"病気は、腐ったものから出る悪い空気で広がる、という説が根強かった。","n":"ドイツの医師コッホが、炭疽という病気が決まった細菌で起こることを突き止めた。「どの菌が、どの病気を起こすか」を一つずつ調べる時代が始まる。","s":[["1882","コッホが結核菌を見つける"],["1890","北里柴三郎らが、血清で治す方法を発表"],["1928","細菌を殺すカビから、ペニシリンが見つかる"]],"a":[]},
+{"id":"kokoro","y":1879,"k":0,"r":3,"m":"心の実験","t":"心を、実験室で測りはじめる","b":"心は哲学の問題で、数や実験では扱えないという考えが強かった。","n":"ヴントがドイツのライプツィヒ大学に、心理学の実験室を開いた。音や光に気づくまでの時間を、装置で測っていく。","s":[["1885","忘れていく速さが測られる"],["1896","熱くないのに熱く感じる錯覚が報告される"],["1920","第一印象のかたよりが、数字で示される"]],"a":["time_speeds_up_with_age","thermal_grill","hallo_effect"]},
+{"id":"sinkei","y":1888,"k":1,"r":2,"m":"神経細胞","t":"脳は、一つひとつの細胞でできている","b":"神経は、切れ目なくつながった一枚の網だと思われていた。","n":"スペインのカハールが、染めた神経を顕微鏡でのぞき、描き続けた。神経は、一つひとつ独立した細胞だった。","s":[["1897","細胞のつなぎ目に「シナプス」と名がつく"],["1906","網だと信じるゴルジと、並んでノーベル賞"],["1950年代","電子顕微鏡で、つなぎ目のすき間が見える"]],"a":[]},
+{"id":"soukan","y":1888,"k":1,"r":4,"m":"相関","p":["/galton_board/img_galton.jpg","ゴルトン","50% 12%"],"t":"「関係の強さ」が、一つの数になる","b":"二つのことがらがどれくらい結びついているかを、数で比べる方法は広まっていなかった。","n":"ゴルトンが、背の高さと腕の長さのように、そろって変わる度合いを一つの数で表した。","s":[["1896","ピアソンが、いまも使う計算式にまとめる"],["1908","少ない数でも確かさを調べる方法ができる"],["1925","フィッシャーの本で、実験の結果を判定する方法が広まる"]],"a":["galton_board","correlation_causation"]},
+{"id":"santai","y":1890,"k":1,"r":1,"m":"三体問題","p":["/three_body_problem/person_poincare.jpg","ポアンカレ","50% 20%"],"t":"三つになると、未来が読めない","b":"ニュートンの法則があれば、天体の未来は計算しきれると期待されていた。","n":"ポアンカレが、天体が三つになるだけで、動きが手に負えないほど複雑になることを見つけた。賞を取った自分の論文のまちがいを、直している途中だった。","s":[["1963","天気の計算でも、同じ性質が見つかる"],["1975","「カオス」と呼ばれるようになる"]],"a":["three_body_problem"]},
+{"id":"xsen","y":1895,"k":1,"r":0,"m":"放射線","p":["/piezoelectric_quartz/img_curie.jpg","ピエール・キュリー","50% 15%"],"t":"見えない光が、体を通りぬけた","b":"原子は、それ以上分けられない、変わらないものだと考えられていた。","n":"レントゲンが、体を通りぬけて骨を写す「X線」を見つけた。翌年、ベクレルは、ウランが自分から放射線を出していることに気づく。","s":[["1897","原子より小さい「電子」が見つかる"],["1898","キュリー夫妻が、水晶を使った装置で測り、ラジウムを見つける"],["1911","原子の中心に、小さな核があるとわかる"]],"a":["piezoelectric_quartz"]},
+{"id":"ryosi","y":1900,"k":1,"r":0,"m":"量子","p":["/thinkers/person_bohr_s.jpg","原子に広げたボーア"],"t":"エネルギーは、とびとびだった","b":"エネルギーは、坂道のようになめらかに変わると考えられていた。","n":"プランクが、熱い物の出す光を説明するために、エネルギーは階段のように決まった単位でしか出入りしないと仮定した。本人は、計算のための工夫のつもりだった。","s":[["1905","アインシュタインが、光にも単位があると考える"],["1913","ボーアが、原子の中に当てはめる"]],"a":["double_slit"]},
+{"id":"soutai","y":1905,"k":1,"r":1,"m":"相対性理論","big":1,"p":["/time_dilation/person_einstein.jpg","アインシュタイン","62% 8%",1.7],"t":"時間は、誰にとっても同じではない","b":"時間は、宇宙のどこでも、誰にとっても同じように進むと考えられていた。","n":"特許局で働いていた26歳のアインシュタインが、動いている人と止まっている人では、時間の進み方が違うと示した。変わらないのは時間ではなく、光の速さの方だった。","s":[["1915","重力は、時間と空間のゆがみだと考える理論ができる"],["いま","位置を知らせる衛星は、時計のずれを直しながら動く"]],"a":["time_dilation","ship_and_bucket"]},
+{"id":"koudou","y":1913,"k":1,"r":3,"m":"行動主義","p":["/skinner_box/img_skinner.jpg","受けついだスキナー","50% 10%"],"t":"心ではなく、行動を調べよう","b":"心理学は、自分の心の中を言葉で報告してもらう方法に頼っていた。","n":"アメリカのワトソンが、心理学は外から見える行動だけを調べるべきだと宣言した。心を測る学問が、いったん心を手放す。","s":[["1938","スキナーが、箱の中のネズミで「くせ」の生まれ方を調べる"],["1950年代","心の中の研究が、情報の処理として戻ってくる"]],"a":["skinner_box"]},
+{"id":"juryoku15","y":1915,"k":2,"r":1,"m":"重力の理論","t":"重力の正体は、空間のゆがみだった","b":"重力は、離れた物どうしが引き合う力だとされていた。ただ、水星の動きのわずかなずれが、うまく説明できなかった。","n":"アインシュタインが、重い物のまわりでは時間と空間がゆがみ、物はそのゆがみに沿って動くのだと考えた。計算してみると、水星のずれがぴたりと合った。","s":[["1919","日食の観測で、星の光が太陽のそばで曲がるのが確かめられる"],["2015","空間のふるえが伝わる「重力波」が、初めてとらえられる"]],"a":["gravity_and_time","ship_and_bucket"]},
+{"id":"kotoba","y":1916,"k":2,"r":3,"m":"言葉","p":["/saussure_language_divides/saussure.jpg","ソシュール"],"t":"言葉が、世界を区切っている","b":"言葉は、もとからある物につけた名札のように思われがちだった。","n":"亡くなったソシュールの講義を、教え子たちの筆記をもとに同僚が本にした。どこまでを一つと見るかは、言葉の側が決めている、という考えだった。","s":[["1949","レヴィ＝ストロースが、家族のしくみの研究に広げる"],["1960年代","構造主義として、思想の流行になる"]],"a":["saussure_language_divides"]},
+{"id":"fukakutei","y":1927,"k":2,"r":0,"m":"不確定性","p":["/thinkers/person_heisenberg_s.jpg","ハイゼンベルク"],"t":"小さな世界は、決まりきっていない","b":"どんなに小さな粒でも、位置と動きをいくらでも正確に測れるはずだった。","n":"ハイゼンベルクが、位置をはっきりさせるほど、動きの方はあいまいになると示した。装置が悪いのではなく、自然がそうなっている。","s":[["1935","アインシュタインたちが、「もつれ」を挙げて疑問をぶつける"],["1947","量子の理論を土台に、トランジスタが生まれる"],["いま","量子コンピュータの開発が続く"]],"a":["quantum_entanglement"]},
+{"id":"penisi","y":1928,"k":2,"r":2,"m":"ペニシリン","t":"カビが、細菌を殺していた","b":"傷口から細菌が入ると、小さなけがでも命を落とすことがあった。体の中の細菌をたたく薬は、ごくわずかだった。","n":"イギリスのフレミングが、細菌を育てていた皿に生えたカビのまわりだけ、細菌が消えているのに気づいた。カビの出す物質を、のちにペニシリンと名づける。ただ、薬にできるほど取り出すのは難しかった。","s":[["1940","フローリーとチェーンたちが、ネズミで効き目を確かめる"],["1945","三人が、ノーベル賞を受ける"],["いま","薬の効かない細菌が増え、使いすぎが問題になっている"]],"a":["molecules"]},
+{"id":"uchu","y":1929,"k":2,"r":1,"m":"膨張する宇宙","big":1,"t":"宇宙は、広がっている","b":"宇宙の大きさは変わらないと考えられていた。アインシュタインも、そうなるように式を直したほどだった。","n":"ハッブルが、遠い銀河ほど速く遠ざかっていることを示した。宇宙全体が広がっているという見方の、大きな証拠になった。","s":[["1931","アインシュタインが、広がる宇宙の考えに変わる"],["1965","宇宙のはじまりの名残の電波が見つかる"],["1998","広がり方が、速くなっているとわかる"]],"a":["scale_universe"]},
+{"id":"godel","y":1931,"k":2,"r":4,"m":"不完全性","p":["/godel_incompleteness/godel_1925.jpg","ゲーデル"],"t":"証明できない正しさがある","b":"数学の正しさは、いつかすべて証明できると期待されていた。","n":"25歳のゲーデルが、足し算やかけ算を含む数学では、矛盾のないようにどんなに決まりを整えても、正しいのに証明できない文が残ると示した。","s":[["1936","チューリングが、計算の手順を「機械」として考える"],["1940年代","電子計算機が作られはじめる"]],"a":["godel_incompleteness","hilbert_hotel"]},
+{"id":"kaku","y":1938,"k":2,"r":0,"m":"核分裂","t":"原子の核が、割れる","b":"原子の核が大きく二つに割れるとは、ほとんど考えられていなかった。","n":"ハーンとシュトラスマンが、ウランに中性子を当てると、ずっと軽い元素ができることを見つけた。マイトナーとフリッシュが、核が二つに割れたのだと説明した。","s":[["1942","世界で初めての原子炉が動く"],["1945","広島と長崎に、原子爆弾が落とされる"]],"a":[]}]});
+/* 時代4〜7 */
+JIDAI.push(
+{id:'j4',t:'認知の目覚め',r:'1943〜1968年',h:'情報も、いのちも、<br>符号で書かれて<br>いるとわかった。',kao:['kikai','nobunri'],me:[1945,1950,1955,1960,1965].map(y=>[y,y]),
+ki:[{y:'1943〜1950',a:1942.5,z:1950.6,t:'情報が、数になる',w:'戦争のための計算と暗号から、情報を数として扱う学問が生まれた。機械は考えられるのか、という問いも、ここで始まる。',yo:[['1945','第二次世界大戦が終わる'],['1946','日本国憲法が公布される']],o:[['1943','帰ってきた飛行機の穴だけを見て、守る場所を決めてはいけない。','survivorship_bias'],['1943','占領下のパリで、サルトルが「自由」を書いた。','existentialism'],['1948','だれにでも当てはまる言葉を、人は自分のことだと思った。','barnum_effect'],['1949','自由に選んだつもりの結婚にも、見えない決まりがあった。','structuralism']]},
+{y:'1951〜1962',a:1950.6,z:1962.6,t:'いのちと心の、しくみに入る',w:'遺伝の正体が形として見え、一度は手放された「心」も、情報を扱うしくみとして研究の場に戻ってくる。',yo:[['1953','日本でテレビ放送が始まる'],['1957','世界初の人工衛星']],o:[['1957','世界は、測るたびに枝分かれしているのかもしれない。','many_worlds'],['1962','人を16の型に分ける検査が、出版される。','mbti_science']]},
+{y:'1963〜1968',a:1962.6,z:1968.8,t:'足もとも、宇宙も、動いていた',w:'天気は先まで読めず、大陸は動き、宇宙には始まりがあった。じっとしていると思っていたものが、次々に動きだす。',yo:[['1964','東京オリンピック'],['1968','世界の各地で学生運動'],['1969','人が月に立つ']],o:[['1964','どこまでも上がり続けて聞こえる音が、作られた。','shepard_tone'],['1967','五人を救うために、一人を犠牲にしていいのか。','trolley_problem']]}],
+d:[
+{id:'game',y:1944,k:0,r:3,m:'ゲーム理論',t:'かけひきを、数学で考える',b:'経済の理論は、一人ひとりが別々に損得を決めるものとして考えることが多かった。',n:'フォン・ノイマンとモルゲンシュテルンが、相手の出方しだいで自分の損得が変わる場面を、数学で扱う本を出した。商売も、交渉も、戦争も、同じ形で考えられるようになる。',s:[['1950','ナッシュが、だれも手を変えたくなくなる「つり合い」を示す'],['1950','裏切りが得に見える「囚人のジレンマ」が考えられる'],['1994','ナッシュらが、ノーベル経済学賞を受ける']],a:['prisoners_dilemma']},
+{id:'keisanki',y:1946,k:0,r:4,m:'電子計算機',p:['/why_binary/eniac.jpg','エニアック'],t:'計算する仕事を、電気が引き受ける',b:'大砲の弾がどう飛ぶかを求める計算は、おもに女性たちの計算係が、卓上の機械を使って一つずつ解いていた。',n:'アメリカで、1万7千本あまりの真空管を使う計算機「エニアック」が公開された。歯車ではなく電気の信号で動き、つなぎ方を変えれば、別の問題も解ける。その準備を任された6人の女性が、最初のプログラマーになった。',s:[['1948','手順を機械の中に記憶させて動かす計算機が、イギリスで動く'],['1950','チューリングが、機械は考えられるかと問う'],['いま','手のひらの電話機が、はるかに速く計算する']],a:['why_binary']},
+{id:'toran',y:1947,k:0,r:0,m:'トランジスタ',big:1,t:'小さな石が、電気を操る',b:'電気の信号を強めたり切りかえたりするには、大きくて熱くなる真空管が必要だった。',n:'アメリカのベル研究所で、バーディーンとブラッテンが、小さな半導体で信号を強めることに成功した。ショックレーが、さらに使いやすい形を考え出す。',s:[['1958','一つのかけらに部品をまとめた、集積回路が作られる'],['1971','計算機の頭脳が、一枚の小さな板にのる'],['いま','スマートフォンの中で、数十億個以上が動いている']],a:[]},
+{id:'joho',y:1948,k:0,r:4,m:'情報理論',big:1,t:'どんな知らせも、「ビット」で測れる',b:'文字と声と絵は、それぞれ別の方法で送る、別のものだった。',n:'シャノンが、情報の量を、意味とは切り離して数で測る方法を示した。どんな知らせも0と1に直せて、雑音があっても、工夫すれば正しく届けられる。',s:[['1950','まちがいを自動で直す符号が発表される'],['1977','データを小さく縮める方法が広がりはじめる'],['いま','電話も動画も、この理論の上で届く']],a:[]},
+{id:'tanso',y:1949,k:0,r:1,m:'年代測定',t:'古いものの年齢が、測れるようになる',b:'文字の記録がない時代の遺跡は、いつごろのものか、推し量るしかなかった。',n:'リビーたちが、生き物の中の炭素の一種が、死んだあと一定の割合で減っていくことを使い、古い木や布の年齢を測った。年のわかっている品で試し、うまく合うことを確かめている。',s:[['1960','リビーが、ノーベル化学賞を受ける'],['1988','「聖骸布」の布が、中世のものだと測られる'],['いま','木の年輪などと照らし合わせ、ずれを直して使う']],a:[]},
+{id:'kikai',y:1950,k:0,r:4,m:'考える機械',p:['/thinkers/person_turing_s.jpg','チューリング'],t:'機械は、考えることができるか',b:'計算機は、速く計算するための道具だと見られていた。',n:'チューリングが、「考える」とは何かを決める代わりに、会話だけで人間と見分けがつくかを試そうと提案した。考える機械をめぐる議論の、出発点になる。',s:[['1956','「人工知能」という名前の研究が始まる'],['1966','相づちを返すだけのプログラムに、人が心を感じる'],['1997','チェスの世界王者が、計算機に敗れる']],a:['turing_test']},
+{id:'mure',y:1951,k:1,r:3,m:'同調と服従',t:'人は、まわりに合わせてしまう',b:'はっきり見えている答えなら、人は自分の目を信じるはずだと思われていた。',n:'アッシュが、線の長さを比べるだけの簡単な問題で、まわりの全員にわざとまちがえさせた。すると参加者の多くが、一度はまちがいに合わせてしまった。',s:[['1961','ミルグラムが、命令に人がどこまで従うかを調べる'],['1966','小さな頼みを聞くと、大きな頼みも断りにくくなると示される'],['1968','まわりに人が多いほど、一人ひとりは助けに動きにくくなると示される']],a:['asch_conformity','milgram_experiment','foot_in_the_door','bystander_effect']},
+{id:'dna',y:1953,k:1,r:2,m:'DNA',big:1,t:'いのちの設計図は、二重のらせん',b:'親の特徴が子に伝わるしくみは、その物質の形までは、わかっていなかった。',n:'ワトソンとクリックが、DNAは二本の鎖がからむらせんだと発表した。片方があれば、もう片方を作れる。写しを残せる形だった。手がかりの一つは、フランクリンの側で撮られたX線写真で、本人の知らないうちに見られていた。',s:[['1966','遺伝の暗号表が、ほぼ読み解かれる'],['1973','DNAを切って、つなぐ技術ができる'],['2003','人間の設計図の読みとりが、完了と発表される']],a:[]},
+{id:'kai',y:1954,k:1,r:2,m:'報酬系',t:'脳に、「もっと」を生む場所がある',b:'行動のおもな力は、空腹や痛みから逃れることだという考えが強かった。',n:'オールズとミルナーが、ネズミの脳のある場所に電気を流すと、ネズミが自分からそれを求めてレバーを押し続けることを見つけた。',s:[['1957','ドーパミンが、脳ではたらく物質として注目されはじめる'],['1997','ドーパミンの反応が、「予想とのずれ」で説明される']],a:['dopamine_starvation','happiness_chemicals']},
+{id:'ninti',y:1956,k:1,r:3,m:'認知革命',big:1,t:'「心の中」が、科学に戻ってくる',b:'心理学では、外から見える行動だけを調べるべきだという立場が強かった。',n:'アメリカの大学の集まりで、記憶の限界、言葉の規則、考えるプログラムの研究が並んで発表された。心を、情報を受けとって処理するしくみとして調べる流れが広がっていく。',s:[['1960','ウェイソンが、自分の考えに合う証拠ばかり探す癖を調べる'],['1967','『認知心理学』という題の本が出る'],['1974','判断のかたよりの研究へつながる']],a:['confirmation_bias']},
+{id:'nobunri',y:1962,k:1,r:2,m:'分離脳',t:'右の脳と左の脳は、別々に知っている',b:'左右の脳をつなぐ束を切っても、大きな変化はないと考えられていた。',n:'重いてんかんの治療でこの束を切った人を、スペリーとガザニガたちが調べた。左手は正しい物を選べるのに、本人は「見えなかった」と答える。左右の脳が、別々のことを知っていた。',s:[['1978','左の脳が、知らない行動にもっともらしい理由をつけると報告される'],['1981','スペリーが、ノーベル賞を受ける']],a:['split_brain']},
+{id:'kaosu',y:1963,k:2,r:4,m:'カオス',t:'わずかな違いが、未来を変える',b:'今の様子をだいたい正しく測れば、未来もだいたい正しく読めると思われがちだった。',n:'気象学者ローレンツは、計算機に入れる数字を.506127から.506に縮めただけで、その先の天気がまるで変わることに気づいた。決まりどおりに動くのに、遠い先は読めない。',s:[['1972','「ブラジルの蝶の羽ばたきが、竜巻を起こすか」と題して話す'],['1975','「カオス」という名前がつく'],['いま','天気予報は、少しずつ違う計算をいくつも走らせる']],a:['three_body_problem']},
+{id:'quark',y:1964,k:2,r:0,m:'クォーク',t:'陽子の中に、もっと小さな粒がある',b:'原子の核を作る陽子や中性子は、それ以上分けられない粒だと思われていた。',n:'ゲルマンとツワイクがそれぞれ別に、陽子や中性子はさらに小さな粒の組み合わせだと考えた。はじめは、計算のための工夫だと見る人も多かった。',s:[['1968','電子をぶつける実験で、陽子の中の粒の手がかりが見つかる'],['1995','最後に残った六つ目のクォークが見つかる']],a:[]},
+{id:'bell',y:1964,k:2,r:4,m:'ベルの不等式',t:'「もつれ」を、実験で確かめる方法',b:'離れた粒どうしが結びついて見える「量子もつれ」は、考え方の争いのままだった。',n:'ベルが、もし粒の性質がはじめから決まっているなら、測った結果の一致には越えられない上限があると示した。どちらが正しいかを、実験で決められる。',s:[['1972','クラウザーたちの実験が、上限を破る'],['1982','アスペたちが、さらに厳しい条件で確かめる'],['2022','三人の研究者が、ノーベル物理学賞を受ける']],a:['quantum_entanglement']},
+{id:'nagori',y:1965,k:2,r:1,m:'宇宙の始まり',big:1,t:'空のすべてから、始まりの名残が届く',b:'宇宙に始まりがあるのか、それともずっと同じ姿なのか、意見が分かれていた。',n:'ペンジアスとウィルソンが、大きなアンテナに、どの方角からも消えない雑音が入ることに気づいた。熱かった昔の宇宙の名残の電波だと、説明がつく。',s:[['1978','二人が、ノーベル物理学賞を受ける'],['1992','電波にわずかなむらが見つかる。星や銀河の種だった'],['2013','くわしい観測から、宇宙の年齢が約138億年と求められる']],a:['scale_universe']},
+{id:'plate',y:1967,k:2,r:1,m:'動く大陸',big:1,t:'大陸は、板に乗って動いている',b:'ウェゲナーは1912年に大陸が動くと唱えたが、動かす力を説明できず、多くの学者は認めなかった。',n:'海の底が広がっている証拠が集まり、マッケンジーやモーガンたちが、地球の表面は動く何枚かの板でできているとまとめた。地震も、火山も、山脈も、一つのしくみでつながる。',s:[['1977','板の裂け目の深海で、思いがけない生き物が見つかる'],['いま','衛星を使い、1年に数センチの動きを測っている']],a:[]}]},
+{id:'j5',t:'バイアスとフラクタル',r:'1970〜1987年',h:'人は、<br>自分で思うほど<br>合理的ではない。',kao:['katayori','fractal'],me:[1970,1972,1974,1976,1978,1980,1982,1984,1986].map(y=>[y,y]),
+ki:[{y:'1970〜1979',a:1969.8,z:1979.5,t:'人間の姿が、描き直される',w:'判断には決まった癖があり、祖先は脳が大きくなる前から歩いていた。人間について信じられてきたことが、足もとから変わっていく。',yo:[['1970','大阪万博'],['1973','石油危機']],o:[['1971','自分の生まれを知らないまま、社会の仕組みを選んだら。','veil_of_ignorance'],['1972','待てる子は成功する、という話はのちにゆらぐ。','marshmallow_test'],['1976','口の動きを見ると、聞こえる音が変わる。','mcgurk_effect']]},
+{y:'1980〜1987',a:1979.5,z:1988,t:'単純な決まりから、複雑さが生まれる',w:'短い式が果てしない模様を描き、三つの決まりだけで群れが飛ぶ。計算機の画面が、新しい顕微鏡になった。',yo:[['1983','家庭用ゲーム機が大流行へ'],['1986','チェルノブイリ原発事故']],o:[['1980年代','画面の中に、紙やごみ箱の絵が置かれはじめる。','skeuomorphism'],['1981','アリのように、女王を中心に暮らすネズミが報告される。','naked_mole_rat'],['1982','「味」の多くは、舌ではなく鼻が決めていた。','flavor_nose'],['1983','かじられた木が、隣の木に知らせているらしい。','plant_communication']]}],
+d:[
+{id:'chui',y:1971,k:0,r:3,m:'注意',p:['/attention_economy/person_simon.jpg','サイモン','50% 12%'],t:'情報が増えると、注意が足りなくなる',b:'情報は、多ければ多いほどよいと思われがちだった。',n:'サイモンが、情報があふれると、それを受けとる人の注意の方が貴重になると指摘した。家庭に計算機が広まるより前の話である。',s:[['1997','「注意の経済」という言い方が広まりはじめる'],['2007','スマートフォンが、注意の奪い合いを手のひらに運ぶ']],a:['attention_economy']},
+{id:'kumikae',y:1973,k:0,r:2,m:'遺伝子組換え',big:1,t:'遺伝子を、切ってつなぐ',b:'生き物の設計図は、読むことはできても、思いどおりに書きかえることは難しかった。',n:'コーエンとボイヤーたちが、別の生き物のDNAを切ってつなぎ、細菌の中で増やすことに成功した。生き物を、薬を作る工場のように使う道が開く。',s:[['1975','研究者たちが集まり、安全のための決まりを話し合う'],['1982','細菌が作った人のインスリンが、薬として認められる'],['1983','DNAを大量に増やす方法が考え出される']],a:[]},
+{id:'lucy',y:1974,k:0,r:2,m:'ルーシー',t:'人は、脳より先に足で人になった',b:'人類は、まず脳が大きくなり、それから二本足で歩いたという見方もあった。',n:'ヨハンソンたちがエチオピアで、約320万年前の骨を見つけた。脳はチンパンジーほどの大きさなのに、体は二本足で歩く形をしていた。',s:[['1978','同じ種とされる足あとが、約366万年前の火山灰から見つかる'],['1994','さらに古い、約440万年前の骨が報告される'],['2001','約700万年前とされる頭の骨が見つかる']],a:[]},
+{id:'katayori',y:1974,k:0,r:3,m:'判断のかたより',big:1,p:['/thinkers/person_kahneman_s.jpg','カーネマン'],t:'人のまちがいには、決まった癖がある',b:'経済学は、人は損得を正しく計算して選ぶものとして理論を作ることが多かった。',n:'トベルスキーとカーネマンが、人は近道の考え方を使うので、同じ方向に何度もまちがえると示した。最初に見た数字に引きずられ、思い出しやすいことを多いと感じる。',s:[['1979','損の痛みは、得の喜びより大きいと示す'],['1981','同じ中身でも、言い方で選択が変わると示す'],['2002','カーネマンが、ノーベル経済学賞を受ける']],a:['anchoring_effect','hindsight_bias','loss_aversion','framing_effect','sunk_cost_fallacy']},
+{id:'shinkai',y:1977,k:0,r:2,m:'深海の生き物',t:'太陽なしで生きる世界があった',b:'生き物の暮らしは、もとをたどれば太陽の光に支えられていると考えられていた。',n:'潜水船アルビン号が、ガラパゴス沖の深海で、熱い水の湧く場所に群れる貝やチューブワームを見つけた。支えていたのは光ではなく、地球の中から出る物質を使う細菌だった。',s:[['1979','300度を超える熱水を噴き出す煙突が見つかる'],['いま','生命が生まれた場所の、候補の一つとされる']],a:[]},
+{id:'kyoryu',y:1980,k:1,r:1,m:'恐竜の絶滅',big:1,t:'恐竜の時代は、空から終わった',b:'恐竜がなぜ消えたのかには多くの説があり、少しずつ滅びたという見方が有力だった。',n:'アルバレス親子たちが、恐竜が消えた時代の地層に、地球の表面には少ないイリジウムが大量にあることを見つけた。大きな隕石がぶつかったのだと論じる。',s:[['1991','メキシコの地下の巨大なくぼみが、衝突の跡だとされる'],['2010','専門家のグループが、衝突が主な原因だとまとめる'],['いま','大噴火の影響がどれほどあったか、議論が残る']],a:[]},
+{id:'fractal',y:1980,k:1,r:4,m:'フラクタル',big:1,p:['/mandelbrot_set/img_mandelbrot_portrait.jpg','マンデルブロ','50% 10%'],t:'拡大しても、また同じ複雑さが現れる',b:'海岸線や雲のようなでこぼこは、数学ではうまく扱えない形だと思われていた。',n:'マンデルブロが、短い式を計算機に何度もくり返させ、どこまで拡大しても細かな模様が続く図形を描いた。自然の中のでこぼこを、はかる言葉になる。',s:[['1982','『フラクタル幾何学』が出版される'],['いま','映画の山や雲を、計算で描くのにも使われる']],a:['mandelbrot_set','nature_shapes']},
+{id:'ryoshikei',y:1982,k:1,r:0,m:'量子コンピュータ',t:'自然をまねるなら、量子で計算しよう',b:'量子の世界をふつうの計算機でまねると、粒が増えるだけで手に負えなくなった。',n:'ファインマンが、量子のしくみで動く計算機を使えばよいと提案した。自然の難しさを、そのまま計算の力に変える考えだった。',s:[['1994','ショアが、大きな数を速く素因数に分ける手順を見つける'],['1998','二つの量子で、計算の実験が行われる'],['いま','誤りを直す技術をめざし、開発が続く']],a:['quantum_computer']},
+{id:'libet',y:1983,k:1,r:3,m:'自由意志',t:'決める前に、脳は動きだしていた',b:'「動かそう」と決めたから、手が動くのだと思われてきた。',n:'リベットが、手を動かす人の脳波と、「動かそう」と感じた時刻を比べた。脳の準備は、本人が決めたと感じるより、0.3秒ほど早く始まっていた。',s:[['2008','脳の画像から、選択を数秒前に少しだけ言い当てたと報告される'],['2012','準備に見えたものは、脳のゆらぎかもしれないという説が出る']],a:['libet_free_will']},
+{id:'hiv',y:1983,k:1,r:2,m:'エイズの原因',t:'新しい病気の、犯人を見つける',b:'1981年に報告された、体を守る力が失われていく病気は、原因がわからなかった。',n:'フランスのパスツール研究所で、バレ＝シヌシとモンタニエたちが、患者からウイルスを見つけた。のちにHIVと名づけられる。原因がわかり、検査と薬の開発が始まる。',s:[['1996','薬を組み合わせる治療が広まり、亡くなる人が減りはじめる'],['2008','二人が、ノーベル賞を受ける']],a:[]},
+{id:'ozon',y:1985,k:1,r:1,m:'オゾンホール',t:'空に、穴があいていた',b:'フロンガスが上空のオゾンをこわすおそれは、1974年に指摘されていた。だが、目に見える証拠は乏しかった。',n:'イギリスの観測隊が、南極の上空で、春のオゾンが大きく減っていることを報告した。',s:[['1987','世界の国々が、フロンを減らす約束を結ぶ'],['いま','穴は少しずつ小さくなる見こみだが、回復には数十年かかる']],a:[]},
+{id:'mure2',y:1987,k:1,r:4,m:'指揮者なき秩序',t:'だれも命令していないのに、そろう',b:'そろった動きには、全体をまとめる指揮者や設計図があるはずだと思われがちだった。',n:'レイノルズが、「近づきすぎない、向きをそろえる、離れすぎない」の三つだけで、鳥の群れのような動きを画面に作った。同じ年、砂山のくずれ方から、自然がひとりでに際どい状態へ向かうという説も出る。',s:[['1992','映画の群れの場面に、この方法が使われる'],['いま','渋滞や街の分かれ方を、画面の中で試す研究に広がる']],a:['boids','self_organized_criticality','life_game','schelling_segregation','langton_ant']}]},
+{id:'j6',t:'ネットワークと再検証',r:'1990〜2000年',h:'世界中がつながり、<br>自分の感覚は<br>疑わしくなった。',kao:['nanmon','gomu'],me:[1990,1992,1994,1996,1998,2000].map(y=>[y,y]),
+ki:[{y:'1990〜1996',a:1989.6,z:1996.6,t:'見えなかった場所に、手が届く',w:'生きた脳の中、遠い星の惑星、地球の裏側の情報。届かないと思っていた場所が、画面の中に現れるようになった。',yo:[['1991','ソ連がなくなる'],['1995','阪神・淡路大震災']],o:[['1990','三つの扉の問題に、数学者まで反論の手紙を書いた。','monty_hall'],['1995','同じ灰色が、どうしても違う色に見える。','checker_shadow']]},
+{y:'1997〜2000',a:1996.6,z:2000.8,t:'知っているつもりが、くつがえる',w:'自分の手も、思い出も、宇宙の行く末も。確かだと思っていたものを調べ直すと、違う答えが返ってきた。',yo:[['1997','アジア通貨危機'],['1998','長野オリンピック']],o:[['1998','腹の中の神経が、「第二の脳」と呼ばれる。','gut_brain_axis'],['1999','できない人ほど、自分のできなさに気づきにくい？','dunning_kruger'],['2000','「今」は、少し遅れて作られていた。','now_is_always_past'],['2000','選べるジャムが多いほど、人は買わなくなる？','paradox_of_choice'],['2000','脳のない粘菌が、迷路を解いた。','slime_mold_intelligence']]}],
+d:[
+{id:'fmri',y:1990,k:0,r:2,m:'脳の画像',t:'考えている脳が、画像になる',b:'生きた人の脳のはたらきを見るには、放射線を出す薬などが必要だった。',n:'小川誠二たちが、血液の中の酸素の変化を、磁石を使った装置で画像にできることを示した。薬を入れずに、はたらく場所を映せる道が開く。',s:[['1992','人の脳のはたらきが、この方法で映し出される'],['2009','死んだ魚でも反応が出ると示され、分析の甘さが見直される'],['いま','脳の研究で、広く使われている']],a:['brain_map']},
+{id:'web',y:1991,k:0,r:0,m:'ウェブ',big:1,t:'世界中のページが、一つにつながる',b:'計算機どうしはつながっていたが、ほしい情報を探すには専門の知識が必要だった。',n:'バーナーズ＝リーが、文字を押せば別のページへ飛べる仕組みを作り、研究所の外にも公開した。もとは、研究者どうしが情報を分け合うためのものだった。',s:[['1993','だれでも無料で使えると宣言される'],['1998','グーグルが生まれる'],['2004','人のつながりを映すSNSが広がりはじめる']],a:[]},
+{id:'wakusei',y:1995,k:0,r:1,m:'太陽系の外の惑星',t:'太陽のような星にも、惑星があった',b:'太陽に似たほかの星に惑星があるのか、確かな証拠はなかった。',n:'マイヨールとケローが、遠い星がわずかにふらつくことから、その周りを回る惑星を見つけた。木星ほどの大きさなのに、たった4日ほどで一周していた。',s:[['2009','惑星を探す宇宙望遠鏡が打ち上げられる'],['2019','二人が、ノーベル物理学賞を受ける'],['2025','見つかった惑星が、6000個に達する']],a:['scale_universe']},
+{id:'nanmon',y:1995,k:0,r:3,m:'意識の難問',p:['/hard_problem/person_chalmers.jpg','チャーマーズ','50% 20%'],t:'脳をすべて調べても、「感じ」は残る',b:'脳のはたらきをくわしく調べれば、意識もいずれ説明できると期待されていた。',n:'チャーマーズが、脳のしくみをすべて説明しても、なぜ「赤い」と感じるのかは残ると論じ、これを意識の「難しい問題」と呼んだ。',s:[['1998','25年以内に解けるかどうか、脳科学者と賭けをする'],['2023','まだ解けていないとして、チャーマーズが賭けに勝つ']],a:['hard_problem','mary_room']},
+{id:'dolly',y:1996,k:0,r:2,m:'クローン羊',t:'大人の細胞から、いのちが生まれる',b:'大人の体の細胞は役目が決まっていて、哺乳類では一からやり直せないと考えられていた。',n:'ウィルムットたちが、大人の羊の乳腺の細胞から、同じ遺伝子を持つ羊「ドリー」を誕生させた。277回の試みで、生まれたのはこの一頭だけだった。',s:[['1997','誕生が発表され、人への応用をめぐる議論が起こる'],['2006','細胞を若返らせる、別の方法が見つかる']],a:[]},
+{id:'yosoku',y:1997,k:1,r:2,m:'予想とのずれ',t:'脳は、「予想とのずれ」で学ぶ',b:'ドーパミンは、気持ちよさそのものを生む物質だと考えられがちだった。',n:'シュルツたちが、サルのドーパミンの神経は、ごほうびそのものより、予想より良かったか悪かったかに反応するとまとめた。計算機を学ばせる理論と、同じ形をしていた。',s:[['2009','「惜しいはずれ」にも、脳のごほうびの場所が反応すると報告される'],['2016','ごほうびから学ぶ計算機が、囲碁の名人に勝つ']],a:['reward_prediction_error']},
+{id:'kasoku',y:1998,k:1,r:1,m:'加速する宇宙',big:1,t:'宇宙の広がりは、速くなっている',b:'宇宙の広がりは、引き合う力で少しずつ遅くなっているはずだった。',n:'二つの研究グループが、遠くの星の爆発が思ったより暗いことに気づいた。暗いのは、より遠いから。宇宙の広がりは、逆に速くなっていた。',s:[['2011','パールムッターたち三人が、ノーベル物理学賞を受ける'],['いま','広げている何かは「暗黒エネルギー」と呼ばれるが、正体は不明']],a:[]},
+{id:'semai',y:1998,k:1,r:4,m:'小さな世界',t:'世界は、思ったより近い',b:'知り合いをたどれば遠くの他人にも届く、という話は、不思議な逸話のように語られていた。',n:'ワッツとストロガッツが、近所づきあいのような網に、遠くへの近道をほんの少し足すだけで、全体がぐっと近くなると示した。電力網にも、虫の神経にも、同じ形があった。',s:[['1999','つながりの多い「中心」を持つ網の研究が始まる'],['2016','あるSNSでは、間に入る人は平均3.6人ほどだと発表される']],a:['small_world']},
+{id:'gomu',y:1998,k:1,r:3,m:'自分の体',t:'ゴムの手が、自分の手になる',b:'自分の体がどこまでかは、まちがえようのない、確かな感覚だと思われていた。',n:'ボトヴィニックとコーエンが、隠した手とゴムの手を同時に筆でなでると、ゴムの手が自分の手のように感じられると報告した。体の感覚は、脳がその場で作っていた。',s:[['1998','話し相手が途中で入れ替わっても、半分ほどが気づかないと報告される'],['2007','全身でも、似た錯覚が起こせると報告される']],a:['rubber_hand','proprioception','change_blindness']},
+{id:'kioku',y:2000,k:1,r:3,m:'記憶',t:'思い出すと、記憶はやわらかくなる',b:'一度しっかり固まった記憶は、そのまま保たれると考えられていた。',n:'ネイダーたちが、ネズミに怖い記憶を思い出させた直後にある薬を使うと、その記憶が弱まることを示した。思い出すたびに、記憶は固め直されていた。',s:[['2010','人の怖い記憶でも試される'],['いま','同じ結果が出ない追試もあり、条件が調べられている']],a:['memory_reconsolidation']},
+{id:'genome',y:2000,k:1,r:2,m:'ヒトゲノム',big:1,t:'人間の設計図を、読み通す',b:'人のDNAの文字は約30億。すべて読むのは、とほうもない計画だと思われていた。',n:'世界の研究者たちが手分けをし、人のDNAのおおまかな読みとりを終えたと発表した。のちに、遺伝子の数は約2万と、予想よりずっと少ないとわかる。',s:[['2003','読みとりが、完了と発表される'],['2022','読めずに残っていた約8％も、ほぼ読み終える']],a:[]}]},
+{id:'j7',t:'注意を奪う時代',r:'2005年〜いま',h:'いのちを書きかえ、<br>宇宙のふるえを<br>聞きとった。',kao:['sumaho','saigen'],me:[2005,2010,2015,2020].map(y=>[y,y]),
+ki:[{y:'2005〜2012',a:2004.6,z:2012.8,t:'いのちも機械も、書きかえられる',w:'細胞は若返り、遺伝子は狙って切れ、機械は自分で学びはじめた。同じころ、手のひらの画面が、人の注意を集めていく。',yo:[['2008','世界金融危機'],['2011','東日本大震災']],o:[['2005','体の細胞の年齢が、部分ごとに測られる。','cellular_turnover'],['2007','でたらめな動きにも、人は物語を読みとる。','narrative_fallacy'],['2007','めったに起きないことが、世界を変える。','black_swan']]},
+{y:'2013〜いま',a:2012.8,z:2021.8,t:'確かめ直して、その先へ',w:'有名な実験がやり直され、百年前の予言が確かめられた。長く積み重ねた基礎の研究が、思いがけない時に人を救う。',yo:[['2020','新型コロナの大流行'],['2022','ロシアがウクライナに侵攻']],o:[]}],
+d:[
+{id:'ips',y:2006,k:0,r:2,m:'iPS細胞',t:'大人の細胞を、時計を戻すように若返らせる',b:'何にでもなれる細胞を得るには、受精卵をもとに作る方法が中心だった。',n:'山中伸弥と高橋和利が、ネズミの皮膚の細胞に四つの遺伝子を入れるだけで、さまざまな細胞になれる状態へ戻せると示した。',s:[['2007','人の細胞でも成功する'],['2012','山中が、ガードンとともにノーベル賞を受ける'],['2014','目の病気の人に、この細胞から作ったシートが移植される']],a:[]},
+{id:'sumaho',y:2007,k:0,r:3,m:'スマートフォン',big:1,t:'注意の奪い合いが、手のひらに来る',b:'インターネットは、おもに机の前で開くものだった。',n:'画面を指で動かす電話が発売され、数年で世界に広がった。いつでもつながれる便利さと引きかえに、人を引きとめる工夫も、いつもそばにいるようになる。',s:[['2010','人をだます画面の作りに、「ダークパターン」と名がつく'],['2011','見たいものばかり届く「フィルターバブル」が語られる'],['いま','注意を奪う設計を、法で抑える動きが進む']],a:['dark_patterns','filter_bubble']},
+{id:'neander',y:2010,k:0,r:2,m:'ネアンデルタール人',t:'私たちの中に、別の人類がいる',b:'ネアンデルタール人は、私たちとは交わらずに消えた、という見方が有力だった。',n:'ペーボたちが、数万年前の骨からDNAを読みとった。アフリカの外にルーツを持つ人の遺伝子には、ネアンデルタール人から受けついだ部分が、2％ほど残っていた。',s:[['2010','指の骨のDNAから、知られていなかった人類も見つかる'],['2022','ペーボが、ノーベル賞を受ける']],a:[]},
+{id:'higgs',y:2012,k:0,r:0,m:'ヒッグス粒子',t:'重さの源が、48年ごしに見つかる',b:'物質の粒がなぜ重さを持つのかを説明する理論は、1964年からあった。証拠だけがなかった。',n:'ヨーロッパの巨大な加速器で、二つの実験グループが、予言された粒子とみられる信号をつかまえたと発表した。',s:[['2013','予言したアングレールとヒッグスが、ノーベル物理学賞を受ける'],['いま','まだ説明できない「暗黒物質」などを探している']],a:[]},
+{id:'crispr',y:2012,k:0,r:2,m:'ゲノム編集',big:1,t:'狙った遺伝子を、はさみで切る',b:'遺伝子を狙って書きかえるのは、手間もお金もかかる難しい作業だった。',n:'シャルパンティエとダウドナたちが、細菌がウイルスから身を守るしくみを使い、DNAの狙った場所を切れることを示した。いのちの設計図を、ずっと手軽に書きかえられるようになる。',s:[['2018','遺伝子を変えた赤ちゃんの誕生が発表され、強い批判を受ける'],['2020','二人が、ノーベル化学賞を受ける'],['2023','血液の病気の治療として、初めて承認される']],a:[]},
+{id:'gakushu',y:2012,k:0,r:4,m:'深層学習',big:1,t:'機械が、見分け方を自分で学ぶ',b:'計算機に物を見分けさせるには、人が目のつけどころを教える必要があった。',n:'脳の神経の網をまねた仕組みを何層にも重ね、大量の写真で学ばせたプログラムが、画像を見分ける大会で大差をつけて勝った。',s:[['2016','囲碁で、世界の頂点に立った棋士に勝つ'],['2020','たんぱく質の形を、高い精度で言い当てる'],['2022','文章で受け答えする「ChatGPT」が公開される']],a:[]},
+{id:'saigen',y:2015,k:1,r:3,m:'再現性の危機',t:'有名な実験を、もう一度やってみる',b:'論文になった結果は、もう確かめられたものとして扱われがちだった。',n:'多くの研究者が協力し、心理学の論文100本の実験をやり直した。同じようにはっきりした結果が出たのは、36％だった。',s:[['いま','実験の前に計画を公開する方法が広がる'],['いま','データを公開し、だれでも確かめられるようにする動きが進む']],a:['replication_crisis']},
+{id:'juryoku',y:2015,k:1,r:1,m:'重力波',big:1,t:'宇宙のふるえを、つかまえる',b:'アインシュタインの理論から、重い天体が動くと空間がふるえると予言されていた。だが、あまりに小さく、直接はとらえられなかった。',n:'アメリカの二つの観測所が、13億年ほど前に二つのブラックホールが合体したときのふるえをとらえた。発表は翌年。予言から、ちょうど百年だった。',s:[['2017','中性子星どうしの合体を、ふるえと光の両方で観測する'],['2019','ブラックホールの影の写真が公開される']],a:[]},
+{id:'mrna',y:2020,k:1,r:2,m:'mRNAワクチン',big:1,t:'設計図を届ける、新しいワクチン',b:'ワクチンは、弱めた病原体やその一部を使うものが中心で、作るのに何年もかかることが多かった。',n:'ウイルスの一部の作り方を書いた「mRNA」を体に届けるワクチンが、新型コロナの流行から1年足らずで認められた。支えたのは、カリコとワイスマンが2005年に見つけた、炎症をおさえる工夫だった。',s:[['2023','二人が、ノーベル賞を受ける'],['いま','がんなど、ほかの病気への応用が試されている']],a:[]}]}
+);
+/* 全7時代の年表を組み立てる。中身は nenpyo_e_1・3・4.js、記事の題名は本物の eras から */
+(()=>{
+const RE=['物質と技術','宇宙と地球','生命と脳','心と社会','数と情報'];
+const app=document.getElementById('app'),sp=matchMedia('(max-width:860px)'),shizuka=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KJ={periodic_table:'元素周期表',scale_universe:'宇宙のスケール',molecules:'分子図鑑',brain_map:'脳の地図',nature_shapes:'自然の中に見られる同じ形',structuralism:'構造主義',ship_and_bucket:'動いているとは何か',slime_mold_intelligence:'脳がなくても、考えられる',split_brain:'分離脳と二つの意識',mbti_science:'MBTIはなぜ科学者に嫌われるのか'};
+eras.forEach(r=>r.entries.forEach(e=>{if(e.url&&e.published){const u=e.url.slice(1);KJ[u]=KJ[u]||e.title.replace(/——.*$/,'').replace(/\s*[（(][^（(]*[）)]$/,'')}}));
+const EK={periodic_table:'t_periodic',scale_universe:'t_scale',molecules:'t_molecules',nature_shapes:'t_shapes'};/* 道具のページの絵 */
+const MO={benford_law:'1',birthday_paradox:'23',positional_notation:'0',barnum_effect:'？',mbti_science:'16',langton_ant:'蟻'};/* 絵がない記事は、数字を絵の代わりに */
+/* 写真の出どころ（表記の記録があるものだけ） */
+const CR={eniac:'エニアック U.S. Army Photo / Public Domain',maxwell:'マクスウェル G. J. Stodart の版画 / Public Domain',galton:'ゴルトン Eveleen Myers / Public Domain',img_curie:'ピエール・キュリー Dujardin / Public Domain',poincare:'ポアンカレ Smithsonian Institution Libraries / Public Domain',godel:'ゲーデル Kurt Gödel Papers, Institute for Advanced Study / Public Domain',gage:'ゲージ Tara Gage Miller / Public Domain',plato:'プラトン Marie-Lan Nguyen / CC BY 2.5',kahneman:'カーネマン Steve Jurvetson / CC BY 2.0',mandelbrot:'マンデルブロ Steve Jurvetson / CC BY 2.0',chalmers:'チャーマーズ Zereshk / CC BY 3.0',simon:'サイモン Rochester Institute of Technology / Public Domain',turing:'チューリング Elliott & Fry / Public Domain',skinner:'スキナー Silly rabbit / CC BY 3.0',heisenberg:'ハイゼンベルク Friedrich Hund / CC BY 3.0',darwin:'ダーウィン Maull & Fox / Public Domain',einstein:'アインシュタイン Lucien Chavan / Public Domain',bohr:'ボーア AB Lagrelius & Westphal / Public Domain',saussure:'ソシュール F. Jullien / Public Domain',pythagoras:'ピタゴラス Szilas / Public Domain',democritus:'デモクリトス Charles-Antoine Coypel / Public Domain',aristotle:'アリストテレス Jastrow / Public Domain',euclid:'エウクレイデス Jusepe de Ribera / Public Domain',khwarizmi:'フワーリズミー ソ連郵政 / Public Domain',copernicus:'コペルニクス 作者不明 / Public Domain',galileo:'ガリレオ Justus Sustermans / Public Domain',descartes:'デカルト After Frans Hals / Public Domain',pascal:'パスカル 作者不明 / Public Domain',newton:'ニュートン Godfrey Kneller / Public Domain',leibniz:'ライプニッツ Christoph Bernhard Francke / Public Domain'};
+/* 早見図の名前を、スマホで言葉の切れ目で折る */
+const KU=Object.fromEntries('地球の/大きさ 遺伝の/規則 電子/計算機 生き物の/分類 膨張する/宇宙 ベルの/不等式 宇宙の/始まり 遺伝子/組換え 判断の/かたより 深海の/生き物 量子/コンピュータ エイズの/原因 指揮者なき/秩序 太陽系の/外の惑星 予想との/ずれ 加速する/宇宙 ネアンデル/タール人 ヒッグス/粒子 再現性の/危機 mRNA/ワクチン'.split(' ').map(x=>[x.replace('/',''),x.replace('/','<wbr>')]));
+const e2=u=>MO[u]?`<em>${MO[u]}</em>`:`<img src="/assets/top/${EK[u]||u}.webp" alt="" loading="lazy">`;
+const nen=d=>`${d.yl||d.y}${d.go?'<small>ごろ</small>':''}`;
+const foto=(p,l)=>`<span class="sya"><img src="${p[0]}" alt="${p[1]}"${l?' loading="lazy"':''} style="object-position:${p[2]||'50% 15%'};transform-origin:${p[2]||'50% 15%'};transform:scale(${p[3]||1})"></span>`;
+const kiji=u=>`<a class="kc" href="/${u}/"><span class="ke">${e2(u)}</span><span class="kt">${KJ[u]}</span></a>`;
+const kao=(j,id)=>{const d=j.d.find(x=>x.id==id);return `<a href="#${id}">${d.p?foto(d.p):`<span class="sya zu"><img src="/assets/top/${d.a[0]}.webp" alt="${d.t}"></span>`}<i>${d.yl||d.y}</i></a>`};
+/* 早見図：発見の多い時期ほど幅をとる */
+const jiku=j=>{const n=j.ki.map((k,i)=>j.d.filter(d=>d.k==i).length+1.5),s=n.reduce((a,b)=>a+b);let c=0;const b=n.map(x=>{const a=c/s;c+=x;return[a,c/s]});
+  /* 時期の中では、年の間かくを4割、発見の順番を6割で決める（混んだ年がつぶれないように） */
+  const pt=j.ki.map((k,i)=>{const y=[...new Set(j.d.filter(d=>d.k==i).map(d=>d.y))].sort((a,b)=>a-b),m=y.length+1;return[[k.a,b[i][0]],...y.map((v,q)=>[v,b[i][0]+(b[i][1]-b[i][0])*(.4*(v-k.a)/(k.z-k.a)+.6*(q+1)/m)]),[k.z,b[i][1]]]});
+  return {b,f:y=>{let i=j.ki.findIndex(k=>y<k.z);if(i<0)i=j.ki.length-1;const P=pt[i];let q=P.findIndex((p,n)=>n&&y<=p[0]);if(q<1)q=P.length-1;const[A,B]=[P[q-1],P[q]];return A[1]+(y-A[0])/(B[0]-A[0]||1)*(B[1]-A[1])}}};
+const hayami=j=>{const x=jiku(j);return x.b.map((b,i)=>`<i class="hk k${i}" style="--a:${b[0]};--z:${b[1]}"></i>`).join('')+j.me.map(m=>`<i class="hy" style="--y:${x.f(m[0])}">${m[1]}</i>`).join('')
+ +RE.map((r,i)=>`<b class="hr" style="--r:${i}">${r.replace('と','と<wbr>')}</b><i class="hl" style="--r:${i}"></i>`).join('')
+ +j.d.map(d=>`<a class="hp${d.big?' o':''}" href="#${d.id}" style="--r:${d.r};--y:${x.f(d.y)}" aria-label="${d.yl||d.y}年${d.go?'ごろ':''} ${d.t}"><u></u><span${/^[ァ-ー]+$/.test(d.m)?' class="kn1"':KU[d.m]?' class="ku1"':''}>${KU[d.m]||d.m}</span></a>`).join('')};
+const hito=d=>`<article class="hk1${d.big?' big':''}${d.a.length?'':' nasi'}" id="${d.id}"><div class="hd1"><span class="nen${d.yl?' mae0':''}">${nen(d)}</span>${d.p?`<figure>${foto(d.p,1)}<figcaption>${d.p[1]}</figcaption></figure>`:''}</div>
+<div class="hn"><h3>${d.t}</h3><p class="mae"><b>それまで</b>${d.b}</p><p class="ima">${d.n}</p><ol class="ato">${d.s.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ol></div>
+<div class="kk">${d.a.length?`<p>この発見とつながる記事</p>`+d.a.map(kiji).join(''):''}</div>
+<button class="hiraku" type="button" aria-expanded="false"><span>その前と、その後${d.a.length?`・記事${d.a.length}本`:''}</span></button></article>`;
+const ichimen=(j,n)=>{const g=new Set;j.d.forEach(d=>d.a.forEach(a=>g.add(a)));j.ki.forEach(k=>k.o.forEach(o=>g.add(o[2])));
+ const cr=[...new Set(j.d.filter(d=>d.p).map(d=>CR[Object.keys(CR).find(k=>d.p[0].includes(k))]).filter(Boolean))];
+ return `<section class="men" id="${j.id}" aria-label="${j.t}"><div class="dai"><span>第${'一二三四五六七'[n]}面</span><b>${j.r}</b><span>${j.d.length}の大きな発見と${g.size}の記事</span></div>
+<div class="kasira2"><div><div class="ue2"><p class="ichi2">${j.h}</p><div class="kao">${j.kao.map(i=>kao(j,i)).join('')}</div></div><ol class="san">${j.ki.map((k,i)=>`<li><a href="#${j.id}k${i}"><b>${k.y}</b><span>${k.t}</span></a></li>`).join('')}</ol></div><h2 class="midashi${j.t.length>8?' naga':j.t.length>5?' naka':''}">${j.t}</h2></div>
+<nav class="haya" aria-label="${j.t}の発見の早見図">${hayami(j)}</nav>
+${j.ki.map((k,i)=>`<section class="ki" id="${j.id}k${i}"><header><span class="kn">${k.y}</span><h2>${k.t}</h2><p>${k.w}</p></header><div class="yoo"><b>そのころ世の中は</b>${k.yo.map(y=>`<span><i>${y[0]}</i>${y[1]}</span>`).join('')}</div>${j.d.filter(d=>d.k==i).map(hito).join('')}
+${k.o.length?`<aside class="oj"><p>同じころ</p><div>${k.o.map(o=>`<a href="/${o[2]}/"><span class="ke">${e2(o[2])}</span><span><i>${o[0]}</i><b>${KJ[o[2]]}</b>${o[1]}</span></a>`).join('')}</div></aside>`:''}</section>`).join('')}
+${cr.length?`<p class="cre">写真：${cr.join('、')}。色味と切りぬきを調整。</p>`:''}</section>`};
+app.innerHTML=`<nav class="nana" aria-label="七つの時代">${JIDAI.map(j=>`<a href="#${j.id}"><b>${j.t}</b><span><i>${j.r}</i>${j.h.replace(/<br>/g,'')}</span></a>`).join('')}</nav>`+JIDAI.map(ichimen).join('')+`<nav class="jidai" aria-label="時代を移る">${JIDAI.map(j=>`<button type="button">${j.t}</button>`).join('')}</nav>`;
 
-function buildControls(){
-  const el=document.getElementById('controls');
-  let h='';
-  cats.forEach(c=>{
-    h+=`<button class="cat-btn active" data-cat="${c.id}" onclick="toggleCat(this)"><span class="cb-dot" style="background:${c.color}"></span>${c.name}</button>`;
-  });
-  el.innerHTML=h;
-}
+/* 早見図の名前が重ならないように、上下と段をずらす */
+const yoke=()=>app.querySelectorAll('.haya').forEach(h=>{const H=h.getBoundingClientRect(),P=[...h.querySelectorAll('.hp')].map(a=>{const u=a.firstChild.getBoundingClientRect(),s=a.lastChild;return{s,w:s.offsetWidth,h:s.offsetHeight,x:u.left+u.width/2-H.left,y:u.top+u.height/2-H.top,r:u.width/2+1}});
+ const box=[],hit=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+ P.sort((a,b)=>b.r-a.r||a.x-b.x||a.y-b.y).forEach(p=>{let best;const L0=sp.matches?30:0;
+  for(const [c,oy] of [[0,p.r+1],[1,-p.r-1-p.h],[3,p.r+p.h*.8],[4,-p.r-p.h*1.8],[2,-p.h/2]])for(const ox of c==2?[1,-1]:[0,-.3,.3,-.5,.5]){const l=Math.max(L0,Math.min(H.width-p.w,c==2?(ox>0?p.x+p.r+1:p.x-p.r-1-p.w):p.x-p.w/2+p.w*ox)),t=p.y+oy,b=[l,t,l+p.w,t+p.h];
+   let k=c==2?(sp.matches?14:200):c*6+Math.abs(ox)*20;box.forEach(q=>k+=hit(b,q)*20);P.forEach(q=>k+=q===p?0:hit(b,[q.x-q.r,q.y-q.r,q.x+q.r,q.y+q.r])*20);if(t<(sp.matches?44:22)||t+p.h>H.height)k+=900;
+   if(!best||k<best.k)best={k,b}}
+  box.push(best.b);p.s.style.left=best.b[0]-p.x+'px';p.s.style.top=best.b[1]-p.y+'px'})});
+yoke();document.fonts&&document.fonts.ready.then(yoke);let ti;addEventListener('resize',()=>{clearTimeout(ti);ti=setTimeout(yoke,150)});
 
-function toggleCat(btn){
-  const c=btn.dataset.cat;
-  if(activeCats.has(c)){activeCats.delete(c);btn.classList.remove('active')}
-  else{activeCats.add(c);btn.classList.add('active')}
-  render();
-}
+/* スマホの折りたたみ */
+const hiraku=(a,on)=>{a.classList.toggle('op',on);const b=a.querySelector('.hiraku');b.setAttribute('aria-expanded',on)};
+app.addEventListener('click',ev=>{const b=ev.target.closest('.hiraku');if(b){const a=b.parentNode;hiraku(a,!a.classList.contains('op'));if(!a.classList.contains('op')&&a.getBoundingClientRect().top<60)a.scrollIntoView();return}
+ const l=ev.target.closest('.haya a,.kao a');if(l)hiraku(document.getElementById(l.hash.slice(1)),true)});
+if(location.hash){const a=document.getElementById(location.hash.slice(1));if(a){if(a.matches('.hk1'))hiraku(a,true);a.scrollIntoView()}}
 
-buildControls();
+/* 下の帯：いまの時代を示す */
+const men=[...app.querySelectorAll('.men')],bar=app.querySelector('.jidai'),bt=[...bar.children];let mae=-2;
+const ima=()=>{let k=-1;men.forEach((m,i)=>{if(m.getBoundingClientRect().top<innerHeight*.45)k=i});if(k===mae)return;mae=k;bt.forEach((b,i)=>b.setAttribute('aria-current',i===k));const b=bt[Math.max(k,0)];bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:shizuka?'auto':'smooth'})};
+bt.forEach((b,i)=>b.onclick=()=>men[i].scrollIntoView());addEventListener('scroll',ima,{passive:true});ima();
+})();
 
-function render(){
-  const tl=document.getElementById('tl');
-  let html='';
-  eras.forEach(era=>{
-    const visible=era.entries.filter(e=>activeCats.has(e.cat));
-    if(visible.length===0) return;
-
-    html+=`<div class="era fade">`;
-    html+=`<div class="era-head">`;
-    html+=`<div class="era-year-range">${era.yearLabel.replace(/\n/g,'<br>')}</div>`;
-    html+=`<div class="era-title">${era.title}</div>`;
-    html+=`</div>`;
-    html+=`<div class="era-narrative">${era.narrative}</div>`;
-
-    const groups={};
-    visible.forEach(e=>{
-      if(!groups[e.year])groups[e.year]=[];
-      groups[e.year].push(e);
-    });
-    const sortedYears=Object.keys(groups).map(Number).sort((a,b)=>a-b);
-
-    sortedYears.forEach(yr=>{
-      const items=groups[yr];
-      const yrStr=yr<0?`BC${Math.abs(yr)}`:yr;
-      html+=`<div class="cluster">`;
-      html+=`<div class="cluster-year">${yrStr}</div>`;
-
-      if(items.length>1 && simulNotes[String(yr)]){
-        html+=`<div class="simul-note">${simulNotes[String(yr)]}</div>`;
-      }
-
-      html+=`<div class="cluster-items">`;
-      items.forEach(e=>{
-        const c=cm[e.cat]||{color:'#7a6a55',name:''};
-        const cls=e.published?'published':'unpublished';
-        html+=`<div class="entry ${cls} fade" data-cat="${e.cat}">`;
-        html+=`<div class="entry-cat-bar" style="background:${c.color}"></div>`;
-        html+=`<div class="entry-cat" style="color:${c.color}">${c.name}</div>`;
-        if(e.published && e.url){
-          html+=`<div class="entry-title"><a href="${e.url}">${e.title}</a></div>`;
-        } else {
-          html+=`<div class="entry-title">${e.title}`;
-          if(!e.published) html+=`<span class="entry-badge soon">準備中</span>`;
-          html+=`</div>`;
-        }
-        html+=`<div class="entry-desc">${e.desc}</div>`;
-        html+=`</div>`;
-      });
-      html+=`</div></div>`;
-    });
-
-    html+=`</div>`;
-  });
-
-  tl.innerHTML=html;
-  observeFades();
-}
-
-function observeFades(){
-  const obs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
-  },{threshold:.06,rootMargin:'0px 0px -30px 0px'});
-  document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
-}
-
-render();
-
-function closeMenu(){
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
 document.getElementById('menuPanel').classList.remove('open');
 document.getElementById('menuBackdrop').classList.remove('open');
 }
 document.getElementById('burgerBtn').addEventListener('click',()=>{
-document.getElementById('menuPanel').classList.add('open');
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
 document.getElementById('menuBackdrop').classList.add('open');
 });
 document.getElementById('menuClose').addEventListener('click',closeMenu);
