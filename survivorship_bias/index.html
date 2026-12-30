@@ -265,6 +265,76 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 .credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
 .kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
 </style>
+<style id="kanren">
+.kt{list-style:none;margin:0;padding:0;}.kt li+li{border-top:1px solid #cbbfa6;}
+.kt a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;color:#2b2014;text-decoration:none;font:700 14px/1.6 'Shippori Mincho B1',serif;}
+.kt i{display:block;width:46px;height:46px;}.kt img{width:100%;height:100%;object-fit:contain;display:block;}
+.kt a:hover span,.kt a:focus-visible span{color:#8b1a1a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+</style>
+<style>
+/* 本文の「図」の印と、その絵。ふだんは段落の下、広い画面で横の余白が空いていれば .sd で横に出す */
+.mk{border-bottom:2px solid #17375e;color:#17375e;font-weight:600;cursor:pointer}
+.mk i{display:inline-block;font:700 13px/1 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;background:#17375e;padding:4px 5px;margin-left:5px;vertical-align:3px}
+.tl-desc .mk i,.person-block-desc .mk i,.mis-text .mk i,.diagram-choice-caption .mk i,.step-summary .mk i{font-size:11px;padding:3px 4px;margin-left:4px;vertical-align:1px}
+.mk:hover{background:#dfe7f1}.mk:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.mw{position:relative}
+.pn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 28px;padding:12px;background:#fff;border-left:4px solid #17375e;color:#3d3020;font-family:'Source Serif 4','Hiragino Mincho ProN',serif;font-style:normal;text-align:left;scroll-margin:110px 0 40px}
+.pn img{display:block;width:100%;height:auto;background:#fff}
+.pn b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#1a1208;text-wrap:balance;word-break:auto-phrase}
+.pn span{display:block;font-size:14.5px;line-height:1.7;margin:4px 0 8px}
+.pn a{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;border-bottom:1px solid #17375e;text-decoration:none;word-break:auto-phrase}
+.pn a:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.pn small{display:block;margin-top:8px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#6b5d48}
+.pn.hv{background:#dfe7f1}
+.pn.sd{display:block;position:absolute;top:0;width:240px;margin:0;padding:12px 0 0;background:none;border-left:0;border-top:2px solid #17375e}
+.pn.sd img{margin-bottom:10px;border:1px solid #e0d8c8;box-sizing:border-box}
+.pn.sd.hv{background:#dfe7f1}
+@media(max-width:700px){.pn{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pn b{font-size:16px}.pn span{font-size:14px}}
+</style>
+<style id="nz-sb">.nz{margin:32px 0;}
+.nz svg{display:block;width:100%;height:auto;}
+.nz-waku{border:3px solid #2b2014;padding:3px;background:#fbf6e9;}
+.nz-naka{border:1px solid #2b2014;overflow:hidden;}
+.nz-e{border:1px solid #2b2014;overflow:hidden;background:#fbf6e9;}
+.nz-dai{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:16px;line-height:1.6;color:#2b2014;margin:0;}
+.nz-bun{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:14px;line-height:1.8;color:#4a3a28;margin:0;}
+.nz-shita{padding:14px 4px 0;text-align:center;}
+.nz-bt{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;line-height:1.4;color:#2b2014;background:#f8eedb;border:2px solid #2b2014;padding:10px 18px;min-height:44px;cursor:pointer;border-radius:0;}
+.nz-bt:hover:not(:disabled){background:#f0dfba;}
+.nz-bt:focus-visible{outline:3px solid #c98718;outline-offset:2px;}
+.nz-bt:disabled{opacity:.4;cursor:default;}
+.nz-bt.on,.nz-bt.on:hover:not(:disabled){background:#2b2014;color:#fff6e4;}
+.nz p{text-wrap:balance;word-break:auto-phrase;}
+.nz img{display:block;width:100%;height:auto;}
+.hg{position:relative;}.hg>svg{position:absolute;inset:0;width:100%;height:100%;}
+
+.nz button[hidden],.nz div[hidden]{display:none;}
+.sb-chu{text-align:center;}
+.sb-ue{padding:16px 16px 14px;text-align:center;border-bottom:1px solid #2b2014;}
+.sb-shita{padding:14px 16px 18px;text-align:center;border-top:1px solid #2b2014;}
+#sbE{display:block;width:100%;height:auto;aspect-ratio:520/388;background:#d9e3bf;cursor:pointer;}
+#sbKoto{min-height:78px;display:grid;align-content:center;margin:0 0 12px;}
+#sbKoto b{color:#8b1a1a;font-weight:700;}
+.sb-gyo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.sb-aka{background:#8b1a1a;color:#fff6e4;}.sb-aka:hover:not(:disabled){background:#a32a26;}
+.sb-tada{border-top:1px solid #a8987c;margin-top:16px !important;padding-top:12px;text-wrap:pretty !important;}
+.sb-chiisai{font-size:13px;text-align:left;border-top:1px solid #cbbfa6;margin-top:16px !important;padding-top:10px;text-wrap:pretty !important;}
+.sb-dan+.sb-dan{margin-top:20px;}
+.sb-dan .nz-dai{padding-top:9px;}
+.sb-n{font-family:'Abril Fatface',serif;font-weight:400;color:#8b1a1a;font-size:24px;line-height:1.1;margin-right:8px;}
+.sf-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px;}
+.sf-ko{font-family:'Shippori Mincho B1',serif;color:#2b2014;background:#fffdf5;border:2px solid #2b2014;border-radius:0;padding:10px 8px 11px;cursor:pointer;text-align:center;min-height:44px;}
+.sf-ko:hover{background:#f8eedb;}.sf-ko:focus-visible{outline:3px solid #c98718;outline-offset:2px;}
+.sf-ko.on{background:#f6e3c0;border-color:#8b1a1a;box-shadow:inset 0 0 0 2px #8b1a1a;}
+.sf-na{display:block;font-weight:700;font-size:14px;line-height:1.45;min-height:41px;word-break:keep-all;text-wrap:balance;}
+.sf-zu{display:block;margin:4px 0 6px;}
+.sf-ri{display:block;font-weight:700;font-size:20px;line-height:1.2;color:#1f5a4c;}
+.sf-re{display:block;font-weight:600;font-size:13px;line-height:1.5;color:#4a3a28;}
+#sfTane{padding:16px 16px 18px;}
+.sf-hei{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin:12px 0 0;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;line-height:1.5;color:#2b2014;}
+.sf-bo{display:flex;align-items:center;gap:8px;}.sf-bo i{display:block;height:24px;background:#1f5a4c;}.sf-bo b{font-size:18px;white-space:nowrap;}
+@media(max-width:700px){.sb-ue,.sb-shita{padding-left:12px;padding-right:12px;}.sb-gyo{gap:8px;}.sb-gyo .nz-bt{padding:10px 13px;}.sf-6{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;}#sfTane{padding:14px 12px 16px;}}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -279,7 +349,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -288,15 +358,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
         <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
         <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
         <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
         <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
         <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
         <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
         <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
         <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
         <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
         <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
         <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
@@ -358,7 +435,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <p class="est-event">エイブラハム・ウォルドが爆撃機の脆弱性評価に関する覚書を執筆。「帰還した機体」だけを見る統計的錯誤を指摘した。</p>
 <p class="est-context">同年の世界：スターリングラードの戦いが終結。連合軍がシチリアに上陸。ワルシャワ・ゲットーで蜂起が起きた年でもある。</p>
 </div>
-<p class="cover-aside"><strong>「見えないもの」を数える技術。</strong>ウォルドの覚書は軍の機密扱いとなり、公開されたのは1980年のことだった。彼自身は1950年、インドでの講演旅行中に飛行機事故で亡くなっている。</p>
+<p class="cover-aside"><strong>「見えないもの」を数える技術。</strong>ウォルドの覚書は軍の機密扱いとなった。機密でなくなった後も広くは知られず、1980年に出し直されて、ようやく多くの人が読めるようになった。彼自身は1950年、インドでの講演旅行中に飛行機事故で亡くなっている。</p>
 </div>
 </div>
 
@@ -391,50 +468,20 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
 <p class="body-text fade">軍はコロンビア大学に設置された統計研究グループ（SRG）に助言を求めた。SRGのディレクター、W・アレン・ウォリスが後に語ったところによれば、このグループは「人数と質の両面で、史上最も優秀な統計家集団」だった。メンバーには後にノーベル経済学賞を受賞するミルトン・フリードマンとジョージ・スティグラーも含まれていた。しかし、この集団の中で最も鋭い頭脳と評されたのは、ハンガリー出身の数学者<span class="tip" onclick="toggleTip(this)">エイブラハム・ウォルド<span class="tip-box"><strong>エイブラハム・ウォルド（Abraham Wald, 1902–1950）</strong><br>ハンガリー生まれの数学者・統計学者。逐次分析の創始者でもある。ナチスの迫害を逃れて1938年に渡米し、コロンビア大学で研究を続けた。</span></span>だった。</p>
 
-<!-- SVG D: 見えている弾痕 vs 見えていない致命傷 -->
-<div class="diagram-wrap fade">
-<svg viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-<text x="260" y="18" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#7a6a55" font-weight="600">爆撃機の上面図（帰還した機体の弾痕分布）</text>
-<!-- 胴体: 前方丸く後方に細くなる -->
-<path d="M260,38 C288,38 302,60 302,95 L302,200 C302,230 298,280 293,320 L285,375 C280,400 270,418 260,422 C250,418 240,400 235,375 L227,320 C222,280 218,230 218,200 L218,95 C218,60 232,38 260,38Z" fill="#ede8dc" stroke="#c8bfaa" stroke-width="1.5"/>
-<!-- 操縦席 -->
-<ellipse cx="260" cy="62" rx="18" ry="16" fill="#d8d0c0" stroke="#c8bfaa" stroke-width="1"/>
-<!-- 左翼: 前縁が斜め下に下がり、後縁がさらに下がる。付け根が太く先端が細い。先端丸い -->
-<path d="M218,135 L218,215 L100,200 C60,196 35,190 28,182 C24,176 28,168 38,165 L100,158 Z" fill="#ede8dc" stroke="#c8bfaa" stroke-width="1.5"/>
-<!-- 右翼 -->
-<path d="M302,135 L302,215 L420,200 C460,196 485,190 492,182 C496,176 492,168 482,165 L420,158 Z" fill="#ede8dc" stroke="#c8bfaa" stroke-width="1.5"/>
-<!-- 左エンジンナセル -->
-<ellipse cx="148" cy="178" rx="24" ry="16" fill="#d8d0c0" stroke="#c8bfaa" stroke-width="1.2"/>
-<!-- 右エンジンナセル -->
-<ellipse cx="372" cy="178" rx="24" ry="16" fill="#d8d0c0" stroke="#c8bfaa" stroke-width="1.2"/>
-<!-- 左尾翼: 同じ原則、前縁が斜め下 -->
-<path d="M237,390 L237,404 L175,404 C162,404 156,400 156,396 C156,392 162,389 175,389 Z" fill="#e0d8c8" stroke="#c8bfaa" stroke-width="1"/>
-<!-- 右尾翼 -->
-<path d="M283,390 L283,404 L345,404 C358,404 364,400 364,396 C364,392 358,389 345,389 Z" fill="#e0d8c8" stroke="#c8bfaa" stroke-width="1"/>
-<!-- ラベル -->
-<text x="260" y="250" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#7a6a55">胴体</text>
-<text x="260" y="58" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">操縦席</text>
-<text x="148" y="170" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">左エンジン</text>
-<text x="372" y="170" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">右エンジン</text>
-<text x="60" y="175" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">左翼</text>
-<text x="460" y="175" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">右翼</text>
-<!-- 弾痕: 胴体 -->
-<circle cx="248" cy="108" r="5" fill="#8b1a1a" opacity=".6"/>
-<circle cx="272" cy="148" r="4.5" fill="#8b1a1a" opacity=".6"/>
-<circle cx="245" cy="230" r="5" fill="#8b1a1a" opacity=".6"/>
-<circle cx="270" cy="270" r="4.5" fill="#8b1a1a" opacity=".6"/>
-<circle cx="252" cy="330" r="4" fill="#8b1a1a" opacity=".6"/>
-<circle cx="265" cy="185" r="4" fill="#8b1a1a" opacity=".6"/>
-<!-- 弾痕: 翼 -->
-<circle cx="72" cy="180" r="4.5" fill="#8b1a1a" opacity=".6"/>
-<circle cx="178" cy="192" r="4" fill="#8b1a1a" opacity=".6"/>
-<circle cx="448" cy="180" r="4.5" fill="#8b1a1a" opacity=".6"/>
-<circle cx="342" cy="194" r="4" fill="#8b1a1a" opacity=".6"/>
-<!-- 弾痕: 尾翼付近 -->
-<circle cx="256" cy="400" r="4" fill="#8b1a1a" opacity=".6"/>
-</svg>
-<p class="diagram-caption">上面から見た爆撃機の模式図。暗い赤の点が帰還機に見られた弾痕で、胴体・翼・尾翼に集中している。エンジンと操縦席の周辺にはほとんど弾痕がない——撃たれた機体は帰還できなかったからだ。</p>
-</div>
+<div class="nz nz-waku fade" id="nz-sb-02"><div class="nz-naka">
+<div class="sb-ue"><p class="nz-dai">あなたなら、爆撃機のどこを守るか</p><p class="nz-bun">帰ってきた28機を調べ、弾の穴を1枚の絵に重ねた。<br>この絵から、装甲を足す場所を決める。</p></div>
+<canvas id="sbE" width="1040" height="776" role="img" aria-label="上から見た爆撃機"></canvas>
+<div class="sb-shita"><p class="nz-bun" id="sbKoto" aria-live="polite"></p>
+<p class="nz-dai" id="sbToi"></p>
+<div class="sb-gyo" id="sbBasho"><button type="button" class="nz-bt" data-k="d">胴体</button><button type="button" class="nz-bt" data-k="t">翼</button><button type="button" class="nz-bt" data-k="b">尾翼</button><button type="button" class="nz-bt" data-k="e">エンジン</button><button type="button" class="nz-bt" data-k="s">操縦席</button></div>
+<div class="sb-gyo"><button type="button" class="nz-bt sb-aka" id="sbMiru" hidden>帰れなかった機も見る</button></div>
+<div id="sbMise" hidden><div class="sb-gyo"><button type="button" class="nz-bt" id="sbA">帰ってきた機だけ</button><button type="button" class="nz-bt" id="sbB">ぜんぶの機</button><button type="button" class="nz-bt" id="sbMo">はじめから</button></div></div>
+<div class="sb-tada" id="sbMatome" hidden><p class="nz-dai">穴が少ない場所は、撃たれなかった場所ではない</p><p class="nz-bun">エンジンを撃たれた10機のうち、8機は落ちた。操縦席を撃たれた3機は、みな落ちた。だから、帰ってきた機だけを調べても、そこには穴がほとんど見つからない。</p><p class="nz-bun sb-chiisai">この見本では、装甲があれば弾は必ず止まることにした。落ちる割合も、ちがいがわかりやすいように大きくしてある。1943年の覚書の計算例を解きなおした論文では、1発当たっても帰れる割合は、エンジンで約59%、胴体で約94%。この論文の数も、計算のしかたを見せるための例だ。</p></div>
+<p class="nz-bun sb-chiisai">機体はB-17F。穴の数と場所、1機に1つという決まりは、しくみを見せるための見本で、本物の記録ではない。</p>
+</div></div></div>
+
+<div class="nz fade" id="nz-sb-01"><div class="nz-e"><img src="./fig_tsubasa-p.webp" width="1100" height="800" alt="翼のはしが、やぶれて穴だらけになった爆撃機。その下に、乗員が立ってならんでいる"></div>
+<p class="nz-dai" style="padding-top:10px">翼の先がちぎれても、帰ってきた爆撃機</p><p class="nz-bun">地上から撃たれ、翼の先がなくなっている。アメリカ軍のB-17で、手前に立つのは乗員たち。第二次世界大戦中、イギリスの基地で。</p><p class="kk-cred">United States Army Air Forces / Public Domain</p></div>
 
 <p class="body-text fade">軍は帰還した爆撃機を調べ、弾痕の分布を記録した。胴体と翼に被弾が集中していた。結論は明快に思えた——弾痕の多い場所に装甲を貼ればいい。しかしウォルドは、その結論をひっくり返した。<em>装甲を貼るべきは、弾痕の少ない場所だ。</em></p>
 
@@ -449,62 +496,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
 <p class="body-text fade">ウォルドの論理はこうだ。帰還した機体を調べることができるのは、それが<strong>帰還できたから</strong>にほかならない。胴体や翼に弾痕が多いのは、そこを撃たれても飛行機は墜落しないという証拠だ。逆に、弾痕が少ないエンジンや操縦席の周辺は、撃たれた機体が帰還できなかったから弾痕データに現れない。見えていないデータの方が致命的な情報を持っている。</p>
 
-<!-- ===== 爆撃機インタラクティブ ===== -->
-<div class="bomber-wrap fade">
-<div class="bomber-header"><span class="bomber-hl">✦ Missing Bullet Holes</span></div>
-<div class="bomber-body">
-<p class="ix-desc"><strong>帰還した機体だけを見ると、被弾パターンはどう見えるか。</strong>トグルを切り替えて、「見えないデータ」が加わったときの変化を確認しよう。</p>
-<div class="bomber-toggle-wrap">
-<button class="bomber-toggle active" onclick="setBomberView('survivors')">帰還機のみ表示</button>
-<button class="bomber-toggle" onclick="setBomberView('all')">全機体を表示</button>
-</div>
-<div class="bomber-svg-wrap">
-<svg id="bomberSvg" viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-<path d="M260,38 C288,38 302,60 302,95 L302,200 C302,230 298,280 293,320 L285,375 C280,400 270,418 260,422 C250,418 240,400 235,375 L227,320 C222,280 218,230 218,200 L218,95 C218,60 232,38 260,38Z" fill="#ede8dc" stroke="#c8bfaa" stroke-width="1.5"/>
-<ellipse cx="260" cy="62" rx="18" ry="16" fill="#d8d0c0" stroke="#c8bfaa" stroke-width="1"/>
-<path d="M218,135 L218,215 L100,200 C60,196 35,190 28,182 C24,176 28,168 38,165 L100,158 Z" fill="#ede8dc" stroke="#c8bfaa" stroke-width="1.5"/>
-<path d="M302,135 L302,215 L420,200 C460,196 485,190 492,182 C496,176 492,168 482,165 L420,158 Z" fill="#ede8dc" stroke="#c8bfaa" stroke-width="1.5"/>
-<ellipse cx="148" cy="178" rx="24" ry="16" fill="#d8d0c0" stroke="#c8bfaa" stroke-width="1.2"/>
-<ellipse cx="372" cy="178" rx="24" ry="16" fill="#d8d0c0" stroke="#c8bfaa" stroke-width="1.2"/>
-<path d="M237,390 L237,404 L175,404 C162,404 156,400 156,396 C156,392 162,389 175,389 Z" fill="#e0d8c8" stroke="#c8bfaa" stroke-width="1"/>
-<path d="M283,390 L283,404 L345,404 C358,404 364,400 364,396 C364,392 358,389 345,389 Z" fill="#e0d8c8" stroke="#c8bfaa" stroke-width="1"/>
-<text x="260" y="250" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#7a6a55">胴体</text>
-<text x="260" y="58" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">操縦席</text>
-<text x="148" y="170" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">左エンジン</text>
-<text x="372" y="170" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">右エンジン</text>
-<text x="60" y="175" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">左翼</text>
-<text x="460" y="175" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">右翼</text>
-<g id="survivorHoles">
-<circle cx="248" cy="108" r="5" fill="#8b1a1a" opacity=".55"/>
-<circle cx="272" cy="148" r="4.5" fill="#8b1a1a" opacity=".55"/>
-<circle cx="245" cy="230" r="5" fill="#8b1a1a" opacity=".55"/>
-<circle cx="270" cy="270" r="4.5" fill="#8b1a1a" opacity=".55"/>
-<circle cx="252" cy="330" r="4" fill="#8b1a1a" opacity=".55"/>
-<circle cx="265" cy="185" r="4" fill="#8b1a1a" opacity=".55"/>
-<circle cx="72" cy="180" r="4.5" fill="#8b1a1a" opacity=".55"/>
-<circle cx="178" cy="192" r="4" fill="#8b1a1a" opacity=".55"/>
-<circle cx="448" cy="180" r="4.5" fill="#8b1a1a" opacity=".55"/>
-<circle cx="342" cy="194" r="4" fill="#8b1a1a" opacity=".55"/>
-<circle cx="256" cy="400" r="4" fill="#8b1a1a" opacity=".55"/>
-</g>
-<g id="missingHoles" style="display:none;">
-<circle cx="140" cy="174" r="5.5" fill="#c4392a"/>
-<circle cx="156" cy="182" r="5" fill="#c4392a"/>
-<circle cx="134" cy="184" r="4.5" fill="#c4392a"/>
-<circle cx="364" cy="172" r="5.5" fill="#c4392a"/>
-<circle cx="380" cy="180" r="5" fill="#c4392a"/>
-<circle cx="386" cy="174" r="4.5" fill="#c4392a"/>
-<circle cx="253" cy="58" r="5" fill="#c4392a"/>
-<circle cx="268" cy="66" r="4.5" fill="#c4392a"/>
-</g>
-</svg>
-</div>
-<div id="bomberCaption" style="font-family:'Source Sans 3',sans-serif;font-size:12px;color:#7a6a55;margin-top:12px;line-height:1.6;">暗い赤の点は、帰還した機体に見られた弾痕。胴体・翼・尾翼に集中し、エンジンと操縦席にはほとんどない。</div>
-<p class="bomber-note">ウォルドの1943年の覚書 "A Method of Estimating Plane Vulnerability Based on Damage of Survivors" に基づく概念的な可視化。実際の弾痕分布は機種や戦域によって異なる。帰還率のデータはウォルドの推定（エンジン被弾時の生存率約60%、胴体被弾時の生存率約95%）を参照。</p>
-</div>
-</div>
-
-<p class="body-text fade">この逆転の発想が、後に<span class="tip" onclick="toggleTip(this)">生存者バイアス<span class="tip-box"><strong>生存者バイアス（survivorship bias）</strong><br>選別プロセスを通過した「生存者」だけに注目し、脱落したものを見落とす論理的な誤り。成功例だけを見て法則を導こうとするとき、典型的にこのバイアスが発生する。</span></span>と呼ばれる概念の原型となった。ウォルドの覚書は軍の機密文書として扱われ、公開されたのは1980年のことだった。</p>
+<p class="body-text fade">この逆転の発想が、後に<span class="tip" onclick="toggleTip(this)">生存者バイアス<span class="tip-box"><strong>生存者バイアス（survivorship bias）</strong><br>選別プロセスを通過した「生存者」だけに注目し、脱落したものを見落とす論理的な誤り。成功例だけを見て法則を導こうとするとき、典型的にこのバイアスが発生する。</span></span>と呼ばれる概念の原型となった。ウォルドの覚書は軍の機密文書として扱われた。機密でなくなった後も広くは知られず、1980年に出し直されて、ようやく多くの人が読めるようになった。</p>
 
 <hr class="art-rule">
 <h2 class="fade">成功者のレシピという罠</h2>
@@ -524,6 +516,9 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <tr><td>大学中退の成功者</td><td>ゲイツ、ジョブズ、ザッカーバーグ</td><td>中退して成功しなかった数百万人</td></tr>
 </tbody>
 </table>
+
+<div class="mw"><p class="body-text fade">建物でも、同じことが起きる。カンボジアのアンコール・ワットには、約900年前の石の寺が残っている。では、寺を囲む森には、何もなかったのか。空からレーザーで地面を調べると、道と池と家の台が、森の下に並んでいた。人々の家は木でできていて、<span class="mk" role="button" tabindex="0" aria-controls="pn1"><span style="white-space:nowrap">くさって消えていた<i>図</i></span></span>のだ。残った石だけを見て「昔の建物は頑丈だった」と言うのは、帰ってきた爆撃機だけを見るのと変わらない。</p>
+<div class="pn" id="pn1"><img src="/ruins/pic/link/ang.webp" width="640" height="846" alt="上は石の寺、下は木と草の家。どちらも1866年の写真"><div><b>残る石の寺と、残らない木の家</b><span>寺を囲む堀の内側には、多くて4500人ほどが暮らしていたと見積もられている。</span><a href="/ruins/#ang">森の下から、町があらわれる所を見る</a><small>写真：エミール・ジセル、1866年（メトロポリタン美術館）/ CC0。下は、寺の敷地にあった僧の住まい</small></div></div></div>
 
 <p class="body-text fade">投資の世界は、このバイアスの影響が数字で測れる珍しい分野だ。1996年のエルトン、グルーバー、ブレイクの研究では、投資信託のパフォーマンス評価に消滅したファンドを含めると、平均リターンが大幅に下がることが示された。2013年のヴァンガードの分析では、15年間で投資信託の46%が清算または合併で消滅していた。生き残ったファンドだけを見ていると、投資信託は実際よりもずっと優秀な運用商品に見える。</p>
 
@@ -545,36 +540,11 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 </div>
 </div>
 
-<!-- SVG A: フロー図 -->
-<div class="diagram-wrap fade">
-<svg viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-<text x="60" y="20" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090" letter-spacing=".1em">STEP 1</text>
-<rect x="10" y="28" width="100" height="50" rx="4" fill="#f3efe6" stroke="#c8bfaa"/>
-<text x="60" y="48" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#3d3020" font-weight="600">全体の集団</text>
-<text x="60" y="64" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a6a55">成功者＋失敗者</text>
-<text x="135" y="57" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="16" fill="#8b1a1a">→</text>
-<text x="200" y="20" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090" letter-spacing=".1em">STEP 2</text>
-<rect x="150" y="28" width="100" height="50" rx="4" fill="#f3efe6" stroke="#c8bfaa"/>
-<text x="200" y="48" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#3d3020" font-weight="600">選別プロセス</text>
-<text x="200" y="64" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a6a55">市場・競争・運</text>
-<text x="275" y="57" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="16" fill="#8b1a1a">→</text>
-<text x="340" y="20" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090" letter-spacing=".1em">STEP 3</text>
-<rect x="290" y="28" width="100" height="50" rx="4" fill="#f3efe6" stroke="#c8bfaa"/>
-<text x="340" y="48" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#3d3020" font-weight="600">生存者のみ</text>
-<text x="340" y="64" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a6a55">可視データ</text>
-<text x="415" y="57" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="16" fill="#8b1a1a">→</text>
-<text x="480" y="20" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090" letter-spacing=".1em">STEP 4</text>
-<rect x="430" y="28" width="120" height="50" rx="4" fill="#8b1a1a" stroke="#8b1a1a"/>
-<text x="490" y="48" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="white" font-weight="600">偏った結論</text>
-<text x="490" y="64" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="rgba(255,255,255,.7)">「成功の法則」</text>
-<!-- 脱落者 -->
-<text x="200" y="100" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="16" fill="#c4392a">↓</text>
-<rect x="150" y="108" width="100" height="42" rx="4" fill="white" stroke="#c4392a" stroke-dasharray="4,3"/>
-<text x="200" y="128" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#c4392a" font-weight="600">脱落者</text>
-<text x="200" y="142" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a6a55">不可視 → 無視される</text>
-</svg>
-<p class="diagram-caption">生存者バイアスの構造。集団全体から選別プロセスを経て、生き残ったものだけが観測可能になる。脱落したものは「見えない」ため、分析から除外される。</p>
-</div>
+<div class="nz fade" id="nz-sb-04"><p class="nz-dai sb-chu" style="margin-bottom:12px">同じ通りに、5軒の店が開いた</p>
+<div class="sb-dan"><div class="nz-e"><picture><source media="(max-width:700px)" srcset="./fig_tori1-s.webp"><img src="./fig_tori1-p.webp" width="1342" height="506" alt="そば屋、喫茶店、魚屋、パン屋、洋食屋。5軒とも開いている"></picture></div><p class="nz-dai"><span class="sb-n">1</span>開いた日</p><p class="nz-bun">5軒とも、店を開けている。</p></div>
+<div class="sb-dan"><div class="nz-e"><picture><source media="(max-width:700px)" srcset="./fig_tori2-s.webp"><img src="./fig_tori2-p.webp" width="1342" height="506" alt="そば屋、魚屋、パン屋はシャッターが下り、喫茶店と洋食屋だけが開いている"></picture></div><p class="nz-dai"><span class="sb-n">2</span>3年後</p><p class="nz-bun">3軒が閉じた。看板は外され、シャッターに紙がはられている。</p></div>
+<div class="sb-dan"><div class="nz-e"><picture><source media="(max-width:700px)" srcset="./fig_tori3-s.webp"><img src="./fig_tori3-p.webp" width="1342" height="506" alt="閉じた3軒はあき地になり、喫茶店と洋食屋だけが立っている"></picture></div><p class="nz-dai"><span class="sb-n">3</span>さらに数年後、通りを歩く人が見るもの</p><p class="nz-bun">閉じた3軒は建物もこわされ、空き地になった。<br>残っているのは、長くつづく2軒だけ。<br>歩く人は、「店を開けば、長くつづく」と思ってしまう。</p></div>
+<p class="nz-bun sb-tada">アメリカのコロンバス市で飲食店2,439軒を調べると、3年のうちに約6割が、店を閉じるか、持ち主が変わっていた（パーサほか、2005年）。5軒のうちの3軒は、この割合に合わせた。絵で空き地にしたのは、見えなくなることを示すため。</p></div>
 
 <div class="quote-block fade">
 <p class="quote-en">"The cemetery of failed restaurants is very silent."</p>
@@ -588,62 +558,21 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="sec-rule fade"><span class="sec-label">体験する</span><div class="sec-line"></div></div>
 <h2 class="fade">どのファンドに投資する？</h2>
 
-<p class="body-text fade">ここで、生存者バイアスを自分の判断で体験してみよう。以下に6つの投資ファンドの過去5年間の成績が表示される。簡易的な棒グラフと年平均リターンを見て、<strong>「今後も成長しそうな」ファンドを2つ選んでほしい。</strong></p>
+<p class="body-text fade">ここで、自分の判断で試してみよう。以下に6つの投資ファンドの過去5年間の成績が表示される。値動きの線と、1年あたりの増え方を見て、<strong>「今後も成長しそうな」ファンドを2つ選んでほしい。</strong></p>
 
 <p class="body-text fade">どれも右肩上がりに見えるはずだ。その中で「特に良さそうな2つ」を選ぶとき、あなたは何を手がかりにしているだろうか。</p>
 
-<div class="ix-wrap fade">
-<div class="ix-header"><span class="ix-hl">✦ Survivor Funds</span></div>
-<div class="ix-body">
-<div class="ix-phase active" id="ixPhase1">
-<p class="ix-desc"><strong>6つのファンドから、「今後も有望」だと思うものを2つ選んでください。</strong></p>
-<div class="fund-grid" id="fundGrid">
-<div class="fund-card" data-id="1" onclick="toggleFund(this)"><p class="fc-name">アルファ成長ファンド</p><svg class="fc-chart-svg" viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
-<path class="fc-area" d="M10,55 L40,48 L70,40 L100,32 L130,24 L160,17 L190,10 L190,65 L10,65 Z" fill="#2a7a3a" opacity=".1"/>
-<polyline class="fc-line" points="10,55 40,48 70,40 100,32 130,24 160,17 190,10" fill="none" stroke="#2a7a3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="fc-dot" cx="190" cy="10" r="3.5" fill="#2a7a3a"/><polygon class="fc-arrow" points="188,9 196,4 191,14" fill="#2a7a3a" opacity=".7"/>
-</svg><p class="fc-return">年平均リターン: <strong>+12.4%</strong> ／ 運用歴: 8年</p></div>
-<div class="fund-card" data-id="2" onclick="toggleFund(this)"><p class="fc-name">グローバル・バリューII</p><svg class="fc-chart-svg" viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
-<path class="fc-area" d="M10,52 L40,45 L70,42 L100,40 L130,32 L160,22 L190,15 L190,65 L10,65 Z" fill="#2a6a6a" opacity=".1"/>
-<polyline class="fc-line" points="10,52 40,45 70,42 100,40 130,32 160,22 190,15" fill="none" stroke="#2a6a6a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="fc-dot" cx="190" cy="15" r="3.5" fill="#2a6a6a"/><polygon class="fc-arrow" points="188,14 196,9 191,19" fill="#2a6a6a" opacity=".7"/>
-</svg><p class="fc-return">年平均リターン: <strong>+9.8%</strong> ／ 運用歴: 12年</p></div>
-<div class="fund-card" data-id="3" onclick="toggleFund(this)"><p class="fc-name">テクノフロンティア</p><svg class="fc-chart-svg" viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
-<path class="fc-area" d="M10,58 L40,52 L70,45 L100,35 L130,22 L160,12 L190,5 L190,65 L10,65 Z" fill="#8b1a1a" opacity=".1"/>
-<polyline class="fc-line" points="10,58 40,52 70,45 100,35 130,22 160,12 190,5" fill="none" stroke="#8b1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="fc-dot" cx="190" cy="5" r="3.5" fill="#8b1a1a"/><polygon class="fc-arrow" points="188,4 196,-1 191,9" fill="#8b1a1a" opacity=".7"/>
-</svg><p class="fc-return">年平均リターン: <strong>+15.2%</strong> ／ 運用歴: 5年</p></div>
-<div class="fund-card" data-id="4" onclick="toggleFund(this)"><p class="fc-name">安定配当セレクト</p><svg class="fc-chart-svg" viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
-<path class="fc-area" d="M10,48 L40,45 L70,42 L100,38 L130,34 L160,30 L190,26 L190,65 L10,65 Z" fill="#7a6a55" opacity=".1"/>
-<polyline class="fc-line" points="10,48 40,45 70,42 100,38 130,34 160,30 190,26" fill="none" stroke="#7a6a55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="fc-dot" cx="190" cy="26" r="3.5" fill="#7a6a55"/><polygon class="fc-arrow" points="188,25 196,20 191,30" fill="#7a6a55" opacity=".7"/>
-</svg><p class="fc-return">年平均リターン: <strong>+6.3%</strong> ／ 運用歴: 15年</p></div>
-<div class="fund-card" data-id="5" onclick="toggleFund(this)"><p class="fc-name">新興国ブリッジ</p><svg class="fc-chart-svg" viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
-<path class="fc-area" d="M10,55 L40,42 L70,50 L100,35 L130,28 L160,18 L190,8 L190,65 L10,65 Z" fill="#a0522d" opacity=".1"/>
-<polyline class="fc-line" points="10,55 40,42 70,50 100,35 130,28 160,18 190,8" fill="none" stroke="#a0522d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="fc-dot" cx="190" cy="8" r="3.5" fill="#a0522d"/><polygon class="fc-arrow" points="188,7 196,2 191,12" fill="#a0522d" opacity=".7"/>
-</svg><p class="fc-return">年平均リターン: <strong>+13.7%</strong> ／ 運用歴: 6年</p></div>
-<div class="fund-card" data-id="6" onclick="toggleFund(this)"><p class="fc-name">インフラ長期投資</p><svg class="fc-chart-svg" viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
-<path class="fc-area" d="M10,50 L40,46 L70,40 L100,35 L130,28 L160,22 L190,18 L190,65 L10,65 Z" fill="#4a5a7a" opacity=".1"/>
-<polyline class="fc-line" points="10,50 40,46 70,40 100,35 130,28 160,22 190,18" fill="none" stroke="#4a5a7a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="fc-dot" cx="190" cy="18" r="3.5" fill="#4a5a7a"/><polygon class="fc-arrow" points="188,17 196,12 191,22" fill="#4a5a7a" opacity=".7"/>
-</svg><p class="fc-return">年平均リターン: <strong>+8.1%</strong> ／ 運用歴: 10年</p></div>
-</div>
-<p style="font-family:'Source Sans 3',sans-serif;font-size:12px;color:#b0a090;margin-top:8px;" id="selCount">選択数: 0 / 2</p>
-<button class="ix-btn" id="ixSubmit" onclick="submitFundSelection()" disabled>この2つに投資する</button>
-</div>
-<div class="ix-phase" id="ixPhase2">
-<div class="reveal-box">
-<p><strong>あなたが見ていたのは、「今も存続しているファンド」だけだ。</strong></p>
-<p>実は、同じ期間に運用されていたファンドは全部で15本あった。残りの9本は成績不振で清算・合併され、データベースから消えている。あなたが選択肢として見ることすらできなかったファンドが、全体の60%を占めていた。</p>
-<p>消えた9本を含めた全体の年平均リターンは <em>+3.1%</em> だ。あなたが見ていた6本の平均 +10.9% とは大きな開きがある。</p>
-<p>あなたが選んだ: <strong id="chosenFunds"></strong></p>
-<p>どれを選んでも「悪くない選択」に見えただろう。それは当然だ——<em>悪い選択肢はすでに消えていたのだから。</em>残ったファンドだけを見て「投資信託は優秀だ」と判断するのは、帰還した爆撃機だけを見て「胴体に装甲を貼ろう」と判断するのと、構造的にまったく同じだ。</p>
-</div>
-</div>
-<p class="ix-note">この体験は生存者バイアスの構造を体感するための架空シナリオ。実際のファンド運用データではない。ただし、15年間で投資信託の46%が消滅するという数値はヴァンガードの2013年分析に基づく実際の統計。</p>
-</div>
-</div>
+<div class="nz nz-waku fade" id="nz-sb-05"><div class="nz-naka">
+<div id="sfEra"><div class="sb-ue"><p class="nz-dai">6本の中から、買いたい2本を選ぼう</p><p class="nz-bun">線は、過去5年間の値動き。点線が、5年前の値段。<br>％は、1年あたりに増えた割合の平均。</p></div>
+<div class="sf-6"><button type="button" class="sf-ko" aria-pressed="false"><span class="sf-na">アルファ<wbr>成長ファンド</span><span class="sf-zu"></span><span class="sf-ri">+12.4%</span><span class="sf-re">できてから8年</span></button><button type="button" class="sf-ko" aria-pressed="false"><span class="sf-na">グローバル・バリューII</span><span class="sf-zu"></span><span class="sf-ri">+9.8%</span><span class="sf-re">できてから12年</span></button><button type="button" class="sf-ko" aria-pressed="false"><span class="sf-na">テクノフロンティア</span><span class="sf-zu"></span><span class="sf-ri">+15.2%</span><span class="sf-re">できてから5年</span></button><button type="button" class="sf-ko" aria-pressed="false"><span class="sf-na">安定配当セレクト</span><span class="sf-zu"></span><span class="sf-ri">+6.3%</span><span class="sf-re">できてから15年</span></button><button type="button" class="sf-ko" aria-pressed="false"><span class="sf-na">新興国ブリッジ</span><span class="sf-zu"></span><span class="sf-ri">+13.7%</span><span class="sf-re">できてから6年</span></button><button type="button" class="sf-ko" aria-pressed="false"><span class="sf-na">インフラ長期投資</span><span class="sf-zu"></span><span class="sf-ri">+8.1%</span><span class="sf-re">できてから10年</span></button></div>
+<div class="sb-shita"><p class="nz-bun" id="sfKazu" aria-live="polite"></p><div class="sb-gyo"><button type="button" class="nz-bt sb-aka" id="sfKime" disabled>この2本に決める</button></div></div></div>
+<div id="sfTane" hidden><p class="nz-dai sb-chu">5年前にあったファンドは、15本だった</p><p class="nz-bun sb-chu">9本は途中で閉じられ、さっきの一覧にのっていなかった。</p>
+<div id="sfOo"></div><p class="nz-bun sb-chu" style="font-size:13px">5年前の値段を100とした値動き。<br>下の％は、1年あたりの平均。閉じたファンドは、閉じるまでで計算した。</p>
+<div class="sf-hei"><span>残った6本の平均</span><span class="sf-bo"><i style="width:58%"></i><b>+10.9%</b></span><span>15本ぜんぶの平均</span><span class="sf-bo"><i style="width:16.5%;background:#6f675a"></i><b>+3.1%</b></span></div>
+<p class="nz-bun sb-tada">選んだのは、<span id="sfNa"></span>。どの2本を選んでも、よい成績に見えたはずだ。悪い成績のファンドは、選ぶ前に消えていた。</p>
+<div class="sb-gyo"><button type="button" class="nz-bt" id="sfMo">はじめから</button></div>
+<p class="nz-bun sb-chiisai">名前も数も、しくみを見せるために作ったもので、閉じる割合は実際より大きくした。本物の調査では、1997年から2011年までの15年間で、投資信託の46%が閉じられるか、ほかと1つにまとめられた（ヴァンガード、2013年）。</p></div>
+</div></div>
 
 <p class="body-text fade">ここで「自分は引っかからなかった」と思った人もいるだろう。しかしポイントは、正しいファンドを選べたかどうかではない。<strong>選択肢が最初から偏っていたこと</strong>に、選ぶ前に気づけたかどうかだ。「このデータは全体のうちのどの部分を見ているのか」という問いが浮かばない限り、生存者バイアスは静かに判断を歪め続ける。</p>
 
@@ -692,9 +621,9 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <p class="tl-desc">エイブラハム・ウォルドがコロンビア大学SRGで爆撃機の脆弱性評価に関する覚書を執筆。帰還機のデータだけでは正しい結論が出せないことを数学的に示した。覚書は軍の機密扱いとなった。</p>
 </div>
 <div class="tl-item"><div class="tl-dot"></div>
-<p class="tl-year">1980–1981</p>
-<p class="tl-title">ウォルドの覚書が公開される</p>
-<p class="tl-desc">海軍分析センター（CNA）がウォルドの1943年の覚書を出版。同時期にマンゲルとサマニエゴが学術論文として再評価した。「生存者バイアス」の概念が学術界で広く知られるきっかけとなった。</p>
+<p class="tl-year">1980–1984</p>
+<p class="tl-title">ウォルドの覚書が広く読めるようになる</p>
+<p class="tl-desc">1980年、海軍分析センター（CNA）がウォルドの1943年の覚書を出し直した。1984年には、マンゲルとサマニエゴが学術論文で再評価した。「生存者バイアス」の概念が学術界で広く知られるきっかけとなった。</p>
 </div>
 <div class="tl-item"><div class="tl-dot"></div>
 <p class="tl-year">1996</p>
@@ -732,7 +661,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
 <div class="culture-block fade">
 <p class="culture-label">文化への登場</p>
-<div class="culture-item"><p class="culture-title">ジョーダン・エレンバーグ『How Not to Be Wrong』（2014年）</p><p class="culture-desc">数学者エレンバーグがウォルドの爆撃機の逸話を一般向けに紹介し、生存者バイアスの認知度を大きく広めた。この本の冒頭章がきっかけで、弾痕のイラストがインターネット上で広く共有されるようになった。</p></div>
+<div class="culture-item"><p class="culture-title">ジョーダン・エレンバーグ『How Not to Be Wrong』（2014年）</p><p class="culture-desc">数学者エレンバーグがウォルドの爆撃機の逸話を一般向けに紹介し、生存者バイアスの認知度を大きく広めた。インターネットでよく見る、赤い点のついた飛行機の図は、本物の記録ではない。2005年ごろの絵と、2016年にウィキペディア用に作られた説明図がもとになっている。</p></div>
 <div class="culture-item"><p class="culture-title">ナシーム・タレブ『ブラック・スワン』『まぐれ』</p><p class="culture-desc">タレブは生存者バイアスを「沈黙の証拠（silent evidence）」と呼び、私たちが見ている成功談がいかに偏ったサンプルであるかを繰り返し論じた。「倒産したレストランの墓場」の比喩はこの分野で最も有名な一節。</p></div>
 </div>
 
@@ -746,7 +675,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="ref-meta"><span class="ref-type">一次資料</span><span class="ref-year">1943 / 1980</span></div>
 <p class="ref-title"><a href="https://doi.org/10.1007/978-1-4612-0919-5_25" target="_blank" rel="noopener">A Method of Estimating Plane Vulnerability Based on Damage of Survivors</a></p>
 <p class="ref-author">Abraham Wald — Center for Naval Analyses (1980年再版)</p>
-<p class="ref-desc">すべてはここから始まった。軍の機密だった覚書が37年後に公開されたもの。数式は本格的だが、冒頭の問題設定だけ読めば、ウォルドの思考の切れ味が伝わる。「帰還した機体のデータだけで脆弱性を推定する」というアプローチは、今読んでも鮮やかだ。</p>
+<p class="ref-desc">すべてはここから始まった。軍の機密だった覚書が、37年後に出し直されたもの。数式は本格的だが、冒頭の問題設定だけ読めば、ウォルドの思考の切れ味が伝わる。「帰還した機体のデータだけで脆弱性を推定する」というアプローチは、今読んでも鮮やかだ。</p>
 </div>
 <div class="ref-item fade">
 <div class="ref-meta"><span class="ref-type">総説論文</span><span class="ref-year">1984</span></div>
@@ -814,15 +743,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 </div>
 
 <div class="sidebar-block fade">
-<p class="sidebar-label">関連トピック</p>
-<p class="sidebar-text">
-— <a href="/confirmation_bias" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">確証バイアス</a><br>
-— <a href="/base_rate_neglect" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">基準率の無視</a><br>
-— <a href="/hindsight_bias" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">後知恵バイアス</a><br>
-— <a href="/correlation_causation" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">相関は因果ではない</a><br>
-— <a href="/replication_crisis" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">再現性の危機</a>
-</p>
-</div>
+<p class="sidebar-label">関連トピック</p><ul class="kt"><li><a href="/confirmation_bias/"><i><img src="/assets/top/confirmation_bias.webp" alt="" loading="lazy"></i><span>確証バイアス</span></a></li><li><a href="/base_rate_neglect/"><i><img src="/assets/top/base_rate_neglect.webp" alt="" loading="lazy"></i><span>基準率の無視</span></a></li><li><a href="/hindsight_bias/"><i><img src="/assets/top/hindsight_bias.webp" alt="" loading="lazy"></i><span>後知恵バイアス</span></a></li><li><a href="/correlation_causation/"><i><img src="/assets/top/correlation_causation.webp" alt="" loading="lazy"></i><span>相関は因果ではない</span></a></li><li><a href="/replication_crisis/"><i><img src="/assets/top/replication_crisis.webp" alt="" loading="lazy"></i><span>再現性の危機</span></a></li></ul></div>
 
 <div class="sidebar-block fade">
 <p class="sidebar-label">今日の判断を振り返る</p>
@@ -926,47 +847,106 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')_tipCloseToast();});
 // Steps accordion
 function tog(n){const c=document.getElementById('sc'+n);const was=c.classList.contains('open');document.querySelectorAll('.step-card').forEach(x=>x.classList.remove('open'));if(!was)c.classList.add('open');}
 
-// Bomber interactive
-function setBomberView(mode){
-  document.querySelectorAll('.bomber-toggle').forEach(b=>b.classList.remove('active'));
-  event.target.classList.add('active');
-  const survivors=document.getElementById('survivorHoles');
-  const missing=document.getElementById('missingHoles');
-  const caption=document.getElementById('bomberCaption');
-  if(mode==='all'){
-    missing.style.display='inline';
-    survivors.querySelectorAll('circle').forEach(c=>c.setAttribute('opacity','.3'));
-    caption.innerHTML='<span style="color:#c4392a;font-weight:600;">鮮やかな赤い点</span>がエンジンと操縦席に追加された。これらの場所を撃たれた機体は帰還できなかったため、最初のデータには現れなかった。<strong>見えていなかった弾痕が、致命的な情報を持っていた。</strong>';
-  } else {
-    missing.style.display='none';
-    survivors.querySelectorAll('circle').forEach(c=>c.setAttribute('opacity','.55'));
-    caption.innerHTML='暗い赤の点は、帰還した機体に見られた弾痕。胴体・翼・尾翼に集中し、エンジンと操縦席にはほとんどない。';
-  }
-}
+// ===== 爆撃機：帰ってきた機の穴と、帰れなかった機の穴 =====
+(function(){
+const MI={"d":"M260.0 22.0C265.4 23.2 269.6 30.4 271.7 39.4C275.0 52.8 277.4 72.3 277.7 93.2L277.1 180.0C276.5 213.0 274.4 260.8 272.6 284.8C271.1 305.7 269.9 323.7 269.3 332.7L267.8 356.0C267.5 362.0 263.6 364.7 260.0 364.7C256.4 364.7 252.5 362.0 252.2 356.0L250.7 332.7C250.1 323.7 248.9 305.7 247.4 284.8C245.6 260.8 243.5 213.0 242.9 180.0L242.3 93.2C242.6 72.3 245.0 52.8 248.3 39.4C250.4 30.4 254.6 23.2 260.0 22.0Z","t":["M272.0 94.7L281.5 96.8L475.5 124.7C492.0 127.4 501.8 132.7 501.8 142.3C501.8 153.7 491.1 165.1 476.7 166.6L281.5 183.9L272.0 187.2Z","M248.0 94.7L238.5 96.8L44.5 124.7C28.0 127.4 18.2 132.7 18.2 142.3C18.2 153.7 28.9 165.1 43.3 166.6L238.5 183.9L248.0 187.2Z"],"b":["M266.0 281.2L272.6 284.2L349.2 302.7C356.4 305.1 359.7 309.3 359.7 314.7C359.7 320.7 355.2 325.8 348.0 326.7L269.3 332.4L266.0 333.0Z","M254.0 281.2L247.4 284.2L170.8 302.7C163.6 305.1 160.3 309.3 160.3 314.7C160.3 320.7 164.8 325.8 172.0 326.7L250.7 332.4L254.0 333.0Z"],"n":["M300.6 69.9C295.9 70.8 295.3 76.5 295.3 83.1L295.9 101.3C296.5 114.8 301.7 126.8 307.0 134.5C312.2 126.8 317.5 114.8 318.1 101.3L318.7 83.1C318.7 76.5 318.1 70.8 313.4 69.9Z","M354.0 79.5C349.5 80.4 348.9 86.1 348.9 92.6L349.5 110.9C350.0 124.4 355.1 136.3 360.3 144.1C365.4 136.3 370.5 124.4 371.0 110.9L371.6 92.6C371.6 86.1 371.1 80.4 366.5 79.5Z","M206.6 69.9C201.9 70.8 201.3 76.5 201.3 83.1L201.9 101.3C202.5 114.8 207.8 126.8 213.0 134.5C218.3 126.8 223.5 114.8 224.1 101.3L224.7 83.1C224.7 76.5 224.1 70.8 219.4 69.9Z","M153.5 79.5C148.9 80.4 148.4 86.1 148.4 92.6L149.0 110.9C149.5 124.4 154.6 136.3 159.7 144.1C164.9 136.3 170.0 124.4 170.5 110.9L171.1 92.6C171.1 86.1 170.5 80.4 166.0 79.5Z"]},$=i=>document.getElementById(i),cv=$('sbE'),x=cv.getContext('2d'),shizuka=matchMedia('(prefers-reduced-motion:reduce)').matches,hosoi=matchMedia('(max-width:700px)').matches,sf=hosoi?'s':'p';
+const N={d:'胴体',t:'翼',b:'尾翼',e:'エンジン',s:'操縦席'};
+// 穴の場所 [中心からの横, 図面の縦, 部分]
+const KAE=[[-30,812,'d'],[30,852,'d'],[36,748,'d'],[-34,694,'d'],[32,618,'d'],[-30,588,'d'],[28,536,'d'],[-28,416,'d'],[26,352,'d'],[-3,776,'d'],[-704,790,'t'],[-478,815,'t'],[-430,728,'t'],[-250,700,'t'],[-112,764,'t'],[692,762,'t'],[606,815,'t'],[520,730,'t'],[436,806,'t'],[246,786,'t'],[236,692,'t'],[-240,205,'b'],[-120,240,'b'],[92,190,'b'],[176,236,'b'],[272,192,'b'],[335,902,'e'],[-157,878,'e']];
+const OCH=[[-335,950,'e'],[157,976,'e'],[-8,1000,'s'],[-157,984,'e'],[335,958,'e'],[22,950,'s'],[-335,884,'e'],[24,470,'d'],[157,902,'e'],[-20,905,'s'],[334,842,'e'],[-157,930,'e']];
+const kz=(l,k)=>l.filter(a=>a[2]===k).length,P=a=>[260+a[0]*.2993,22+(1178-a[1])*.2993],E={},OKU=hosoi?21:17;
+const p2=a=>{const p=new Path2D();a.forEach(d=>p.addPath(new Path2D(d)));return p},DO=p2([MI.d]),TS=p2(MI.t),BI=p2(MI.b),NA=p2(MI.n),SE=new Path2D('M230 64H290V112H230Z');
+let basho=null,dan=0,zenbu=0,T=0,mae=0,ugoku=0;const deta=OCH.map(()=>0);
+['sora','b17','b17ita'].forEach(n=>yomu(n,sf));['ana','anaa','heko','kemuri'].forEach(n=>yomu(n,'p'));
+function yomu(n,s){const i=new Image();i.onload=()=>{E[n]=i;ugokase()};i.src='./fig_'+n+'-'+s+'.webp'}
+function kiri(ps,n){x.save();ps.forEach(p=>x.clip(p));x.drawImage(E[n],0,0,520,388);x.restore()}
+function kitai(){x.drawImage(E.b17,0,0,520,388);if(!basho)return;
+ if(basho==='d'){kiri([DO],'b17ita');kiri([DO,SE],'b17')}
+ else if(basho==='s')kiri([DO,SE],'b17ita');
+ else if(basho==='e')kiri([NA],'b17ita');
+ else if(basho==='t'){kiri([TS],'b17ita');kiri([NA],'b17');kiri([DO],'b17')}
+ else{kiri([BI],'b17ita');kiri([DO],'b17')}}
+function shirushi(n,p,k){const w=OKU*(k||1);x.drawImage(E[n],p[0]-w/2,p[1]-w/2,w,w)}
+function fuda(t,X,Y,a){const k=520/(cv.clientWidth||516);x.font='700 '+15*k+'px "Shippori Mincho B1",serif';x.textAlign=a||'center';x.lineWidth=4.5*k;x.lineJoin='round';x.strokeStyle='#fbf6e9';x.fillStyle='#2b2014';x.strokeText(t,X,Y);x.fillText(t,X,Y)}
+function hiki(a,b,c,d){x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.strokeStyle='#fbf6e9';x.lineWidth=4;x.stroke();x.strokeStyle='#2b2014';x.lineWidth=1.3;x.stroke()}
+const yuru=t=>t*t*(3-2*t),ha=(a,b,t)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+// 落ちる機。はじめの2機はゆっくり、あとは続けて
+const HAJI=OCH.map((_,i)=>i<2?i*2700:5300+(i-2)*780),NAGA=i=>i<2?2900:1900,OWA=HAJI[11]+NAGA(11);
+const oki=i=>[(i%2?432:88)+[0,0,-10,12,8,-12,-4,6,10,-8,0,4][i],[292,292,286,300,302,284,296,290,284,304,292,296][i]];
+function ochiru(i,t){const u=(t-HAJI[i])/NAGA(i);if(u<=0||u>=1)return;const o=oki(i),s=i%2?1:-1,ochi=yuru(ha(.46,1,u)),dr=ha(0,.14,u),k=.27*(1-ochi*.78),cx=o[0]+s*ochi*26,cy=o[1]+(1-yuru(dr))*26+ochi*34,ro=s*ochi*1.5,h=P(OCH[i]);
+ const iti=(q,K,X,Y,R)=>{const a=(q[0]-260)*K,b=(q[1]-194)*K;return [X+a*Math.cos(R)-b*Math.sin(R),Y+a*Math.sin(R)+b*Math.cos(R)]};
+ // 煙は、落ちてきた道に残る
+ if(ochi>0)for(let j=0;j<9;j++){const e=ochi-j*.055;if(e<=0)break;const z=iti(h,.27*(1-e*.78),o[0]+s*e*26,o[1]+e*34,s*e*1.5),w=(9+j*2.4)*(1-e*.5);x.globalAlpha=(1-j/9)*.75*(1-ha(.8,1,u));x.drawImage(E.kemuri,z[0]-w/2,z[1]-w/2-j*2.6,w,w)}
+ x.save();x.globalAlpha=dr*(1-ha(.78,1,u));x.translate(cx,cy);x.rotate(ro);x.scale(k,k);x.drawImage(E.b17,-260,-194,520,388);x.restore();x.globalAlpha=dr*(1-ha(.78,1,u));
+ if(u<.82){const g=x.globalAlpha;x.globalAlpha=1;fuda('落ちた'+(i+1)+'機目',o[0],Math.min(o[1]+68,364));x.globalAlpha=g}
+ const m=iti(h,k,cx,cy,ro);shirushi('anaa',m,.8*(1-ochi*.6));
+ // 同じ穴を、大きい絵へ写す
+ const w=ha(.18,.44,u);if(w>0&&w<1){const e=yuru(w),a=iti(h,.27,o[0],o[1],0),X=a[0]+(h[0]-a[0])*e,Y=a[1]+(h[1]-a[1])*e-Math.sin(Math.PI*e)*18;x.globalAlpha=1;x.beginPath();x.moveTo(a[0],a[1]);x.quadraticCurveTo((a[0]+X)/2,(a[1]+Y)/2-14,X,Y);x.strokeStyle='#fbf6e9';x.lineWidth=4;x.stroke();x.strokeStyle='#b5321f';x.lineWidth=1.8;x.stroke();shirushi('anaa',[X,Y],.8+.2*e)}
+ x.globalAlpha=1}
+function kaku(){if(['sora','b17','b17ita','ana','anaa','heko','kemuri'].some(n=>!E[n]))return;
+ const k=Math.min(2.6,Math.max(1.5,(cv.clientWidth||516)*(devicePixelRatio||1)/520)),W=Math.round(520*k),H=Math.round(388*k);if(cv.width!==W){cv.width=W;cv.height=H}
+ x.setTransform(k,0,0,k,0,0);x.drawImage(E.sora,0,0,520,388);kitai();
+ hiki(214,46,247,77);hiki(125,68,152,94);hiki(330,232,280,222);
+ fuda('操縦席',210,46,'right');fuda('エンジン',122,68,'right');fuda('翼',452,112);fuda('胴体',334,238,'left');fuda('尾翼',206,349);
+ KAE.forEach(a=>shirushi('ana',P(a)));
+ if(zenbu)OCH.forEach((a,i)=>{if(deta[i]>0)shirushi(basho===a[2]&&dan===3?'heko':'anaa',P(a),deta[i]<1?1+Math.sin(Math.PI*deta[i])*.7:1)});
+ if(dan===2)OCH.forEach((_,i)=>ochiru(i,T))}
+function koma(t){const d=Math.min(120,t-mae);mae=t;let mada=0;
+ if(dan===2){T+=d;mada=1;let n=0;OCH.forEach((_,i)=>{const z=T-HAJI[i]-NAGA(i)*.44;deta[i]=ha(0,260,z);if(T>HAJI[i]+NAGA(i)*.06)n++});if(n!==kazuM){kazuM=n;KO.innerHTML=n?'落ちた機の穴を、赤い丸で重ねていく。<br>'+n+'機目は、'+N[OCH[n-1][2]]+'を撃たれていた。':KOTO2}
+  if(T>=OWA){dan=3;deta.fill(1);dasu()}}
+ kaku();if(mada)requestAnimationFrame(koma);else ugoku=0}
+let kazuM=0;const KO=$('sbKoto').appendChild(document.createElement('span'));const KOTO2='40機が飛び立ち、12機が落ちていた。<br>落ちた機は、だれも調べていない。';
+function ugokase(){if(!ugoku){ugoku=1;mae=performance.now();requestAnimationFrame(koma)}}
+const MAMO=k=>kz(OCH,k);
+function dasu(){const a=basho,n=a&&kz(KAE,a),m=a&&MAMO(a);
+ document.querySelectorAll('#sbBasho button').forEach(b=>{const o=b.dataset.k===a;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.disabled=dan===2});
+ $('sbToi').textContent=dan===2?'帰れなかった機も、調べられたとしたら。':dan===3?'ほかの場所に足すと、どうなる？':'装甲を足せるのは、1か所だけ。どこに足す？';
+ $('sbMiru').hidden=dan!==1&&dan!==2;$('sbMiru').disabled=dan===2;$('sbMise').hidden=dan!==3;
+ $('sbKoto').style.minHeight=dan===3?'100px':'';
+ if(dan===0)KO.innerHTML='白い丸は、帰ってきた28機に残っていた穴。<br>1機に1つずつ、ぜんぶで28個。';
+ if(dan===1)KO.innerHTML=N[a]+'に、装甲を足した。<br>帰ってきた機では、'+(n?'穴が'+n+'個あった場所だ。':'穴が1つもなかった場所だ。');
+ if(dan===3){KO.innerHTML=(m?'<b>'+N[a]+'の装甲で、落ちた12機のうち'+m+'機を守れた。</b>':'<b>'+N[a]+'の装甲では、落ちた12機を1機も守れなかった。</b>')+'<br>'+(a==='e'?'帰ってきた機では、穴が2個だけだった。':a==='s'?'帰ってきた機には、穴が1つもなかった。':'帰ってきた機では、穴が'+n+'個あった場所。<br>撃たれても、'+(m?'たいてい':'みな')+'帰ってこられた。')+(m?'<br>銀色の丸は、装甲が弾を止めたあと。':'');
+  if(!zenbu)KO.innerHTML='白い丸は、帰ってきた28機の穴。<br>これだけでは、まだ決められない。';$('sbToi').textContent=zenbu?'ほかの場所に足すと、どうなる？':'「ぜんぶの機」と、くらべてみよう。';
+  $('sbMatome').hidden=false;[['sbA',0],['sbB',1]].forEach(b=>{const o=zenbu===b[1];$(b[0]).classList.toggle('on',o);$(b[0]).setAttribute('aria-pressed',o)})}
+ else $('sbMatome').hidden=true;
+ cv.setAttribute('aria-label','上から見た4つのエンジンの爆撃機。帰ってきた機の穴28個の印'+(zenbu&&dan===3?'と、落ちた機の穴12個の赤い印':'')+(a?'。'+N[a]+'に装甲':''));ugokase()}
+function erabu(k){if(dan===2)return;basho=k;if(dan===0)dan=1;dasu()}
+document.querySelectorAll('#sbBasho button').forEach(b=>b.onclick=()=>erabu(b.dataset.k));
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),X=(e.clientX-r.left)*520/r.width,Y=(e.clientY-r.top)*388/r.height;x.save();x.setTransform(1,0,0,1,0,0);const i=p=>x.isPointInPath(p,X,Y),k=i(NA)?'e':i(DO)?(i(SE)?'s':'d'):i(TS)?'t':i(BI)?'b':null;x.restore();if(k)erabu(k)});
+$('sbMiru').onclick=()=>{zenbu=1;T=0;kazuM=0;deta.fill(0);if(shizuka){dan=3;deta.fill(1)}else{dan=2;KO.innerHTML=KOTO2}dasu()};
+$('sbA').onclick=()=>{zenbu=0;dasu()};$('sbB').onclick=()=>{zenbu=1;dasu()};
+$('sbMo').onclick=()=>{basho=null;dan=0;zenbu=0;T=0;deta.fill(0);dasu()};
+let hb=0;new ResizeObserver(()=>{if(cv.clientWidth!==hb){hb=cv.clientWidth;ugokase()}}).observe(cv);if(document.fonts)document.fonts.load('700 17px "Shippori Mincho B1"','操縦席').then(ugokase);
+dasu()})();
 
-// Fund selection
-let selectedFunds=[];
-function toggleFund(el){
-  const id=el.dataset.id;
-  if(el.classList.contains('selected')){
-    el.classList.remove('selected');
-    selectedFunds=selectedFunds.filter(x=>x!==id);
-  } else {
-    if(selectedFunds.length>=2) return;
-    el.classList.add('selected');
-    selectedFunds.push(id);
-  }
-  document.getElementById('selCount').textContent='選択数: '+selectedFunds.length+' / 2';
-  document.getElementById('ixSubmit').disabled=selectedFunds.length!==2;
-}
-
-const fundMap={'1':'アルファ成長ファンド','2':'グローバル・バリューII','3':'テクノフロンティア','4':'安定配当セレクト','5':'新興国ブリッジ','6':'インフラ長期投資'};
-function submitFundSelection(){
-  const chosen=selectedFunds.map(id=>fundMap[id]);
-  document.getElementById('chosenFunds').textContent=chosen.join(' と ');
-  document.getElementById('ixPhase1').classList.remove('active');
-  document.getElementById('ixPhase2').classList.add('active');
-}
+// ===== ファンド：6本を見て2本選ぶ → 消えた9本があらわれる =====
+(function(){
+// 名前, 年平均（％）, 運用歴。r の後ろは線のゆれ
+const F=[['アルファ成長ファンド',12.4,8],['グローバル・バリューII',9.8,12],['テクノフロンティア',15.2,5],['安定配当セレクト',6.3,15],['新興国ブリッジ',13.7,6],['インフラ長期投資',8.1,10]];
+// 消えた9本 [年平均（％）, 閉じた年]。15本の平均は（65.5−19.0）÷15＝3.1
+const K=[[-6.2,3.1],[-4.8,2.3],[-3.9,4.2],[-2.7,3.6],[-1.9,1.7],[-.8,4.6],[.4,2.8],[.6,3.9],[.3,1.2]];
+const $=i=>document.getElementById(i),shizuka=matchMedia('(prefers-reduced-motion:reduce)').matches;let era=[],zumi=0;
+const rn=n=>{const s=Math.sin(n*57.31)*9973.7;return s-Math.floor(s)};
+// 0年を100とした、月ごとの値。終わりは、年平均から計算した値にぴったり合う
+function sen(r,owari,n){const M=Math.round(owari*12),o=[];let w=0;const y=[0];for(let i=1;i<=M;i++){w=w*.86+(rn(n*31+i)-.5)*(r>0?5.6:7);y.push(w)}for(let i=0;i<=M;i++)o.push([i/12,100*Math.pow(1+r/100,i/12)+y[i]*Math.min(1,i/4)*Math.min(1,(M-i)/5)]);return o}
+const A=F.map((f,i)=>sen(f[1],5,i+2)),B=K.map((k,i)=>sen(k[0],k[1],i+40));
+const pts=(l,X,Y)=>l.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+document.querySelectorAll('#nz-sb-05 .sf-ko').forEach((b,i)=>{const X=t=>4+t/5*184,Y=v=>80-(v-85)/125*76;b.querySelector('.sf-zu').innerHTML='<svg viewBox="0 0 192 84" aria-hidden="true"><path d="M4 '+Y(100)+'H188" stroke="#a8987c" stroke-width="1" stroke-dasharray="3 3"/><path d="'+pts(A[i],X,Y)+'" fill="none" stroke="#1f5a4c" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+ b.onclick=()=>{const j=era.indexOf(i);if(j>=0)era.splice(j,1);else{if(era.length===2)era.shift();era.push(i)}dasu()}});
+function dasu(){document.querySelectorAll('#nz-sb-05 .sf-ko').forEach((b,i)=>{const o=era.includes(i);b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$('sfKime').disabled=era.length!==2;$('sfKazu').textContent=era.length===2?'2本を選んだ。押しなおすと、変えられる。':'あと'+(2-era.length)+'本。'}
+function ooki(t){const el=$('sfOo'),W=Math.max(300,el.clientWidth||480),H=W<420?300:330,l=46,r=60,o=26,s=34,X=v=>l+v/5*(W-l-r),Y=v=>o+(210-v)/145*(H-o-s);let g='';
+ [100,150,200].forEach(v=>g+='<path d="M'+l+' '+Y(v)+'H'+(W-r)+'" stroke="'+(v===100?'#8c7a5e':'#d8ccb2')+'" stroke-width="1"/><text x="'+(l-7)+'" y="'+(Y(v)+5)+'" text-anchor="end">'+v+'</text>');
+ [0,1,2,3,4,5].forEach(v=>g+='<text x="'+X(v)+'" y="'+(H-10)+'" text-anchor="'+(v===5?'end':'middle')+'">'+v+(v===5?'年':'')+'</text>');
+ A.forEach((a,i)=>{if(!era.includes(i))g+='<path d="'+pts(a,X,Y)+'" fill="none" stroke="#1f5a4c" stroke-width="2"/>'});
+ era.forEach(i=>g+='<path d="'+pts(A[i],X,Y)+'" fill="none" stroke="#fbf6e9" stroke-width="7"/><path d="'+pts(A[i],X,Y)+'" fill="none" stroke="#8b1a1a" stroke-width="3.6"/>');
+ B.forEach((b,i)=>{const z=Math.max(0,Math.min(1,(t-500-i*330)/900));if(!z)return;const n=Math.max(1,Math.round((b.length-1)*z)),e=b[n];g+='<path d="'+pts(b.slice(0,n+1),X,Y)+'" fill="none" stroke="#6f675a" stroke-width="2"/>';if(z===1){const p=X(e[0]),q=Y(e[1]);g+='<path d="M'+(p-5)+' '+(q-5)+'l10 10m0 -10l-10 10" stroke="#2b2014" stroke-width="2.6" stroke-linecap="round"/>'}});
+ A.forEach((a,i)=>{const v=era.includes(i);g+='<text x="'+(X(5)+8)+'" y="'+(Y(a[60][1])+5)+'" font-weight="700" fill="'+(v?'#8b1a1a':'#1f5a4c')+'">'+(v?'選んだ':'残った')+'</text>'});
+ if(t>1400)g+='<text x="'+X(.08)+'" y="'+Y(67)+'" font-weight="700" fill="#5a5246">×は、閉じた9本</text>';
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="5年間の値動き。残った6本は右上がり、消えた9本は途中で切れる" font-family="\'Shippori Mincho B1\',serif" font-weight="600" font-size="14" fill="#2b2014">'+g+'</svg>'}
+$('sfKime').onclick=()=>{zumi=1;$('sfEra').hidden=true;$('sfTane').hidden=false;$('sfNa').textContent=era.slice().sort((a,b)=>a-b).map(i=>'「'+F[i][0]+'」').join('と');const h=performance.now();const k=n=>{const t=shizuka?1e5:n-h;ooki(t);if(t<4600)requestAnimationFrame(k)};requestAnimationFrame(k);$('sfTane').scrollIntoView({block:'nearest',behavior:shizuka?'auto':'smooth'})};
+$('sfMo').onclick=()=>{zumi=0;era=[];$('sfEra').hidden=false;$('sfTane').hidden=true;dasu()};
+let hb=0;new ResizeObserver(()=>{const w=$('sfOo').clientWidth;if(zumi&&w&&w!==hb){if(hb)ooki(1e5);hb=w}}).observe($('nz-sb-05'));
+dasu()})();
 
 // Terminal animation
 const tseq=[
@@ -1049,5 +1029,35 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
 </footer>
 
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 「図」の絵の置き場所を決める。横の余白が空いていれば横へ、だめなら段落の下のまま
+(function(){
+  var P=[].slice.call(document.querySelectorAll('.pn')),M=document.querySelector('.article-main'),S=document.querySelector('.article-side'),H=0;
+  function clip(e){for(;e&&e!==M;e=e.parentElement)if(getComputedStyle(e).overflowX!=='visible')return true;return false}
+  function lay(){
+    P.forEach(function(p){p.classList.remove('sd');p.style.left=''});
+    var m=M.getBoundingClientRect(),s=S?S.getBoundingClientRect():null;
+    if(s&&s.left>m.right){
+      var low=s.top;[].forEach.call(S.children,function(c){low=Math.max(low,c.getBoundingClientRect().bottom)});
+      P.forEach(function(p){
+        var w=p.parentElement;if(!p.offsetParent||clip(w))return;
+        p.classList.add('sd');p.style.left=(s.left-w.getBoundingClientRect().left)+'px';
+        var r=p.getBoundingClientRect();
+        if(r.top<low+32||r.bottom>M.getBoundingClientRect().bottom){p.classList.remove('sd');p.style.left=''}else low=r.bottom;
+      });
+    }
+    H=M.offsetHeight;
+  }
+  lay();addEventListener('load',lay);addEventListener('resize',lay);
+  if(window.ResizeObserver)new ResizeObserver(function(){if(M.offsetHeight!==H)requestAnimationFrame(lay)}).observe(M);
+  [].forEach.call(document.querySelectorAll('.mk'),function(k){
+    var p=document.getElementById(k.getAttribute('aria-controls'));
+    function on(){p.classList.add('hv')}function off(){p.classList.remove('hv')}
+    k.addEventListener('mouseenter',on);k.addEventListener('mouseleave',off);
+    k.addEventListener('click',function(){on();p.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(off,1500)});
+    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k.click()}});
+  });
+})();
+</script>
 </body>
 </html>

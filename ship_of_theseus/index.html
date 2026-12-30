@@ -391,6 +391,8 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 .pn.sd img{margin-bottom:10px;border:1px solid #e0d8c8;box-sizing:border-box}
 .pn.sd.hv{background:#dfe7f1}
 @media(max-width:700px){.pn{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pn b{font-size:16px}.pn span{font-size:14px}}
+/* 横に長い絵や図。スマホでは幅いっぱいに出す */
+.pn.pz{grid-template-columns:250px minmax(0,1fr)}.pn.pz.sd{display:block}@media(max-width:700px){.pn.pz{display:block}.pn.pz>img,.pn.pz>.zu{margin-bottom:10px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style id="koukoku">
@@ -492,6 +494,58 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 .credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
 .kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
 </style>
+<style id="kanren">
+.kt{list-style:none;margin:0;padding:0;}.kt li+li{border-top:1px solid #cbbfa6;}
+.kt a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;color:#2b2014;text-decoration:none;font:700 14px/1.6 'Shippori Mincho B1',serif;}
+.kt i{display:block;width:46px;height:46px;}.kt img{width:100%;height:100%;object-fit:contain;display:block;}
+.kt a:hover span,.kt a:focus-visible span{color:#8b1a1a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+</style>
+<style id="nz-fune">.nz{margin:32px 0;}
+.nz svg{display:block;width:100%;height:auto;}
+.nz-waku{border:3px solid #2b2014;padding:3px;background:#fbf6e9;}
+.nz-naka{border:1px solid #2b2014;overflow:hidden;}
+.nz-e{border:1px solid #2b2014;overflow:hidden;background:#fbf6e9;}
+.nz-dai{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:16px;line-height:1.6;color:#2b2014;margin:0;}
+.nz-bun{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:14px;line-height:1.8;color:#4a3a28;margin:0;}
+.nz-shita{padding:14px 4px 0;text-align:center;}
+.nz-bt{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;line-height:1.4;color:#2b2014;background:#f8eedb;border:2px solid #2b2014;padding:10px 18px;min-height:44px;cursor:pointer;border-radius:0;}
+.nz-bt:hover:not(:disabled){background:#f0dfba;}
+.nz-bt:focus-visible{outline:3px solid #c98718;outline-offset:2px;}
+.nz-bt:disabled{opacity:.4;cursor:default;}
+.nz-bt.on,.nz-bt.on:hover:not(:disabled){background:#2b2014;color:#fff6e4;}
+.nz p{text-wrap:balance;word-break:auto-phrase;}
+.nz img{display:block;width:100%;height:auto;}
+.hg{position:relative;}.hg>svg{position:absolute;inset:0;width:100%;height:100%;}
+
+.fn3{display:grid;gap:18px;}
+.fn3-d{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:center;}
+.fn2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;}
+.fn2 .nz-dai{margin-top:8px;}
+.fn-m{border-top:1px solid #a8987c;margin-top:16px;padding-top:12px;text-align:center;}
+.fn-okiba{padding:14px 16px 18px;border-top:1px solid #2b2014;}
+.fn-kazu{display:flex;justify-content:center;align-items:baseline;gap:8px;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+.fn-kazu b{font-family:'Abril Fatface',serif;font-weight:400;font-size:32px;line-height:1.1;min-width:42px;text-align:right;}
+.fn-setsu{text-align:center;min-height:54px;margin:4px 0 8px !important;}
+.fn-su{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;}
+.fn-su .nz-bt{padding:8px 12px;}
+.fn-su input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;}
+.fn-su input::-webkit-slider-runnable-track{height:8px;background:#e6dac2;border:1px solid #2b2014;}
+.fn-su input::-moz-range-track{height:6px;background:#e6dac2;border:1px solid #2b2014;}
+.fn-su input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:32px;margin-top:-13px;background:#8b1a1a;border:2px solid #2b2014;}
+.fn-su input::-moz-range-thumb{width:18px;height:28px;background:#8b1a1a;border:2px solid #2b2014;border-radius:0;}
+.fn-su input:focus-visible{outline:3px solid #c98718;outline-offset:2px;}
+.fn-toi{border-top:1px solid #a8987c;margin-top:14px;padding-top:14px;text-align:center;}
+.fn-gyo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.fn-gyo[hidden]{display:none;}
+.fn-he{min-height:78px;margin:12px 0 14px !important;}
+.fn-he strong{color:#8b1a1a;}
+.fn-hyo{width:100%;border-collapse:collapse;border-top:3px solid #2b2014;border-bottom:3px solid #2b2014;font-family:'Shippori Mincho B1',serif;color:#2b2014;margin-top:10px;}
+.fn-hyo th{font-weight:600;font-size:16px;text-align:left;padding:10px 8px;}
+.fn-hyo td{font-weight:700;font-size:20px;text-align:right;padding:10px 8px;}
+.fn-hyo tr+tr{border-top:1px solid #cbbfa6;}
+.fn-hyo tr:last-child{background:#2b2014;color:#fff6e4;}
+@media(max-width:700px){.fn3-d,.fn2{grid-template-columns:minmax(0,1fr);gap:10px;}.fn3,.fn2{gap:24px;}.fn-su{gap:8px;}.fn-su .nz-bt{padding:8px 9px;font-size:14px;}}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -506,7 +560,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -515,15 +569,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
         <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
         <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
         <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
         <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
         <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
         <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
         <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
         <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
         <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
         <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
         <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
@@ -634,38 +695,10 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
 <p class="body-text fade">だが木は朽ちる。年月が経つにつれ、腐った板は1枚ずつ新しい木材に取り替えられた。何百年もかけて、船のすべての部品が入れ替わった。</p>
 
-<!-- SVG: 船の部品交換プロセス（パターンA: 横並びフロー） -->
-<div style="margin:28px 0;overflow-x:auto;" class="fade">
-<svg viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-  <text x="80" y="14" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090" letter-spacing=".08em">最初</text>
-  <rect x="20" y="22" width="120" height="48" rx="3" fill="#f3efe6" stroke="#c8bfaa"/>
-  <text x="80" y="42" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#1a1208" font-weight="600">すべて古い板</text>
-  <text x="80" y="58" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a6a55">テセウスの船 ✓</text>
-
-  <line x1="140" y1="46" x2="165" y2="46" stroke="#c8bfaa" stroke-width="1.5"/>
-  <polygon points="165,42 173,46 165,50" fill="#c8bfaa"/>
-
-  <text x="230" y="14" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090" letter-spacing=".08em">途中</text>
-  <rect x="170" y="22" width="120" height="48" rx="3" fill="#f3efe6" stroke="#c8bfaa"/>
-  <text x="230" y="42" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#1a1208" font-weight="600">半分が新しい板</text>
-  <text x="230" y="58" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a6a55">同じ船?</text>
-
-  <line x1="290" y1="46" x2="315" y2="46" stroke="#c8bfaa" stroke-width="1.5"/>
-  <polygon points="315,42 323,46 315,50" fill="#c8bfaa"/>
-
-  <text x="400" y="14" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#8b1a1a" letter-spacing=".08em" font-weight="600">最終</text>
-  <rect x="320" y="22" width="160" height="48" rx="3" fill="white" stroke="#8b1a1a" stroke-width="2" stroke-dasharray="6,3"/>
-  <text x="400" y="42" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#8b1a1a" font-weight="600">すべて新しい板</text>
-  <text x="400" y="58" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a6a55">これはテセウスの船か?</text>
-
-  <text x="280" y="96" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#3d3020" font-weight="600">問い①: 全部品が入れ替わった船は、元と同じ船か?</text>
-
-  <rect x="70" y="112" width="200" height="36" rx="3" fill="#f3efe6" stroke="#c8bfaa"/>
-  <text x="170" y="135" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#3d3020">古い板を集めて組み直す → 船B</text>
-
-  <rect x="300" y="112" width="200" height="36" rx="3" fill="white" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="6,3"/>
-  <text x="400" y="135" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#8b1a1a">問い②: どちらが本物?</text>
-</svg>
+<div class="nz fade fn3" id="nz-fune-01">
+<div class="fn3-d"><div class="nz-e"><img src="./fig_fune-3a-p.webp" width="900" height="519" alt="浜に引き上げた木の船。横腹の板は、どれも古くて色がこい"></div><div><p class="nz-dai">1　最初</p><p class="nz-bun">30枚とも、古い板。<br>船首の目は、古代ギリシアのつぼ絵の船にもある。</p></div></div>
+<div class="fn3-d"><div class="nz-e"><img src="./fig_fune-3b-p.webp" width="900" height="519" alt="同じ船。横腹の板の半分が、明るい色の新しい板になっている"></div><div><p class="nz-dai">2　途中</p><p class="nz-bun">15枚を、新しい板に替えた。</p></div></div>
+<div class="fn3-d"><div class="nz-e"><img src="./fig_fune-3c-p.webp" width="900" height="519" alt="同じ形の船。板も帆も帆柱も、すべて新しい"></div><div><p class="nz-dai">3　最後</p><p class="nz-bun">30枚とも、新しい板。<br>これは、最初と同じ船なのか。</p></div></div>
 </div>
 
 <p class="body-text fade">1世紀のギリシアの著述家<span class="tip" onclick="toggleTip(this)">プルタルコス<span class="tip-box"><strong>プルタルコス（Plutarch, 46頃–120頃）</strong><br>古代ギリシアの著述家・伝記作家。代表作『対比列伝（英雄伝）』で、ギリシアとローマの英雄を対にして伝記を書いた。</span></span>は、この状況を『対比列伝』の「テセウス伝」に記録した。<strong>板がすべて交換された船は、まだテセウスの船と言えるのか。</strong>古代の哲学者たちの間でも意見は割れていた、と彼は書いている。</p>
@@ -688,27 +721,14 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
 <p class="body-text fade">問いは1600年も保留された。17世紀、イギリスの哲学者<span class="tip" onclick="toggleTip(this)" data-go="/thinkers/#hobbes" data-say="ガリレオやデカルトも、同じ時代の人。年表で見る" data-pic="/thinkers/person_hobbes_s.jpg">トマス・ホッブズ<span class="tip-box"><strong>トマス・ホッブズ（Thomas Hobbes, 1588–1679）</strong><br>イギリスの哲学者。代表作『リヴァイアサン』で社会契約論を展開した。『物体論（De Corpore）』で「テセウスの船」に新たな変奏を加えた。</span></span>が、この思考実験に決定的な一撃を加えた。</p>
 
-<p class="body-text fade">ホッブズはこう問うた。もし船の管理人が、取り外した古い板をすべて保管していたらどうか。そしてその古い板を使って、元の設計図通りにもう1隻の船を組み立てたら——いったい<em>どちらが</em>テセウスの船なのか。</p>
+<div class="mw"><p class="body-text fade">ホッブズはこう問うた。もし船の管理人が、取り外した古い板をすべて保管していたらどうか。そしてその古い板を使って、元の設計図通りに<span class="mk" role="button" tabindex="0" aria-controls="pnr">もう1隻の<span style="white-space:nowrap">船<i>図</i></span></span>を組み立てたら——いったい<em>どちらが</em>テセウスの船なのか。</p><div class="pn pz" id="pnr"><img src="/creatures/pic/m_pla.jpg" width="770" height="420" alt="細長い生き物プラナリアの写真が3枚。左は切る前、中は頭と尾がなく、右は小さな目のある頭がもどっている"><div><b>胴だけから、頭も尾も生えてくる</b><span>左から、切る前、5日後、14日後（別々の1匹）。プラナリアには、切られた体から全身を作り直す種がいる。切り分けた両方が元の姿にもどったら、元の1匹は、どちらだろう。</span><a href="/creatures/#pla">頭がもどるまでの14日間を、写真で見る</a><small>写真: ミケル・ビラファレほか（2023年）、『プロス・ジェネティクス』の論文（2019年、2021年） / CC BY 4.0（切り取り）</small></div></div></div>
 
-<!-- SVG: ホッブズの変奏（パターンD: 2列比較） -->
-<div style="margin:28px 0;overflow-x:auto;" class="fade">
-<svg viewBox="0 0 540 180" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-  <text x="130" y="16" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55" font-weight="600" letter-spacing=".08em">船A — 修繕された船</text>
-  <rect x="20" y="24" width="220" height="60" rx="3" fill="#f3efe6" stroke="#c8bfaa"/>
-  <text x="130" y="50" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" fill="#1a1208" font-weight="600">すべて新しい板</text>
-  <text x="130" y="68" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">形も歴史も連続している</text>
-
-  <text x="270" y="60" text-anchor="middle" font-family="'Playfair Display',serif" font-size="16" fill="#8b1a1a" font-weight="700" font-style="italic">vs</text>
-
-  <text x="410" y="16" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55" font-weight="600" letter-spacing=".08em">船B — 古い板で再建</text>
-  <rect x="300" y="24" width="220" height="60" rx="3" fill="#f3efe6" stroke="#c8bfaa"/>
-  <text x="410" y="50" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" fill="#1a1208" font-weight="600">すべて元の板</text>
-  <text x="410" y="68" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">テセウスが触れた素材</text>
-
-  <rect x="20" y="100" width="500" height="60" rx="3" fill="white" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="6,3"/>
-  <text x="270" y="122" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#8b1a1a" font-weight="600">両方を同時に「テセウスの船」と呼ぶことはできない。</text>
-  <text x="270" y="142" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">もしA＝テセウスの船、かつB＝テセウスの船なら、A＝B になるが、明らかにAとBは別の船。</text>
-</svg>
+<div class="nz fade" id="nz-fune-03">
+<div class="fn2">
+<div><div class="nz-e"><img src="./fig_fune-3c-p.webp" width="900" height="519" alt="船A。横腹の板も帆も、すべて新しい"></div><p class="nz-dai">船A　直しつづけた船</p><p class="nz-bun">すべて新しい板。<br>形も歴史も、つながっている。</p></div>
+<div><div class="nz-e"><img src="./fig_fune-3a-p.webp" width="900" height="519" alt="船B。同じ形で、横腹の板はすべて古い"></div><p class="nz-dai">船B　古い板で組み立てた船</p><p class="nz-bun">すべて元の板。<br>テセウスが触れた木でできている。</p></div>
+</div>
+<div class="fn-m"><p class="nz-dai">両方を同時に「テセウスの船」と呼ぶことはできない。</p><p class="nz-bun">Aがテセウスの船で、Bもテセウスの船なら、AとBは同じ船になる。<br>だが、目の前には2隻ある。</p></div>
 </div>
 
 <p class="body-text fade">これが厄介な理由は、どちらの船にも「テセウスの船」を名乗る根拠があることだ。船Aは形と歴史の連続性を持っている。板を1枚交換したくらいで船が「別物」にはならないから、その延長で100枚交換しても同じ船であるはずだ。一方の船Bは、テセウスが実際に触れた木材でできている。物質的な意味では、こちらのほうが「元の船」に近い。</p>
@@ -778,34 +798,16 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
 <p class="body-text fade">言葉で考えるより、自分の直感で試してみたほうが速い。</p>
 
-<div class="quiz-wrap fade" id="shipQuiz">
-  <div class="quiz-header"><span class="quiz-header-label">体験 — テセウスの船</span></div>
-  <div class="quiz-body">
-    <p class="quiz-desc">スライダーを動かして、船の板を交換していこう。<strong>各段階で「これはまだ同じ船か?」に答えてみてほしい。</strong></p>
-    <div class="ship-stage">
-      <div class="ship-visual" id="shipVisual">
-        <div class="plank-row" id="plankRow"></div>
-      </div>
-      <div class="ship-info">
-        <p class="ship-info-label" id="shipLabel">交換: 0 / 30 枚</p>
-        <p class="ship-info-text" id="shipDesc">すべて元の板。テセウスが実際に乗った船そのもの。</p>
-      </div>
-    </div>
-    <div class="ship-slider-wrap">
-      <label>板の交換枚数（0〜30枚）</label>
-      <input type="range" class="ship-slider" id="plankSlider" min="0" max="30" value="0">
-    </div>
-    <div class="ship-vote-wrap" id="voteSection">
-      <p class="ship-vote-q" id="voteQuestion">この船は、まだ「テセウスの船」か?</p>
-      <div class="ship-vote-btns">
-        <button class="ship-vote-btn" onclick="vote('yes')">はい、同じ船だ</button>
-        <button class="ship-vote-btn" onclick="vote('no')">いいえ、もう別の船だ</button>
-        <button class="ship-vote-btn" onclick="vote('unsure')">わからない</button>
-      </div>
-    </div>
-    <div class="ship-result" id="shipResult"></div>
-  </div>
-</div>
+<div class="nz nz-waku fade" id="nz-fune-05"><div class="nz-naka">
+<canvas id="fnE" width="1040" height="860" role="img" aria-label="浜に引き上げた木の船" style="display:block;width:100%;height:auto;aspect-ratio:520/430;background:#efe0b8"></canvas>
+<div class="fn-okiba">
+<p class="fn-kazu">替えた板<b id="fnKazu">0</b>/ 30枚</p>
+<p class="nz-bun fn-setsu" id="fnSetsu"></p>
+<div class="fn-su"><button type="button" class="nz-bt" id="fnModo">1枚戻す</button><input type="range" id="fnSu" min="0" max="30" value="0" aria-label="替えた板の枚数"><button type="button" class="nz-bt" id="fnKae">1枚替える</button></div>
+<div class="fn-gyo" id="fnKumi" hidden><button type="button" class="nz-bt on" id="fnKumu">外した古い板で、もう1隻を組み立てる</button></div>
+<div class="fn-toi"><p class="nz-dai" id="fnToi"></p><div class="fn-gyo" id="fnBt"></div><p class="nz-bun fn-he" id="fnHe" aria-live="polite"></p></div>
+<p class="nz-bun" style="font-size:13px;border-top:1px solid #cbbfa6;padding-top:10px">船の横腹を、30枚の板で表した絵。帆や帆柱も、途中で新しい物に替わる。</p>
+</div></div></div>
 
 <p class="body-text fade">おそらく、0枚のときは迷わなかったはずだ。30枚のときも、案外はっきり答えられたかもしれない。問題は、その間のどこかだ。15枚あたりで手が止まらなかっただろうか。</p>
 
@@ -911,36 +913,11 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
 <p class="body-text fade">人間の身体は絶えず細胞を入れ替えている。腸の内壁は数日で、皮膚は2〜3週間で、赤血球は約4か月で新しくなる。2005年にスウェーデンのカロリンスカ研究所が行った<span class="tip" onclick="toggleTip(this)">炭素14<span class="tip-box"><strong>炭素14（Carbon-14）</strong><br>炭素の放射性同位体。1950〜60年代の核実験で大気中に大量放出され、植物→食物→人体のDNAに取り込まれた。DNAに残る炭素14の量から、その細胞がいつ生まれたかを逆算できる。</span></span>による年代測定では、人体の細胞の平均年齢は7〜10年だった。「7年で身体が完全に入れ替わる」という俗説はここから来ている。</p>
 
-<!-- SVG: 細胞の寿命比較（パターンB: 縦積みステップ） -->
-<div style="margin:28px 0;overflow-x:auto;" class="fade">
-<svg viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-  <text x="270" y="14" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55" font-weight="600" letter-spacing=".1em">人体の細胞はいつ入れ替わるか</text>
-
-  <text x="105" y="42" text-anchor="end" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">腸の内壁</text>
-  <rect x="115" y="32" width="18" height="14" rx="2" fill="#8b1a1a"/>
-  <text x="140" y="43" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090">3〜5日</text>
-
-  <text x="105" y="72" text-anchor="end" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">皮膚</text>
-  <rect x="115" y="62" width="36" height="14" rx="2" fill="#8b1a1a" opacity=".85"/>
-  <text x="158" y="73" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090">2〜3週間</text>
-
-  <text x="105" y="102" text-anchor="end" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">赤血球</text>
-  <rect x="115" y="92" width="72" height="14" rx="2" fill="#8b1a1a" opacity=".7"/>
-  <text x="194" y="103" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090">約120日</text>
-
-  <text x="105" y="132" text-anchor="end" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">骨格</text>
-  <rect x="115" y="122" width="180" height="14" rx="2" fill="#8b1a1a" opacity=".5"/>
-  <text x="302" y="133" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090">約10年</text>
-
-  <text x="105" y="162" text-anchor="end" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#7a6a55">骨格筋</text>
-  <rect x="115" y="152" width="270" height="14" rx="2" fill="#8b1a1a" opacity=".35"/>
-  <text x="392" y="163" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090">約15年</text>
-
-  <text x="105" y="192" text-anchor="end" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#1a1208" font-weight="600">脳の神経細胞</text>
-  <rect x="115" y="182" width="400" height="14" rx="2" fill="#1a1208" opacity=".2"/>
-  <text x="115" y="210" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#8b1a1a" font-weight="600">脳の神経細胞は大部分が一生入れ替わらない</text>
-</svg>
-</div>
+<div class="nz fade" id="nz-fune-07">
+<p class="nz-dai" style="text-align:center">細胞が入れ替わるまでの、およその時間</p>
+<table class="fn-hyo"><tbody>
+<tr><th scope="row">腸の内壁</th><td>3〜5日</td></tr><tr><th scope="row">皮膚</th><td>2〜3週間</td></tr><tr><th scope="row">赤血球</th><td>約120日</td></tr><tr><th scope="row">骨格</th><td>約10年</td></tr><tr><th scope="row">骨格筋</th><td>約15年</td></tr><tr><th scope="row">脳の神経細胞</th><td>大部分は一生そのまま</td></tr>
+</tbody></table></div>
 
 <p class="body-text fade">だが、この俗説は正確ではない。脳の大脳皮質にある神経細胞の多くは、生まれてから死ぬまで入れ替わらない。目の水晶体の細胞も、胎児のときに形成されたまま一生を過ごす。7年で「完全に新しい人間」になるわけではない。「あなた」を構成する物質のうち、一部はずっと「あなた」のままだ。</p>
 
@@ -1044,7 +1021,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
   </div>
   <div class="sidebar-block fade"><p class="sidebar-label">歴史的背景</p><p class="sidebar-text">テセウスの船は実際にアテネの港に保存されていたとされる。少なくとも<strong>紀元前280年頃</strong>（デメトリオス・パレレウスの時代）まで現存していた。数百年にわたる保存の間に修繕が繰り返され、哲学者の議論の的となった。</p></div>
   <div class="sidebar-block fade"><p class="sidebar-label">作品への登場</p><p class="sidebar-text">— 『ワンダヴィジョン』（2021）<br>— 映画『テセウスの船』（2012、インド）<br>— 日本ドラマ『テセウスの船』（2020）<br>— ニール・ゲイマン「おじいさんの斧」<br>— USSコンスティチューション号</p></div>
-  <div class="sidebar-block fade"><p class="sidebar-label">関連トピック</p><p class="sidebar-text">— <a href="/cellular_turnover" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">細胞の入れ替わり</a><br>— <a href="/mary_room" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">マリーの部屋</a><br>— <a href="/memory_reconsolidation" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">記憶は再構築される</a><br>— <a href="/butterfly_dream" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">胡蝶の夢</a><br>— <a href="/real_self" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">本当の自分とは</a></p></div>
+  <div class="sidebar-block fade"><p class="sidebar-label">関連トピック</p><ul class="kt"><li><a href="/cellular_turnover/"><i><img src="/assets/top/cellular_turnover.webp" alt="" loading="lazy"></i><span>細胞の入れ替わり</span></a></li><li><a href="/mary_room/"><i><img src="/assets/top/mary_room.webp" alt="" loading="lazy"></i><span>マリーの部屋</span></a></li><li><a href="/memory_reconsolidation/"><i><img src="/assets/top/memory_reconsolidation.webp" alt="" loading="lazy"></i><span>記憶は再構築される</span></a></li><li><a href="/butterfly_dream/"><i><img src="/assets/top/butterfly_dream.webp" alt="" loading="lazy"></i><span>胡蝶の夢</span></a></li><li><a href="/real_self/"><i><img src="/assets/top/real_self.webp" alt="" loading="lazy"></i><span>本当の自分とは</span></a></li></ul></div>
   <div class="sidebar-block fade">
     <p class="sidebar-label">同一性チェック</p>
     <ul class="sidebar-check">
@@ -1150,85 +1127,67 @@ function tog(n){
   if(!was)c.classList.add('open');
 }
 
-// テセウスの船インタラクティブ
-const slider=document.getElementById('plankSlider');
-const plankRow=document.getElementById('plankRow');
-const shipLabel=document.getElementById('shipLabel');
-const shipDesc=document.getElementById('shipDesc');
-const voteQ=document.getElementById('voteQuestion');
-const shipResult=document.getElementById('shipResult');
-
-// 投票記録
-const votes={};
-
-// 板を描画
-function renderPlanks(replaced){
-  plankRow.innerHTML='';
-  for(let i=0;i<30;i++){
-    const p=document.createElement('div');
-    p.className='plank';
-    p.style.background=i<replaced?'#8b1a1a':'#c8bfaa';
-    plankRow.appendChild(p);
-  }
+// テセウスの船：板を1枚ずつ替える
+(function(){
+const ITA=[["M171.6 196.5L179.7 197.6L187.7 198.5L195.8 199.3L203.8 200.0L211.9 200.6L219.9 201.0L228.0 201.4L236.0 201.6L241.3 215.5L233.4 215.3L225.5 215.0L217.6 214.6L209.7 214.2L201.8 213.6L193.9 212.9L186.0 212.1L178.1 211.1Z",206.4,206.17,64.06,0.07],["M125.9 213.4L133.6 215.7L141.3 217.8L149.0 219.6L156.7 221.2L164.4 222.6L172.1 223.8L179.8 224.9L187.5 225.8L199.6 240.5L192.1 239.8L184.6 238.9L177.2 237.8L169.7 236.6L162.2 235.3L154.8 233.7L147.3 231.9L139.8 229.9Z",162.86,227.42,61.81,0.19],["M58.0 136.0L67.5 143.4L77.1 149.8L86.7 155.4L96.2 160.3L105.8 164.6L115.3 168.3L124.9 171.5L134.4 174.4L137.5 189.9L128.0 187.3L118.6 184.4L109.1 181.1L99.6 177.2L90.2 172.8L80.7 167.8L71.2 162.0L61.8 155.4Z",97.26,163.9,84.45,0.45],["M364.8 193.5L374.3 191.9L383.7 190.1L393.2 188.0L402.7 185.7L412.1 183.1L421.6 180.2L431.1 176.9L440.6 173.2L442.2 192.4L432.9 195.4L423.6 198.1L414.3 200.5L405.0 202.6L395.7 204.5L386.4 206.2L377.1 207.7L367.8 209.0Z",403.68,192.03,77.39,-0.24],["M310.8 228.6L318.5 228.3L326.3 228.0L334.0 227.6L341.7 227.1L349.4 226.6L357.1 226.0L364.8 225.3L372.5 224.5L378.7 240.0L371.2 240.5L363.8 241.0L356.3 241.4L348.8 241.8L341.4 242.1L333.9 242.3L326.5 242.6L319.0 242.7Z",345.05,233.97,60.83,-0.06],["M264.3 187.8L272.4 187.6L280.5 187.3L288.6 186.9L296.8 186.4L304.9 185.8L313.0 185.0L321.1 184.2L329.2 183.3L330.7 197.9L322.7 198.7L314.6 199.4L306.6 200.0L298.5 200.5L290.5 200.9L282.4 201.2L274.4 201.5L266.3 201.7Z",297.27,192.69,64.9,-0.06],["M207.9 214.0L215.8 214.5L223.7 214.9L231.6 215.2L239.5 215.4L247.4 215.6L255.3 215.6L263.2 215.6L271.1 215.5L278.2 229.3L270.5 229.4L262.8 229.4L255.1 229.4L247.4 229.3L239.7 229.1L232.0 228.9L224.2 228.6L216.5 228.2Z",243.13,221.77,62.51,0.02],["M167.9 236.3L175.4 237.6L182.9 238.6L190.3 239.6L197.8 240.4L205.3 241.0L212.7 241.6L220.2 242.0L227.7 242.4L241.1 256.6L233.9 256.3L226.7 256.0L219.5 255.6L212.3 255.1L205.1 254.5L198.0 253.7L190.8 252.8L183.6 251.8Z",204.77,246.78,58.87,0.09],["M61.8 155.4L67.4 159.5L73.1 163.2L78.8 166.7L84.5 169.9L90.2 172.8L95.9 175.5L101.5 178.0L107.2 180.3L114.9 196.9L109.3 194.8L103.7 192.6L98.1 190.2L92.5 187.6L87.0 184.7L81.4 181.7L75.8 178.4L70.2 174.8Z",88.04,176.85,50.85,0.48],["M393.9 204.9L399.9 203.7L406.0 202.4L412.0 201.0L418.1 199.6L424.1 198.0L430.1 196.2L436.2 194.4L442.2 192.4L445.0 211.6L439.1 213.1L433.3 214.6L427.4 215.9L421.5 217.2L415.6 218.3L409.7 219.4L403.8 220.4L397.9 221.3Z",419.6,207.54,49.06,-0.23],["M347.1 241.8L354.1 241.5L361.1 241.2L368.2 240.7L375.2 240.3L382.2 239.7L389.2 239.1L396.3 238.5L403.3 237.7L410.1 254.2L403.3 254.6L396.5 255.0L389.8 255.3L383.0 255.6L376.3 255.9L369.5 256.1L362.7 256.3L356.0 256.5Z",378.92,247.55,55.27,-0.06],["M236.0 201.6L244.1 201.8L252.1 201.8L260.2 201.8L268.2 201.6L276.3 201.4L284.3 201.2L292.4 200.8L300.4 200.4L304.6 214.5L296.7 214.8L288.8 215.1L280.9 215.3L273.0 215.5L265.1 215.6L257.2 215.6L249.3 215.6L241.3 215.5Z",270.29,207.99,63.89,-0.02],["M187.5 225.8L195.2 226.6L202.9 227.3L210.6 227.9L218.4 228.3L226.1 228.7L233.8 229.0L241.5 229.2L249.2 229.3L259.3 243.1L251.8 243.1L244.3 242.9L236.9 242.7L229.4 242.5L222.0 242.1L214.5 241.7L207.0 241.2L199.6 240.5Z",223.59,234.71,60.81,0.05],["M134.4 174.4L142.5 176.5L150.6 178.3L158.8 180.0L166.9 181.4L175.0 182.7L183.1 183.9L191.2 184.8L199.3 185.7L201.9 199.9L193.9 199.1L185.8 198.3L177.8 197.3L169.7 196.2L161.7 194.9L153.6 193.4L145.6 191.7L137.5 189.9Z",167.74,187.44,65.64,0.16],["M70.2 174.8L79.5 180.6L88.8 185.7L98.1 190.2L107.4 194.1L116.7 197.5L126.0 200.5L135.3 203.1L144.6 205.3L154.9 220.8L145.8 218.9L136.7 216.6L127.7 214.0L118.6 211.0L109.5 207.5L100.5 203.6L91.4 199.2L82.3 194.2Z",112.62,198.79,78.89,0.37],["M372.5 224.5L381.6 223.5L390.6 222.3L399.7 221.0L408.8 219.5L417.8 217.9L426.9 216.0L436.0 213.9L445.0 211.6L449.0 230.8L440.2 232.5L431.4 234.0L422.6 235.3L413.8 236.5L405.1 237.5L396.3 238.5L387.5 239.3L378.7 240.0Z",411.14,226.72,72.3,-0.15],["M329.2 183.3L336.9 182.3L344.5 181.3L352.1 180.1L359.8 178.7L367.4 177.3L375.1 175.7L382.7 173.9L390.3 172.0L391.3 188.4L383.7 190.1L376.2 191.5L368.6 192.9L361.0 194.1L353.4 195.2L345.9 196.2L338.3 197.1L330.7 197.9Z",360.13,185.42,61.84,-0.17],["M271.1 215.5L279.0 215.4L286.9 215.2L294.8 214.9L302.7 214.6L310.6 214.2L318.5 213.7L326.4 213.2L334.4 212.6L339.9 227.2L332.1 227.7L324.4 228.1L316.7 228.4L309.0 228.7L301.3 228.9L293.6 229.1L285.9 229.2L278.2 229.3Z",305.63,221.16,62.55,-0.04],["M227.7 242.4L235.1 242.7L242.6 242.9L250.1 243.0L257.5 243.1L265.0 243.2L272.4 243.2L279.9 243.2L287.4 243.2L298.5 257.0L291.3 257.0L284.2 257.0L277.0 257.0L269.8 257.0L262.6 256.9L255.4 256.9L248.2 256.8L241.1 256.6Z",263.4,249.78,58.63,0.01],["M107.2 180.3L115.3 183.3L123.3 185.9L131.4 188.2L139.4 190.3L147.5 192.2L155.5 193.8L163.6 195.2L171.6 196.5L178.1 211.1L170.2 210.1L162.3 208.8L154.4 207.4L146.5 205.8L138.6 203.9L130.7 201.8L122.8 199.5L114.9 196.9Z",142.52,196.2,65.67,0.23],["M82.3 194.2L87.8 197.3L93.2 200.1L98.7 202.8L104.1 205.3L109.5 207.5L115.0 209.6L120.4 211.6L125.9 213.4L139.8 229.9L134.6 228.4L129.3 226.7L124.0 224.9L118.8 222.9L113.5 220.9L108.2 218.6L103.0 216.2L97.7 213.6Z",111.06,212.78,46.4,0.39],["M403.3 237.7L409.0 237.1L414.7 236.4L420.4 235.6L426.1 234.8L431.8 233.9L437.5 232.9L443.3 231.9L449.0 230.8L454.0 250.0L448.5 250.7L443.0 251.3L437.5 251.9L432.0 252.4L426.5 252.9L421.0 253.3L415.6 253.8L410.1 254.2Z",428.92,243.17,45.17,-0.12],["M300.4 200.4L308.5 199.8L316.5 199.2L324.6 198.5L332.6 197.7L340.7 196.9L348.7 195.9L356.8 194.7L364.8 193.5L367.8 209.0L359.9 210.0L352.0 210.9L344.1 211.7L336.2 212.4L328.3 213.1L320.4 213.6L312.5 214.1L304.6 214.5Z",334.17,204.34,64.18,-0.1],["M249.2 229.3L256.9 229.4L264.6 229.4L272.3 229.4L280.0 229.3L287.7 229.2L295.4 229.1L303.1 228.9L310.8 228.6L319.0 242.7L311.5 242.9L304.1 243.0L296.6 243.1L289.1 243.2L281.7 243.2L274.2 243.2L266.7 243.2L259.3 243.1Z",284.32,235.95,60.73,-0.01],["M199.3 185.7L207.5 186.4L215.6 187.0L223.7 187.4L231.8 187.7L239.9 187.9L248.0 188.0L256.2 188.0L264.3 187.8L266.3 201.7L258.3 201.8L250.2 201.8L242.2 201.7L234.1 201.6L226.1 201.3L218.0 200.9L210.0 200.5L201.9 199.9Z",232.5,193.76,64.8,0.03],["M144.6 205.3L152.5 207.0L160.4 208.5L168.3 209.8L176.2 210.9L184.1 211.9L192.1 212.7L200.0 213.4L207.9 214.0L216.5 228.2L208.8 227.7L201.1 227.2L193.4 226.5L185.7 225.6L178.0 224.7L170.3 223.6L162.6 222.3L154.9 220.8Z",180.63,217.11,63.02,0.13],["M97.7 213.6L106.5 217.8L115.3 221.6L124.0 224.9L132.8 227.8L141.6 230.4L150.4 232.7L159.2 234.6L167.9 236.3L183.6 251.8L175.2 250.4L166.7 248.8L158.3 246.9L149.8 244.7L141.3 242.3L132.9 239.5L124.5 236.4L116.0 233.0Z",140.97,233.69,72.03,0.29],["M390.3 172.0L396.5 170.3L402.8 168.4L409.0 166.5L415.2 164.3L421.4 162.0L427.6 159.6L433.8 156.9L440.0 154.0L440.6 173.2L434.4 175.6L428.2 177.9L422.1 180.0L415.9 181.9L409.8 183.8L403.6 185.4L397.5 187.0L391.3 188.4Z",415.38,171.9,52.24,-0.32],["M334.4 212.6L341.8 211.9L349.2 211.2L356.7 210.4L364.1 209.5L371.6 208.5L379.0 207.4L386.4 206.2L393.9 204.9L397.9 221.3L390.6 222.3L383.4 223.3L376.1 224.1L368.9 224.9L361.6 225.6L354.4 226.2L347.1 226.7L339.9 227.2Z",366.29,216.49,59.22,-0.12],["M287.4 243.2L294.8 243.1L302.3 243.0L309.8 242.9L317.2 242.8L324.7 242.6L332.2 242.4L339.6 242.1L347.1 241.8L356.0 256.5L348.8 256.6L341.6 256.7L334.4 256.8L327.3 256.9L320.1 256.9L312.9 257.0L305.7 257.0L298.5 257.0Z",322.02,249.62,58.63,-0.02]],$=i=>document.getElementById(i),cv=$('fnE'),x=cv.getContext('2d'),su=$('fnSu'),HA=130,shizuka=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const michi=ITA.map(a=>new Path2D(a[0])),E={},hosoi=matchMedia('(max-width:700px)').matches?'s':'p';
+let kazu=0,kumu=0,kumiT=0,hama=HA,ugoku=0,mae=0;const a=ITA.map(()=>0),b=ITA.map(()=>0),kotae={};
+const yomu=(n,s)=>{const i=new Image();i.onload=()=>{E[n]=i;ugokase()};i.src='./fig_fune-'+n+'-'+s+'.webp'};
+['furui','atara','hone','hama'].forEach(n=>yomu(n,hosoi));yomu('ita','p');
+const ma=(p,q,t)=>p+(q-p)*t,yuru=t=>t*t*(3-2*t);
+// 浜に積む場所
+const oki=r=>[70+(r%4)*126+Math.sin(r*7.3)*4,300+hama-14-Math.floor(r/4)*13,106,Math.sin(r*3.1)*.02];
+const ichi=(r,dy)=>{const i=ITA[r];return [i[1],i[2]+dy,i[3],i[4]]};
+function mai(p){x.save();x.translate(p[0],p[1]);x.rotate(p[3]);x.drawImage(E.ita,-p[2]/2,-7.5,p[2],15);x.restore()}
+function tobu(p,q,t){const e=yuru(t),r=p.map((v,i)=>ma(v,q[i],e));r[1]-=Math.sin(Math.PI*e)*16;mai(r)}
+function kiri(m,n,dy){x.save();x.translate(0,dy);x.clip(m);x.drawImage(E[n],0,0,520,300);x.restore()}
+const shikaku=(X,Y,w,h)=>{const p=new Path2D();p.rect(X,Y,w,h);return p};
+const HOKA=[[18,shikaku(134,0,270,166)],[21,shikaku(404,0,116,300)],[24,shikaku(0,0,134,300)],[30,shikaku(134,166,270,134)]];
+const KAJI=new Path2D('M100 124L126 142L122 146L115 142L96 212L96 230L80 270L70 274L60 268L60 254L82 208L104 138L100 132Z');
+function fuda(t,X,Y){const k=520/(cv.clientWidth||516);x.font='700 '+17*k+'px "Shippori Mincho B1",serif';x.lineWidth=5*k;x.lineJoin='round';x.strokeStyle='#fbf6e9';x.fillStyle='#2b2014';x.strokeText(t,X,Y);x.fillText(t,X,Y)}
+function kaku(){
+ if(!E.furui||!E.atara||!E.hone||!E.hama||!E.ita)return;
+ const H=300+hama+(kumu?300:0),k=Math.min(2.6,Math.max(1.5,(cv.clientWidth||516)*(window.devicePixelRatio||1)/520)),W=Math.round(520*k),h=Math.round(H*k);
+ if(cv.width!==W||cv.height!==h){cv.width=W;cv.height=h;cv.style.aspectRatio='520/'+H}
+ x.setTransform(k,0,0,k,0,0);x.drawImage(E.hama,0,300,520,HA);x.drawImage(E.furui,0,0,520,300);
+ const n=a.filter(v=>v>.5).length;HOKA.forEach(z=>{if(n>=z[0])kiri(z[1],'atara',0)});
+ ITA.forEach((i,r)=>kiri(michi[r],a[r]>.02?'atara':'furui',0));
+ kiri(KAJI,n>=24?'atara':'furui',0);
+ x.fillStyle='rgba(74,48,22,.22)';for(let s=0;s<4;s++)if(a.some((v,r)=>r%4===s&&v>=1&&b[r]<=0)){x.beginPath();x.ellipse(70+s*126,300+hama-6,62,6,0,0,7);x.fill()}
+ ITA.forEach((i,r)=>{if(a[r]>=1&&b[r]<=0)mai(oki(r))});
+ if(kumu){const dy=300+hama;x.drawImage(E.hone,0,dy,520,300);ITA.forEach((i,r)=>{if(b[r]>=1)kiri(michi[r],'furui',dy)});
+  x.fillStyle='#2b2014';x.fillRect(0,dy-1.5,520,3)}
+ ITA.forEach((i,r)=>{if(a[r]>0&&a[r]<1)tobu(ichi(r,0),oki(r),a[r]);if(b[r]>0&&b[r]<1)tobu(oki(r),ichi(r,300+hama),b[r])});
+ if(kumu){fuda('船A',12,28);fuda('船B',12,328+hama)}
 }
-renderPlanks(0);
-
-slider.addEventListener('input',function(){
-  const v=parseInt(this.value);
-  renderPlanks(v);
-  shipLabel.textContent='交換: '+v+' / 30 枚';
-  if(v===0){
-    shipDesc.textContent='すべて元の板。テセウスが実際に乗った船そのもの。';
-  } else if(v<=5){
-    shipDesc.textContent='ほんの数枚が新しくなった。まだ元の船に見える。';
-  } else if(v<=14){
-    shipDesc.textContent='かなりの部分が入れ替わった。元の板は半分以下。';
-  } else if(v<=20){
-    shipDesc.textContent='大部分が新しい板になった。元の板は少数派。';
-  } else if(v<=29){
-    shipDesc.textContent='ほぼすべてが新しい板。元の板は数枚しか残っていない。';
-  } else {
-    shipDesc.textContent='すべての板が新品に交換された。元の素材は一切残っていない。';
-  }
-  // 投票ボタンリセット
-  document.querySelectorAll('.ship-vote-btn').forEach(b=>b.classList.remove('selected'));
-  shipResult.style.display='none';
-});
-
-function vote(choice){
-  const v=parseInt(slider.value);
-  votes[v]=choice;
-  document.querySelectorAll('.ship-vote-btn').forEach(b=>b.classList.remove('selected'));
-  event.target.classList.add('selected');
-
-  let msg='';
-  if(v===0 && choice==='no'){
-    msg='0枚の交換で「別の船」? 面白い。形而上学的には、時間が経っただけで別物だとする立場もある（ヘラクレイトスの川）。';
-  } else if(v===30 && choice==='yes'){
-    msg='すべて入れ替わっても「同じ」。あなたはアリストテレスの形相因を重視している。形と歴史の連続性が同一性の根拠。';
-  } else if(v===30 && choice==='no'){
-    msg='すべて入れ替わったら「別の船」。あなたは素材を同一性の根拠にしている。ホッブズなら「では古い板で組んだ船は?」と聞くだろう。';
-  } else if(choice==='unsure'){
-    msg='「わからない」。'+v+'枚の時点で迷いが生じた。この迷い自体が、テセウスの船が2000年解けない理由そのものだ。';
-  } else if(choice==='yes'){
-    msg=v+'枚が交換されてもまだ「同じ船」。板1枚の交換で同一性は壊れない、その延長線上にいる。では、あと何枚で「揺らぐ」だろうか。';
-  } else {
-    msg=v+'枚の交換で「別の船」になった。では'+(v-1)+'枚ならまだ同じだったか? その1枚の差に、本当に意味があるだろうか。';
-  }
-  shipResult.innerHTML='<strong>'+['はい','いいえ','わからない'][['yes','no','unsure'].indexOf(choice)]+'</strong> — '+msg;
-  shipResult.style.display='block';
-
-  // 投票した段階数を表示
-  const stages=Object.keys(votes).length;
-  if(stages>1){
-    let changed=false;
-    const vals=Object.values(votes);
-    for(let i=1;i<vals.length;i++){if(vals[i]!==vals[0]){changed=true;break;}}
-    if(changed){
-      shipResult.innerHTML+='<p class="ship-counter" style="margin-top:10px;font-size:11px;color:#8b1a1a;">あなたは'+stages+'つの段階で回答した。途中で答えが変わっている。——その「変わった瞬間」が、あなたにとっての境界線だ。</p>';
-    }
-  }
-}
+function koma(t){const d=Math.min(60,t-mae);mae=t;let mada=0;
+ ITA.forEach((i,r)=>{const m=r<kazu?1:0;if(a[r]!==m){a[r]=shizuka?m:m>a[r]?Math.min(1,a[r]+d/620):Math.max(0,a[r]-d/300);mada=1}});
+ if(kumu){kumiT+=shizuka?1e5:d;ITA.forEach((i,r)=>{const m=Math.max(0,Math.min(1,(kumiT-500-(29-r)*75)/620));if(b[r]!==m)b[r]=m;if(m<1)mada=1});
+  if(!mada&&hama>0){hama=shizuka?0:Math.max(0,hama-d*.26);mada=1}
+  if(!mada&&kumu===1){kumu=2;$('fnSetsu').innerHTML='古い板30枚が、もう1隻の船になった。<br>骨組みも帆も、元の船の物だ。';toi()}}
+ kaku();if(mada)requestAnimationFrame(koma);else ugoku=0}
+function ugokase(){if(!ugoku){ugoku=1;mae=performance.now();requestAnimationFrame(koma)}}
+const SETSU=v=>v===0?'すべて元の板。<br>テセウスが、実際に乗った船。':v===1?'新しい板が、1枚だけ入った。<br>外した古い板は、手前の浜に置く。':v<=5?'新しい板は、ほんの数枚。<br>外した古い板は、手前の浜に置いていく。':v<15?'あちこちが新しくなった。<br>元の板は、まだ半分より多い。':v===15?'ちょうど半分が、新しい板になった。':v<=24?'新しい板のほうが多くなった。<br>元の板は、残り'+(30-v)+'枚。':v<30?'元の板は、残り'+(30-v)+'枚だけ。':'すべての板が、新しくなった。<br>元の板は、1枚も残っていない。';
+function henji(v,c){let m;
+ if(v===0&&c===1)m='1枚も替えていないのに「別の船」。時間がたっただけで別の物になる、と考える立場もある（ヘラクレイトスの川）。';
+ else if(v===30&&c===0)m='すべて替わっても「同じ船」。形と歴史のつながりを、同じである理由にしている。';
+ else if(v===30&&c===1)m='すべて替わったら「別の船」。木そのものを、同じである理由にしている。では、外した古い板で組み立てた船は、どうだろう。';
+ else if(c===2)m=v+'枚で、迷いが生まれた。この迷いこそ、テセウスの船が2000年も決着しない理由だ。';
+ else if(c===0)m=v+'枚を替えても、まだ「同じ船」。では、あと何枚で答えが変わるだろうか。';
+ else m=v+'枚で「別の船」になった。では、'+(v-1)+'枚なら同じ船だったのか。その1枚の差に、意味はあるだろうか。';
+ kotae[v]=c;const z=Object.keys(kotae).map(Number).sort((p,q)=>p-q),k=z.findIndex((q,j)=>j&&kotae[q]!==kotae[z[j-1]]);
+ if(k>0)m+='<br><strong>'+z[k-1]+'枚と'+z[k]+'枚のあいだで、答えが変わった。あなたの境界線は、そこにある。</strong>';return m}
+function toi(){const f=kumu===2,B=f?['船A','船B','決められない']:['はい、同じ船だ','いいえ、別の船だ','わからない'];
+ $('fnToi').textContent=f?'2隻がならんだ。どちらが、テセウスの船か？':kumu?'古い板で、組み立てている。':'この船は、まだ「テセウスの船」か？';$('fnHe').innerHTML='';const o=$('fnBt');o.innerHTML='';
+ B.forEach((t,c)=>{const q=document.createElement('button');q.type='button';q.className='nz-bt';q.textContent=t;q.disabled=kumu===1;q.setAttribute('aria-pressed','false');
+  q.onclick=()=>{[].forEach.call(o.children,w=>{w.classList.toggle('on',w===q);w.setAttribute('aria-pressed',w===q)});$('fnHe').innerHTML=f?['形と歴史のつながりを選んだ。ただ、テセウスが触れた木は、1枚も残っていない。','木そのものを選んだ。すると、港でずっと守られてきた船のほうが、いつのまにか別の船になっていたことになる。','どちらにも理由がある。だから、この問いは決着していない。'][c]:henji(kazu,c)};o.appendChild(q)})}
+function kaeru(v){v=Math.max(0,Math.min(30,v));kazu=v;su.value=v;if(kumu){kumu=0;kumiT=0;hama=HA;b.fill(0)}
+ $('fnKazu').textContent=v;$('fnSetsu').innerHTML=SETSU(v);$('fnModo').disabled=v===0;$('fnKae').disabled=v===30;$('fnKumi').hidden=v<30;
+ cv.setAttribute('aria-label','浜に引き上げた木の船。30枚の板のうち'+v+'枚が新しく、外した古い板'+v+'枚が手前に積んである');toi();ugokase()}
+su.addEventListener('input',()=>kaeru(+su.value));$('fnKae').onclick=()=>kaeru(kazu+1);$('fnModo').onclick=()=>kaeru(kazu-1);
+$('fnKumu').onclick=()=>{kumu=1;kumiT=0;$('fnKumi').hidden=true;$('fnSetsu').innerHTML='取っておいた古い骨組みと帆に、<br>外した30枚の古い板を張っていく。';cv.setAttribute('aria-label','上に新しい板の船A、下に古い板で組み立てた船Bがならぶ');toi();ugokase()};
+let hb=0;new ResizeObserver(()=>{if(cv.clientWidth!==hb){hb=cv.clientWidth;ugokase()}}).observe(cv);if(document.fonts)document.fonts.load('700 17px "Shippori Mincho B1"','船');
+kaeru(0)})();
 
 // ターミナルアニメーション
 const tseq=[

@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人が集まると起きること — Qualia Journal</title>
+<link rel="canonical" href="https://qualiajournal.com/crowds/">
+<meta name="description" content="だれも決めていないのに、渋滞ができ、拍手がそろい、棚が空になる。渋滞、近道、行列、買いだめ、うわさ、多数決など14の場面を動かして、一人ひとりのかんたんな決まりから、思わぬことが起きるしくみを見る。">
+<meta property="og:title" content="人が集まると起きること — Qualia Journal">
+<meta property="og:description" content="だれも決めていないのに、渋滞ができ、拍手がそろい、棚が空になる。渋滞、近道、行列、買いだめ、うわさ、多数決など14の場面を動かして、一人ひとりのかんたんな決まりから、思わぬことが起きるしくみを見る。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qualiajournal.com/crowds/">
+<meta property="og:image" content="https://qualiajournal.com/ogp/default.png">
+<meta property="og:site_name" content="Qualia Journal">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="人が集まると起きること — Qualia Journal">
+<meta name="twitter:description" content="だれも決めていないのに、渋滞ができ、拍手がそろい、棚が空になる。渋滞、近道、行列、買いだめ、うわさ、多数決など14の場面を動かして、一人ひとりのかんたんな決まりから、思わぬことが起きるしくみを見る。">
+<meta name="twitter:image" content="https://qualiajournal.com/ogp/default.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"><style>
+/* サイト共通の帯（周期表と同じもの）。図鑑の書式とぶつからないよう、帯の中だけ初期化する */
+:where(header.mh,.menu-panel,.s-overlay,footer) *{margin:0;padding:0;box-sizing:border-box}
+:where(header.mh,.menu-panel,.s-overlay,footer) a{text-decoration:none;color:inherit}
+:where(header.mh,.menu-panel,.s-overlay) button{font:inherit;color:inherit}
+/* ── SLIDE MENU / SEARCH / HEADER / FOOTER(サイト共通) ── */
+.menu-backdrop{display:none;position:fixed;inset:0;background:rgba(26,18,8,.35);z-index:300;transition:opacity .3s;}
+.menu-backdrop.open{display:block;}
+.menu-panel{position:fixed;top:0;left:-480px;width:460px;max-width:90vw;height:100%;background:#faf8f3;border-right:1px solid #c8bfaa;z-index:400;overflow-y:auto;transition:left .32s cubic-bezier(.22,1,.36,1);padding:0;}
+.menu-panel.open{left:0;}
+.menu-panel:not(.open){visibility:hidden;transition:left .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s}
+.menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:3px double #1a1208;position:sticky;top:0;background:#faf8f3;z-index:1;}
+.menu-head-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;letter-spacing:.05em;color:#1a1208;}
+.menu-head-name span{color:#8b1a1a;}
+.menu-close-btn{background:none;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:500;color:#7a6a55;letter-spacing:.08em;padding:4px 8px;transition:color .2s;}
+.menu-close-btn:hover{color:#8b1a1a;}
+.menu-body{padding:28px 28px 48px;}
+.menu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px;}
+.menu-sec-lbl{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.22em;color:#b0a090;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e0d8c8;}
+.menu-sec a{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;color:#3d3020;padding:5px 0;border-bottom:1px solid #f0ebe0;transition:color .18s;}
+.menu-sec a:last-child{border-bottom:none;}
+.menu-sec a:hover{color:#8b1a1a;}
+.menu-sec a .msub{display:block;font-size:10px;font-weight:300;color:#b0a090;margin-top:1px;}
+.menu-cats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:1px solid #e0d8c8;padding-top:20px;}
+.menu-cats-lbl{grid-column:1/3;font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.22em;color:#b0a090;text-transform:uppercase;margin-bottom:10px;}
+.menu-cats a{font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:400;color:#3d3020;padding:5px 0;border-bottom:1px solid #f0ebe0;transition:color .18s;display:block;}
+.menu-cats a:hover{color:#8b1a1a;}
+.s-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(26,18,8,.72);}
+.s-overlay.open{display:block;}
+.s-box{max-width:580px;margin:80px auto 0;background:#faf8f3;border-top:3px solid #1a1208;padding:22px;}
+.s-top{display:flex;gap:10px;align-items:center;margin-bottom:16px;}
+.s-input{flex:1;font-family:'Playfair Display',serif;font-size:18px;color:#1a1208;background:transparent;border:none;border-bottom:1px solid #c8bfaa;padding:5px 0;outline:none;}
+.s-input::placeholder{color:#c8bfaa;font-weight:300;}
+.s-close{background:none;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:11px;color:#7a6a55;padding:4px 8px;white-space:nowrap;}
+.s-res{max-height:420px;overflow-y:auto;}
+.s-empty{font-family:'Source Sans 3',sans-serif;font-size:12px;color:#b0a090;padding:6px 0;}
+.s-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #e0d8c8;cursor:pointer;text-decoration:none;}
+.s-item:last-child{border-bottom:none;}
+.s-item:hover .s-tt{color:#8b1a1a;}
+.s-cat{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;color:#8b1a1a;white-space:nowrap;padding-top:2px;min-width:72px;text-transform:uppercase;}
+.s-tt{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#1a1208;margin-bottom:2px;transition:color .2s;}
+.s-dk{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#7a6a55;line-height:1.4;}
+header.mh{background:#faf8f3;border-bottom:3px double #1a1208;padding:0 32px;height:54px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:200;}
+.mh-left{display:flex;align-items:center;gap:16px;}
+.mh-burger{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:6px;}
+.mh-burger span{display:block;width:20px;height:1.5px;background:#1a1208;transition:background .2s;}
+.mh-burger:hover span{background:#8b1a1a;}
+.mh-center{text-align:center;}
+.mh-name{font-family:'Playfair Display',serif;font-size:11px;font-weight:400;letter-spacing:.28em;color:#7a6a55;text-transform:uppercase;display:block;line-height:1.1;}
+.mh-name:hover{color:#8b1a1a;}
+.mh-right{display:flex;align-items:center;gap:14px;}
+.mh-search{background:none;border:none;cursor:pointer;padding:6px;color:#7a6a55;font-size:15px;line-height:1;transition:color .2s;}
+.mh-search:hover{color:#8b1a1a;}
+footer{background:#1a1208;padding:52px 32px 44px;}
+.footer-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:32px;}
+.f-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:#e8ddd0;letter-spacing:.05em;margin-bottom:6px;}
+.f-name em{color:#c8785a;font-style:normal;}
+.f-copy{font-family:'Source Sans 3',sans-serif;font-size:10px;color:#6a5848;}
+.fcol h3{font-family:'Source Sans 3',sans-serif;font-size:9px;font-weight:600;letter-spacing:.2em;color:#9a8878;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #3a2a1a;}
+.fcol a{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:300;color:#c8b8a8;margin-bottom:7px;transition:color .2s;}
+.fcol a:hover{color:#f0e8dc;}
+.f-cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;}
+.f-name-link{display:inline-block;text-decoration:none;transition:opacity .2s;}
+.f-name-link:hover{opacity:.75;}
+@media(max-width:860px){
+header.mh{padding:0 20px;}
+.menu-cols{grid-template-columns:1fr 1fr;}
+.s-box{margin:40px 16px 0;}
+.footer-inner{grid-template-columns:1fr 1fr;gap:24px;}
+}
+@media(max-width:520px){
+.menu-cols{grid-template-columns:1fr;}
+.footer-inner{grid-template-columns:1fr;}
+}
+
+.src summary{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:8px 0;font-family:'Source Sans 3',sans-serif;font-size:13px;color:#5a4a36;cursor:pointer;list-style:none}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:'';flex:none;width:6px;height:6px;border-right:1.5px solid #8b1a1a;border-bottom:1.5px solid #8b1a1a;transform:rotate(-45deg);transition:transform .2s}
+.src[open] summary::before{transform:rotate(45deg)}
+.src summary:hover{color:#8b1a1a}
+.src-in{padding:6px 0 8px;overflow-wrap:anywhere}
+.mh{font-family:"Source Sans 3",sans-serif}
+
+/* 資料室：どのページにも効く部分（帯・題名・地・下の「ほかにも」） */
+html body{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;color:#2f2417;}
+html body header.mh{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;}
+html body .tl-bar{background:none;border-bottom:1px solid #2b2014;font:600 14.5px/1.4 'Shippori Mincho B1',serif;}
+html body .tl-bar a{color:#4a3c2a;border-bottom-width:3px;padding:12px 2px 9px;}
+html body .tl-bar a[aria-current]{color:#2b2014;border-color:#8b1a1a;font-weight:700;}
+html body .tl-bar .nm{color:#8b1a1a;font-weight:700;}
+html body .tl-bar a:hover{color:#8b1a1a;}
+/* 上のメニュー：仲間ごとに線で区切り、2段に並べる */
+html body .tl-bar{display:flex;justify-content:center;align-items:center;gap:0;padding:5px 16px 6px;overflow:visible}
+html body .tl-bar .br,html body .tl-bar .nm:after{display:none}
+html body .tl-bar a{padding:7px 0 4px}
+html body .tl-bar .nm{padding-right:20px}
+html body .tl-bar .obg{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;column-gap:18px;justify-items:start;align-self:stretch;padding:0 20px;border-left:1px solid #a8987c}
+@media(max-width:1290px){html body .tl-bar{font-size:13.5px}html body .tl-bar .nm{padding-right:12px}html body .tl-bar .obg{padding:0 12px;column-gap:12px}}
+@media(max-width:1060px){html body .tl-bar .lg{display:none}}
+/* スマホは短い名前で3行。1行に2つの仲間 */
+@media(max-width:760px){
+html body .tl-bar{max-width:460px;margin:0 auto;padding:4px 12px 5px 70px;flex-wrap:wrap;justify-content:flex-start;font-size:14px;position:relative;border-bottom:0}
+html body .tl-bar a{padding:8px 0 4px}
+html body .tl-bar .nm{position:absolute;left:12px;top:50%;transform:translateY(-50%);padding:0}
+html body .tl-bar .obg{display:flex;gap:9px;padding:0;border:0;align-self:auto}
+html body .tl-bar .obg.obk{margin-left:9px;padding-left:9px;position:relative}
+html body .tl-bar .obg.obk::before{content:"";position:absolute;left:0;top:10px;height:16px;border-left:1px solid #a8987c}
+html body .tl-bar .br{display:block;flex:0 0 100%;height:0}
+html body .tl-bar::after{content:"";position:absolute;bottom:0;left:50%;width:100vw;margin-left:-50vw;border-bottom:1px solid #2b2014}
+}
+@media(max-width:409px){html body .tl-bar{font-size:13px;padding-left:64px;padding-right:2px}html body .tl-bar .obg{gap:7px}html body .tl-bar .obg.obk{margin-left:7px;padding-left:7px}}
+@media(max-width:350px){html body .tl-bar{font-size:12px;padding:4px 4px 5px 46px}html body .tl-bar .nm{left:5px}html body .tl-bar .obg{gap:5px}html body .tl-bar .obg.obk{margin-left:5px;padding-left:5px}}
+html body :is(h1,h2,h3,h4){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;}
+html body footer h3{font-family:'Source Sans 3',sans-serif;font-weight:600;color:#9a8878;letter-spacing:.2em;}
+.rl{border-top:3px solid #2b2014;position:relative;}
+.rl::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+/* 絵の入った項目（一覧と、各ページの下で同じもの） */
+html body .it{display:block;color:#2b2014;text-decoration:none;}
+html body .pz{position:relative;display:block;aspect-ratio:27/16;border:1px solid #2b2014;padding:5px;background:#f7f1e3;}
+html body .pz img{display:block;width:100%;height:100%;object-fit:cover;}
+html body .pz .o{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);opacity:0;transition:opacity .25s;}
+html body .it:is(:hover,:focus-visible) .o{opacity:1;}
+html body .it b{display:block;font-family:'Kaisei Tokumin',serif;font-weight:800;line-height:1.45;word-break:auto-phrase;text-wrap:balance;transition:color .15s;}
+html body .it:is(:hover,:focus-visible) b{color:#8b1a1a;}
+html body .it .d{display:block;font-family:'Shippori Mincho B1',serif;font-weight:600;color:#4a3c2a;line-height:1.75;word-break:auto-phrase;text-wrap:pretty;}
+html body .it:focus-visible{outline:3px solid #8b1a1a;outline-offset:5px;}
+/* 中の10ページに共通：題名、押しわけるボタン、箱、下の「ほかのページ」 */
+html body :is(.wrap,.page-header) h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:44px;line-height:1.3;letter-spacing:0;color:#2b2014;text-align:left;margin:0;}
+html body :is(.lead0,.page-subtitle,.sub0){font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16px;line-height:1.85;color:#2b2014;text-align:left;max-width:none;margin:8px 0 22px;padding-bottom:20px;border-bottom:3px solid #2b2014;position:relative;word-break:auto-phrase;text-wrap:pretty;}
+html body :is(.lead0,.page-subtitle,.sub0)::after{content:'';position:absolute;left:0;right:0;bottom:2px;border-bottom:1px solid #2b2014;}
+html body .src summary{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:14px;color:#4a3c2a;}
+.hoka{max-width:1180px;margin:56px auto 0;padding:0 20px 80px;}
+html body .hoka h3{font-size:24px;margin:0;padding:20px 0 18px;}
+.hoka>div+div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 16px;}
+.hoka .it b{font-size:16px;margin-top:9px;}html body .hoka .pz{padding:3px;box-sizing:border-box;}html body .hoka .pz .o{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);}
+.pz,.pz *{box-sizing:border-box;}
+@media(max-width:760px){html body :is(.wrap,.page-header) h1{font-size:33px;}html body :is(.lead0,.page-subtitle,.sub0){font-size:15px;}.hoka{padding:0 16px 60px;}.hoka>div+div{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;}}
+html body :is(.wrap,.page-header) h1{word-break:auto-phrase;text-wrap:balance;}.nb{display:inline-block;}
+
+/* ここから、この道具だけの指定 */
+html,body{overflow-x:clip;margin:0}main [hidden]{display:none!important}
+main{box-sizing:border-box;max-width:1128px;margin:0 auto;padding:22px 24px 50px;color:#2b2014;font:500 16px/1.9 'Shippori Mincho B1',serif}main *{box-sizing:border-box}main p{margin:0;text-wrap:pretty}
+.er{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 0;align-items:start}.er button{padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit;border-top:5px solid transparent}
+.er canvas{display:block;width:100%;aspect-ratio:3/2;border:1px solid #2b2014}.er b em{display:none;font-style:normal}.er b i{font-style:normal}.er b{display:block;padding:8px 2px 10px;font:800 17px/1.5 'Kaisei Tokumin',serif;word-break:auto-phrase}.er button:hover b{text-decoration:underline;text-underline-offset:4px}.er [aria-pressed=true]{border-top-color:#8b1a1a}.er [aria-pressed=true] b{color:#8b1a1a}.er [aria-pressed=true] canvas{outline:3px solid #8b1a1a;outline-offset:-1px}
+.bu{border-top:3px solid #2b2014;margin-top:8px;padding-top:5px}.bu{position:relative}.bu::before{content:'';position:absolute;left:0;right:0;top:4px;border-top:1px solid #2b2014}.bu>div{margin:0 auto;padding-top:14px}
+.bu h2{margin:0 0 12px;font:800 28px/1.45 'Kaisei Tokumin',serif;word-break:auto-phrase}
+.ga{position:relative;border:1px solid #2b2014;background:#222}.ga canvas{display:block;width:100%}.ga .to{position:absolute;right:10px;top:10px;padding:5px 13px 7px;font:700 14px/1.3 'Shippori Mincho B1',serif;background:rgba(20,14,8,.82);color:#fff;border:1px solid #cbbfa6;cursor:pointer}.ga .ha{position:absolute;left:10px;top:10px;padding:5px 11px 7px;font:700 14px/1.3 'Shippori Mincho B1',serif;background:rgba(20,14,8,.82);color:#fff}
+.ot{border:1px solid #2b2014;border-top:0;background:#211611;color:#f0e4d2;display:flex;align-items:center;gap:14px;padding:6px 12px;font-size:14px;line-height:1.4}.ot canvas{flex:1;min-width:0;height:54px;display:block}
+.ko{min-height:122px;padding:12px 0 2px}.ko b{display:block;font:800 24px/1.5 'Kaisei Tokumin',serif;word-break:auto-phrase}.ko p{font-size:16.5px}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;padding:4px 0 8px}.so>div>span{display:block;font-size:14px;line-height:1.5;margin-bottom:5px}.bt{display:flex;flex-wrap:wrap;gap:8px}.bt button{min-height:46px;padding:7px 18px 9px;font:700 16px/1.4 'Shippori Mincho B1',serif;background:#fffdf6;color:#2b2014;border:1.5px solid #2b2014;cursor:pointer}.bt button:hover{background:#efe6cf}.bt [aria-pressed=true],.bt [aria-pressed=true]:hover{background:#2b2014;color:#fff}.bt .tu{background:#8b1a1a;color:#fff;border-color:#8b1a1a}.bt .tu:hover{background:#a42323}.bt button:disabled{opacity:.4;cursor:default}
+.su{display:flex;flex-wrap:wrap;gap:4px 34px;padding:0 0 12px;border-bottom:1px solid #a8987c;margin-bottom:10px;font-size:15px}.su b{font:400 27px/1.2 'Abril Fatface',serif;margin:0 3px 0 8px}
+.wa{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;border-top:3px solid #2b2014;padding-top:18px}.wa h3{margin:0 0 6px;font:800 19px/1.5 'Kaisei Tokumin',serif;word-break:auto-phrase}.wa section+section{border-left:1px solid #a8987c;padding-left:30px}.wa p{font-size:16px}
+.ki{margin-top:22px!important;font-size:14.5px;line-height:1.85;border-top:1px solid #a8987c;padding-top:12px}.src{margin-top:26px;border-top:1px solid #2b2014;padding-top:10px;font-size:14.5px}.src summary{cursor:pointer;font-weight:700}.src a{color:#8b1a1a}
+main button:focus-visible{outline:3px solid #b3121d;outline-offset:3px}.nb{white-space:nowrap}.tsu{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start;max-width:620px;margin:20px 0 4px;padding:14px 0 0;border-top:1px solid #a8987c;color:#2b2014;text-decoration:none;font:600 14px/1.65 'Shippori Mincho B1',serif}.tsu img{display:block;width:104px;height:78px;object-fit:cover}.tsu em{display:block;font-style:normal;font-size:12px;color:#8b1a1a}.tsu b{display:block;font:800 17px/1.45 'Kaisei Tokumin',serif;word-break:auto-phrase}.tsu small{display:block;margin-top:4px;font-size:11px;color:#6b5d48}.tsu:hover b{text-decoration:underline;text-underline-offset:4px}.hi:empty{display:none}.iro{display:inline-block;color:#fff;font-size:12.5px;line-height:1.5;padding:0 7px;margin-left:4px}.kono{display:flex;flex-wrap:wrap;gap:4px 24px}.hi .ma{margin-top:9px}.zen s{max-width:none!important}.hi{border-top:1px solid #a8987c;margin-top:6px;padding:10px 0 4px;font-size:14.5px;line-height:1.6}.hh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin-top:4px}.h3{grid-template-columns:repeat(3,minmax(0,1fr))}.hh b{font-size:15px}.hh em{font-style:normal;display:block}.hb{display:flex;align-items:center;gap:9px;line-height:1.5;white-space:nowrap}.hb i{display:flex;flex:1;min-width:0;height:13px;background:#e4dcc8}.hb s{display:block;height:100%}.tb{display:flex;align-items:flex-end;gap:1px;height:64px;border-bottom:1px solid #2b2014;margin:4px 0}.tb s{flex:1;background:#8a7b60;min-width:0}.tk{position:relative}.tk s{max-width:12px}.tk u{position:absolute;left:0;right:0;height:0;border-top:2px dashed #2b2014;z-index:1}.tk u i{position:absolute;right:0;bottom:3px;padding:0 5px;background:#fffdf6;font:700 13px/1.4 'Shippori Mincho B1',serif}.tk{height:84px}
+@media(max-width:760px){.hh{gap:0 14px}.hb{gap:5px;font-size:14px}.h3{grid-template-columns:minmax(0,1fr);gap:8px}main{padding:14px 16px 40px}.er{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;margin-top:12px}.er b{font-size:15px;padding:2px 0 4px;text-align:center;white-space:nowrap}.er b i{display:none}.er b em{display:block}.bu h2{font-size:22px}.ko{min-height:150px}.ko b{font-size:21px}.ko p{font-size:16px}.wa{grid-template-columns:minmax(0,1fr);gap:22px}.wa section+section{border-left:0;padding-left:0;border-top:1px solid #a8987c;padding-top:16px}.bt button{padding:7px 13px 9px}.ga{margin:0 -16px;border-left:0;border-right:0}.ot{margin:0 -16px}.ga .to,.ga .ha{font-size:12.5px;padding:4px 8px 5px;top:6px}.ga .to{right:6px}.ga .ha{left:6px}.su{gap:2px 22px}}
+</style>
+<script src="https://qualiajournal.com/articles.js" defer></script>
+<link id="koukoku-f" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style id="koukoku">
+/* 資料室：どのページにも効く部分（帯・題名・地・下の「ほかにも」） */
+html body{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;color:#2f2417;}
+html body header.mh{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;}
+html body .tl-bar{background:none;border-bottom:1px solid #2b2014;font:600 14.5px/1.4 'Shippori Mincho B1',serif;}
+html body .tl-bar a{color:#4a3c2a;border-bottom-width:3px;padding:12px 2px 9px;}
+html body .tl-bar a[aria-current]{color:#2b2014;border-color:#8b1a1a;font-weight:700;}
+html body .tl-bar .nm{color:#8b1a1a;font-weight:700;}
+html body .tl-bar a:hover{color:#8b1a1a;}
+/* 上のメニュー：仲間ごとに線で区切り、2段に並べる */
+html body .tl-bar{display:flex;justify-content:center;align-items:center;gap:0;padding:5px 16px 6px;overflow:visible}
+html body .tl-bar .br,html body .tl-bar .nm:after{display:none}
+html body .tl-bar a{padding:7px 0 4px}
+html body .tl-bar .nm{padding-right:20px}
+html body .tl-bar .obg{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;column-gap:18px;justify-items:start;align-self:stretch;padding:0 20px;border-left:1px solid #a8987c}
+@media(max-width:1290px){html body .tl-bar{font-size:13.5px}html body .tl-bar .nm{padding-right:12px}html body .tl-bar .obg{padding:0 12px;column-gap:12px}}
+@media(max-width:1060px){html body .tl-bar .lg{display:none}}
+/* スマホは短い名前で3行。1行に2つの仲間 */
+@media(max-width:760px){
+html body .tl-bar{max-width:460px;margin:0 auto;padding:4px 12px 5px 70px;flex-wrap:wrap;justify-content:flex-start;font-size:14px;position:relative;border-bottom:0}
+html body .tl-bar a{padding:8px 0 4px}
+html body .tl-bar .nm{position:absolute;left:12px;top:50%;transform:translateY(-50%);padding:0}
+html body .tl-bar .obg{display:flex;gap:9px;padding:0;border:0;align-self:auto}
+html body .tl-bar .obg.obk{margin-left:9px;padding-left:9px;position:relative}
+html body .tl-bar .obg.obk::before{content:"";position:absolute;left:0;top:10px;height:16px;border-left:1px solid #a8987c}
+html body .tl-bar .br{display:block;flex:0 0 100%;height:0}
+html body .tl-bar::after{content:"";position:absolute;bottom:0;left:50%;width:100vw;margin-left:-50vw;border-bottom:1px solid #2b2014}
+}
+@media(max-width:409px){html body .tl-bar{font-size:13px;padding-left:64px;padding-right:2px}html body .tl-bar .obg{gap:7px}html body .tl-bar .obg.obk{margin-left:7px;padding-left:7px}}
+@media(max-width:350px){html body .tl-bar{font-size:12px;padding:4px 4px 5px 46px}html body .tl-bar .nm{left:5px}html body .tl-bar .obg{gap:5px}html body .tl-bar .obg.obk{margin-left:5px;padding-left:5px}}
+html body :is(h1,h2,h3,h4){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;}
+html body footer h3{font-family:'Source Sans 3',sans-serif;font-weight:600;color:#9a8878;letter-spacing:.2em;}
+.rl{border-top:3px solid #2b2014;position:relative;}
+.rl::before{content:'';position:absolute;left:0;right:0;top:2px;border-top:1px solid #2b2014;}
+/* 絵の入った項目（一覧と、各ページの下で同じもの） */
+html body .it{display:block;color:#2b2014;text-decoration:none;}
+html body .pz{position:relative;display:block;aspect-ratio:27/16;border:1px solid #2b2014;padding:5px;background:#f7f1e3;}
+html body .pz img{display:block;width:100%;height:100%;object-fit:cover;}
+html body .pz .o{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);opacity:0;transition:opacity .25s;}
+html body .it:is(:hover,:focus-visible) .o{opacity:1;}
+html body .it b{display:block;font-family:'Kaisei Tokumin',serif;font-weight:800;line-height:1.45;word-break:auto-phrase;text-wrap:balance;transition:color .15s;}
+html body .it:is(:hover,:focus-visible) b{color:#8b1a1a;}
+html body .it .d{display:block;font-family:'Shippori Mincho B1',serif;font-weight:600;color:#4a3c2a;line-height:1.75;word-break:auto-phrase;text-wrap:pretty;}
+html body .it:focus-visible{outline:3px solid #8b1a1a;outline-offset:5px;}
+/* 中の10ページに共通：題名、押しわけるボタン、箱、下の「ほかのページ」 */
+html body :is(.wrap,.page-header) h1{font-family:'Kaisei Tokumin',serif;font-weight:800;font-size:44px;line-height:1.3;letter-spacing:0;color:#2b2014;text-align:left;margin:0;}
+html body :is(.lead0,.page-subtitle,.sub0){font-family:'Shippori Mincho B1',serif;font-weight:600;font-style:normal;font-size:16px;line-height:1.85;color:#2b2014;text-align:left;max-width:none;margin:8px 0 22px;padding-bottom:20px;border-bottom:3px solid #2b2014;position:relative;word-break:auto-phrase;text-wrap:pretty;}
+html body :is(.lead0,.page-subtitle,.sub0)::after{content:'';position:absolute;left:0;right:0;bottom:2px;border-bottom:1px solid #2b2014;}
+html body .src summary{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:14px;color:#4a3c2a;}
+.hoka{max-width:1180px;margin:56px auto 0;padding:0 20px 80px;}
+html body .hoka h3{font-size:24px;margin:0;padding:20px 0 18px;}
+.hoka>div+div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 16px;}
+.hoka .it b{font-size:16px;margin-top:9px;}html body .hoka .pz{padding:3px;box-sizing:border-box;}html body .hoka .pz .o{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);}
+.pz,.pz *{box-sizing:border-box;}
+@media(max-width:760px){html body :is(.wrap,.page-header) h1{font-size:33px;}html body :is(.lead0,.page-subtitle,.sub0){font-size:15px;}.hoka{padding:0 16px 60px;}.hoka>div+div{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;}}
+html body :is(.wrap,.page-header) h1{word-break:auto-phrase;text-wrap:balance;}.nb{display:inline-block;}
+/* 人が集まると起きること：見た目の元は atsumari_proto/tpl.html */
+</style>
+</head><body>
+<!-- SLIDE MENU -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<div class="menu-panel" id="menuPanel">
+  <div class="menu-head">
+    <span class="menu-head-name"><span>Qualia</span> Journal</span>
+    <button class="menu-close-btn" id="menuClose">閉じる ✕</button>
+  </div>
+  <div class="menu-body">
+    <div class="menu-cols">
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">記事を読む</div>
+        <a href="https://qualiajournal.com/toc">順番に読む</a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
+        <a href="https://qualiajournal.com/timeline/">知の年表</a>
+        <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      </div>
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">資料室</div>
+        <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
+        <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
+        <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
+        <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
+        <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
+        <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
+        <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
+        <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
+        <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
+        <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
+        <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
+        <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
+        <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
+        <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
+      </div>
+      <div class="menu-sec">
+        <div class="menu-sec-lbl">このサイトについて</div>
+        <a href="https://qualiajournal.com/about">About</a>
+        <a href="https://qualiajournal.com/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="menu-cats">
+      <div class="menu-cats-lbl">カテゴリから探す</div>
+      <a href="https://qualiajournal.com/?cat=認知バイアス">認知バイアス</a>
+      <a href="https://qualiajournal.com/?cat=行動心理学">行動心理学</a>
+      <a href="https://qualiajournal.com/?cat=社会心理学">社会心理学</a>
+      <a href="https://qualiajournal.com/?cat=知覚・錯覚">知覚・錯覚</a>
+      <a href="https://qualiajournal.com/?cat=脳と意識">脳と意識</a>
+      <a href="https://qualiajournal.com/?cat=数学・論理">数学・論理</a>
+      <a href="https://qualiajournal.com/?cat=思考実験・哲学">思考実験・哲学</a>
+      <a href="https://qualiajournal.com/?cat=物理・宇宙">物理・宇宙</a>
+      <a href="https://qualiajournal.com/?cat=生命・進化">生命・進化</a>
+      <a href="https://qualiajournal.com/?cat=科学と文化">科学と文化</a>
+    </div>
+  </div>
+</div>
+<div class="s-overlay" id="sOverlay">
+  <div class="s-box">
+    <div class="s-top">
+      <input class="s-input" id="sInput" type="text" placeholder="記事を検索…" autocomplete="off">
+      <button class="s-close" id="sClose">閉じる</button>
+    </div>
+    <div class="s-res" id="sRes"><p class="s-empty">キーワードを入力してください。</p></div>
+  </div>
+</div>
+<header class="mh">
+  <div class="mh-left"><button class="mh-burger" id="burgerBtn" aria-label="メニュー"><span></span><span></span><span></span></button></div>
+  <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
+  <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+</header>
+<nav class="tl-bar" aria-label="資料室"><a class="nm" href="/tools/">資料室</a><span class="obg"><a href="/periodic_table/">周期表</a><a href="/molecules/">分子<span class="lg">図鑑</span></a><a href="/particles/">素粒子</a><a href="/minerals/">鉱物<span class="lg">図鑑</span></a></span><span class="obg obk"><a href="/scale_universe/">宇宙<span class="lg">のスケール</span></a><a href="/space_photos/">宇宙<span class="lg">の</span>写真</a><a href="/earth_history/">地球<span class="lg">の46億年</span></a></span><i class="br"></i><span class="obg"><a href="/pigments/"><span class="lg">名画の</span>絵の具</a><a href="/nature_shapes/"><span class="lg">自然の</span>形</a><a href="/math/">数学<span class="lg">の図鑑</span></a><a href="/illusions/">錯視<span class="lg">の図鑑</span></a></span><span class="obg obk"><a href="/brain_map/">脳<span class="lg">の地図</span></a><a href="/body_map/">体<span class="lg">の中</span></a><a href="/body_cells/">細胞<span class="lg">の図鑑</span></a></span><i class="br"></i><span class="obg"><a href="/animal_senses/"><span class="lg">生きものの</span>感覚</a><a href="/creatures/"><span class="lg">不思議な</span>生き物</a></span><span class="obg obk"><a href="/relics/"><span class="lg">謎の</span>遺物</a><a href="/ruins/">遺跡<span class="lg">の図鑑</span></a><a href="/thinkers/">思想家</a><a href="/crowds/" aria-current="page"><span class="lg">人の</span>集まり</a></span></nav>
+
+<main><h1>人が集まると起きること</h1><p class="lead0">一人ひとりは、まわりを見て、かんたんな決まりで動くだけ。それでも大勢が集まると、だれも決めていないことが起きる。<b>14の場面を動かして、起きるところを見る。</b></p>
+<div class="er" id="er"><button type="button" aria-pressed="false"><canvas></canvas><b><i>信号も事故もないのに、なぜ<wbr>渋滞ができる？</i><em>渋滞</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>近道を作ったら、なぜ<wbr>全員が遅くなる？</i><em>近道</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>バスはなぜ、続けて<wbr>2台来る？</i><em>バス</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>向かい合って歩くと、<wbr>なぜ人の列ができる？</i><em>通路</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>合図がないのに、なぜ<wbr>拍手がそろう？</i><em>拍手</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>だれも走らないのに、なぜ<wbr>波が進む？</i><em>ウェーブ</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>少しの好みだけで、なぜ<wbr>街が分かれる？</i><em>街</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>うわさは、最後には<wbr>全員に届く？</i><em>うわさ</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>レジの列は、どう<wbr>並べばいい？</i><em>レジの列</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>足りているのに、なぜ<wbr>棚が空になる？</i><em>買いだめ</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>ヒット曲は、曲の<wbr>良さだけで決まる？</i><em>ヒット曲</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>ワクチンは、打って<wbr>いない人も守る？</i><em>ワクチン</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>同じ好みなのに、なぜ<wbr>数え方を変えると<wbr>行き先が変わる？</i><em>多数決</em></b></button><button type="button" aria-pressed="false"><canvas></canvas><b><i>半々のくじなのに、なぜ<wbr>お金がかたよる？</i><em>お金</em></b></button></div>
+<div class="bu" id="bu"><div id="bn" style="visibility:hidden"><h2 id="to"></h2><div class="ga"><canvas id="cv" role="img"></canvas><span class="ha" id="ha"></span><button type="button" class="to" id="st">止める</button></div><div class="ot" id="ot" hidden><span>その瞬間の<br>音の大きさ</span><canvas id="oc"></canvas></div>
+<div class="ko" id="ko" aria-live="polite"></div><div class="su" id="su"></div><div class="so" id="so"></div><div class="hi" id="hi"></div></div></div>
+<div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>前の車との間がせまいと、少しの減速にも、後ろの車はブレーキをふむ。その後ろは、もう少し強くふむ。後ろへ伝わるたびに減速が大きくなり、ついに止まる車が出る。前がすいた車は走り出すが、後ろからは次の車が来て止まる。だから渋滞は、車とは逆の向きへ動いていく。</p></section><section><h3>本物の車で確かめた実験</h3><p>2008年に発表された日本の実験では、1周230メートルの円い道に22台を並べ、時速30キロくらいで走るよう頼んだ。はじめは流れていたが、やがて数台が止まるかたまりができ、時速およそ20キロで後ろへ動いた。高速道路の渋滞で測られた速さと、同じくらいだった。</p></section><section><h3>身のまわりでは</h3><p>NEXCO東日本が受け持つ高速道路では、渋滞の約7割が、車の多さで起きる「交通集中」によるもの（2025年）。そのうち約6割が、上り坂や、下りから上りに変わる所で起きている。少し速さが落ち、それが後ろへ伝わるためだ。</p></section></div><a class="tsu" href="/boids/"><img src="/assets/top/boids.webp" alt="" loading="lazy"><span><em>記事</em><b>群れに指揮者はいない&nbsp;→</b>鳥の群れにも、渋滞にも、全体を動かしている人はいない。3つの決まりだけで、画面の中の群れを飛ばせる。</span></a><p class="ki"><b>この絵の決まり</b>　道の長さと22台は、実験に合わせた。12台は、比べるために決めた。車の動きは「前の車との間が広いほど速く、せまいほど遅く走る」という式で計算している。渋滞ができる台数の境目は、運転のしかたで変わる。この絵では、かたまりが2つできることも多いが、実験でできたのは1つだった。車は見やすいように、少し大きく描いた。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>近道は、せまい道とせまい道をつないでいる。広い道を通らずにすむので、はじめに使った車は早く着く。それを見て、ほかの車も近道を選ぶ。すると、せまい道が2つとも混む。遅くなっても、1台だけ近道をやめると、もっと遅くなる。全員がいっしょにやめれば早くなるのに、1台ずつでは抜け出せない。</p></section><section><h3>18人で試した実験</h3><p>道を増やすと、かえって遅くなることがある。1968年に、ドイツの数学者ブライスが計算で示した。「ブライスのパラドックス」と呼ばれる。人で試した実験もある。18人が、画面の中の道を何度も選ぶ。近道があると、回を重ねるほど、全員が近道を通る形に近づき、もらえるお金は減った。</p></section><section><h3>近道が、いつも悪いわけではない</h3><p>ボストン周辺の246本の道を、計算の上で1本ずつふさいだ研究がある。決めた2つの場所の間を走る車で比べると、ほとんどの道は、ふさぐと遅くなった。早くなったのは6本だった。「道をなくしたら車が速くなった」例として、韓国のソウルで高速道路をなくした話が、よく出される。だが、調査によると、工事のすぐ後は車の速さが落ちた。その後、車で動く回数がへり、地下鉄に乗る人が増えた。この絵と同じことが起きた、とは言えない。</p></section></div><a class="tsu" href="/prisoners_dilemma/"><img src="/assets/top/prisoners_dilemma.webp" alt="" loading="lazy"><span><em>記事</em><b>囚人のジレンマ&nbsp;→</b>どちらも自分に得な方を選んだのに、2人とも損をする。この近道と、よく似た形のゲームを試せる。</span></a><p class="ki"><b>この絵の決まり</b>　車は、1分に1台ずつ出発する。どの車も、その時の混み方を知っていて、いちばん早く着きそうな道を選ぶ。せまい道は、走っている車が多いほど時間がかかる。広い道は遠回りなので、すいていても10分かかる。近道を開けると遅くなるように、道の時間と車の数をこちらで決めた。車がもっと少なければ、近道は役に立つ。本物の街では、道が増えると車も増え、道が減ると電車に変える人もいる。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>1台が少し遅れると、停留所で待つ人が増える。全員が乗るのに時間がかかり、さらに遅れる。後ろのバスは、前のバスが乗せたばかりの停留所に着くので、待つ人が少なく、早く出られる。こうして、前は混んで遅れ、後ろはすいたまま追いつく。</p></section><section><h3>間をあける方法を試した大学</h3><p>アメリカのジョージア工科大学では、<ruby>構内<rt>こうない</rt></ruby>を回るバスの時刻表をやめ、路線の端で待つ長さを、次のバスがまだ遠い時は長く、近い時は短くした。時刻表で走った日は、前のバスからわずか1秒で次が来たことも、19分45秒あいたこともあった。この方法の日は、いちばん短くて2分28秒、長くて14分59秒だった。</p></section><section><h3>身のまわりでは</h3><p>日本では「団子運転」とも呼ぶ。<ruby>筑波<rt>つくば</rt></ruby>大学の構内を走る路線バスを調べた研究では、平日の10日間に257件、1日に約26件見つかった。間をあけるために待たせると、もう乗っている人は、着くのが遅くなる。だから、客の少ない所で待たせるのがよいとされる。</p></section></div><p class="ki"><b>この絵の決まり</b>　4台が、8つの停留所を回る。どのバスも同じ速さで走り、追いこさない。停留所には、くじ引きで決まる間をおいて、客が1人ずつ来る。1人が乗るのにかかる時間は、いつも同じ。本物のバスは、信号や渋滞、時刻表でも遅れる。「待つ」のボタンでは、どの停留所でも、前のバスとの間があくまで待つ。大学で試した方法とは、待つ場所がちがう。放っておくと4台ともひとかたまりになることが多いが、本物がいつもそうなるわけではない。待つ人の列は、9人まで描いた。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>向かいから来る人とは、何度もよけ合うことになり、そのたびに横へずれる。同じ向きの人の後ろに入ると、もうよけなくてすむ。ずれる理由がなくなるので、その並びが残る。</p></section><section><h3>本物の人で確かめた実験</h3><p>2021年に発表された日本の実験では、27人ずつが向かい合って通路を歩くと、自然に2本以上の列に分かれた。3人に、歩きながらスマホで計算問題を解いてもらうと、その3人が先頭にいる時は、列のでき始めが遅れた。たがいの動きを読み合うことが、列を作る助けになっているらしい。</p></section><section><h3>いつも列になるわけではない</h3><p>フランスの実験では、できた列が<ruby>崩<rt>くず</rt></ruby>れ、またできることをくり返した。速く歩く人が、前の人を追いこそうとするためだ。人の歩く向きがばらばらな広場では、列はできにくい。</p></section></div><p class="ki"><b>この絵の決まり</b>　正面から来る相手とぶつかりそうなら、少し横へずれる、という式で計算している。右側通行のような決まりは入れていない。本物の人は、肩をひねったり、相手の動きを読んだりする。画面の端から出た人は、反対の端から入ってくる。そのためもあって、本物の通路とちがい、一度できた列は、ほとんど<ruby>崩<rt>くず</rt></ruby>れない。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>たたく速さは、人によってちがう。速くたたくと、そのちがいが大きく出て、合わせられない。ゆっくりたたくと、ちがいが小さくなり、聞こえてくる音に合わせられるようになる。</p></section><section><h3>劇場で録音した研究</h3><p>ルーマニアとハンガリーの劇場で録音した研究では、ばらばらの拍手が急にそろう時、1回たたいてから次にたたくまでの<ruby>間<rt>ま</rt></ruby>が、約2倍に延びていた。高校生73人に、1人ずつ別の部屋で「公演のすぐ後の拍手」と「そろった時の拍手」をしてもらうと、そろった時の方は、人ごとのちがいも小さかった。</p></section><section><h3>なぜ、また崩れる？</h3><p>そろうと、たたく瞬間の音は大きくなる。でも、たたく回数が半分なので、平均した音の大きさは下がる。盛り上げようとして速くすると、また、ちがいが大きくなって<ruby>崩<rt>くず</rt></ruby>れる。研究者は、そう説明している。</p></section></div><a class="tsu" href="/small_world/"><img src="/assets/top/small_world.webp" alt="" loading="lazy"><span><em>記事</em><b>六次の隔たり&nbsp;→</b>拍手のように、コオロギの声もひとりでにそろう。そのわけを調べていた研究者が、人と人のつながりの近さを、計算で示した話。</span></a><p class="ki"><b>この絵の決まり</b>　84人が、まわりの音に少しずつ合わせる、という式（<ruby>蔵本<rt>くらもと</rt></ruby>モデル）で計算している。ゆっくりの時に、人ごとのちがいを小さくする所は、研究の測定をもとに、はじめから計算に入れてある。本物の会場では、そろわないことも多い。スマホの画面では、84人のうち42人が見えている。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>近くで何人も立つと、自分も立ちたくなる。立った人は、すぐにすわり、しばらくは立たない。だから波は、立ち終わった方へはもどらず、まだ立っていない人の方へ進む。動いていくのは人ではなく、「立つ」という動きだけだ。</p></section><section><h3>映像を調べた研究</h3><p>2002年に発表された研究では、5万人をこえる競技場などで起きた、14のウェーブの映像を調べた。波は、1秒に20席ほど進んでいた。はばは15席ほど。いっせいに立つ数十人以下の人が、始めていた。計算では、はじめの人数が少ないと広がらず、ある人数をこえると、急に成功しやすくなった。</p></section><section><h3>どちら回りに進む？</h3><p>同じ研究者が、後で15の映像を数えると、時計回りが7、反対回りが8だった。決まった向きは、ないらしい。1986年にメキシコで開かれたサッカーのワールドカップで、世界に広まった。そのため「メキシカン・ウェーブ」とも呼ばれるが、もっと早い1981年に、アメリカの野球場で起きた記録がある。</p></section></div><p class="ki"><b>この絵の決まり</b>　近くで立っている人の数が、決めた数をこえると、自分も立つ、という式で計算している。はじめから右だけへ進むのは、左の人の動きに、より強くつられるように決めたからだ。何人で始まるかも、つられやすさの決め方で変わる。本物の競技場の目安ではない。波の速さは、見やすいように、本物の半分くらいにした。本物の人は、遠くから来る波を見て、自分の番を待つこともある。空いた席や通路は入れていない。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>1軒が引っこすと、近所にいた同じ色の家にとっては、仲間が1軒減る。すると、それまで満足していた隣の家が、足りなくなって引っこす。引っこしが次の引っこしを呼び、だれも望んでいなかったほど、色ごとに固まっていく。</p></section><section><h3>もとになった研究</h3><p>アメリカの経済学者シェリングが、1971年に発表した。盤に2種類のこまを並べ、「近所の半分は同じがいい」という決まりで動かすと、近所にいる同じ種類の割合は、約半分から約8割になった。「3分の1」では、分かれ方はわずかだった。</p></section><section><h3>本物の街は、これだけでは決まらない</h3><p>実際に街が分かれる時には、差別や、国の制度、お金の差も働いている。シェリング自身も、それらは扱っていないと断り、軽く見るつもりはないと書いている。この絵が示すのは「弱い好みだけでも、分かれ方は強くなりうる」ということまでだ。</p></section></div><a class="tsu" href="/schelling_segregation/"><img src="/assets/top/schelling_segregation.webp" alt="" loading="lazy"><span><em>記事</em><b>寛容なのに、街は分かれていく&nbsp;→</b>この街のもとになった、シェリングの研究をくわしくたどる。好みの強さを少しずつ変えて、分かれ方のちがいも見られる。</span></a><p class="ki"><b>この絵の決まり</b>　近所とは、まわりの8軒のこと。空き地は数えない。引っこす家は、満足できる空き地から、くじ引きで1つを選ぶ。満足できる空き地がなければ、動かない。「8割」でほとんど動けなくなるのは、この決まりで計算した結果だ。シェリングの盤とは、広さや空き地の数、選び方がちがう。「3分の1」の時、元の研究では同じ色が6割に届かなかったが、この絵では7割から8割になることが多い。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ、届かない人が残る？</h3><p>はじめは、だれに話しても初耳なので、どんどん広がる。知っている人が増えると、「もう知ってる」と言われることが増え、話す人がやめていく。まだ聞いていない人が残っているのに、話す人の方が先にいなくなる。</p></section><section><h3>計算で分かっていること</h3><p>「知っている人に話しかけたら、もう話さない」という決まりでは、人数が多いほど、聞かない人の割合は約20%に近づく。2回目でやめるなら約6%、3回目なら約2%になる。全員が、あと1回か2回多く話しかけるだけで、届き方は大きく変わる。</p></section><section><h3>本物のうわさでは</h3><p>本物のうわさでも2割が残る、と確かめた研究は見つからなかった。本物では、よく話す相手がかたよるので、この計算どおりになるとは限らない。話の中身でも変わる。2006年から2017年のTwitterを調べた研究では、誤りと確かめられたニュースは、正しいニュースより70%リツイートされやすかった。</p></section></div><p class="ki"><b>この絵の決まり</b>　100人が、くじ引きで選んだ相手に話す。やめるのは、話しかけた方だけ。100人だと、1回ごとの結果は大きくちがう。何度か試すと、平均が2割に近づく。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ差が出る？</h3><p>レジごとに並ぶと、前の人の会計が長引いた時、その列の人だけが待たされる。となりの列では、後から来た人が先に進む。1列に並べば、空いたレジへ、来た順に進む。長引いた分は、後ろの全員が少しずつ引き受ける。</p></section><section><h3>平均は、あまり変わらない</h3><p>「1列にすれば、ずっと早くなる」と言われることがある。だが、いちばん短い列を選んで並べるなら、平均の待ち時間は、少ししか変わらない。はっきり変わるのは、追いこされる人の数と、待つ時間のばらつきだ。</p></section><section><h3>1列の方が遅くなることもある</h3><p>スーパーを調べた研究では、列を1つにすると、1人の会計にかかる時間が約7%長くなった。みんなで受け持つ列だと、レジ係の手がゆるむためだと、研究者は見ている。空港のように広い所では、窓口まで歩く時間も長くなる。日本の研究者は、広い<ruby>入国審査<rt>にゅうこくしんさ</rt></ruby>の場所なら、列を2つに分けるのも手だとしている。</p></section></div><p class="ki"><b>この絵の決まり</b>　会計の時間は、平均でおよそ1分。客ごとに、くじ引きで長さが変わる。レジ係は、どちらの店でも同じ速さで働く。次の客がレジへ進む時間も、同じにした。レジごとの店では、並んでいる人数だけを見て列を選び、とちゅうで移らない。本物の人は、かごの中身も見るし、列を移ることもある。60人だけなので、1回ごとの結果はちがう。平均の待ち時間が、1列の方で長くなる回もある。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>店は、ふだん売れる分に合わせて品物を置き、よぶんには、なるべく持たない。だから、いつもより多く買う家が少し増えるだけで、棚はへる。へった棚を見た人は「なくなる前に」と、多めに買う。それで棚がもっとへり、また次の人が心配になる。</p></section><section><h3>うそだと知っていても、買った</h3><p>2020年に、トイレットペーパーがなくなるといううわさが広がった。その3月の、NHK放送文化研究所の調査では、<ruby>品薄<rt>しなうす</rt></ruby>を知った人のうち、多めに買った人は8%。買いたかったが買えなかった人が9%いた。この人たちに理由をいくつでも選んでもらうと、自分はうそと分かっていた。だが、信じた人が多めに買えば、結局足りなくなると思った。この理由がいちばん多く、49%だった。うわさを信じていたから、という人は11%だった。</p></section><section><h3>大量に買った人だけの話ではない</h3><p>イギリスで、1万7千世帯の買い物の記録を調べた研究がある。2020年の春、外出の制限が始まる前に、長くとっておける食品や日用品が急に売れた。少数の人が大量に買ったからというより、いつもより多くの家が買ったからだった。</p><p>日本では1973年にも、トイレットペーパーの買いだめが起きた。国会での大臣の答えによると、作る量は前の年より16%多かった。ただし、この時は値上がりも起きていた。</p></section></div><p class="ki"><b>この絵の決まり</b>　24軒が、それぞれ6日に1つ使う。店には、毎日ちょうど4つ届く。はじめの棚は、6日分にした。画面では、1日が2秒もかからずに過ぎる。合計の数には、これから店に届く分も入れた。紙がない家は、その日は使えないので、合計が少し増えることもある。多めに買う家は、ふだんより2つ多く家に置こうとする。はじめに多めに買う3軒は、決めてある。ほかの家が、どれだけへった棚を見て心配になるかは、くじ引きで決めた。多めに買っても、使う量は増えない。本物の2020年には、店へ運ぶ量を、ふだんの倍に増やした。また、遠くの店の空の棚も、テレビやスマホで見えていた。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ差が開く？</h3><p>人気の数が見えると、多くの人が選んだ曲に、次の人も集まりやすい。すると数がまた増えて、さらに選ばれる。はじめの小さな差が、大きな差に育つ。</p></section><section><h3>14,341人の実験</h3><p>2006年に発表されたアメリカの実験では、知られていないバンドの48曲を並べ、曲をダウンロードした人の数が見える組と、見えない組に分けた。見える組は8つ作り、ほかの組の数は見せなかった。8つとも、見えない組より人気が<ruby>偏<rt>かたよ</rt></ruby>り、同じ曲でも組によって売れ方が変わった。</p></section><section><h3>運だけでもない</h3><p>同じ実験で、見えない組でよく選ばれた曲がひどく失敗することや、ほとんど選ばれなかった曲が大ヒットすることは、少なかった。本物の音楽には、宣伝や、店での置き場所も影響する。</p></section></div><a class="tsu" href="/galton_board/"><img src="/assets/top/galton_board.webp" alt="" loading="lazy"><span><em>記事</em><b>正規分布と「平均的な人間」&nbsp;→</b>身長は平均のまわりに集まる。なのに、本の売り上げや収入では、なぜ、ごく一部だけが飛びぬけるのか。</span></a><p class="ki"><b>この絵の決まり</b>　8曲には、選ばれやすさの数字（曲の良さ）を、こちらで決めて付けた。数が見える時は、それまでに選んだ人が多い曲ほど、その人数に合わせて選ばれやすくなる。本物の曲に、そういう数字は付いていない。実験の結果を、そのまま写した計算ではない。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ守られる？</h3><p>感染は、人から人へ伝わっていく。とちゅうに、うつらない人が多いと、そこで伝わらなくなる。だから、打っていない人の所まで届きにくくなる。これを<ruby>集団免疫<rt>しゅうだんめんえき</rt></ruby>という。</p></section><section><h3>打てない人がいる</h3><p>はしかと風しんのワクチン（MRワクチン）は、日本の<ruby>定期接種<rt>ていきせっしゅ</rt></ruby>では、1歳になってから受ける。<ruby>妊娠<rt>にんしん</rt></ruby>している人や、免疫をおさえる<ruby>治療<rt>ちりょう</rt></ruby>を受けている人は、受けられない。まわりの人が打つと、そういう人にも感染が届きにくくなる。ただし、完全に守られるわけではない。</p></section><section><h3>「何割なら安心」とは言えない</h3><p>必要な割合は、病気のうつりやすさや、ワクチンの効き方でちがう。日本の学校向けの手引きは、はしかについて、95%以上が免疫を持っていても、1人がかかれば、免疫のない人にうつると注意している。<ruby>破傷風<rt>はしょうふう</rt></ruby>のように、人からではなく、傷から菌が入る病気では、まわりが打っていても守られない。ほかの病気でも、まわりが打っているからといって、自分は打たなくてよい、とはならない。</p></section></div><a class="tsu" href="/body_cells/#bc"><img src="/body_cells/pic/bc.jpg" alt="" loading="lazy"><span><em>体の細胞の図鑑</em><b>B細胞&nbsp;→</b>ワクチンが効くのは、体が相手をおぼえるからだ。その役目を持つ細胞の1つ。一部が残り、次は早く反応する。細胞の写真と、名前の由来も見られる。<small>写真：NIAID（アメリカ国立アレルギー・感染症研究所） / CC BY 2.0（一部を切り取り）</small></span></a><p class="ki"><b>この絵の決まり</b>　これは、しくみを見るための絵で、本物の病気の予測ではない。80人という数も、本物の病気の目安ではない。1メートルより近づくと、時間に応じて、うつることがある。打った人には必ず効き、治った人は二度とうつらないことにした。本物では、打ってもかかる人や、人にうつす人がいる。病気で重い症状が出る人や、亡くなる人もいるが、この絵には入れていない。同じ割合でも、1回ごとの結果は大きくちがう。接種のことは、医師や市区町村に相談してほしい。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>数え方によって、見ている所がちがう。1人1票は、1番に行きたい所しか見ない。決選投票は、残った2つのどちらがよいかを見る。順位に点をつけると、2番に行きたい所も数に入る。1番に選ぶ人は多いのに、3番目の人も多い所がある時に、結果が分かれやすい。</p></section><section><h3>本物の投票で起きた逆転</h3><p>2000年のオリンピックの開催地は、1993年の投票で決まった。過半数の票を取る都市が出るまで、いちばん票の少ない都市を1つずつ外して、入れ直す。3回目まで1位だったのは、中国の北京（ペキン）。最後の2都市になった4回目で、オーストラリアのシドニーが45対43で選ばれた。1回目の票だけで決めていたら、1位は北京だった。</p></section><section><h3>いつも変わるわけではない</h3><p>スポーツの順位や曲の人気など、本物の順位の記録7582件を調べた研究では、1人1票と、順位に点をつける方法で、1位が同じになったのは74%。どの方法にも弱点があり、どんな時もこれがいちばんよい、と言える数え方は見つかっていない。</p></section></div><p class="ki"><b>この絵の決まり</b>　はじめの35人の好みは、3つの数え方で結果が全部ちがうように、こちらで決めた。くじで決めた好みでは、3つとも同じ所に決まることの方が多い。点は、1番が2点、2番が1点、3番が0点。画面の人は、数え方が変わっても好みのとおりに入れる。本物の人は、決まりに合わせて入れ方を変えることがある。3つの数え方のほかに、2つずつくらべる方法などもある。</p></div><div class="wz" hidden><div class="wa"><section><h3>なぜ起きる？</h3><p>「少ない方の人の、持ち分の2割」をわたす時、1万円の人が2000円勝つと、1万2000円になる。次に2割負けると、9600円。勝ちと負けが同じ数でも、少しへる。多く持つ人にとっては、同じ2000円でも、持ち分のごく一部なので、負けが続いてもたえられる。1回ごとの損得は、どちらの人も平均すると0。それでも、くり返すと差が広がる。</p></section><section><h3>わたす額の決め方で、変わる</h3><p>毎回同じ額をわたす時は、差はついても、1人じめにはならない。多く持つ人も、入れかわっていく。2割の方は、続けるほど、少しの人に集まっていく。だれに集まるかは、くじしだい。2002年にアメリカの雑誌が、この2割のようなやりとりを、<ruby>庭先<rt>にわさき</rt></ruby>で不用品を売り買いする「ヤードセール」にたとえて紹介した。</p></section><section><h3>本物の社会は、これだけでは決まらない</h3><p>この絵の人は、働かず、物を作らず、使いもしない。だから、本物の貧富の差が、これだけで起きたとは言えない。「お金の合計が変わらない」という前提にも、研究者から批判がある。この絵が示すのは「だれもずるをせず、勝ち負けが半々でも、かたよることがある」ということまでだ。</p></section></div><p class="ki"><b>この絵の決まり</b>　36人が1万円ずつ持って始め、合計はずっと36万円。硬貨1枚は、およそ1000円。7200回は、1人あたり400回のやりとりにあたる。毎回1000円の時、負けた人が1000円を持っていなければ、その回は何もわたさない。2割の時、1円より小さい額は切り捨てる。「配る」では、36回ごとに、全員から持ち分の1割を集め、同じ額ずつ配る。どこかの国の税の決まりではない。</p></div>
+<details class="src"><summary>出典</summary><ul><li>渋滞の実験（2008年）：<a href="https://doi.org/10.1088/1367-2630/10/3/033001" target="_blank" rel="noopener">Sugiyama ほか — New Journal of Physics</a></li><li>台数を変えた渋滞の実験（2013年）：<a href="https://doi.org/10.1088/1367-2630/15/10/103034" target="_blank" rel="noopener">Tadaki ほか — New Journal of Physics</a></li><li>高速道路の渋滞の割合：<a href="https://www.e-nexco.co.jp/activity/safety/detail_07.html" target="_blank" rel="noopener">NEXCO東日本</a></li><li>近道のパラドックス（1968年、2005年の英訳）：<a href="https://homepage.ruhr-uni-bochum.de/Dietrich.Braess/Paradox-BNW.pdf" target="_blank" rel="noopener">Braess</a></li><li>18人が道を選ぶ実験（2012年）：<a href="https://link.springer.com/content/pdf/10.1007%2Fs11238-010-9237-0.pdf" target="_blank" rel="noopener">Gisches・Rapoport — Theory and Decision</a></li><li>ボストンの道をふさぐ計算（2008年）：<a href="https://arxiv.org/abs/0712.1598" target="_blank" rel="noopener">Youn ほか — 論文の公開原稿</a></li><li>ソウルで高速道路をなくした後の調査（2012年）：<a href="https://ideas.repec.org/a/eee/trapol/v21y2012icp165-178.html" target="_blank" rel="noopener">Chung ほか — Transport Policy</a></li><li>バスの間をあける方法（2012年）：<a href="https://doi.org/10.1016/j.trb.2011.11.001" target="_blank" rel="noopener">Bartholdi・Eisenstein — Transportation Research Part B</a></li><li>筑波大学の構内の団子運転（2021年）：<a href="https://www.gisa-japan.org/content/files/conferences/proceedings/2021cd/papers/D30-3-4.pdf" target="_blank" rel="noopener">川辺・野口・大澤 — 地理情報システム学会</a></li><li>人の列と、歩きスマホの実験（2021年）：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7968841/" target="_blank" rel="noopener">Murakami ほか — Science Advances</a></li><li>同じ実験の、日本語の発表：<a href="https://www.kit.ac.jp/wp/wp-content/uploads/2021/03/news20210318.pdf" target="_blank" rel="noopener">京都工芸繊維大学ほか</a></li><li>列ができては崩れる実験（2012年）：<a href="https://arxiv.org/abs/1203.5267" target="_blank" rel="noopener">Moussaïd ほか — 論文の公開原稿</a></li><li>列ができる理由のまとめ：<a href="https://arxiv.org/abs/1309.1609" target="_blank" rel="noopener">Helbing・Johansson — 論文の公開原稿</a></li><li>歩く向きがばらばらだと、列が崩れること（2025年）：<a href="https://news.mit.edu/2025/mathematicians-uncover-logic-behind-how-crowds-walk-0324" target="_blank" rel="noopener">マサチューセッツ工科大学</a></li><li>拍手の研究（2000年）：<a href="https://arxiv.org/abs/cond-mat/0003001" target="_blank" rel="noopener">Néda ほか — 論文の公開原稿</a></li><li>拍手のくわしい測定（2000年）：<a href="https://arxiv.org/abs/cond-mat/0006423" target="_blank" rel="noopener">Néda ほか — 論文の公開原稿</a></li><li>ウェーブの映像の研究（2002年）：<a href="https://arxiv.org/abs/cond-mat/0210073" target="_blank" rel="noopener">Farkas ほか — 論文の公開原稿</a></li><li>ウェーブの向きを数えた研究（2006年）：<a href="https://arxiv.org/abs/physics/0601181" target="_blank" rel="noopener">Farkas・Vicsek — 論文の公開原稿</a></li><li>ウェーブの始まりをめぐる話：<a href="https://www.espn.com/blog/playbook/fandom/print/_/id/18888" target="_blank" rel="noopener">ESPN</a></li><li>街が分かれるしくみ（1971年）：<a href="https://www.stat.berkeley.edu/users/aldous/157/Papers/Schelling_Seg_Models.pdf" target="_blank" rel="noopener">Schelling — Dynamic Models of Segregation</a></li><li>条件を変えると、街の分かれ方の種類が変わること：<a href="https://arxiv.org/abs/0903.4694" target="_blank" rel="noopener">論文の公開原稿（2009年）</a></li><li>うわさが届かない人の割合：<a href="https://arxiv.org/abs/2002.06821" target="_blank" rel="noopener">Duan・Ganesh（2020年）</a></li><li>やめるまでの回数を変えた時の割合：<a href="https://arxiv.org/abs/1004.1391" target="_blank" rel="noopener">Lebensztayn ほか（2010年）</a></li><li>Twitterで広がった話の調査（2018年）：<a href="https://doi.org/10.1126/science.aap9559" target="_blank" rel="noopener">Vosoughi ほか — Science</a></li><li>並び方と、窓口まで歩く時間（2007年）：<a href="https://mathematical-society-of-traffic-flow.github.io/symposium/pdf/mstf2007-14.pdf" target="_blank" rel="noopener">柳澤ほか — 交通流のシミュレーションシンポジウム</a></li><li>並び方と、追いこし（2011年）：<a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/51771/oep061_1_138.pdf" target="_blank" rel="noopener">青山・中島 — 大阪大学</a></li><li>短い列を選ぶ時と、1列の時の比べ方（2017年）：<a href="https://arxiv.org/abs/1707.01969" target="_blank" rel="noopener">Gupta・Walton — 論文の公開原稿</a></li><li>スーパーのレジ係の速さ（2018年、要旨）：<a href="https://ideas.repec.org/a/inm/ormnsc/v64y2018i7p3055-3075.html" target="_blank" rel="noopener">Wang・Zhou — Management Science</a></li><li>2020年の買いだめの調査：<a href="https://www.jstage.jst.go.jp/article/bunken/70/7/70_2/_article/-char/ja/" target="_blank" rel="noopener">福長秀彦 — NHK放送文化研究所</a></li><li>運ぶ量を倍に増やしたこと（2020年）：<a href="https://www.ryutsuu.biz/government/m030443.html" target="_blank" rel="noopener">流通ニュース</a></li><li>イギリスの買い物の記録（2020年）：<a href="https://ifs.org.uk/sites/default/files/output_url_files/WP202034-preparing-for-a-pandemic-spending-dynamics-and-panic-buying-during-the-first-covid-wave.pdf" target="_blank" rel="noopener">O’Connell ほか — 財政研究所</a></li><li>1973年の大臣の答え：<a href="https://kokkai.ndl.go.jp/txt/107215254X00319731205/19" target="_blank" rel="noopener">国会会議録</a></li><li>ヒット曲の実験（2006年）：<a href="https://doi.org/10.1126/science.1121066" target="_blank" rel="noopener">Salganik ほか — Science</a></li><li>集団免疫の説明：<a href="https://www.who.int/news-room/questions-and-answers/item/herd-immunity-lockdowns-and-covid-19" target="_blank" rel="noopener">WHO（2020年の版）</a></li><li>必要な割合を決める考え方（2011年）：<a href="https://doi.org/10.1093/cid/cir007" target="_blank" rel="noopener">Fine ほか — Clinical Infectious Diseases</a></li><li>MRワクチンを受けられる年齢と、受けられない人：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/mr/index.html" target="_blank" rel="noopener">厚生労働省</a></li><li>学校における麻しん対策ガイドライン（2018年）：<a href="https://id-info.jihs.go.jp/manuals/guidelines/measles/school_201802.pdf" target="_blank" rel="noopener">国立健康危機管理研究機構のサイト</a></li><li>ワクチンのしくみと、打てない人のこと：<a href="https://www.who.int/news-room/feature-stories/detail/how-do-vaccines-work" target="_blank" rel="noopener">WHO</a></li><li>破傷風が人から人へうつらないこと：<a href="https://www.pref.saitama.lg.jp/documents/2919/16601.pdf" target="_blank" rel="noopener">埼玉県</a></li><li>破傷風のうつり方：<a href="https://id-info.jihs.go.jp/infectious-diseases/tetanus/index.html" target="_blank" rel="noopener">国立健康危機管理研究機構</a></li><li>数え方で結果が変わる例と、それぞれの弱点：<a href="https://plato.stanford.edu/entries/voting-methods/" target="_blank" rel="noopener">スタンフォード哲学百科事典「投票の方法」</a></li><li>2000年のオリンピックの開催地の投票：<a href="https://www.olympedia.org/editions/25" target="_blank" rel="noopener">Olympedia</a></li><li>本物の順位の記録7582件の調査（2023年）：<a href="https://arxiv.org/abs/2204.03589" target="_blank" rel="noopener">Boehmer・Schaar — 論文の公開原稿</a></li><li>決まった額をやりとりする計算（2000年）：<a href="https://arxiv.org/abs/cond-mat/0001432" target="_blank" rel="noopener">Drăgulescu・Yakovenko — 論文の公開原稿</a></li><li>少ない方の持ち分の割合をかける計算（2002年）：<a href="https://arxiv.org/abs/cond-mat/0205221" target="_blank" rel="noopener">Chakraborti — 論文の公開原稿</a></li><li>ヤードセールのたとえ（2002年）：<a href="http://bit-player.org/extras/bph-publications/AmSci-2002-09-Hayes-money.pdf" target="_blank" rel="noopener">Hayes — American Scientist</a></li><li>1人に集まっていくことの証明（2023年）：<a href="https://arxiv.org/abs/2308.01485" target="_blank" rel="noopener">Börgers・Greengard — 論文の公開原稿</a></li><li>集めて配る時の計算（2016年）：<a href="https://arxiv.org/abs/1511.00770" target="_blank" rel="noopener">Boghosian ほか — 論文の公開原稿</a></li><li>お金のやりとりの計算への批判と返事（2006年）：<a href="https://arxiv.org/abs/physics/0606002" target="_blank" rel="noopener">McCauley — 論文の公開原稿</a></li></ul></details></main>
+<script src="bamen.js?v=1798586229"></script><script src="bamen2.js?v=1798586229"></script><script src="michi3.js?v=1798586229"></script><script src="bamen3.js?v=1798586229"></script><script src="bamen4.js?v=1798586229"></script><script>(function(){
+var $=function(i){return document.getElementById(i)},BA=[Juutai,Chikamichi,Bus,Tsuuro,Hakushu,Nami,Machi,Uwasa,Reji,Kaidame,Hit,Kansen,Tahyou,Okane],NA=['juutai','chikamichi','bus','tsuuro','hakushu','nami','machi','uwasa','reji','kaidame','hit','kansen','tahyou','okane'],na=function(x){return NA[n]==x},n=0,tomaru=matchMedia('(prefers-reduced-motion:reduce)').matches,mie=true,cv=$('cv'),g=cv.getContext('2d'),mae=0,kioku=[],bu=0,kuzu=false,AC=null,oto=false,se=function(){return innerWidth<=760};
+function ookisa(){var T=BA[n].tate(se());$('bn').style.maxWidth=se()?'':Math.round(Math.max(BA[n].hi?760:620,(innerHeight-(na('hakushu')?498:BA[n].hi?500:428))/T))+'px';var w=cv.clientWidth,d=Math.min(2,devicePixelRatio||1),h=Math.round(w*BA[n].tate(se()));cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';var o=$('oc');if(!$('ot').hidden){o.width=o.clientWidth*d;o.height=54*d}}
+function kaku(){var d=cv.width/cv.clientWidth;g.setTransform(1,0,0,1,0,0);g.imageSmoothingQuality='high';BA[n].kaku(g,cv.width,cv.height,d,se());if(na('hakushu'))nami();moji()}
+function nami(){var o=$('oc'),c=o.getContext('2d'),w=o.width,h=o.height,A=Hakushu.oto,b=w/120;c.clearRect(0,0,w,h);A.forEach(function(v,i){var y=Math.min(1,v/42)*h;c.fillStyle=v>26?'#ffb648':'#c98a5a';c.fillRect((120-A.length+i)*b,h-y,Math.max(1,b*.72),y)})}
+function pon(){if(!oto||!AC||AC.state!='running')return;var t=AC.currentTime+Math.random()*.012,s=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();s.buffer=pon.b;s.playbackRate.value=.8+Math.random()*.5;f.type='bandpass';f.frequency.value=900+Math.random()*900;f.Q.value=.9;v.gain.value=.05+Math.random()*.05;s.connect(f);f.connect(v);v.connect(pon.o);s.start(t)}
+function otoIre(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();var L=AC.sampleRate*.09|0,b=AC.createBuffer(1,L,AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/L*9);pon.b=b;pon.o=AC.createDynamicsCompressor();pon.o.connect(AC.destination)}oto=!oto;if(oto)AC.resume()}
+Hakushu.naru=pon;
+var B=function(t,f,o,c,x){return{t:t,f:f,o:o,c:c,x:x}},toki=0;
+var SO=[function(){return[['車の数',[12,22].map(function(k){return B(k+'台で走る',function(){Juutai.hajime(k);bu=0},Juutai.N==k)})],['試す',[B('1台だけ、ブレーキをふむ',function(){Juutai.fumu();bu=Juutai.dekita?0:1;toki=Juutai.T})]]]},
+ function(){return Chikamichi.so(B)},
+ function(){return Bus.so(B)},
+ function(){return Tsuuro.so(B)},
+ function(){return[['たたき方',[B('思い思いに、速くたたく',function(){kuzu=Hakushu.osoi&&Hakushu.r>.6;Hakushu.osoi=0;toki=0},!Hakushu.osoi),B('半分の速さでたたく',function(){Hakushu.osoi=1;toki=0},!!Hakushu.osoi)]],['音',[B(oto?'音を消す':'音を出す',otoIre,oto)]]]},
+ function(){return Nami.so(B)},
+ function(){return[['近所に、自分と同じ色がどれだけあれば満足？',[[1/3,'3分の1'],[.5,'半分'],[.8,'8割']].map(function(a){return B(a[1],function(){Machi.hajime(a[0])},Math.abs(Machi.th-a[0])<.01)})],['動かす',[B(Machi.go?'いったん止める':Machi.kai&&!Machi.owari?'続ける':'引っこしを始める',function(){Machi.go=!Machi.go},null,'tu',Machi.owari),B('はじめにもどす',function(){Machi.hajime()},null,'',!Machi.kai)]]]},
+ function(){var f=Uwasa.s.indexOf(1)<0;return[['「もう知ってる」と何回言われたら、話すのをやめる？',[1,2,3].map(function(k){return B(k+'回',function(){Uwasa.hajime(k);kioku=[]},Uwasa.k==k)})],['動かす',f?[B('もう一度、はじめから',function(){Uwasa.hajime()},null,'tu')]:[B('だれか1人に話す',function(){Uwasa.hito=1},null,'',Uwasa.go||Uwasa.t.length>0),B('話が止まるまで続ける',function(){Uwasa.go=true},null,'tu',Uwasa.go)]]]},
+ function(){return Reji.so(B)},
+ function(){return Kaidame.so(B)},
+ function(){return Hit.so(B)},
+ function(){return Kansen.so(B)},
+ function(){return Tahyou.so(B)},
+ function(){return Okane.so(B)}];
+var KO=[function(){var J=Juutai,j=J.dekita;if(J.N==12)return bu&&J.T-toki<26?['1台がブレーキをふんだ。','すぐ後ろの車も減速する。でも、間が広いので、後ろへ行くほど減速は小さくなり、渋滞にはならない。']:['12台なら、止まらずに流れる。','前の車との間が広く、だれもブレーキをふまない。1台だけふんでも、渋滞になるだろうか。'];return j?[bu?'1台のブレーキが後ろへ伝わり、渋滞になった。':'だれも止めていないのに、渋滞ができた。','間がせまいので、少しの減速が、後ろへ行くほど大きくなった（赤い光がブレーキ）。車は前へ進むのに、渋滞の場所は後ろへ動いていく。'+(bu?'22台では、このブレーキがなくても渋滞はできる。':'')]:['22台に増やした。今は、まだ流れている。','どの車も、前の車との間を見て、速さを変えているだけ。10秒ほど見ていると、変化が出る。']},
+ function(){return Chikamichi.ko()},
+ function(){return Bus.ko()},
+ function(){return Tsuuro.ko()},
+ function(){var H=Hakushu,r=H.r||0;return H.osoi?(r>.6?['合図はないのに、そろった。','ゆっくりだと、一人ひとりの速さのちがいが小さくなり、聞こえる音に合わせられる。下の棒も「パン、パン」と分かれた。']:['全員が、半分の速さでたたき始めた。','まだ、たたく時はばらばら。手の動きと、下の棒を見ていると、変化が出る。']):(kuzu&&toki<5?['速くすると、また崩れる。','ちがいが大きくなり、合わせられなくなる。']:['ばらばらの拍手。音は、切れ目なく続く。','みんなが、好きな速さで、速くたたいている。下の棒は、その瞬間の音の大きさ。'])},
+ function(){return Nami.ko()},
+ function(){var M=Machi,t={3:'3分の1',5:'半分',8:'8割'}[Math.round(M.th*10)];if(M.owari&&M.fuman().length)return['ほとんど引っこせないまま、止まった。'.replace('ほとんど引っこせないまま、',M.kai<30?'ほとんど引っこせないまま、':'満足できる空き地がなくなり、'),'「'+t+'」を満たす空き地が、もうない。引っこしたい家が'+M.fuman().length+'軒、残っている。求める割合が高すぎて、移る先が見つからない。'];if(M.owari)return['もう、引っこしたい家はない。','みんなが求めたのは「近所の'+t+'は同じ色」。それなのに、同じ色の割合は平均'+M.wari()+'%になった。'];if(M.go||M.kai)return['「！」の付いた家が、引っこしていく。','満足できる空き地を探して移る。すると、今度は元の隣の家が、足りなくなることがある。'];return['はじめは、2つの色がまざっている。','家の色は、住む人のちがいを表す。「！」の家は、まわりの8軒のうち同じ色が'+t+'に届かず、引っこしたい。']},
+ function(){var U=Uwasa,z=U.kazoe(0);if(U.s.indexOf(1)<0)return[z?'話す人が、いなくなった。'+z+'人は、聞かないまま。':'話す人が、いなくなった。今回は、全員に届いた。',z?'白っぽい服の人は、くじ引きで、一度も選ばれなかった。話す人の方が、先にいなくなった。':'もう一度やると、結果は変わる。'];if(!U.kazu&&!U.go&&!U.t.length)return['100人のうち、1人だけがうわさを知っている。','オレンジの服の人が、知っている人。くじ引きで選んだ相手に話す。ふきだしが、その話。'];return['オレンジは、話して回る人。青は、もう話さない人。','相手が「もう知ってる」なら、'+(U.k>1?U.k+'回目で、':'')+'話しかけた方がやめる。白っぽい服は、まだ聞いていない人。']},
+ function(){return Reji.ko()},
+ function(){return Kaidame.ko()},
+ function(){return Hit.ko()},
+ function(){return Kansen.ko()},
+ function(){return Tahyou.ko()},
+ function(){return Okane.ko()}];
+var SU=[function(){var J=Juutai,t=J.v.filter(function(v){return v<1}).length;return'ほぼ止まっている車<b>'+t+'</b>台|いちばん速い車 時速<b>'+Math.round(Math.max.apply(0,J.v)*3.6)+'</b>キロ|いちばん遅い車 時速<b>'+Math.round(Math.min.apply(0,J.v)*3.6)+'</b>キロ'},
+ function(){return Chikamichi.kz()},
+ function(){return Bus.kz()},
+ function(){return Tsuuro.kz()},
+ function(){return'1人がたたく回数 1秒に約<b>'+(Math.round(Hakushu.f*2)/2)+'</b>回'},
+ function(){return Nami.kz()},
+ function(){return'近所にいる同じ色の割合（平均） はじめ<b>'+Machi.z0+'</b>%|今<b>'+Machi.wari()+'</b>%|引っこしたい家<b>'+Machi.fuman().length+'</b>軒'},
+ function(){var a=kioku.length>1?'|聞かなかった人（これまで）<b>'+kioku.slice(-6).join('、')+'</b>人（全'+kioku.length+'回の平均'+Math.round(kioku.reduce(function(x,y){return x+y})/kioku.length)+'人）':'';return'聞いていない人<b>'+Uwasa.kazoe(0)+'</b>人|話して回る人<b>'+Uwasa.kazoe(1)+'</b>人|もう話さない人<b>'+Uwasa.kazoe(2)+'</b>人'+a},
+ function(){return Reji.kz()},
+ function(){return Kaidame.kz()},
+ function(){return Hit.kz()},
+ function(){return Kansen.su2()},
+ function(){return Tahyou.kz()},
+ function(){return Okane.kz()}];
+var mk='',ms='',mu='',mr='',mt=0;
+function moji(k){if(na('juutai'))$('ha').textContent=Juutai.yuku>0?'早送りなし':'4倍の早送り';var t=performance.now();if(!k&&t-mt<220)return;mt=t;var a=KO[n](),h='<b>'+a[0]+'</b><p>'+a[1]+'</p>';if(h!=mk){$('ko').innerHTML=h;mk=h}
+ var L=SO[n](),q=JSON.stringify([n,L]);if(q!=ms){ms=q;var fo=document.activeElement&&$('so').contains(document.activeElement)?[].indexOf.call($('so').querySelectorAll('button'),document.activeElement):-1;$('so').innerHTML='';L.forEach(function(x){var d=document.createElement('div'),b=document.createElement('div');d.innerHTML='<span>'+x[0]+'</span>';b.className='bt';x[1].forEach(function(y){var e=document.createElement('button');e.type='button';e.textContent=y.t;if(y.o===true||y.o===false)e.setAttribute('aria-pressed',y.o);if(y.c)e.className=y.c;e.disabled=!!y.x;e.onclick=function(){y.f();if(tomaru&&y.f!==otoIre){tomaru=false;st()}moji(1);kick()};b.appendChild(e)});d.appendChild(b);$('so').appendChild(d)});if(fo>=0){var z=$('so').querySelectorAll('button')[fo];if(z)z.focus({preventScroll:true})}}
+ var u=SU[n]().split('|').map(function(x){return'<span class="nb">'+x+'</span>'}).join('');if(u!=mu){$('su').innerHTML=u;mu=u}var r=BA[n].hi?BA[n].hi():'';if(r!=mr){$('hi').innerHTML=r;mr=r}}
+function st(){$('st').textContent=tomaru?'動かす':'止める'}
+$('st').onclick=function(){tomaru=!tomaru;st();kick()};
+var ugo=0;function koma(t){ugo=0;var s=Math.min(.05,(t-mae)/1000||.016);mae=t;if(!tomaru){if(na('hakushu'))toki+=s;var o6=Hit.go,o7=Kansen.go,o8=Reji.go,o9=Okane.go;BA[n].susumu(s);if(na('uwasa')&&Uwasa.s.indexOf(1)<0&&!Uwasa.kita){Uwasa.kita=1;kioku.push(Uwasa.kazoe(0))}if(o6&&na('hit')&&Hit.owari)Hit.nokosu();if(o7&&na('kansen')&&Kansen.owari)Kansen.nokosu();if(o8&&na('reji')&&Reji.owari)Reji.nokosu();if(o9&&na('okane')&&Okane.owari)Okane.nokosu();if(na('nami'))Nami.mita()}if(Uwasa.s.indexOf(1)>=0)Uwasa.kita=0;kaku();if(!tomaru&&mie&&!document.hidden)kick()}
+function kick(){if(!ugo){ugo=requestAnimationFrame(koma)}}
+var ji=0;function erabu(i,k){var me=++ji;yoi(i).then(function(){if(me==ji)erabu1(i,k)})}
+function erabu1(i,k){fuda1(i);n=i;oto=false;ms='';[].forEach.call($('er').children,function(e,j){e.setAttribute('aria-pressed',j==i)});[].forEach.call(document.querySelectorAll('.wz'),function(e,j){e.hidden=j!=i});$('to').innerHTML=$('er').children[i].querySelector('b i').innerHTML;$('ot').hidden=!na('hakushu');$('ha').textContent='4倍の早送り';$('ha').hidden=!na('juutai');var ug=['juutai','chikamichi','bus','tsuuro','hakushu','kaidame'].indexOf(NA[i])>=0;$('st').hidden=!ug;$('bn').style.visibility='';cv.setAttribute('aria-label',$('to').textContent+' を、動く絵で見る');
+ ({juutai:function(){Juutai.hajime(12);bu=0},chikamichi:function(){Chikamichi.shime=0;Chikamichi.hajime()},bus:function(){Bus.hajime(0)},tsuuro:function(){Tsuuro.hajime(50,se())},hakushu:function(){Hakushu.hajime(0);Hakushu.susumu(7);toki=9;kuzu=false},nami:function(){Nami.hajime(5);Nami.ki=null;Nami.sumi=0},machi:function(){Machi.hajime(.5)},uwasa:function(){Uwasa.hajime(1);kioku=[]},reji:function(){Reji.hajime(.95);Reji.ki=[]},kaidame:function(){Kaidame.ato=0;Kaidame.hajime(0)},hit:function(){Hit.hajime(0);Hit.ki=null},kansen:function(){Kansen.hajime(0,se());Kansen.ki={}},tahyou:function(){Tahyou.ki=null;Tahyou.hajime(null,se())},okane:function(){Okane.ki=null;Okane.hajime(1,0,se())}})[NA[i]]();if(!ug)tomaru=false;st();ookisa();kaku();moji(1);kick();if(k){history.replaceState(null,'','#'+NA[i]);var y=$('bu').getBoundingClientRect().top;if(y>innerHeight*.45||y<0)scrollTo({top:scrollY+y-70,behavior:'smooth'})}}
+[].forEach.call($('er').children,function(e,i){e.onclick=function(){erabu(i,1)}});
+function hiraku(){var i=NA.indexOf(location.hash.slice(1));return i}
+// 場面ごとに、いる絵だけを読む。上の札は、いちばん特ちょうの出た所を1枚ずつかく
+var EE=[['michi','kuruma','brake'],['michic','kuruma','saku'],['michib','bus','tei','hito'],['aruku'],['kyaku'],['nami'],['ie','tochi'],['hito'],['reji','sanpo'],['tana','maki','ie'],['uta','fan'],['sanpo'],['ikisaki','hyoudai','hyou','sanpo'],['okane','sanpo']],YO={},yo1=function(n){return YO[n]=YO[n]||yomu([n])},yoi=function(i){return Promise.all(EE[i].map(yo1))},ZM=[[.02,.40,.52],[.22,.06,.62],[.0,.42,.56],[.2,.12,.5],[.24,.18,.46],[.1,.30,.6],[.02,.02,.5],[.2,.2,.5],[.2,.0,.6],[.0,.06,.5],[.0,.02,.66],[.2,.14,.5],[.0,.05,.68],[.1,.1,.5]],
+JU=[function(){Juutai.hajime(22);for(var i=0;i<900&&(Juutai.k||0)<6;i++)Juutai.susumu(.05)},
+ function(){Chikamichi.hajime();Chikamichi.ake=1;for(var i=0;i<700;i++)Chikamichi.ho(.05)},
+ function(){Bus.hajime(0);for(var i=0;i<3000;i++){Bus.susumu(.05);var x=[0,1,2,3].filter(function(i){return Bus.ai(i)<13&&Bus.b[i].x>72&&Bus.b[i].x<95});if(Bus.dan>1&&x.length)break}},
+ function(){Tsuuro.hajime(50,false);Tsuuro.susumu(30)},
+ function(){Hakushu.hajime(1);Hakushu.susumu(8)},
+ function(){Nami.hajime(30);for(var j=0;j<20;j++){Nami.hajimeru();for(var i=0;i<400&&Nami.go&&Nami.saki<18;i++)Nami.ho(.025);if(Nami.go)break}},
+ function(){Machi.hajime(.5);Machi.isogu()},
+ function(){Uwasa.hajime(1);Uwasa.isogu(95);Uwasa.kb=[]},
+ function(){Reji.hajime(1.15);Reji.go=true;for(var i=0;i<560;i++){Reji.susumu(.05)}},
+ function(){Kaidame.hajime(2);for(var i=0;i<92;i++)Kaidame.susumu(.05)},
+ function(){Hit.hajime(1);Hit.isogu()},
+ function(){Kansen.hajime(.4,false);Kansen.isogu(95);Kansen.e=[]},
+ function(){Tahyou.hajime(null,false);Tahyou.kazoeru(0);for(var i=0;i<400;i++)Tahyou.susumu(.05)},
+ function(){Okane.hajime(1,0,false);Okane.isogu(2600)}],
+fz={},fuda1=function(i){if(fz[i])return;fz[i]=1;var e=$('er').children[i],c=e.querySelector('canvas'),t=document.createElement('canvas'),x,z=ZM[i],w;t.width=1080;t.height=Math.round(1080*BA[i].tate(false));JU[i]();KOGATA=true;BA[i].kaku(t.getContext('2d'),t.width,t.height,2,false);KOGATA=false;c.width=540;c.height=360;x=c.getContext('2d');x.imageSmoothingQuality='high';w=Math.min(t.width*z[2],t.height*1.5);x.drawImage(t,t.width*z[0],Math.min(t.height*z[1],t.height-w/1.5),w,w/1.5,0,0,540,360)};
+Uwasa.hajime(1);(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+ var i=hiraku(),s0=i<0?0:i;yoi(s0).then(function(){fuda1(s0);erabu1(s0);if(i>=0)setTimeout(function(){scrollTo(0,scrollY+$('bu').getBoundingClientRect().top-70)},80);hajimaru();
+ NA.map(function(x,j){return j}).filter(function(j){return j!=s0}).reduce(function(p,j){return p.then(function(){return yoi(j)}).then(function(){fuda1(j)})},Promise.resolve())});
+ function hajimaru(){addEventListener('hashchange',function(){var i=hiraku();if(i>=0&&i!=n)erabu(i,1)});
+ new IntersectionObserver(function(x){mie=x[0].isIntersecting;if(mie)kick()}).observe(cv);document.addEventListener('visibilitychange',function(){if(document.hidden){oto=false}else kick()});var ow=innerWidth;addEventListener('resize',function(){if(innerWidth!=ow||!se()){ow=innerWidth;ookisa();kaku()}});window.TEN={f:function(s){for(var t=s;t>0;t-=.05)BA[n].susumu(.05);kaku();moji(1)}}}});
+})();</script><section id="toolStrip"></section>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="https://qualiajournal.com/" class="f-name-link"><p class="f-name"><em>Qualia</em> Journal</p></a>
+      <p class="f-copy">&copy; 2025 Qualia Journal. All rights reserved.</p>
+    </div>
+    <div class="fcol">
+      <h3>ナビゲーション</h3>
+      <a href="https://qualiajournal.com/toc">順番に読む</a>
+      <a href="https://qualiajournal.com/#articles">記事一覧</a>
+      <a href="https://qualiajournal.com/timeline/">知の年表</a>
+      <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
+      <a href="https://qualiajournal.com/tools/">資料室</a>
+      <a href="https://qualiajournal.com/about">About</a>
+      <a href="https://qualiajournal.com/contact/">Contact</a>
+    </div>
+    <div class="fcol">
+      <h3>カテゴリ</h3>
+      <div class="f-cat-grid">
+        <a href="https://qualiajournal.com/?cat=認知バイアス">認知バイアス</a>
+        <a href="https://qualiajournal.com/?cat=行動心理学">行動心理学</a>
+        <a href="https://qualiajournal.com/?cat=社会心理学">社会心理学</a>
+        <a href="https://qualiajournal.com/?cat=知覚・錯覚">知覚・錯覚</a>
+        <a href="https://qualiajournal.com/?cat=脳と意識">脳と意識</a>
+        <a href="https://qualiajournal.com/?cat=数学・論理">数学・論理</a>
+        <a href="https://qualiajournal.com/?cat=思考実験・哲学">思考実験・哲学</a>
+        <a href="https://qualiajournal.com/?cat=物理・宇宙">物理・宇宙</a>
+        <a href="https://qualiajournal.com/?cat=生命・進化">生命・進化</a>
+        <a href="https://qualiajournal.com/?cat=科学と文化">科学と文化</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+/* ───────── メニュー・検索(サイト共通) ───────── */
+function closeMenu(){if(document.getElementById('menuPanel').classList.contains('open'))document.querySelector('.mh-burger').focus({preventScroll:true});
+document.getElementById('menuPanel').classList.remove('open');
+document.getElementById('menuBackdrop').classList.remove('open');
+}
+document.getElementById('burgerBtn').addEventListener('click',function(){
+document.getElementById('menuPanel').classList.add('open');document.getElementById('menuClose').focus({preventScroll:true});
+document.getElementById('menuBackdrop').classList.add('open');
+});
+document.getElementById('menuClose').addEventListener('click',closeMenu);
+document.getElementById('menuBackdrop').addEventListener('click',closeMenu);
+var sOverlay=document.getElementById('sOverlay');
+var sInput=document.getElementById('sInput');
+document.getElementById('searchBtn').addEventListener('click',function(){sOverlay.classList.add('open');setTimeout(function(){sInput.focus()},80);});
+document.getElementById('sClose').addEventListener('click',function(){sOverlay.classList.remove('open')});
+sOverlay.addEventListener('click',function(e){if(e.target===sOverlay)sOverlay.classList.remove('open');});
+sInput.addEventListener('input',function(){
+var q=this.value.trim(),ql=q.toLowerCase();
+var res=document.getElementById('sRes');
+if(!q){res.innerHTML='<p class="s-empty">キーワードを入力してください。</p>';return;}
+if(typeof ARTICLES==='undefined'){res.innerHTML='<p class="s-empty">記事一覧を読み込み中です。</p>';return;}
+var hits=ARTICLES.filter(function(a){return a.tt.includes(q)||a.cat.includes(q)||a.dk.includes(q)||a.tt.toLowerCase().includes(ql)});
+res.innerHTML=hits.length
+?hits.map(function(a){return '<a class="s-item" href="'+a.slug+'"><span class="s-cat">'+a.cat+'</span><div><p class="s-tt">'+a.tt+'</p><p class="s-dk">'+a.dk+'</p></div></a>'}).join('')
+:'<p class="s-empty">「'+q+'」に一致する記事は見つかりませんでした。</p>';
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeMenu();sOverlay.classList.remove('open');}
+});
+</script>
+<script src="/tools/tools.js" data-here="crowds"></script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

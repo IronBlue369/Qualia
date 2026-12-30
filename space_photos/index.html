@@ -128,6 +128,7 @@ html body .sp .hero h2{font-size:34px;line-height:1.4;margin-top:22px}.hero .s,.
 .ct{max-width:46em;margin-top:24px}.sm{font-size:12.5px;line-height:1.7;color:#9d988e;margin-top:8px}
 .eh{margin-top:100px;background:#efe9dc;color:#2a241b}.sp .eh .in{padding-top:64px;padding-bottom:64px}.eh .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}.eh img{width:auto;max-width:100%;max-height:440px}.eh figure{justify-self:center}html body .sp .eh h3{font:700 17px/1.6 'Shippori Mincho B1',serif;color:#6d5f49}html body .sp .eh h4{font-size:35px;line-height:1.45;color:#1d1811;margin:4px 0 14px}.eh .cr{color:#6d5f49}.eh .cr a{color:#6d5f49}
 .st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 64px}html body .sp .st h4{font-size:25px;line-height:1.5;margin-bottom:8px}.st>div{border-top:1px solid #6b6961;padding-top:20px}
+.ehl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;margin-top:20px;text-decoration:none;color:#2b2014;font:600 13px/1.6 'Shippori Mincho B1',serif}.ehl img{width:104px!important;height:78px!important;object-fit:cover}.ehl b{display:block;color:#2b2014;font:700 17px/1.55 'Shippori Mincho B1',serif;text-decoration:underline;text-underline-offset:5px;word-break:auto-phrase}
 .lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:14px}.lk a{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:center;text-decoration:none;font-size:14.5px;line-height:1.75;color:#cfcac0}.lk img{width:100%;height:112px;object-fit:cover;background:#efe9dc}.lk b{display:block;font:800 20px/1.5 'Kaisei Tokumin',serif;color:#fff}.lk a:hover b{text-decoration:underline;text-underline-offset:5px}
 details{margin:70px 0 80px;border-top:1px solid #45443f;font-size:14px}summary{cursor:pointer;font:700 15px/1.6 'Shippori Mincho B1',serif;padding:14px 0;color:#cfcac0}details ul{margin:0;padding-left:1.3em}details a{color:#cfcac0}
 @media(max-width:1180px){.age{font-size:62px}.age.lg{font-size:52px}.hero{gap:34px}}@media(min-width:761px) and (max-width:1140px){.pick .gr{grid-template-columns:repeat(var(--m),minmax(0,1fr))}.pick button{height:190px}}@media(min-width:761px) and (max-width:1000px){.age.lg{font-size:40px}}
@@ -155,28 +156,27 @@ html body .tl-bar a{color:#4a3c2a;border-bottom-width:3px;padding:12px 2px 9px;}
 html body .tl-bar a[aria-current]{color:#2b2014;border-color:#8b1a1a;font-weight:700;}
 html body .tl-bar .nm{color:#8b1a1a;font-weight:700;}
 html body .tl-bar a:hover{color:#8b1a1a;}
-html body .tl-bar .br{display:none}
-/* 幅1500までは2行。左に「資料室」、右に7個と6個 */
-@media(max-width:1500px){
-html body .tl-bar{display:grid;grid-template-columns:auto repeat(7,auto);justify-content:center;align-items:center;justify-items:start;column-gap:26px;row-gap:0;overflow:visible;padding:5px 16px 6px;font-size:14.5px}
-html body .tl-bar a{padding:7px 0 4px;border-bottom-width:3px}
-html body .tl-bar .nm{grid-row:1/3;padding-right:24px}
-html body .tl-bar .nm:after{top:-14px;height:62px;border-color:#a8987c}
-}
-@media(max-width:900px){html body .tl-bar{column-gap:16px}html body .tl-bar .nm{padding-right:16px}}
-@media(max-width:840px){html body .tl-bar{column-gap:9px;font-size:13px;padding-left:10px;padding-right:10px}}
-/* スマホは短い名前で、行ごとに端から端まで広げる */
+/* 上のメニュー：仲間ごとに線で区切り、2段に並べる */
+html body .tl-bar{display:flex;justify-content:center;align-items:center;gap:0;padding:5px 16px 6px;overflow:visible}
+html body .tl-bar .br,html body .tl-bar .nm:after{display:none}
+html body .tl-bar a{padding:7px 0 4px}
+html body .tl-bar .nm{padding-right:20px}
+html body .tl-bar .obg{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;column-gap:18px;justify-items:start;align-self:stretch;padding:0 20px;border-left:1px solid #a8987c}
+@media(max-width:1290px){html body .tl-bar{font-size:13.5px}html body .tl-bar .nm{padding-right:12px}html body .tl-bar .obg{padding:0 12px;column-gap:12px}}
+@media(max-width:1060px){html body .tl-bar .lg{display:none}}
+/* スマホは短い名前で3行。1行に2つの仲間 */
 @media(max-width:760px){
-html body .tl-bar .lg{display:none}
-html body .tl-bar{display:flex;flex-wrap:wrap;position:relative;justify-content:space-between;column-gap:6px;max-width:460px;margin:0 auto;padding:4px 14px 5px 74px;font-size:14px;border-bottom:0}
-html body .tl-bar a{padding:9px 0 5px}
-html body .tl-bar .nm{position:absolute;left:14px;top:50%;transform:translateY(-50%);padding-right:0}
-html body .tl-bar .nm:after{right:-10px;top:-10px;height:56px}
+html body .tl-bar{max-width:460px;margin:0 auto;padding:4px 12px 5px 70px;flex-wrap:wrap;justify-content:flex-start;font-size:14px;position:relative;border-bottom:0}
+html body .tl-bar a{padding:8px 0 4px}
+html body .tl-bar .nm{position:absolute;left:12px;top:50%;transform:translateY(-50%);padding:0}
+html body .tl-bar .obg{display:flex;gap:9px;padding:0;border:0;align-self:auto}
+html body .tl-bar .obg.obk{margin-left:9px;padding-left:9px;position:relative}
+html body .tl-bar .obg.obk::before{content:"";position:absolute;left:0;top:10px;height:16px;border-left:1px solid #a8987c}
 html body .tl-bar .br{display:block;flex:0 0 100%;height:0}
 html body .tl-bar::after{content:"";position:absolute;bottom:0;left:50%;width:100vw;margin-left:-50vw;border-bottom:1px solid #2b2014}
 }
-@media(max-width:415px){html body .tl-bar{column-gap:3px;font-size:13px;padding-left:68px}}
-@media(max-width:340px){html body .tl-bar{column-gap:2px;font-size:12.5px;padding-left:66px}}
+@media(max-width:409px){html body .tl-bar{font-size:13px;padding-left:64px;padding-right:2px}html body .tl-bar .obg{gap:7px}html body .tl-bar .obg.obk{margin-left:7px;padding-left:7px}}
+@media(max-width:350px){html body .tl-bar{font-size:12px;padding:4px 4px 5px 46px}html body .tl-bar .nm{left:5px}html body .tl-bar .obg{gap:5px}html body .tl-bar .obg.obk{margin-left:5px;padding-left:5px}}
 html body :is(h1,h2,h3,h4){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;}
 html body footer h3{font-family:'Source Sans 3',sans-serif;font-weight:600;color:#9a8878;letter-spacing:.2em;}
 .rl{border-top:3px solid #2b2014;position:relative;}
@@ -220,7 +220,7 @@ html body .wrap{padding-top:40px;}
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -229,15 +229,22 @@ html body .wrap{padding-top:40px;}
         <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
         <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
         <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
         <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
         <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
         <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
         <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
         <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
         <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
         <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
         <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
@@ -276,7 +283,7 @@ html body .wrap{padding-top:40px;}
   <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
   <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
 </header>
-<nav class="tl-bar" aria-label="資料室"><a class="nm" href="/tools/">資料室</a><a href="/periodic_table/">周期表</a><a href="/molecules/">分子<span class="lg">図鑑</span></a><a href="/minerals/">鉱物<span class="lg">図鑑</span></a><a href="/pigments/"><span class="lg">名画の</span>絵の具<span class="lg">図鑑</span></a><a href="/nature_shapes/"><span class="lg">自然の</span>形</a><a href="/scale_universe/">宇宙<span class="lg">のスケール</span></a><i class="br"></i><a href="/space_photos/" aria-current="page">宇宙の写真<span class="lg">図鑑</span></a><a href="/brain_map/">脳<span class="lg">の地図</span></a><a href="/body_map/">体<span class="lg">の中</span></a><a href="/body_cells/">細胞<span class="lg">の図鑑</span></a><a href="/animal_senses/"><span class="lg">生きものの</span>感覚</a><a href="/creatures/"><span class="lg">不思議な</span>生き物</a><a href="/thinkers/">思想家</a></nav>
+<nav class="tl-bar" aria-label="資料室"><a class="nm" href="/tools/">資料室</a><span class="obg"><a href="/periodic_table/">周期表</a><a href="/molecules/">分子<span class="lg">図鑑</span></a><a href="/particles/">素粒子</a><a href="/minerals/">鉱物<span class="lg">図鑑</span></a></span><span class="obg obk"><a href="/scale_universe/">宇宙<span class="lg">のスケール</span></a><a href="/space_photos/" aria-current="page">宇宙<span class="lg">の</span>写真</a><a href="/earth_history/">地球<span class="lg">の46億年</span></a></span><i class="br"></i><span class="obg"><a href="/pigments/"><span class="lg">名画の</span>絵の具</a><a href="/nature_shapes/"><span class="lg">自然の</span>形</a><a href="/math/">数学<span class="lg">の図鑑</span></a><a href="/illusions/">錯視<span class="lg">の図鑑</span></a></span><span class="obg obk"><a href="/brain_map/">脳<span class="lg">の地図</span></a><a href="/body_map/">体<span class="lg">の中</span></a><a href="/body_cells/">細胞<span class="lg">の図鑑</span></a></span><i class="br"></i><span class="obg"><a href="/animal_senses/"><span class="lg">生きものの</span>感覚</a><a href="/creatures/"><span class="lg">不思議な</span>生き物</a></span><span class="obg obk"><a href="/relics/"><span class="lg">謎の</span>遺物</a><a href="/ruins/">遺跡<span class="lg">の図鑑</span></a><a href="/thinkers/">思想家</a><a href="/crowds/"><span class="lg">人の</span>集まり</a></span></nav>
 <main><div class="wrap"><h1>宇宙の写真図鑑</h1><p class="lead0">何が写っていて、いつ出た光で、その色は本物なのか。宇宙の写真を、1枚ずつ読み解く。</p></div>
 <div class="sp"><div class="pick" id="pick"></div><div id="o"></div></div></main>
 <script>
@@ -1646,6 +1653,12 @@ null,
 ],
 "ln": [
 [
+"/particles/#ne",
+"/particles/pic/link/ne.webp",
+"素粒子の図鑑で、ニュートリノ",
+"このとき届いた粒の仲間。体も地球も通りぬける所を、動く絵で見る。"
+],
+[
 "/scale_universe/#lmc",
 "/scale_universe/sc_lmc.jpg",
 "宇宙のスケールで、大マゼラン雲",
@@ -2712,7 +2725,7 @@ h+='<div class="tx"><div class="hd"><div class="agel">'+d.agel+'</div><div class
 h+='<ol class="pt">'+d.pt.map(function(x,n){return '<li><i>'+(n+1)+'</i><div><b>'+x[2]+'</b>'+x[3]+'</div></li>'}).join('')+'</ol></div></div>';
 if(d.zoom)h+='<div class="in"><figure class="zm"><img src="pic/'+d.zoom[0]+'.jpg" alt=""><figcaption>'+d.zoom[1]+'</figcaption></figure></div>';
 h+='<section class="sec"><div class="in"><h3>この写真の色は、何を表しているか</h3><p class="cq">'+d.cq+'</p>'+(d.mix||d.ba?mix(d):'')+'<p class="ct">'+d.ct+'</p>'+(ar&&!d.ba?'':'<p class="sm">'+(d.ba?'1の図は、発表された写真の色と明るさから作ったもの。':'色ごとの図は、発表された写真を3つの色に分けて作ったもの。観測したままの画像ではない。')+'</p>')+'</div></section>';
-var zu=d.ei[0]=='e_uma';h+='<section class="eh"><div class="in"><figure><img'+(zu?' class="zu"':'')+' src="pic/'+d.ei[0]+(zu?'.png':'.jpg')+'" alt="'+(zu?'いまの馬の骨格と、ずっと小さい先祖の骨格を並べた図':'')+'"><figcaption class="cr">'+(zu?'図: ':/^e_(mega)$/.test(d.ei[0])?'図: ':/^e_(nobu|yoshi|kong)$/.test(d.ei[0])?'絵: ':'写真: ')+A(d.ei[1],d.ei[2])+'</figcaption></figure><div><h3>'+d.eh+'</h3><h4>'+d.et+'</h4><p>'+d.ep+'</p></div></div></section>';
+var EH={"wheel": ["doubutsu", "/earth_history/pic/link/doubutsu.webp", "海で動物が増えはじめたころの地球を、回して見る", "約5億4000万年前。この光が出たころより、少し前。大陸の形：Scotese ほか、PALEOMAP / CC BY 4.0（色を付けた）"], "deep": ["tanjo", "/earth_history/pic/link/tanjo.webp", "生まれたばかりの地球を見る", "地球の46億年"]},zu=d.ei[0]=='e_uma';h+='<section class="eh"><div class="in"><figure><img'+(zu?' class="zu"':'')+' src="pic/'+d.ei[0]+(zu?'.png':'.jpg')+'" alt="'+(zu?'いまの馬の骨格と、ずっと小さい先祖の骨格を並べた図':'')+'"><figcaption class="cr">'+(zu?'図: ':/^e_(mega)$/.test(d.ei[0])?'図: ':/^e_(nobu|yoshi|kong)$/.test(d.ei[0])?'絵: ':'写真: ')+A(d.ei[1],d.ei[2])+'</figcaption></figure><div><h3>'+d.eh+'</h3><h4>'+d.et+'</h4><p>'+d.ep+'</p>'+(EH[d.k]?'<a class="ehl" href="/earth_history/#'+EH[d.k][0]+'"><img src="'+EH[d.k][1]+'" alt=""><span><b>'+EH[d.k][2]+'&nbsp;→</b>'+EH[d.k][3]+'</span></a>':'')+'</div></div></section>';
 h+='<section class="sec"><div class="in"><div class="st">'+d.st.map(function(x){return '<div><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div>'}).join('')+'</div></div></section>';
 h+='<section class="sec"><div class="in"><h3>つながるページ</h3><div class="lk">'+d.ln.map(function(l){return '<a href="'+l[0]+'"><img src="'+l[1]+'" alt=""><span><b>'+l[2]+'</b>'+l[3]+'</span></a>'}).join('')+'</div>';
 h+='<details><summary>出典</summary><ul>'+d.src.map(function(x){return '<li>'+A(x[1],x[0])+'</li>'}).join('')+'</ul></details></div></section><div class="in"><div class="nx">'+[[i-1,'前の写真'],[-9,'一覧にもどる'],[i+1,'次の写真']].map(function(x){return x[0]==-9?'<button class="up" data-g="up">'+x[1]+'</button>':D[x[0]]?'<button data-g="'+x[0]+'">'+x[1]+'<b>'+D[x[0]].n+'</b></button>':'<i></i>'}).join('')+'</div><div style="height:70px"></div></div>';

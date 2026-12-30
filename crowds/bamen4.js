@@ -1,0 +1,78 @@
+// さらに足した2つの場面（多数決・お金のやりとり）の計算と、絵と言葉
+function maru(g,x,y,rx,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,rx*.581,0,0,7);g.fill()}
+function yuka(g,W,H,k,Y0){var G=g.createLinearGradient(0,0,0,H);G.addColorStop(0,'#d3cab6');G.addColorStop(1,'#e2dac8');g.fillStyle=G;g.fillRect(0,0,W,H);g.strokeStyle='rgba(90,78,54,.13)';g.lineWidth=Math.max(1,k*.018);g.beginPath();for(var i=-9;i<26;i++){var y=Y0+i*k*.581;g.moveTo(0,y);g.lineTo(W,y);g.moveTo(i*k,0);g.lineTo(i*k,H)}g.stroke()}
+// 13. 多数決。35人の好みは変えずに、数え方だけを変える。0遊園地 1海 2山
+var Tahyou={NA:['遊園地','海','山'],m:-1,moto:function(){var P=[];[[14,[0,2,1]],[12,[1,2,0]],[7,[2,1,0]],[2,[2,0,1]]].forEach(function(g){for(var i=0;i<g[0];i++)P.push(g[1])});return P},
+ kuji:function(){var R=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],P,k;do{P=[];for(var i=0;i<35;i++)P.push(R[rnd()*6|0]);P.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});k=this.kekka(P)}while(k.tie);return P},
+ kekka:function(P){var f=[0,0,0],n=[0,0,0],r=[0,0,0],b;P.forEach(function(p){f[p[0]]++;n[p[1]]++});b=f.map(function(x,i){return x*2+n[i]});var J=function(a){return[0,1,2].sort(function(x,y){return a[y]-a[x]})},F=J(f),B=J(b),o=F[2];P.forEach(function(p){r[p[0]==o?p[1]:p[0]]++});return{f:f,n:n,r:r,b:b,ochi:o,w:[F[0],J(r)[0],B[0]],tie:f[F[0]]==f[F[1]]||f[F[1]]==f[F[2]]||b[B[0]]==b[B[1]]}},
+ hajime:function(P,se){if(se!==undefined)this.se=se;this.hajimeP=!P;this.mt=0;this.P=P||this.moto();this.k=this.kekka(this.P);this.m=-1;this.ph=0;this.tm=[[],[],[]];this.fb=[];this.ochi=-1;this.owari=false;this.mi={};var q=this,go=!this.H;this.go=this.P.map(function(p){return p[0]});if(go)this.H=this.P.map(function(){return{x:0,y:0,a:0}});this.H.forEach(function(h,i){var b=q.basho(i);h.x=b[0];h.y=b[1];h.v=0;h.m=Math.PI})},
+ L:function(){return this.se?{w:12.6,cx:[2.1,6.3,10.5],ix:0,rx:.05,rz:5.0,pz:7.5,n:4,px:.9,y0:4.05}:{w:19.5,cx:[3.25,9.75,16.25],ix:-1.05,rx:1.72,rz:.75,pz:3.75,n:7,px:.84,y0:4.2}},
+ // 人が立つ所。同じ行き先の人が、横に並ぶ
+ basho:function(i){var L=this.L(),g=this.go[i],s=0,n=0;for(var j=0;j<35;j++)if(this.go[j]==g){if(j<i)s++;n++}var r=s/L.n|0,c=s%L.n,z=Math.min(L.n,n-r*L.n);return[L.cx[g]+(c-(z-1)/2)*L.px+(r%2?.12:-.12),L.pz+r*.92]},
+ kazoeru:function(m){this.mt=0;this.m=m;this.tm=[[],[],[]];this.fb=[];this.ochi=-1;this.owari=false;this.ph=1;this.go=this.P.map(function(p){return p[0]})},
+ nage:function(L){var q=this;L.forEach(function(a,j){q.fb.push({i:a[0],g:a[1],t:-j*.055,c:q.P[a[0]][0]})})},
+ susumu:function(s){var q=this,ug=0;this.H.forEach(function(h,i){var b=q.basho(i),dx=b[0]-h.x,dy=b[1]-h.y,d=Math.hypot(dx,dy),v=Math.min(d,s*4.2);h.v=d>.05;if(h.v){ug++;h.x+=dx/d*v;h.y+=dy/d*v;h.a+=v;h.m=Math.atan2(dx,dy)}else h.m=Math.PI});
+  this.fb.forEach(function(f){f.t+=s/.7;if(f.t>=1){q.tm[f.g].push(f.c);f.o=1}});this.fb=this.fb.filter(function(f){return!f.o});this.ma=(this.ma||0)-s;if(ug||this.fb.length||this.ma>0||!this.ph)return;
+  var A=this.P.map(function(p,i){return i}),m=this.m;
+  if(this.ph==1){this.nage(m==2?A.reduce(function(a,i){a.push([i,q.P[i][0]],[i,q.P[i][0]]);return a},[]):A.map(function(i){return[i,q.P[i][0]]}));this.ph=m==0?9:2;}
+  else if(this.ph==2){this.ma=1.5;this.ph=3;if(m==1){this.ochi=this.k.ochi}}
+  else if(this.ph==3){if(m==1){this.tm[this.ochi]=[];A.forEach(function(i){if(q.P[i][0]==q.ochi)q.go[i]=q.P[i][1]});this.ph=4}else{this.nage(A.map(function(i){return[i,q.P[i][1]]}));this.ph=9}}
+  else if(this.ph==4){this.nage(A.filter(function(i){return q.P[i][0]==q.ochi}).map(function(i){return[i,q.go[i]]}));this.ph=9}
+  else if(this.ph==9){this.ph=0;this.owari=true;this.mi[m]=1}},
+ matome:function(){var K=this.ki=this.ki||{n:0,s:0};for(var i=0;i<50;i++){var w=this.kekka(this.kuji()).w;K.n++;if(w[0]==w[1]&&w[1]==w[2])K.s++}}};
+Tahyou.tate=function(se){return se?.93:.445};
+Tahyou.kaku=function(g,W,H,p,se){var q=this,L=this.L(),k=W/L.w,y0=L.y0*k,sn=.581,f=se?Math.max(11.5*p,.42*k):Math.max(14*p,.46*k),tn=this.m==2?'点':'票',w=this.owari?this.k.w[this.m]:-1,D=[];yuka(g,W,H,k,y0);
+ // 床の色分け
+ [0,1,2].forEach(function(i){g.fillStyle=['rgba(200,60,50,.10)','rgba(40,90,180,.11)','rgba(70,130,60,.13)'][i];var a=(L.cx[i]-(se?2.1:3.25))*k;g.fillRect(a,0,(se?4.2:6.5)*k,H);if(w==i){g.strokeStyle='#b3121d';g.lineWidth=Math.max(3*p,.07*k);g.strokeRect(a+g.lineWidth/2,g.lineWidth/2,(se?4.2:6.5)*k-g.lineWidth,H-g.lineWidth)}});
+ [0,1,2].forEach(function(i){var x=(L.cx[i]+L.ix)*k,rx=(L.cx[i]+L.rx)*k,ry=y0+L.rz*sn*k;g.globalAlpha=q.ochi==i?.28:1;haru(g,'ikisaki',i,3,680,560,x,y0,250,410,k/120*(se?.93:1));haru(g,'hyoudai',0,1,480,380,rx,ry,100,330,k/120);g.globalAlpha=1;
+  q.tm[i].forEach(function(c,n){var b=q.tama(i,n,k,y0);haru(g,'hyou',c,3,44,44,b[0],b[1],22,22,k/160)})});
+ this.H.forEach(function(h,i){D.push([h.y,h.x,h,i])});D.sort(function(a,b){return a[0]-b[0]});D.forEach(function(o){var h=o[2],i=o[3],d=h.v?((Math.round((h.m||0)/TAU*8)%8)+8)%8:0;haru(g,'sanpo',(q.P[i][0]+1)*48+(i*7%5%2)*24+d*3+(h.v?hachi(h.a):0),12,196,172,o[1]*k,y0+o[0]*k*sn,66,142,k/80)});
+ var n=q.tm.map(function(t){return t.length}),nn=n.slice();this.fb.forEach(function(b){if(b.t<0)return;var h=q.H[b.i],e=q.tama(b.g,nn[b.g]++,k,y0),x=h.x*k,y=y0+h.y*k*sn-1.5*k,t=b.t;haru(g,'hyou',b.c,3,44,44,x+(e[0]-x)*t,y+(e[1]-y)*t-Math.sin(t*Math.PI)*1.1*k,22,22,k/160)});
+ if(!KOGATA)[0,1,2].forEach(function(i){var x=L.cx[i]*k,y=(se?.72:.86)*k,t=q.NA[i]+(q.m<0?'':q.ochi==i?'　外れた':'　'+n[i]+tn);g.font='700 '+f+"px 'Shippori Mincho B1',serif";var ww=g.measureText(t).width+f*1.1;g.fillStyle=w==i?'#b3121d':'rgba(255,253,246,.95)';g.fillRect(x-ww/2,y-f*.95,ww,f*1.9);moji3(g,t,x,y-f*.02,f,w==i?'#fff':q.ochi==i?'#7a6c55':'#2b2014','center')})};
+Tahyou.tama=function(i,n,k,y0){var L=this.L(),r=n/5|0,c=n%5;return[(L.cx[i]+L.rx+(c-2)*.247)*k,y0+(L.rz+.06)*.581*k-(.215+r*.232)*.814*k]};
+Tahyou.so=function(B){var q=this;return[['数え方を選ぶ',['1人1票','決選投票','順位に点をつける'].map(function(t,i){return B(t,function(){q.kazoeru(i)},q.m==i)})],['35人の好みを変える',[B('くじで決め直す',function(){q.hajime(q.kuji())}),B('くじで50組作って、まとめて数える',function(){q.matome();q.mt=1}),B('もとの35人にもどす',function(){q.hajime()},null,'',q.hajimeP&&q.m<0)]]]};
+Tahyou.ko=function(){var k=this.k,N=this.NA,m=this.m,w=k.w[m],P=this.P;if(this.mt)return['くじで50組作り、3つの数え方で数えた。','これまでの'+this.ki.n+'組のうち、3つとも同じ所に決まったのは'+this.ki.s+'組。35人の好みによっては、数え方を変えても、決まる所は変わらない。'];if(m<0)return this.hajimeP?['35人で、遠足の行き先を1つ決める。','服の色は、いちばん行きたい所。2番目と3番目に行きたい所も、1人ずつ決まっている。その好みは変えずに、数え方だけを変えてみる。']:['35人の好みを、くじで決め直した。','今度は、数え方を変えると、決まる所も変わるだろうか。'];
+ if(!this.owari){if(m==0)return['1人が1つ、行きたい所に玉を入れる。','いちばん多い所に決める。'];if(m==1)return this.ochi<0?['1回目は、1人が1つ、玉を入れる。','いちばん少ない所を外し、残った2つで決める。']:[N[this.ochi]+'が、いちばん少ないので外れる。',N[this.ochi]+'を選んだ'+k.f[this.ochi]+'人は、残った2つのうち、行きたい方へ移る。'];return this.ph==9?['次は、2番目に行きたい所へ、玉を1つ。','服の色とちがう所へ、玉が飛んでいく。']:['まず、いちばん行きたい所へ、玉を2つ。','1番に2点、2番に1点、3番は0点。合計がいちばん多い所に決める。']}
+ if(m==0){var l=P.filter(function(p){return p[2]==w}).length;return['1人1票だと、「'+N[w]+'」に決まる。',k.f[w]+'人が選び、いちばん多かった。'+(l?'ただし、35人のうち'+l+'人は、'+N[w]+'が3番目だった。1人1票では、それは数に出ない。':'')]}
+ if(m==1){var o=k.ochi,c=[0,1,2].filter(function(i){return i!=o}),a=c.map(function(i){return P.filter(function(p){return p[0]==o&&p[1]==i}).length});return['決選投票だと、「'+N[w]+'」に決まる。',N[o]+'を選んだ'+k.f[o]+'人'+(a[0]&&a[1]?'のうち、':'は、')+(a[0]&&a[1]?c.map(function(i,j){return a[j]+'人が'+N[i]}).join('、')+'へ移った。':'全員が'+N[a[0]?c[0]:c[1]]+'へ移った。')+(w!=k.w[0]?'1回目に1位だった'+N[k.w[0]]+'が、逆転された。':'1位は、1回目と変わらなかった。')]}
+ return['順位に点をつけると、「'+N[w]+'」に決まる。',N[w]+'を1番に選んだのは'+k.f[w]+'人、2番に選んだのは'+k.n[w]+'人。'+(this.hajimeP?'1番に選んだ人はいちばん少ないのに、ほかの全員が2番に選んでいた。':w==k.w[0]?'1人1票の時と、同じ所に決まった。':'1人1票で1位だった'+N[k.w[0]]+'より、2番に選んだ人が多かった。')]};
+Tahyou.kz=function(){var q=this,t=this.m==2?'点':'票';return this.m<0?'いちばん行きたい所　遊園地<b>'+this.k.f[0]+'</b>人|海<b>'+this.k.f[1]+'</b>人|山<b>'+this.k.f[2]+'</b>人':this.NA.map(function(n,i){return q.ochi==i?n+'　外れた':n+'<b>'+q.tm[i].length+'</b>'+t}).join('|')};
+Tahyou.hi=function(){var q=this,k=this.k,C=['#c8231c','#2456a8','#4c7a35'],G={},T=function(i){return'<span class="iro" style="background:'+C[i]+'">'+q.NA[i]+'</span>'};this.P.forEach(function(p){G[p.join('')]=(G[p.join('')]||0)+1});
+ var o='<p><b>同じ35人が、数え方ごとに決めた所</b></p><div class="hh h3">'+['1人1票','決選投票','順位に点をつける'].map(function(t,i){return'<div><b>'+t+'</b><em>'+(q.mi[i]?T(k.w[i])+'　'+[k.f,k.r,k.b][i][k.w[i]]+(i==2?'点':'票'):'まだ数えていない')+'</em></div>'}).join('')+'</div><p class="ma"><b>35人の好み</b>（左から、1番・2番・3番に行きたい所）</p><div class="kono">'+Object.keys(G).sort(function(a,b){return G[b]-G[a]}).map(function(a){return'<span class="nb"><b>'+G[a]+'人</b>'+a.split('').map(function(x){return T(+x)}).join('')+'</span>'}).join('')+'</div>',K=this.ki;
+ if(K)o+='<p class="ma"><b>くじで作った'+K.n+'組の結果</b>　3つの数え方で、同じ所に決まったのは<b>'+K.s+'組</b>（同点の組は除いた）</p>';return o};
+// 14. お金のやりとり。36人が1万円ずつ。負けた方が、勝った方にわたす
+var Okane={N:36,OW:7200,hajime:function(r,h,se){if(r!==undefined)this.r=r;if(h!==undefined)this.h=h;if(se!==undefined)this.se=se;this.m=[];for(var i=0;i<36;i++)this.m.push(10000);this.n=0;this.go=false;this.owari=false;this.e=null;this.saigo=null;this.v=0;this.u=0;this.kaware=0;this.ichi=-1;this.lim=this.OW;this.maze=0;this.hai=0},
+ // くじで2人。a が負けて b にわたす
+ kuji:function(){var m=this.m,a=rnd()*36|0,b=rnd()*35|0;if(b>=a)b++;var k=this.r?Math.floor(Math.min(m[a],m[b])*.2):1000;return m[a]>=k?{a:a,b:b,k:k,t:0}:{a:a,b:b,k:0,t:0}},
+ owaru:function(e){this.m[e.b]+=e.k;this.saigo=e;this.n++;var m=this.m,x=0;if(this.h&&this.n%36==0){var p=0,q=this;this.m=m.map(function(v){var y=Math.floor(v*.1);p+=y;return v-y});var c=Math.floor(p/36),r=p-c*36;this.m=this.m.map(function(v,i){return v+c+(i<r?1:0)});this.hai++;m=this.m}
+  for(var i=1;i<36;i++)if(m[i]>m[x])x=i;if(this.n>36&&x!=this.ichi){if(this.ichi>=0&&m[x]>m[this.ichi]){this.kaware++;this.ichi=x}else if(this.ichi<0)this.ichi=x}
+  if(this.n>=this.lim){this.go=false;this.owari=true}},
+ ikkai:function(){if(this.e)return;this.e=this.kuji();this.m[this.e.a]-=this.e.k},
+ susumu:function(s){if(this.go)this.v=Math.min(560,this.v*Math.pow(1.5,s));var hv=this.go?Math.max(1,this.v):.75;if(this.e){this.e.t+=s*hv;if(this.e.t>=1){var e=this.e;this.e=null;this.owaru(e)}}
+  if(!this.go)return;if(this.v<7){if(!this.e)this.ikkai()}else if(!this.e){this.u+=s*this.v;while(this.u>=1&&this.go){this.u--;this.ikkai();var f=this.e;this.e=null;this.owaru(f)}}},
+ hajimeru:function(){this.go=true;this.v=Math.max(1.1,Math.min(this.v,30));this.saigo=null},
+ isogu:function(n){this.go=true;while(this.go&&n-->0){this.ikkai();var f=this.e;this.e=null;this.owaru(f)}},
+ ue:function(){var s=this.m.slice().sort(function(a,b){return b-a});return Math.round((s[0]+s[1]+s[2]+s[3])/s.reduce(function(a,b){return a+b})*100)},
+ sukunai:function(){return this.m.filter(function(x){return x<5000}).length},
+ nokosu:function(){if(this.maze)return;var K=this.ki=this.ki||{},a=this.r+''+this.h;(K[a]=K[a]||[]).push(this.ue())}};
+function yen(x){return x>=100000?Math.round(x/10000)+'万円':x>=10000?fun(x/10000).replace('.0','')+'万円':Math.round(x)+'円'}
+Okane.tate=function(se){return se?.93:.45};
+Okane.kaku=function(g,W,H,p,se){var q=this,cn=se?6:9,w=se?12.4:19.4,k=W/w,sn=.581,px=se?2.02:2.12,pz=se?2.95:3.0,y0=(se?2.35:2.4)*k,f=se?Math.max(11*p,.40*k):Math.max(13*p,.40*k);yuka(g,W,H,k,y0);
+ var I=function(i){return[(1.02+(i%cn)*px+(se?0:(i/cn|0)%2?.12:-.12)),(i/cn|0)*pz]},E=this.e||(!this.go&&!this.owari&&this.saigo),mx=this.ichi>=0&&this.n>72?this.ichi:-1;
+ for(var i=0;i<36;i++){var b=I(i),x=b[0]*k,y=y0+b[1]*sn*k;if(E&&(E.a==i||E.b==i)&&this.v<7)maru(g,x+.02*k,y,.62*k,E.b==i?'rgba(255,186,40,.85)':'rgba(120,110,95,.45)');haru(g,'sanpo',(this.m[i]<5000?0:2)*48+(i*7%5%2)*24,12,196,172,x,y,66,142,k/80);
+  var c=Math.round(this.m[i]/1000),t=Math.ceil(c/25);for(var s=0;s<t;s++){var X=x+(.50+(s%4)*.33)*k,Z=y+(t>4?-.5+(s/4|0)*.36:.12)*sn*k,n=Math.min(25,c-s*25);for(var j=0;j<n;j++)haru(g,'okane',j?0:1,2,84,60,X+Math.sin(j*2.4+i+s)*.011*k,Z-j*.057*.814*k,30,36,k/168)}}
+ if(KOGATA)return;if(E&&this.v<7){var A=I(E.a),B=I(E.b),T=function(b,t,c){fuda(g,t,Math.max(f*3.2,Math.min(W-f*3.2,(b[0]+.02)*k)),Math.max(f*1.85,y0+b[1]*sn*k-1.62*k),f,c)};if(this.e&&E.k){var t=E.t*E.t*(3-2*E.t),n=Math.max(1,Math.round(E.k/1000)),x0=(A[0]+.5)*k,x1=(B[0]+.5)*k,Y0=y0+A[1]*sn*k-.4*k,Y1=y0+B[1]*sn*k-.5*k;for(j=0;j<Math.min(12,n);j++)haru(g,'okane',0,2,84,60,x0+(x1-x0)*t,Y0+(Y1-Y0)*t-Math.sin(t*Math.PI)*1.3*k-j*.05*k,30,36,k/168)}T(A,E.k||q.r?'負け '+(E.k?'−':'')+yen(E.k):'払えない','#5a5142');T(B,E.k||q.r?'勝ち '+(E.k?'＋':'')+yen(E.k):'そのまま','#b3121d')}
+ else if(mx>=0){var M=I(mx);fuda(g,'1位 '+yen(this.m[mx]),Math.max(f*3.2,Math.min(W-f*3.2,(M[0]+.1)*k)),Math.max(f*1.85,y0+M[1]*sn*k-1.62*k),f,'#b3121d')}};
+Okane.so=function(B){var q=this;return[['負けた人が、わたす額',[B('毎回1000円',function(){q.hajime(0)},!q.r),B('少ない方の人の、持ち分の2割',function(){q.hajime(1)},!!q.r)]],['ときどき、全員から1割を集めて、同じ額ずつ配る',[B('配らない',function(){q.haifu(0)},!q.h),B('配る',function(){q.haifu(1)},!!q.h)]],['動かす',q.owari?[B('もう一度、はじめから',function(){q.hajime();q.hajimeru()},null,'tu'),B('あと10回、まとめて試す',function(){for(var i=0;i<10;i++){q.hajime();q.isogu(1e6);q.nokosu()}},null,'')]:[B('1回だけ、やりとりする',function(){q.v=0;q.ikkai()},null,'',q.go||!!q.e),B(q.go?'いったん止める':q.n?'続ける':'何千回もくり返す',function(){if(q.go){q.go=false;q.saigo=null}else q.hajimeru()},null,'tu')]]]};
+// 途中で変えた時は、そのまま続きから動かす
+Okane.haifu=function(h){if(this.h==h)return;this.h=h;if(this.n){this.maze=1;this.haiz=h?0:this.hai;this.hai=0;this.mae=this.ue();if(this.owari){this.owari=false;this.lim=this.n+this.OW;this.hajimeru()}else this.lim=this.n+this.OW}};
+Okane.ko=function(){var e=this.e||this.saigo,u=this.ue(),r=this.r,h=this.h,ku=h?'36回ごとに、全員から持ち分の1割を集め、同じ額ずつ配る。':'';
+ if(this.owari){var K=(this.ki||{})[r+''+h],t='上の4人が、全体の'+u+'%を持っている。';if(this.maze&&(h||this.haiz))return[h?(u<this.mae-3?'集めて配ると、差が小さくなった。':u>this.mae+3?'集めて配っても、差は少し開いた。':'集めて配ると、差は、あまり変わらない。'):'配るのをやめると、'+(u>this.mae+3?'差が開いた。':'差は、あまり変わらない。'),'上の4人が持つ割合は、'+this.mae+'%から'+u+'%になった。'+(h&&u>this.mae+3?'配り始めた時は、まだ差が小さかったためだ。':'')+(h?'どのくらい配るのがよいかまでは、この絵では決められない。':'')];
+  if(h)return[r?'集めて配ると、差は広がり続けない。':'集めて配ると、差は小さいままだ。',t+'半々のくじはそのままでも、集めて配る分が、差を引きもどす。どのくらい配るのがよいかまでは、この絵では決められない。'];
+  return r?['勝ち負けは半々なのに、'+(u>=60?'少しの人に集まった。':'大きな差がついた。'),t+'1万円の人が勝って2000円もらうと、1万2000円。次に負けて2割をわたすと、9600円。1勝1敗でも、はじめより少ない。勝ちと負けが同じ数でも、こうしてへっていく。ただし、1回ごとの損得は、平均すると0だ。']:['差はついたが、1人には集まらない。',t+'1位は、これまでに'+this.kaware+'回入れかわった。長く続けても、差はあるところで止まり、だれが多く持つかが入れかわっていく。']}
+ if(this.go)return this.v<7?['くじで2人を選び、勝ち負けもくじで決める。','勝つ見こみは、いつも半々。だんだん速くする。'+ku]:['やりとりが、速くなった。','白い服は、持ち分が5000円より少なくなった人。'+ku];
+ if(e)return e.k||r?['負けた人が、'+yen(e.k)+'をわたした。',r?'2人のうち、少ない方の人の持ち分の2割。勝てば増え、負ければへる。見こみは、どちらも半々。':'だれとだれでも、いつも1000円。見こみは、どちらも半々。']:['負けた人が、払えなかった。','1000円を持っていない時は、やりとりをしない。'];
+ return this.n?['いったん止めた。','上の4人が、全体の'+u+'%を持っている。']:['36人が、1万円ずつ持っている。','くじで2人を選び、負けた方が、勝った方にお金をわたす。勝つ見こみは、いつも半々。'+(r?'わたす額は、2人のうち少ない方の人の、持ち分の2割。':'わたす額は、いつも1000円。')+ku+'硬貨1枚は、約1000円。何千回もくり返すと、どうなるだろう。']};
+Okane.kz=function(){return'やりとり<b>'+this.n+'</b>回|上の4人が持つ割合<b>'+this.ue()+'</b>%|5000円より少ない人<b>'+this.sukunai()+'</b>人'};
+Okane.hi=function(){var s=this.m.slice().sort(function(a,b){return b-a}),M=Math.max(40000,s[0]),K=this.ki,o='<p>1本が1人。多く持つ順。赤は、上の4人。点線は、はじめの1万円</p><div class="tb tk zen"><u style="bottom:'+10000/M*100+'%"></u>'+s.map(function(x,i){return'<s style="height:'+x/M*100+'%'+(i<4?';background:#c8231c':'')+'"></s>'}).join('')+'</div>';
+ if(K)o+='<p class="ma"><b>7200回やりとりした後に、上の4人が持っていた割合</b></p><div class="hh">'+[['00','毎回1000円'],['10','少ない方の2割'],['01','毎回1000円で、配る'],['11','少ない方の2割で、配る']].filter(function(a){return K[a[0]]}).map(function(a){var L=K[a[0]];return'<div><b>'+a[1]+'</b><em>'+(L.length>1?L.length+'回の平均 ':'')+Math.round(L.reduce(function(x,y){return x+y})/L.length)+'%</em></div>'}).join('')+'</div>';return o};

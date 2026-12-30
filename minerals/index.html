@@ -143,7 +143,9 @@ header.mh{padding:0 20px;}
 .src-in{padding:6px 0 8px;overflow-wrap:anywhere}
 .mh{font-family:"Source Sans 3",sans-serif}
 </style>
-<script src="https://qualiajournal.com/articles.js" defer></script><link id="koukoku-f" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://qualiajournal.com/articles.js" defer></script><style id="ikimono">/* 不思議な生き物の図鑑へのカード */
+.ik{display:grid;grid-template-columns:132px minmax(0,1fr);background:#f7f1e3;border:1px solid #a8987c;color:#1a1208;text-decoration:none;margin-top:16px;max-width:560px}.ik:hover{border-color:#8b1a1a}.ik img{display:block;width:calc(100% - 10px);height:auto;min-height:0;margin-left:10px;align-self:center;object-fit:contain;margin-top:10px;margin-bottom:10px}.ik>span{padding:10px 14px;align-self:center;line-height:1.5}.ik small{display:block;font:600 12px/1.5 'Shippori Mincho B1',serif;color:#8b1a1a}.ik b{display:block;font:800 17px/1.45 'Kaisei Tokumin',serif;word-break:auto-phrase}.ik:hover b{color:#8b1a1a}.ik em{display:block;font:600 13px/1.6 'Shippori Mincho B1',serif;color:#5a4a38;word-break:auto-phrase}.ikc{font-size:11px;line-height:1.5;color:#6b5d48;margin:4px 0 14px}.ik:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}.pgs a.ik{padding:0;gap:0;grid-template-columns:132px minmax(0,1fr);line-height:1.5}.pgs a.ik img{width:calc(100% - 10px);height:auto;object-fit:contain}.pgs a.ik b{font:800 17px/1.45 'Kaisei Tokumin',serif}.pgs a.ik small{font-size:12px;color:#8b1a1a}.ik small{word-break:auto-phrase}</style>
+<link id="koukoku-f" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
 <style id="koukoku">
 /* 資料室：どのページにも効く部分（帯・題名・地・下の「ほかにも」） */
 html body{background:#faf8f3 url(/assets/top/kami.webp);background-size:512px;color:#2f2417;}
@@ -153,28 +155,27 @@ html body .tl-bar a{color:#4a3c2a;border-bottom-width:3px;padding:12px 2px 9px;}
 html body .tl-bar a[aria-current]{color:#2b2014;border-color:#8b1a1a;font-weight:700;}
 html body .tl-bar .nm{color:#8b1a1a;font-weight:700;}
 html body .tl-bar a:hover{color:#8b1a1a;}
-html body .tl-bar .br{display:none}
-/* 幅1500までは2行。左に「資料室」、右に7個と6個 */
-@media(max-width:1500px){
-html body .tl-bar{display:grid;grid-template-columns:auto repeat(7,auto);justify-content:center;align-items:center;justify-items:start;column-gap:26px;row-gap:0;overflow:visible;padding:5px 16px 6px;font-size:14.5px}
-html body .tl-bar a{padding:7px 0 4px;border-bottom-width:3px}
-html body .tl-bar .nm{grid-row:1/3;padding-right:24px}
-html body .tl-bar .nm:after{top:-14px;height:62px;border-color:#a8987c}
-}
-@media(max-width:900px){html body .tl-bar{column-gap:16px}html body .tl-bar .nm{padding-right:16px}}
-@media(max-width:840px){html body .tl-bar{column-gap:9px;font-size:13px;padding-left:10px;padding-right:10px}}
-/* スマホは短い名前で、行ごとに端から端まで広げる */
+/* 上のメニュー：仲間ごとに線で区切り、2段に並べる */
+html body .tl-bar{display:flex;justify-content:center;align-items:center;gap:0;padding:5px 16px 6px;overflow:visible}
+html body .tl-bar .br,html body .tl-bar .nm:after{display:none}
+html body .tl-bar a{padding:7px 0 4px}
+html body .tl-bar .nm{padding-right:20px}
+html body .tl-bar .obg{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;column-gap:18px;justify-items:start;align-self:stretch;padding:0 20px;border-left:1px solid #a8987c}
+@media(max-width:1290px){html body .tl-bar{font-size:13.5px}html body .tl-bar .nm{padding-right:12px}html body .tl-bar .obg{padding:0 12px;column-gap:12px}}
+@media(max-width:1060px){html body .tl-bar .lg{display:none}}
+/* スマホは短い名前で3行。1行に2つの仲間 */
 @media(max-width:760px){
-html body .tl-bar .lg{display:none}
-html body .tl-bar{display:flex;flex-wrap:wrap;position:relative;justify-content:space-between;column-gap:6px;max-width:460px;margin:0 auto;padding:4px 14px 5px 74px;font-size:14px;border-bottom:0}
-html body .tl-bar a{padding:9px 0 5px}
-html body .tl-bar .nm{position:absolute;left:14px;top:50%;transform:translateY(-50%);padding-right:0}
-html body .tl-bar .nm:after{right:-10px;top:-10px;height:56px}
+html body .tl-bar{max-width:460px;margin:0 auto;padding:4px 12px 5px 70px;flex-wrap:wrap;justify-content:flex-start;font-size:14px;position:relative;border-bottom:0}
+html body .tl-bar a{padding:8px 0 4px}
+html body .tl-bar .nm{position:absolute;left:12px;top:50%;transform:translateY(-50%);padding:0}
+html body .tl-bar .obg{display:flex;gap:9px;padding:0;border:0;align-self:auto}
+html body .tl-bar .obg.obk{margin-left:9px;padding-left:9px;position:relative}
+html body .tl-bar .obg.obk::before{content:"";position:absolute;left:0;top:10px;height:16px;border-left:1px solid #a8987c}
 html body .tl-bar .br{display:block;flex:0 0 100%;height:0}
 html body .tl-bar::after{content:"";position:absolute;bottom:0;left:50%;width:100vw;margin-left:-50vw;border-bottom:1px solid #2b2014}
 }
-@media(max-width:415px){html body .tl-bar{column-gap:3px;font-size:13px;padding-left:68px}}
-@media(max-width:340px){html body .tl-bar{column-gap:2px;font-size:12.5px;padding-left:66px}}
+@media(max-width:409px){html body .tl-bar{font-size:13px;padding-left:64px;padding-right:2px}html body .tl-bar .obg{gap:7px}html body .tl-bar .obg.obk{margin-left:7px;padding-left:7px}}
+@media(max-width:350px){html body .tl-bar{font-size:12px;padding:4px 4px 5px 46px}html body .tl-bar .nm{left:5px}html body .tl-bar .obg{gap:5px}html body .tl-bar .obg.obk{margin-left:5px;padding-left:5px}}
 html body :is(h1,h2,h3,h4){font-family:'Kaisei Tokumin',serif;font-weight:800;color:#2b2014;letter-spacing:0;}
 html body footer h3{font-family:'Source Sans 3',sans-serif;font-weight:600;color:#9a8878;letter-spacing:.2em;}
 .rl{border-top:3px solid #2b2014;position:relative;}
@@ -235,7 +236,7 @@ html body .src{border-color:#a8987c;}
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -244,15 +245,22 @@ html body .src{border-color:#a8987c;}
         <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
         <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
         <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
         <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
         <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
         <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
         <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
         <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
         <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
         <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
         <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
@@ -291,7 +299,7 @@ html body .src{border-color:#a8987c;}
   <div class="mh-center"><a href="https://qualiajournal.com/" class="mh-name">Qualia Journal</a></div>
   <div class="mh-right"><button class="mh-search" id="searchBtn" aria-label="検索"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/><line x1="11.3" y1="11.3" x2="15.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
 </header>
-<nav class="tl-bar" aria-label="資料室"><a class="nm" href="/tools/">資料室</a><a href="/periodic_table/">周期表</a><a href="/molecules/">分子<span class="lg">図鑑</span></a><a href="/minerals/" aria-current="page">鉱物<span class="lg">図鑑</span></a><a href="/pigments/"><span class="lg">名画の</span>絵の具<span class="lg">図鑑</span></a><a href="/nature_shapes/"><span class="lg">自然の</span>形</a><a href="/scale_universe/">宇宙<span class="lg">のスケール</span></a><i class="br"></i><a href="/space_photos/">宇宙の写真<span class="lg">図鑑</span></a><a href="/brain_map/">脳<span class="lg">の地図</span></a><a href="/body_map/">体<span class="lg">の中</span></a><a href="/body_cells/">細胞<span class="lg">の図鑑</span></a><a href="/animal_senses/"><span class="lg">生きものの</span>感覚</a><a href="/creatures/"><span class="lg">不思議な</span>生き物</a><a href="/thinkers/">思想家</a></nav>
+<nav class="tl-bar" aria-label="資料室"><a class="nm" href="/tools/">資料室</a><span class="obg"><a href="/periodic_table/">周期表</a><a href="/molecules/">分子<span class="lg">図鑑</span></a><a href="/particles/">素粒子</a><a href="/minerals/" aria-current="page">鉱物<span class="lg">図鑑</span></a></span><span class="obg obk"><a href="/scale_universe/">宇宙<span class="lg">のスケール</span></a><a href="/space_photos/">宇宙<span class="lg">の</span>写真</a><a href="/earth_history/">地球<span class="lg">の46億年</span></a></span><i class="br"></i><span class="obg"><a href="/pigments/"><span class="lg">名画の</span>絵の具</a><a href="/nature_shapes/"><span class="lg">自然の</span>形</a><a href="/math/">数学<span class="lg">の図鑑</span></a><a href="/illusions/">錯視<span class="lg">の図鑑</span></a></span><span class="obg obk"><a href="/brain_map/">脳<span class="lg">の地図</span></a><a href="/body_map/">体<span class="lg">の中</span></a><a href="/body_cells/">細胞<span class="lg">の図鑑</span></a></span><i class="br"></i><span class="obg"><a href="/animal_senses/"><span class="lg">生きものの</span>感覚</a><a href="/creatures/"><span class="lg">不思議な</span>生き物</a></span><span class="obg obk"><a href="/relics/"><span class="lg">謎の</span>遺物</a><a href="/ruins/">遺跡<span class="lg">の図鑑</span></a><a href="/thinkers/">思想家</a><a href="/crowds/"><span class="lg">人の</span>集まり</a></span></nav>
 <main class="wrap"><h1>鉱物図鑑</h1><p class="lead lead0">写真を押すと、色や形のちがい、似た石との見分け方、どこでどうやってできたか、何でできているかがわかる。人の暮らしのどこで役立ってきたかも読める。</p>
 <div class="find"><input id="q" type="search" placeholder="石をさがす（例：ルビー、銅、花火）" autocomplete="off" enterkeyhint="search" aria-label="石を名前、成分、説明の言葉でさがす"><span id="qn" aria-live="polite"></span></div>
 <div class="flb" id="flb"><b>色から</b><div class="fl" id="fl"></div><b>でき方から</b><div class="fl" id="fb"></div><b>役立った場面から</b><div class="fl" id="fs"></div></div><div id="tiles"></div><div class="stage" id="stage"><figure class="big"><img id="bi" alt=""><figcaption><span id="bc"></span><small id="bl"></small></figcaption></figure><div class="th" id="th"></div></div>
@@ -338,11 +346,23 @@ $('up').onclick=function(){scrollTo({top:0,behavior:'smooth'})};$('pv').onclick=
 var LC={'CC0':'https://creativecommons.org/publicdomain/zero/1.0/deed.ja','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/deed.ja','CC BY 2.5':'https://creativecommons.org/licenses/by/2.5/deed.ja','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/deed.ja','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/deed.ja'};
 function crPic(c){var k=c.replace('（一部を切り取り）',''),l=k.split(' / ').pop();return(LC[l]?k.split(' / ')[0]+'</a> / <a href="'+LC[l]+'">'+l:k)+'</a>'+(k==c?'':'（一部を切り取り）')}
 function pic(j){ph=j;var q=cur.p[j];$('bi').src='pic/'+q[0]+'.jpg';$('bi').style.clipPath={azurite_3:'inset(13% 0 0 0)',azurite_4:'inset(15% 0 0 0)',malachite_3:'inset(5% 0 0 0)'}[q[0]]||'';$('bi').alt=cur.n+'。'+q[1];$('bc').innerHTML='<b>'+q[1]+'</b>　'+q[2];$('bl').innerHTML='写真: <a href="'+q[3]+'">'+crPic(q[5]);[].forEach.call($('th').children,function(b,k){b.setAttribute('aria-pressed',k==j)})}
+var IK={"黄鉄鉱": ["tetsu", "tetsu", "鉄と硫黄の鉱物を、足にまとう貝", "黒いうろこと殻をおおう鉱物は、どこから来るのか", "『プロス・ワン』の論文（2012年）図5 / CC BY（切り取り）"], "蛋白石": ["kairo", "kairo", "同じケイ素と酸素で、体を作る動物", "深い海に立つ、ガラスのかご", "アメリカ海洋大気庁 / パブリックドメイン"]};
+/* 地球の46億年へのカード */
+var EH={"ジルコン": ["umi", "/earth_history/pic/link/umi.webp", "約35億年前の、海の星", "いちばん古い粒は、約44億年前のもの。これは、その約9億年後の地球。海が広がり、もう生き物がいたと見られる", "陸の形と海の色は想像"]};
+function eh(k){var c=EH[k];return c?'<h3>大昔の地球を見る</h3><a class="ik" href="/earth_history/#'+c[0]+'"><img src="'+c[1]+'" alt=""><span><small>資料室　地球の46億年</small><b>'+c[2]+'</b><em>'+c[3]+'</em></span></a><p class="ikc">'+c[4]+'</p>':''}
+/* 遺跡の図鑑へのカード */
+var RU={"黄鉄鉱": ["teo", "/ruins/pic/link/teo.webp", "テオティワカン", "神殿の下のトンネルで、天井や壁に黄鉄鉱などの粉が付いていた。写真は、その神殿をかざる蛇の頭", "シグヴァルド・リンネ / CC0（一部を切り取り）"], "翡翠": ["san", "/ruins/pic/t_san.webp", "三内丸山", "青森にある、縄文時代の村。約500キロはなれた糸魚川のあたりから、ひすいが届いていた", "Yoshio Kohara / CC BY 3.0（一部を切り取り）"]};
+function ru(k){var c=RU[k];return c?'<h3>この石が見つかった遺跡</h3><a class="ik" href="/ruins/#'+c[0]+'"><img src="'+c[1]+'" alt=""><span><small>資料室　遺跡の図鑑</small><b>'+c[2]+'</b><em>'+c[3]+'</em></span></a><p class="ikc">写真: '+c[4]+'</p>':''}
+/* 謎の遺物の図鑑へのカード */
+var IB={"水晶": ["doku", "古代の宝と言われた、水晶のドクロ", "大英博物館とスミソニアン協会の大きなドクロは、残った傷などから、19世紀から20世紀の作とわかった", "Gary Todd / CC0（一部を切り取り）。メキシコの博物館にある、別の小さなドクロ"], "パラサイト隕石": ["tut", "隕石の鉄でできた、王の短剣", "ツタンカーメンの短剣。石の粒が散らばるこの隕石とはちがい、ほぼ金属だけの隕石が使われたと見られる", "Olaf Tausch / CC BY 3.0（切り抜いて回した）"], "クロム鉄鉱": ["hei", "さび止めにクロムを使った、と言われた剣", "約2200年前の中国の武器。部品464個を調べた研究から、クロムは、柄などに塗ったうるしから移ったと考えられるようになった", "H2v5o68z / CC0（一部を切り取り、明るくした）"]};
+function ib(k){var c=IB[k];return c?'<h3>この石とつながる遺物</h3><a class="ik" href="/relics/#'+c[0]+'"><img src="/relics/pic/t_'+c[0]+'.webp" alt=""><span><small>資料室　謎の遺物の図鑑</small><b>'+c[1]+'</b><em>'+c[2]+'</em></span></a><p class="ikc">写真: '+c[3]+'</p>':''}
+/* 不思議な生き物の図鑑へのカード */
+function ik(k){var c=IK[k];return c?'<a class="ik" href="/creatures/#'+c[0]+'"><img src="/creatures/pic/t_'+c[1]+'.jpg" alt=""><span><small>資料室　不思議な生き物の図鑑</small><b>'+c[2]+'</b><em>'+c[3]+'</em></span></a><p class="ikc">写真: '+c[4].replace('（切り取り）','<span style="white-space:nowrap">（切り取り）</span>')+'</p>':''}
 function show(i,j0){cur=D[i];ci=i;var m=cur;[].forEach.call(document.querySelectorAll('.t'),function(b){b.setAttribute('aria-pressed',b.dataset.i==i)});$('th').innerHTML='';m.p.forEach(function(q,j){var b=document.createElement('button');b.innerHTML='<img src="pic/s/'+q[0]+'.jpg" alt="">'+q[1];b.onclick=function(){pic(j)};$('th').appendChild(b)});pic(j0||0);
 $('hd').innerHTML='<h2>'+m.n+'</h2><span>'+m.y+'</span><div class="en">'+m.e+(m.aka?'<small>（'+m.aka+'）</small>':'')+'</div><p>'+m.one+'</p>';
 $('tx').innerHTML='<section><h3>'+m.why[0]+'</h3><p>'+m.why[1]+'</p></section><section><h3>'+m.sim[0]+'との見分け方</h3><div class="look"><div class="q">'+m.n+'</div><div class="q">'+m.sim[0]+'</div>'+m.sim.slice(1).map(function(r){return'<div>'+r[0]+'</div><div>'+r[1]+'</div>'}).join('')+'</div></section><section><h3>名前のいわれ</h3><p>'+m.name+'</p></section><section><h3>使い道</h3><p>'+m.use+'</p>'+(m.link?'<a class="k" href="/'+m.link[0]+'"><span>'+m.link[1]+'</span><span>→</span></a>':'')+'</section>';
 $('lf').innerHTML=m.life.length?'<h3>この石が役立った場面</h3><div>'+m.life.map(function(l){return'<article><small>'+SC.filter(function(c){return c[0]==l[0]})[0][1]+'</small><h4>'+l[1]+'</h4><p>'+l[2]+'</p>'+(l[3]?'<a class="k" href="/'+l[3][0]+'"><span>'+l[3][1]+'</span><span>→</span></a>':'')+'</article>'}).join('')+'</div>':'';
-var pg=PG[m.n];$('pg').innerHTML=pg?'<h3>この石につながる絵の具</h3><div>'+pg.map(function(x){return'<a href="/pigments/#'+x[0]+'"><img src="/pigments/pic/tl_'+x[0]+'.jpg" alt="" loading="lazy"><span><b>'+x[1]+'</b>'+x[2]+'</span></a>'}).join('')+'</div><small>押すと、名画の絵の具図鑑が開く。写真の出典も、そちらに書いてある。</small>':'';
+var pg=PG[m.n];$('pg').innerHTML=(pg?'<h3>この石につながる絵の具</h3><div>'+pg.map(function(x){return'<a href="/pigments/#'+x[0]+'"><img src="/pigments/pic/tl_'+x[0]+'.jpg" alt="" loading="lazy"><span><b>'+x[1]+'</b>'+x[2]+'</span></a>'}).join('')+'</div><small>押すと、名画の絵の具図鑑が開く。写真の出典も、そちらに書いてある。</small>':'')+(IK[m.n]?'<h3>この石とつながる生き物</h3>'+ik(m.n):'')+ib(m.n)+ru(m.n)+eh(m.n);
 born(m);made(m);hard(m);
 $('dl').innerHTML='<div><dt>粉の色</dt><dd><span class="sw" style="background:'+m.st[1]+'"></span>'+m.st[0]+'<small>白い焼き物の板にこすりつけたときの色。見分けるときの手がかりになる。</small></dd></div>'+
 '<div><dt>割れ方</dt><dd>'+m.cl+'</dd></div><div><dt>結晶の形</dt><dd>'+m.cr+'</dd></div><div><dt>重さ</dt><dd>同じ体積の水の、約'+m.g+'倍</dd></div>'}

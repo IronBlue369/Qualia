@@ -383,6 +383,32 @@ html,body{overflow-x:hidden;max-width:100%;}img,canvas,svg,video{max-width:100%;
 </style>
 <script src="https://qualiajournal.com/articles.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Kaisei+Tokumin:wght@800&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 本文の「図」の印と、その絵。ふだんは段落の下、広い画面で横の余白が空いていれば .sd で横に出す */
+.mk{border-bottom:2px solid #17375e;color:#17375e;font-weight:600;cursor:pointer}
+.mk i{display:inline-block;font:700 13px/1 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;background:#17375e;padding:4px 5px;margin-left:5px;vertical-align:3px}
+.tl-desc .mk i,.person-block-desc .mk i,.mis-text .mk i,.diagram-choice-caption .mk i,.step-summary .mk i{font-size:11px;padding:3px 4px;margin-left:4px;vertical-align:1px}
+.mk:hover{background:#dfe7f1}.mk:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.mw{position:relative}
+.pn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 28px;padding:12px;background:#fff;border-left:4px solid #17375e;color:#3d3020;font-family:'Source Serif 4','Hiragino Mincho ProN',serif;font-style:normal;text-align:left;scroll-margin:110px 0 40px}
+.pn img{display:block;width:100%;height:auto;background:#fff}
+.pn b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#1a1208;text-wrap:balance;word-break:auto-phrase}
+.pn span{display:block;font-size:14.5px;line-height:1.7;margin:4px 0 8px}
+.pn a{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;border-bottom:1px solid #17375e;text-decoration:none;word-break:auto-phrase}
+.pn a:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.pn small{display:block;margin-top:8px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#6b5d48}
+.pn.hv{background:#dfe7f1}
+.pn.sd{display:block;position:absolute;top:0;width:240px;margin:0;padding:12px 0 0;background:none;border-left:0;border-top:2px solid #17375e}
+.pn.sd img{margin-bottom:10px;border:1px solid #e0d8c8;box-sizing:border-box}
+.pn.sd.hv{background:#dfe7f1}
+@media(max-width:700px){.pn{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pn b{font-size:16px}.pn span{font-size:14px}}
+/* 横に長い絵や図。スマホでは幅いっぱいに出す */
+.pn.pz{grid-template-columns:250px minmax(0,1fr)}.pn.pz.sd{display:block}@media(max-width:700px){.pn.pz{display:block}.pn.pz>img,.pn.pz>.zu{margin-bottom:10px}}
+/* コウモリの分け合いの図 */
+.zu{background:#fff;border:1px solid #e0d8c8;padding:12px 12px 10px;max-width:300px;box-sizing:border-box}.sd .zu{margin-bottom:10px}.yo+.yo{border-top:1px solid #cbbfa6;margin-top:10px;padding-top:10px}
+.zu p{margin:0 0 6px;font:600 14px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#1a1208}.yo>div{display:flex;justify-content:space-between;align-items:flex-start}
+.pn .ko{display:block;width:72px;margin:0;text-align:center;white-space:nowrap;font:13px/1.4 'Source Sans 3','Hiragino Sans',sans-serif}.pn .ko b{display:inline;font:700 14px/1.4 'Source Sans 3','Hiragino Sans',sans-serif;margin-right:3px}.ko svg{display:block;margin:0 auto 3px}.ya{flex:none}
+</style>
 <style id="koukoku">
 /* 新聞広告風（記事ページ共通） */
 body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.webp);background-size:512px;}
@@ -482,6 +508,12 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 .credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
 .kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
 </style>
+<style id="kanren">
+.kt{list-style:none;margin:0;padding:0;}.kt li+li{border-top:1px solid #cbbfa6;}
+.kt a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;color:#2b2014;text-decoration:none;font:700 14px/1.6 'Shippori Mincho B1',serif;}
+.kt i{display:block;width:46px;height:46px;}.kt img{width:100%;height:100%;object-fit:contain;display:block;}
+.kt a:hover span,.kt a:focus-visible span{color:#8b1a1a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -496,7 +528,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -505,15 +537,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
         <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
         <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
         <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
         <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
         <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
         <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
         <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
         <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
         <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
         <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
         <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
@@ -756,7 +795,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="step-card" id="sc2"><div class="step-hd" onclick="tog(2)"><div class="step-nb">2</div><div class="step-tw"><div class="step-title">Retaliatory（報復的）</div><div class="step-sub">裏切られたら即座に返す</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>相手が裏切ったら次のラウンドで裏切りを返す。<em>「こいつは搾取できない」</em>と即座に学ばせる。報復がなければ、裏切り続ける方が得だからだ。</p></div></div>
 <div class="step-card" id="sc3"><div class="step-hd" onclick="tog(3)"><div class="step-nb">3</div><div class="step-tw"><div class="step-title">Forgiving（寛容）</div><div class="step-sub">報復したら水に流す</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>1回報復したら、相手が協力に戻ればこちらも協力に戻る。恨みを引きずらない。「1回裏切られたら永遠に裏切る」<em>グリム・トリガー</em>戦略は、報復の連鎖から抜け出せず長期的に沈む。</p></div></div>
 <div class="step-card" id="sc4"><div class="step-hd" onclick="tog(4)"><div class="step-nb">4</div><div class="step-tw"><div class="step-title">Clear（明快）</div><div class="step-sub">行動パターンが読みやすい</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>行動が単純で予測可能。相手はすぐに「前回の手を返してくる」と理解し、<strong>協力が最も得だと気づく。</strong>複雑な戦略は意図が伝わりにくく、不要な報復の連鎖を招く。</p></div></div>
-<div class="step-summary"><p><strong>親切に始め、裏切りには毅然と対応し、許すことを知り、わかりやすく振る舞う。</strong>これがアクセルロッドが見出した「協力の進化」の条件だった。</p></div>
+<div class="mw"><div class="step-summary"><p><strong>親切に始め、裏切りには毅然と対応し、許すことを知り、わかりやすく振る舞う。</strong>これがアクセルロッドが見出した「<span class="mk" role="button" tabindex="0" aria-controls="pnk">協力の<span style="white-space:nowrap">進化<i>図</i></span></span>」の条件だった。</p></div><div class="pn pz" id="pnk"><div class="zu" role="img" aria-label="ある夜は、血を飲めたAが、飲めなかったBに血を分ける。別の夜は、飲めたBが、飲めなかったAに分ける。"><div class="yo"><p>ある夜は、Aが血を分ける</p><div><span class="ko"><svg viewBox="-1 2 82 46" width="72" height="40" aria-hidden="true"><path d="M40 13C41.5 13 42.5 13 43 13C43.5 10 44.5 7 46 5C47.5 9 48 13 47 18C51 18 54 15 56 11C57 8 59 6 61 4C70 8 77 18 79 32C75 27 69 27 66 33C62 28 57 29 54 35C51 32 48 33 46 37C44 41 42 43 40 45C38 43 36 41 34 37C32 33 29 32 26 35C23 29 18 28 14 33C11 27 5 27 1 32C3 18 10 8 19 4C21 6 23 8 24 11C26 15 29 18 33 18C32 13 32.5 9 34 5C35.5 7 36.5 10 37 13C37.5 13 38.5 13 40 13z" fill="#6b5a45"/><ellipse cx="40" cy="29" rx="6" ry="9" fill="#c8322b"/></svg><b>A</b>飲めた</span><svg class="ya" viewBox="0 0 70 44" width="54" height="34" aria-hidden="true"><g><path d="M6 30H54" stroke="#2b2014" stroke-width="2.5"/><path d="M52 23L65 30L52 37z" fill="#2b2014"/></g><path d="M35 4c5 7 7 9 7 13a7 7 0 0 1-14 0c0-4 2-6 7-13z" fill="#8b1a1a"/></svg><span class="ko"><svg viewBox="-1 2 82 46" width="72" height="40" aria-hidden="true"><path d="M40 13C41.5 13 42.5 13 43 13C43.5 10 44.5 7 46 5C47.5 9 48 13 47 18C51 18 54 15 56 11C57 8 59 6 61 4C70 8 77 18 79 32C75 27 69 27 66 33C62 28 57 29 54 35C51 32 48 33 46 37C44 41 42 43 40 45C38 43 36 41 34 37C32 33 29 32 26 35C23 29 18 28 14 33C11 27 5 27 1 32C3 18 10 8 19 4C21 6 23 8 24 11C26 15 29 18 33 18C32 13 32.5 9 34 5C35.5 7 36.5 10 37 13C37.5 13 38.5 13 40 13z" fill="#6b5a45"/><ellipse cx="40" cy="29" rx="6" ry="9" fill="#fff"/></svg><b>B</b>飲めない</span></div></div><div class="yo"><p>別の夜は、Bが血を分ける</p><div><span class="ko"><svg viewBox="-1 2 82 46" width="72" height="40" aria-hidden="true"><path d="M40 13C41.5 13 42.5 13 43 13C43.5 10 44.5 7 46 5C47.5 9 48 13 47 18C51 18 54 15 56 11C57 8 59 6 61 4C70 8 77 18 79 32C75 27 69 27 66 33C62 28 57 29 54 35C51 32 48 33 46 37C44 41 42 43 40 45C38 43 36 41 34 37C32 33 29 32 26 35C23 29 18 28 14 33C11 27 5 27 1 32C3 18 10 8 19 4C21 6 23 8 24 11C26 15 29 18 33 18C32 13 32.5 9 34 5C35.5 7 36.5 10 37 13C37.5 13 38.5 13 40 13z" fill="#6b5a45"/><ellipse cx="40" cy="29" rx="6" ry="9" fill="#fff"/></svg><b>A</b>飲めない</span><svg class="ya" viewBox="0 0 70 44" width="54" height="34" aria-hidden="true"><g transform="matrix(-1 0 0 1 70 0)"><path d="M6 30H54" stroke="#2b2014" stroke-width="2.5"/><path d="M52 23L65 30L52 37z" fill="#2b2014"/></g><path d="M35 4c5 7 7 9 7 13a7 7 0 0 1-14 0c0-4 2-6 7-13z" fill="#8b1a1a"/></svg><span class="ko"><svg viewBox="-1 2 82 46" width="72" height="40" aria-hidden="true"><path d="M40 13C41.5 13 42.5 13 43 13C43.5 10 44.5 7 46 5C47.5 9 48 13 47 18C51 18 54 15 56 11C57 8 59 6 61 4C70 8 77 18 79 32C75 27 69 27 66 33C62 28 57 29 54 35C51 32 48 33 46 37C44 41 42 43 40 45C38 43 36 41 34 37C32 33 29 32 26 35C23 29 18 28 14 33C11 27 5 27 1 32C3 18 10 8 19 4C21 6 23 8 24 11C26 15 29 18 33 18C32 13 32.5 9 34 5C35.5 7 36.5 10 37 13C37.5 13 38.5 13 40 13z" fill="#6b5a45"/><ellipse cx="40" cy="29" rx="6" ry="9" fill="#c8322b"/></svg><b>B</b>飲めた</span></div></div></div><div><b>同じ相手と何度も会う、コウモリの助け合い</b><span>チスイコウモリは、3日ほど血を飲めないと死んでしまう。飲めた夜には、飲めなかった仲間に血を分けることがある。1晩だけなら損でも、同じ仲間と長くくらすなら、次は自分が助けてもらえるかもしれない。飼われているコウモリの実験では、前に多くくれた相手ほど、多く分けていた。ただし、返さない相手をことわるのかは、まだ確かめられていない。</span><a href="/creatures/#chisui">血を分け合うくらしを見る（コウモリの写真が出ます）</a><small>AとBは、同じねぐらの仲間。図の赤は、おなかにたまった血</small></div></div></div>
 </div>
 
 <div class="quote-block fade">
@@ -790,6 +829,8 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <p class="body-text fade">囚人のジレンマは教室のパズルではない。冷戦期の核軍拡競争——米ソ両国は「軍縮した方が双方にとって良い」と知っていながら、相手が軍縮しない可能性に怯えて軍拡を続けた。気候変動——どの国も排出削減が全体の利益になると知りつつ、自国だけが削減すれば経済的に不利になることを恐れて動けない。<span class="tip" onclick="toggleTip(this)">共有地の悲劇<span class="tip-box"><strong>共有地の悲劇（Tragedy of the Commons）</strong>1968年にギャレット・ハーディンが提唱。共有資源を個人が合理的に利用すると資源が枯渇する構造。多人数の囚人のジレンマとして理解できる。</span></span>——漁場の乱獲も大気汚染も、同じ構造が作動している。</p>
 
 <div class="img-placeholder fade" style="border-style:solid;"><img src="img_fishing_boat.jpg" alt="夕暮れの海で漁をする漁船のシルエット" loading="lazy" style="width:100%;display:block;"><p class="img-caption">漁場、大気、気候——誰のものでもない資源の上で、各人の合理的選択が積み重なると、資源は枯渇する。</p></div>
+
+<div class="mw"><p class="body-text fade">毎日の道でも、同じことが起きうる。便利な近道ができれば、どの車にとっても、近道を通る方が早い。ところが全員がそうすると、近道がなかったころより、<span class="mk" role="button" tabindex="0" aria-controls="pnj">全員が<span style="white-space:nowrap">遅くなる<i>図</i></span></span>ことがある。1台だけ元の道にもどっても、早くはならない。</p><div class="pn" id="pnj"><img src="/crowds/pic/link/chikamichi.webp" width="800" height="371" alt="上と下の道を、ななめの近道がつないでいる。近道の前後の道に、車がつまっている"><div><b>近道の前と後ろで、車がつまる</b><span>近道の前と後ろは、せまい道だ。みんなが近道を選ぶと、その2つがどちらも混む。1968年に、数学者のブライスが計算で示した。「ブライスのパラドックス」と呼ばれる。</span><a href="/crowds/#chikamichi">近道を開けたり閉じたりして、着くまでの時間を見る</a></div></div></div>
 
 <p class="body-text fade">しかし悲観だけが結論ではない。アクセルロッドのトーナメントが示したのは、<em>関係が繰り返される限り、協力は合理的に成立しうる</em>ということだった。鍵は「未来の影」——次にまた会う可能性が十分にあるとき、裏切りの短期的利益よりも協力の長期的利益を選ぶようになる。エリノア・オストロムの研究は、現実の共同体が国家の介入や市場原理に頼らずとも共有資源を持続可能に管理できることを実証した。</p>
 
@@ -826,7 +867,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="sidebar-block fade"><p class="sidebar-label">Key Number</p><p style="font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:#8b1a1a;line-height:1;margin-bottom:8px;">14</p><p class="sidebar-text">最初の大会に集まった戦略の数。優勝したのは、とても単純な「しっぺ返し」だった。</p></div>
 <div class="sidebar-block fade"><p class="sidebar-label">歴史的背景</p><p class="sidebar-text">囚人のジレンマが生まれた1950年は冷戦が激化した年。RAND研究所は米軍の核戦略を研究する機関であり、ゲーム理論は「敵はどう動くか」を予測する道具として発展した。</p></div>
 <div class="sidebar-block fade"><p class="sidebar-label">作品への登場</p><p class="sidebar-text">映画『ダークナイト』のフェリー場面。<br>TV『ゴールデンボール』の最終ラウンド。<br>小説『三体』の暗黒森林理論。<br>リアリティ番組『Survivor』の戦略論。</p></div>
-<div class="sidebar-block fade"><p class="sidebar-label">関連トピック</p><p class="sidebar-text">— <a href="/loss_aversion" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">損失回避</a><br>— <a href="/framing_effect" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">フレーミング効果</a><br>— <a href="/trolley_problem" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">トロッコ問題</a><br>— <a href="/bystander_effect" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">傍観者効果</a><br>— <a href="/veil_of_ignorance" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">無知のヴェール</a></p></div>
+<div class="sidebar-block fade"><p class="sidebar-label">関連トピック</p><ul class="kt"><li><a href="/loss_aversion/"><i><img src="/assets/top/loss_aversion.webp" alt="" loading="lazy"></i><span>損失回避</span></a></li><li><a href="/framing_effect/"><i><img src="/assets/top/framing_effect.webp" alt="" loading="lazy"></i><span>フレーミング効果</span></a></li><li><a href="/trolley_problem/"><i><img src="/assets/top/trolley_problem.webp" alt="" loading="lazy"></i><span>トロッコ問題</span></a></li><li><a href="/bystander_effect/"><i><img src="/assets/top/bystander_effect.webp" alt="" loading="lazy"></i><span>傍観者効果</span></a></li><li><a href="/veil_of_ignorance/"><i><img src="/assets/top/veil_of_ignorance.webp" alt="" loading="lazy"></i><span>無知のヴェール</span></a></li></ul></div>
 <div class="sidebar-block fade"><p class="sidebar-label">今日の判断を振り返る</p><ul class="sidebar-check"><li>「相手が先にやるなら」と行動を保留した場面はなかったか。</li><li>誰かの裏切りに、必要以上に長く報復を続けていないか。</li><li>「一度きり」と思った場面で、本当にもう会わないのか。</li></ul></div>
 <div class="sidebar-block fade"><p class="sidebar-label">信頼度</p><p class="sidebar-text">利得構造とナッシュ均衡は数学的に厳密。しっぺ返しの優位性はゲームの設計条件に依存する部分がある。</p></div>
 </div></div>
@@ -1026,5 +1067,35 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
 </footer>
 
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// 「図」の絵の置き場所を決める。横の余白が空いていれば横へ、だめなら段落の下のまま
+(function(){
+  var P=[].slice.call(document.querySelectorAll('.pn')),M=document.querySelector('.article-main'),S=document.querySelector('.article-side'),H=0;
+  function clip(e){for(;e&&e!==M;e=e.parentElement)if(getComputedStyle(e).overflowX!=='visible')return true;return false}
+  function lay(){
+    P.forEach(function(p){p.classList.remove('sd');p.style.left=''});
+    var m=M.getBoundingClientRect(),s=S?S.getBoundingClientRect():null;
+    if(s&&s.left>m.right){
+      var low=s.top;[].forEach.call(S.children,function(c){low=Math.max(low,c.getBoundingClientRect().bottom)});
+      P.forEach(function(p){
+        var w=p.parentElement;if(!p.offsetParent||clip(w))return;
+        p.classList.add('sd');p.style.left=(s.left-w.getBoundingClientRect().left)+'px';
+        var r=p.getBoundingClientRect();
+        if(r.top<low+32||r.bottom>M.getBoundingClientRect().bottom){p.classList.remove('sd');p.style.left=''}else low=r.bottom;
+      });
+    }
+    H=M.offsetHeight;
+  }
+  lay();addEventListener('load',lay);addEventListener('resize',lay);
+  if(window.ResizeObserver)new ResizeObserver(function(){if(M.offsetHeight!==H)requestAnimationFrame(lay)}).observe(M);
+  [].forEach.call(document.querySelectorAll('.mk'),function(k){
+    var p=document.getElementById(k.getAttribute('aria-controls'));
+    function on(){p.classList.add('hv')}function off(){p.classList.remove('hv')}
+    k.addEventListener('mouseenter',on);k.addEventListener('mouseleave',off);
+    k.addEventListener('click',function(){on();p.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(off,1500)});
+    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k.click()}});
+  });
+})();
+</script>
 </body>
 </html>

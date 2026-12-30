@@ -267,6 +267,90 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 .credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
 .kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
 </style>
+<style id="kanren">
+.kt{list-style:none;margin:0;padding:0;}.kt li+li{border-top:1px solid #cbbfa6;}
+.kt a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;color:#2b2014;text-decoration:none;font:700 14px/1.6 'Shippori Mincho B1',serif;}
+.kt i{display:block;width:46px;height:46px;}.kt img{width:100%;height:100%;object-fit:contain;display:block;}
+.kt a:hover span,.kt a:focus-visible span{color:#8b1a1a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+</style>
+<style>
+/* 本文の「図」の印と、その絵。ふだんは段落の下、広い画面で横の余白が空いていれば .sd で横に出す */
+.mk{border-bottom:2px solid #17375e;color:#17375e;font-weight:600;cursor:pointer}
+.mk i{display:inline-block;font:700 13px/1 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;background:#17375e;padding:4px 5px;margin-left:5px;vertical-align:3px}
+.tl-desc .mk i,.person-block-desc .mk i,.mis-text .mk i,.diagram-choice-caption .mk i,.step-summary .mk i{font-size:11px;padding:3px 4px;margin-left:4px;vertical-align:1px}
+.mk:hover{background:#dfe7f1}.mk:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.mw{position:relative}
+.pn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 28px;padding:12px;background:#fff;border-left:4px solid #17375e;color:#3d3020;font-family:'Source Serif 4','Hiragino Mincho ProN',serif;font-style:normal;text-align:left;scroll-margin:110px 0 40px}
+.pn img{display:block;width:100%;height:auto;background:#fff}
+.pn b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#1a1208;text-wrap:balance;word-break:auto-phrase}
+.pn span{display:block;font-size:14.5px;line-height:1.7;margin:4px 0 8px}
+.pn a{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;border-bottom:1px solid #17375e;text-decoration:none;word-break:auto-phrase}
+.pn a:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.pn small{display:block;margin-top:8px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#6b5d48}
+.pn.hv{background:#dfe7f1}
+.pn.sd{display:block;position:absolute;top:0;width:240px;margin:0;padding:12px 0 0;background:none;border-left:0;border-top:2px solid #17375e}
+.pn.sd img{margin-bottom:10px;border:1px solid #e0d8c8;box-sizing:border-box}
+.pn.sd.hv{background:#dfe7f1}
+@media(max-width:700px){.pn{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pn b{font-size:16px}.pn span{font-size:14px}}
+</style>
+<style id="nz-slit">.nz{margin:32px 0;}
+.nz svg{display:block;width:100%;height:auto;}
+.nz-waku{border:3px solid #2b2014;padding:3px;background:#fbf6e9;}
+.nz-naka{border:1px solid #2b2014;overflow:hidden;}
+.nz-e{border:1px solid #2b2014;overflow:hidden;background:#fbf6e9;}
+.nz-dai{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:16px;line-height:1.6;color:#2b2014;margin:0;}
+.nz-bun{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:14px;line-height:1.8;color:#4a3a28;margin:0;}
+.nz-shita{padding:14px 4px 0;text-align:center;}
+.nz-bt{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;line-height:1.4;color:#2b2014;background:#f8eedb;border:2px solid #2b2014;padding:10px 18px;min-height:44px;cursor:pointer;border-radius:0;}
+.nz-bt:hover:not(:disabled){background:#f0dfba;}
+.nz-bt:focus-visible{outline:3px solid #c98718;outline-offset:2px;}
+.nz-bt:disabled{opacity:.4;cursor:default;}
+.nz-bt.on,.nz-bt.on:hover:not(:disabled){background:#2b2014;color:#fff6e4;}
+.nz p{text-wrap:balance;word-break:auto-phrase;}
+.nz img{display:block;width:100%;height:auto;}
+.hg{position:relative;}.hg>svg{position:absolute;inset:0;width:100%;height:100%;}
+
+.dl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;}
+.dl2 .nz-dai{margin-top:8px;}
+.nz .dl-shu{border-top:1px solid #a8987c;margin-top:14px;padding-top:12px;text-wrap:pretty;}
+.dl-oki{padding:14px 16px 18px;border-top:1px solid #2b2014;}
+.dl-gyo{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.dl-tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:3px solid #2b2014;}
+.dl-tab.f{grid-template-columns:repeat(2,minmax(0,1fr));}
+.dl-tab button{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;line-height:1.5;color:#2b2014;background:#f3e6cb;border:0;border-right:1px solid #2b2014;min-height:52px;padding:8px 4px;cursor:pointer;border-radius:0;}
+.dl-tab button:last-child{border-right:0;}
+.dl-tab button.on{background:#2b2014;color:#fff6e4;}
+.dl-tab button:focus-visible{outline:3px solid #c98718;outline-offset:-4px;}
+.dl-cv{display:block;width:100%;height:auto;}
+.nz .dl-oki .nz-bun{text-wrap:pretty;}.nz .dl-oki .dl-hen{text-wrap:balance;}
+.dl-kazu{display:flex;justify-content:center;align-items:baseline;gap:8px;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+.dl-kazu b{font-family:'Abril Fatface',serif;font-weight:400;font-size:30px;line-height:1.1;min-width:84px;text-align:right;}
+.dl-g{text-align:center;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;margin:2px 0 0;font-variant-numeric:tabular-nums;}
+.dl-g[hidden]{display:block;visibility:hidden;}.dl-g b{color:#8b1a1a;}
+.nz .dl-hen{text-align:center;min-height:56px;margin:8px 0 4px;font-size:15px;}
+.dl-na{text-align:center;padding:8px 8px 9px;border-top:1px solid #2b2014;border-bottom:1px solid #2b2014;background:#f3e6cb;}
+.dl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;}
+.dl3 canvas{border:1px solid #2b2014;}
+.dl3 p{text-align:center;margin-top:5px !important;}
+.dl-er{font:inherit;display:block;background:#fbf6e9;border:2px solid #2b2014;padding:8px;cursor:pointer;border-radius:0;min-width:0;color:#2b2014;}
+.dl-er:hover{background:#f0dfba;}.dl-er.on,.dl-er.on:hover{background:#2b2014;}.dl-er.on span{color:#fff6e4;}
+.dl-er:focus-visible{outline:3px solid #c98718;outline-offset:2px;}
+.dl-er canvas{border:0;}
+.dl-er span{display:block;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;line-height:1.45;margin-top:7px;color:#2b2014;}
+.dl-nami{display:grid;grid-template-columns:minmax(0,410fr) minmax(0,112fr);}
+.dl-nami canvas+canvas{border-left:2px solid #2b2014;}
+.dl-fuda{position:relative;height:30px;border-top:1px solid #2b2014;}
+.dl-fuda span{position:absolute;top:4px;transform:translateX(-50%);font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;line-height:1.5;color:#2b2014;white-space:nowrap;}
+.dl-tsu{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+.dl-tsu input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;}
+.dl-tsu input::-webkit-slider-runnable-track{height:8px;background:#e6dac2;border:1px solid #2b2014;}
+.dl-tsu input::-moz-range-track{height:6px;background:#e6dac2;border:1px solid #2b2014;}
+.dl-tsu input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:32px;margin-top:-13px;background:#8b1a1a;border:2px solid #2b2014;}
+.dl-tsu input::-moz-range-thumb{width:18px;height:28px;background:#8b1a1a;border:2px solid #2b2014;border-radius:0;}
+.dl-tsu input:focus-visible{outline:3px solid #c98718;outline-offset:2px;}
+.nz .dl-hosoku{border-top:1px solid #cbbfa6;margin-top:16px;padding-top:12px;font-size:14px;text-wrap:pretty;}
+@media(max-width:700px){.dl2{gap:14px 10px;}.dl-oki{padding:12px 10px 16px;}.dl-tab button{font-size:14px;}.dl3{gap:6px;}.dl-er{padding:5px;}.dl-er span{font-size:14px;}.nz .dl-hen{min-height:82px;}.dl-gyo{gap:6px;}.dl-gyo .nz-bt{padding:8px 7px;font-size:14px;}}
+</style>
 </head>
 <body>
 <!-- SLIDE MENU -->
@@ -281,7 +365,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -290,15 +374,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
         <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
         <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
         <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
         <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
         <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
         <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
         <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
         <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
         <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
         <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
         <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
@@ -353,7 +444,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="cover-byline"><span>QUALIA JOURNAL</span><span>PROFILE</span></div>
 </div>
 <div class="cover-right">
-<div class="est-card"><span class="est-label">Est.</span><span class="est-year">1801</span><p class="est-event">トマス・ヤングが光の干渉に関する論文を王立協会に提出。光の波動性を実証した。</p><p class="est-context">同年、ガウスが『整数論の研究』を出版。ピアッツィが初の小惑星ケレスを発見。英愛連合王国が成立。</p></div>
+<div class="est-card"><span class="est-label">Est.</span><span class="est-year">1801</span><p class="est-event">トマス・ヤングが、光の干渉という考えを王立協会で発表。のちに二重スリットと呼ばれる実験の出発点になった。</p><p class="est-context">同年、ガウスが『整数論の研究』を出版。ピアッツィが初の小惑星ケレスを発見。英愛連合王国が成立。</p></div>
 <p class="cover-aside">2002年、Physics World誌の読者投票で<strong>「物理学史上最も美しい実験」</strong>に選出された。</p>
 </div>
 </div>
@@ -388,47 +479,10 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
 <p class="body-text fade">この記事は量子物理学の話だが、最初にひとつだけ言葉を整理しておきたい。この先何度も出てくる<strong>「スリット」</strong>という単語——日本語にすれば「細い切れ込み」だ。薄い板にカッターで縦に切れ目を入れたものを想像してほしい。光や粒子をそのスリットに向けて飛ばし、板の向こう側で何が起きるかを観察する。それがこの実験の基本構造だ。</p>
 
-<!-- スリット構造図: 4パネル（横から＋正面から×2） -->
-<div class="slit-grid fade">
-<div class="slit-panel">
-<p class="slit-panel-title">単スリット — 上から見た図</p>
-<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" style="max-width:140px;height:auto;">
-<rect x="70" y="5" width="12" height="40" fill="#3d3020" rx="1"/>
-<rect x="70" y="75" width="12" height="40" fill="#3d3020" rx="1"/>
-<rect x="72" y="45" width="8" height="30" fill="none" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="3,2"/>
-<text x="100" y="63" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#8b1a1a">穴</text>
-</svg>
-<p class="slit-panel-sub">板に切れ込みが1本</p>
-</div>
-<div class="slit-panel">
-<p class="slit-panel-title">単スリット — 正面から見ると</p>
-<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" style="max-width:140px;height:auto;">
-<rect x="30" y="5" width="100" height="110" fill="#e0d8c8" rx="2"/>
-<rect x="76" y="20" width="8" height="80" fill="#faf8f3" stroke="#8b1a1a" stroke-width="1" stroke-dasharray="3,2"/>
-</svg>
-<p class="slit-panel-sub">中央に縦長の隙間</p>
-</div>
-<div class="slit-panel">
-<p class="slit-panel-title">二重スリット — 上から見た図</p>
-<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" style="max-width:140px;height:auto;">
-<rect x="70" y="5" width="12" height="25" fill="#3d3020" rx="1"/>
-<rect x="70" y="42" width="12" height="36" fill="#3d3020" rx="1"/>
-<rect x="70" y="90" width="12" height="25" fill="#3d3020" rx="1"/>
-<rect x="72" y="30" width="8" height="12" fill="none" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="3,2"/>
-<rect x="72" y="78" width="8" height="12" fill="none" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="3,2"/>
-</svg>
-<p class="slit-panel-sub">板に切れ込みが2本</p>
-</div>
-<div class="slit-panel">
-<p class="slit-panel-title">二重スリット — 正面から見ると</p>
-<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" style="max-width:140px;height:auto;">
-<rect x="30" y="5" width="100" height="110" fill="#e0d8c8" rx="2"/>
-<rect x="62" y="20" width="8" height="80" fill="#faf8f3" stroke="#8b1a1a" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="90" y="20" width="8" height="80" fill="#faf8f3" stroke="#8b1a1a" stroke-width="1" stroke-dasharray="3,2"/>
-</svg>
-<p class="slit-panel-sub">縦長の隙間が左右に2つ</p>
-</div>
-</div>
+<div class="nz fade" id="nz-slit-01"><div class="dl2">
+<div><div class="nz-e hg"><picture><source media="(max-width:700px)" srcset="./fig_k-1-s.webp"><img src="./fig_k-1-p.webp" width="1040" height="688" alt="懐中電灯の光が、細い切れ込みが1本ある板に当たり、向こうの机に光のすじが1本のびる"></picture><svg viewBox="0 0 260 172" aria-hidden="true"><text x="84" y="38" text-anchor="middle" font-family="'Shippori Mincho B1',serif" font-weight="700" font-size="17" fill="#2b2014" stroke="#fbf6e9" stroke-width="4.08" stroke-linejoin="round" paint-order="stroke" >切れ込み</text><path d="M84 44L122 62" stroke="#2b2014" stroke-width="1.8" fill="none"/></svg></div><p class="nz-dai">単スリット</p><p class="nz-bun">切れ込みが1本。</p></div>
+<div><div class="nz-e hg"><picture><source media="(max-width:700px)" srcset="./fig_k-2-s.webp"><img src="./fig_k-2-p.webp" width="1040" height="688" alt="同じ板に切れ込みが2本。向こうの机に、光のすじが2本のびる"></picture><svg viewBox="0 0 260 172" aria-hidden="true"><text x="84" y="38" text-anchor="middle" font-family="'Shippori Mincho B1',serif" font-weight="700" font-size="17" fill="#2b2014" stroke="#fbf6e9" stroke-width="4.08" stroke-linejoin="round" paint-order="stroke" >切れ込み</text><path d="M84 44L122 62" stroke="#2b2014" stroke-width="1.8" fill="none"/></svg></div><p class="nz-dai">二重スリット</p><p class="nz-bun">切れ込みが2本、すぐ近くにならぶ。</p></div>
+</div><p class="nz-bun dl-shu">机の上の黄色いすじが、切れ込みを通りぬけた光。形がわかるように、切れ込みを太く描いた。このくらい太いと、光はほぼまっすぐ進む。不思議なことが起きるのは、もっとずっと細くした時だ。</p></div>
 
 <p class="body-text fade">1672年、アイザック・ニュートンはプリズムで太陽光を分解し、光は小さな粒子の流れだと主張した。光が直進すること、鋭い影を作ることが根拠だった。当時の物理学界ではこの<strong>「粒子説」</strong>がほぼ定説になった。ニュートンの権威が絶大だったからだ。</p>
 
@@ -440,9 +494,9 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="person-block-body"><p class="person-block-name">トマス・ヤング</p><p class="person-block-role">Thomas Young (1773–1829)</p><p class="person-block-desc">イギリスの博学者。医師、物理学者、エジプト学者。1801年に光の干渉現象を王立協会に報告し、ニュートンの粒子説に挑戦した。ロゼッタ・ストーンの解読にも貢献。「世界で最後の万能人」と呼ばれることがある。</p></div>
 </div>
 
-<p class="body-text fade">1801年、ヤングは暗室に太陽光を引き込み、極めて細い隙間を2本並べた板に通した。壁に映ったのは2本の光の帯ではなかった。明暗の縞模様——<span class="tip" onclick="toggleTip(this)"><em>干渉</em><span class="tip-box"><strong>干渉</strong>　2つの波が重なり合って強め合い・打ち消し合いが起きる現象。</span></span>縞と呼ばれるパターンだった。これは光が波でなければ説明できない現象だった。</p>
+<p class="body-text fade">1801年、ヤングは王立協会で、光は波であり、重なると強め合ったり打ち消し合ったりすると説いた。1803年には、その証拠を見せている。暗い部屋の窓に小さな穴を開け、差しこむ太陽光の中に、幅1ミリに満たない細い紙を立てた。紙の両側を回りこんだ光は、影の中に明暗の縞を作った。片側の光をさえぎると、縞は消えた。——<span class="tip" onclick="toggleTip(this)"><em>干渉</em><span class="tip-box"><strong>干渉</strong>　2つの波が重なり合って強め合い・打ち消し合いが起きる現象。</span></span>縞と呼ばれるパターンだった。2つのすき間を使う形は、1807年に本になった講義で語られている。</p>
 
-<p class="body-text fade">ヤングの発見は当初、ほとんど無視された。エディンバラ・レビュー誌の匿名書評はヤングを「無知で横柄」と切り捨てた。ニュートンに逆らうことは、当時のイギリスでは異端に近かった。しかし、光が干渉するという事実は消えなかった。波でなければ説明がつかないからだ。</p>
+<p class="body-text fade">ヤングの発見は当初、ほとんど無視された。エディンバラ・レビュー誌の匿名書評は、ヤングの論文を「どんな種類の価値もない」と切り捨てた。ニュートンに逆らうことは、当時のイギリスでは異端に近かった。しかし、光が干渉するという事実は消えなかった。波でなければ説明がつかないからだ。</p>
 
 <p class="body-text fade">それから160年あまり。ファインマンは、この実験を量子力学の講義のはじめに置いた。</p>
 
@@ -471,21 +525,17 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
 <p class="body-text fade">量子力学の前に、まず馴染みのある水面の波で<span class="tip" onclick="toggleTip(this)">回折<span class="tip-box"><strong>回折</strong>　波が隙間を通過した先で扇状に広がる現象。</span></span>と干渉の仕組みを見ておこう。狭いスリットを通った波は扇状に広がる。スリットが2つあれば、2つの扇形の波が重なり——場所によって強め合い、打ち消し合いが起きる。</p>
 
-<p class="body-text fade">下のシミュレーションで、①と②を切り替えてみてほしい。波長スライダーで波の細かさも変えられる。下段のグラフは右端のスクリーン位置での波の強さを示している。</p>
+<p class="body-text fade">下のシミュレーションで、①と②を切り替えてみてほしい。つまみで、波の長さも変えられる。右はしには、スクリーンの所で水がどれだけゆれるかを出した。</p>
 
-<div class="ix-wrap fade" id="waveSimWrap">
-<div class="ix-header"><span class="ix-hl">✦ Interactive / 水面の波と干渉縞</span></div>
-<div class="ix-body">
-<div class="ix-tabs"><div class="ix-tab active" onclick="setWaveMode(0)">① 単スリット</div><div class="ix-tab" onclick="setWaveMode(1)">② 二重スリット</div></div>
-<div style="background:#0a1628;border-radius:4px;overflow:hidden;position:relative;aspect-ratio:3/2;"><canvas id="waveCanvas" style="width:100%;height:100%;display:block;"></canvas></div>
-<div style="margin-top:12px;font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:600;color:#5a9a8a;margin-bottom:3px;letter-spacing:.06em;">⚡ 瞬時値（リアルタイム）</div>
-<div style="background:#0a1620;border-radius:4px 4px 0 0;overflow:hidden;border-bottom:1px solid #1a2a3a;"><canvas id="waveGraphRT" style="width:100%;height:40px;display:block;"></canvas></div>
-<div style="font-family:'Source Sans 3',sans-serif;font-size:10px;font-weight:600;color:#7a8aaa;margin:0;padding:4px 0 3px;letter-spacing:.06em;">📊 時間平均するとこうなる</div>
-<div style="background:#0a1628;border-radius:0 0 4px 4px;overflow:hidden;"><canvas id="waveGraphTH" style="width:100%;height:60px;display:block;"></canvas></div>
-<div class="ix-slider-row"><span class="ix-slider-label">波長</span><input type="range" class="ix-slider" id="waveSlider" min="8" max="32" value="12"><span class="ix-slider-val" id="waveSliderVal">12</span></div>
-<p class="ix-note">各スリットを1つの点波源として近似し、壁での反射は省略している。干渉パターンの形は実際の水面波と一致するが、細部は簡略化されている。</p>
-</div>
-</div>
+<div class="nz nz-waku fade" id="nz-slit-02"><div class="nz-naka">
+<div class="dl-tab f"><button type="button" class="on" id="nm1" aria-pressed="true">① 単スリット</button><button type="button" id="nm2" aria-pressed="false">② 二重スリット</button></div>
+<p class="nz-bun dl-na" style="border-top:0">真上から見た水面<br>明るい所が波の山、暗い所が谷</p>
+<div class="dl-nami"><canvas id="nmE" class="dl-cv" width="820" height="600" style="aspect-ratio:410/300" role="img" aria-label="左から来た波が、板のスリットを通って広がる"></canvas><canvas id="nmG" class="dl-cv" width="224" height="600" style="aspect-ratio:112/300" role="img" aria-label="スクリーンの所の、水のゆれの大きさ"></canvas></div>
+<div class="dl-fuda"><span style="left:11%">来る波</span><span style="left:25%">板</span><span style="left:67%">スクリーン</span><span style="left:89%">水のゆれ</span></div>
+<div class="dl-oki"><p class="nz-bun dl-hen" id="nmB" style="margin-top:0;min-height:82px"></p>
+<label class="dl-tsu">短い波<input type="range" id="nmS" min="10" max="36" value="16" aria-label="波の長さ">長い波</label>
+<p class="nz-bun dl-hosoku">右はしの線は、スクリーンの所の水の動き。水色の幅が広いほど、大きくゆれる。はね返る波は、省いた。</p></div>
+</div></div>
 
 <hr class="art-rule">
 
@@ -494,49 +544,16 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <h2 class="fade">あなたの予想</h2>
 <p class="body-text fade">水面の波の話から、<strong>粒子</strong>の話に移る。電子を1個ずつ発射したらどうなるのか。波ではなく、砂粒のように1つずつ飛んでいく小さな存在だ。</p>
 
-<div class="ix-wrap fade" id="quizWrap">
-<div class="ix-header"><span class="ix-hl">✦ Question / あなたの予想</span></div>
-<div class="ix-body">
-<p class="ix-desc"><strong>まず、スリットが1つの場合。</strong>粒子を1個ずつ発射すると、検出スクリーンに1つずつ光点として到達する。</p>
-<div class="quiz-svg-wrap">
-<svg width="400" height="110" viewBox="0 0 400 110" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
-<circle cx="40" cy="55" r="8" fill="#8b1a1a" opacity=".8"/>
-<line x1="48" y1="55" x2="170" y2="55" stroke="#8b1a1a" stroke-width="1" stroke-dasharray="4,3" opacity=".5"/>
-<rect x="172" y="15" width="8" height="25" fill="#3d3020"/><rect x="172" y="70" width="8" height="25" fill="#3d3020"/>
-<rect x="173" y="40" width="6" height="30" fill="none" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="3,2"/>
-<g opacity=".3"><line x1="180" y1="55" x2="350" y2="30" stroke="#4a7ab5" stroke-width=".8"/><line x1="180" y1="55" x2="350" y2="55" stroke="#4a7ab5" stroke-width="1.2"/><line x1="180" y1="55" x2="350" y2="80" stroke="#4a7ab5" stroke-width=".8"/></g>
-<rect x="350" y="15" width="5" height="80" fill="#c8d8e8" opacity=".35"/>
-<text x="40" y="102" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090">発射源</text>
-<text x="176" y="102" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090">スリット板</text>
-<text x="353" y="102" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#b0a090">スクリーン</text>
-</svg>
-</div>
-<p style="font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:600;color:#7a6a55;margin:12px 0 4px;">スクリーンにできる模様（粒子 数万発後）:</p>
-<div style="background:#080c14;border-radius:4px;overflow:hidden;padding:8px;"><canvas id="singleSlitCanvas" style="width:100%;height:72px;display:block;"></canvas></div>
-<p class="ix-desc" style="margin-top:14px;">中央に1つの山ができる——回折パターンだ。砂粒をばらまいたような、直感どおりの結果。</p>
-
-<div class="quiz-divider"></div>
-
-<p class="ix-desc"><strong>では、スリットを2つにしたら？</strong>何千発も撃った後、スクリーンにはどんな模様ができるだろうか。</p>
-<div class="quiz-svg-wrap">
-<svg width="400" height="110" viewBox="0 0 400 110" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
-<circle cx="40" cy="55" r="8" fill="#8b1a1a" opacity=".8"/>
-<line x1="48" y1="55" x2="170" y2="55" stroke="#8b1a1a" stroke-width="1" stroke-dasharray="4,3" opacity=".5"/>
-<rect x="172" y="15" width="8" height="18" fill="#3d3020"/><rect x="172" y="45" width="8" height="20" fill="#3d3020"/><rect x="172" y="77" width="8" height="18" fill="#3d3020"/>
-<rect x="173" y="33" width="6" height="12" fill="none" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="3,2"/>
-<rect x="173" y="65" width="6" height="12" fill="none" stroke="#8b1a1a" stroke-width="1.5" stroke-dasharray="3,2"/>
-<rect x="350" y="15" width="5" height="80" fill="#c8d8e8" opacity=".35"/>
-<text x="353" y="60" text-anchor="middle" font-family="'Playfair Display',serif" font-size="28" fill="#8b1a1a" font-weight="700">?</text>
-</svg>
-</div>
-<div class="quiz-options" id="quizOptions">
-<div class="quiz-opt" onclick="selectQuiz(this,'A')"><p class="quiz-opt-label">A</p><svg width="100" height="48" viewBox="0 0 100 48"><rect width="100" height="48" fill="#080c14" rx="3"/><rect x="30" y="4" width="8" height="40" fill="#4a7ab5" opacity=".7" rx="2"/><rect x="62" y="4" width="8" height="40" fill="#4a7ab5" opacity=".7" rx="2"/></svg><p class="quiz-opt-text">2本の帯</p></div>
-<div class="quiz-opt" onclick="selectQuiz(this,'B')"><p class="quiz-opt-label">B</p><svg width="100" height="48" viewBox="0 0 100 48"><rect width="100" height="48" fill="#080c14" rx="3"/><ellipse cx="50" cy="24" rx="24" ry="18" fill="#4a7ab5" opacity=".6"/></svg><p class="quiz-opt-text">1つの大きな山</p></div>
-<div class="quiz-opt" onclick="selectQuiz(this,'C')"><p class="quiz-opt-label">C</p><svg width="100" height="48" viewBox="0 0 100 48"><rect width="100" height="48" fill="#080c14" rx="3"/><rect x="14" y="8" width="4" height="32" fill="#4a7ab5" opacity=".4" rx="1"/><rect x="24" y="4" width="4" height="40" fill="#4a7ab5" opacity=".6" rx="1"/><rect x="34" y="6" width="4" height="36" fill="#4a7ab5" opacity=".5" rx="1"/><rect x="44" y="2" width="6" height="44" fill="#4a7ab5" opacity=".8" rx="1"/><rect x="56" y="6" width="4" height="36" fill="#4a7ab5" opacity=".5" rx="1"/><rect x="66" y="4" width="4" height="40" fill="#4a7ab5" opacity=".6" rx="1"/><rect x="76" y="8" width="4" height="32" fill="#4a7ab5" opacity=".4" rx="1"/></svg><p class="quiz-opt-text">縞模様</p></div>
-</div>
-<div class="quiz-result" id="quizResult"><p id="quizMsg"></p><p>答えはまだ言わない。次のシミュレーションで自分の目で確かめてほしい。</p><button class="quiz-reset" onclick="resetQuiz()">選び直す</button></div>
-</div>
-</div>
+<div class="nz nz-waku fade" id="nz-slit-03"><div class="nz-naka">
+<div class="hg"><picture><source media="(max-width:700px)" srcset="./fig_d-1-s.webp"><img src="./fig_d-1-p.webp" width="1342" height="774" alt="左に電子の銃、まん中に縦のスリットが1本ある金色の板、右に暗いスクリーン"></picture><svg viewBox="0 22 520 300" aria-hidden="true"><text x="120" y="118" text-anchor="middle" font-family="'Shippori Mincho B1',serif" font-weight="700" font-size="21" fill="#2b2014" stroke="#fbf6e9" stroke-width="5.04" stroke-linejoin="round" paint-order="stroke" >電子の銃</text><text x="232" y="313" text-anchor="middle" font-family="'Shippori Mincho B1',serif" font-weight="700" font-size="21" fill="#2b2014" stroke="#fbf6e9" stroke-width="5.04" stroke-linejoin="round" paint-order="stroke" >スリット1本</text><text x="398" y="41" text-anchor="middle" font-family="'Shippori Mincho B1',serif" font-weight="700" font-size="18" fill="#2b2014" stroke="#fbf6e9" stroke-width="4.32" stroke-linejoin="round" paint-order="stroke" >スクリーン</text></svg></div>
+<div class="dl-oki"><p class="nz-dai">まず、スリットが1つの場合</p><p class="nz-bun">左の銃から、電子を1個ずつ飛ばす。まん中の板のスリットを通った電子だけが、右のスクリーンに届く。電子が当たった所は、点になって光る。</p><p class="nz-bun">銃の窓で光っているのは、電子を出す熱い線。装置は本当は、空気をぬいた箱の中にある。手前の壁とふたを外して描いた。</p></div>
+<canvas id="ysT" class="dl-cv" width="1040" height="380" style="aspect-ratio:520/190;border-top:1px solid #2b2014" role="img" aria-label="まん中に点が集まった、1つの山"></canvas>
+<div class="dl-oki"><p class="nz-bun">スクリーンを正面から見た所。5,000個が届くと、1つの山になる。山は、スリットの幅よりずっと広い。細いスリットを通った電子は、まっすぐ進むだけでなく、左右へ広がって届くからだ。</p></div>
+<div class="hg" style="border-top:3px solid #2b2014"><picture><source media="(max-width:700px)" srcset="./fig_d-2-s.webp"><img src="./fig_d-2-p.webp" width="1342" height="774" alt="同じ装置。板のスリットが2本になった"></picture><svg viewBox="0 22 520 300" aria-hidden="true"><text x="232" y="313" text-anchor="middle" font-family="'Shippori Mincho B1',serif" font-weight="700" font-size="21" fill="#2b2014" stroke="#fbf6e9" stroke-width="5.04" stroke-linejoin="round" paint-order="stroke" >スリット2本</text><text x="396" y="152" text-anchor="middle" font-family="'Shippori Mincho B1',serif" font-weight="700" font-size="58" fill="#2b2014" stroke="#fbf6e9" stroke-width="13.92" stroke-linejoin="round" paint-order="stroke" >？</text></svg></div>
+<div class="dl-oki"><p class="nz-dai">では、スリットを2つにしたら？</p><p class="nz-bun">何千個も飛ばしたあと、スクリーンにはどんな模様ができるだろうか。</p>
+<div class="dl3"><button type="button" class="dl-er" id="ysAb" aria-pressed="false"><canvas id="ysA" class="dl-cv" width="300" height="168" style="aspect-ratio:150/84"></canvas><span>A　2本の帯</span></button><button type="button" class="dl-er" id="ysBb" aria-pressed="false"><canvas id="ysB" class="dl-cv" width="300" height="168" style="aspect-ratio:150/84"></canvas><span>B　1つの山</span></button><button type="button" class="dl-er" id="ysCb" aria-pressed="false"><canvas id="ysC" class="dl-cv" width="300" height="168" style="aspect-ratio:150/84"></canvas><span>C　縞模様</span></button></div>
+<p class="nz-bun dl-hen" id="ysH" aria-live="polite" style="margin-top:14px;min-height:108px">1つ選んでみよう。</p><p class="nz-bun dl-hosoku" id="ysO" style="visibility:hidden">Aは、電子がまっすぐ進むとした時の絵。帯の太さと間隔は、見えるように大きくした。BとCは、上の1つの山と同じ広がりで、計算して描いた。</p></div>
+</div></div>
 
 <hr class="art-rule">
 
@@ -545,29 +562,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <h2 class="fade">二重スリット実験</h2>
 <p class="body-text fade">粒子を1個ずつ発射し、スクリーンに到達する様子をリアルタイムで観察する。最初の数十発はランダムに見える。100発、200発と溜まっていくうちに、パターンが浮かび上がるかどうか——そこに注目してほしい。</p>
 
-<div class="ix-wrap fade" id="simWrap">
-<div class="ix-header"><span class="ix-hl">✦ Interactive / 二重スリット実験</span><span class="ix-sub" id="simCounter">0 / 2000</span></div>
-<div class="ix-body">
-<div class="sim-controls"><div class="sim-btn active" onclick="setSimMode(0)">① 単スリット</div><div class="sim-btn" onclick="setSimMode(1)">② 二重スリット</div><div class="sim-btn" onclick="setSimMode(2)">③ 観測あり</div></div>
-<div class="sim-canvas-wrap" style="aspect-ratio:580/340;"><canvas id="simTopCanvas" style="width:100%;height:100%;display:block;"></canvas></div>
-<div style="font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:600;color:#7a6a55;margin:10px 0 4px;">検出スクリーン — 正面図</div>
-<div class="sim-screen-wrap" style="aspect-ratio:580/220;"><canvas id="simScreenCanvas" style="width:100%;height:100%;display:block;"></canvas><span class="sim-screen-label">正面図</span><div class="sim-corner tl"></div><div class="sim-corner tr"></div><div class="sim-corner bl"></div><div class="sim-corner br"></div></div>
-<div class="sim-action">
-<button class="sim-start" id="simStartBtn" onclick="toggleSim()">▶ 発射開始</button>
-<button class="sim-reset" onclick="resetSim()">リセット</button>
-<span class="sim-count" id="simCountLabel">粒子: 0</span>
-<div style="flex:1;"></div>
-<div class="ix-slider-row" style="flex:1;min-width:150px;margin:0;"><span class="ix-slider-label">速度</span><input type="range" class="ix-slider" id="simSpeedSlider" min="1" max="10" value="3"></div>
-</div>
-<p class="ix-note" id="simNote" style="display:none;"></p>
-<div class="sim-theory"><p class="sim-theory-head">参考: 粒子が蓄積するとこうなる（理論分布）</p>
-<div class="sim-theory-row">
-<div class="sim-theory-card active" id="thCard0"><canvas id="thCanvas0" width="200" height="56"></canvas><p class="sim-theory-label">① 回折パターン</p></div>
-<div class="sim-theory-card" id="thCard1"><canvas id="thCanvas1" width="200" height="56"></canvas><p class="sim-theory-label">② 干渉縞</p></div>
-<div class="sim-theory-card" id="thCard2"><canvas id="thCanvas2" width="200" height="56"></canvas><p class="sim-theory-label">③ 干渉なし</p></div>
-</div></div>
-</div>
-</div>
+<div class="nz nz-waku fade" id="nz-slit-04"><div class="nz-naka">
+<div class="dl-tab" role="tablist"><button type="button" role="tab" id="dsT0" class="on" aria-selected="true">① スリット1本</button><button type="button" role="tab" id="dsT1" aria-selected="false">② スリット2本</button><button type="button" role="tab" id="dsT2" aria-selected="false">③ 2本＋観察</button></div>
+<canvas id="dsE" class="dl-cv" width="1040" height="600" style="aspect-ratio:520/300;background:#e6e8dc" role="img" aria-label="電子の銃と、スリットが1本の板と、光るスクリーン"></canvas>
+<p class="nz-bun dl-na">真上から見た所。紫の霧は、飛んでいる1個の電子<br><strong id="dsO"></strong></p>
+<canvas id="dsU" class="dl-cv" width="1040" height="300" style="aspect-ratio:520/150;background:#f6f1e2" role="img" aria-label="電子の波が、銃から出て、板のスリットを通って広がり、スクリーンに届く"></canvas>
+<p class="nz-bun dl-na">スクリーンを正面から見た所<br>上の図の上のほうが、ここでは左になる</p>
+<canvas id="dsM" class="dl-cv" width="1040" height="508" style="aspect-ratio:520/254;background:#fbf6e9" role="img" aria-label="届いた電子の点と、場所ごとの数の棒"></canvas>
+<div class="dl-oki">
+<p class="dl-kazu">届いた電子<b id="dsN">0</b>個</p><p class="dl-g" id="dsG" hidden></p>
+<p class="nz-bun dl-hen" id="dsB" aria-live="polite"></p>
+<div class="dl-gyo"><button type="button" class="nz-bt" id="ds1">1個 飛ばす</button><button type="button" class="nz-bt on" id="dsT">どんどん飛ばす</button><button type="button" class="nz-bt" id="dsR">はじめから</button></div>
+<div class="dl-shu"><p class="nz-dai" style="text-align:center">3つの結果をくらべる</p><div class="dl3"><div><canvas id="dsK0" class="dl-cv" width="300" height="140" style="aspect-ratio:150/70"></canvas><p class="nz-bun">① 1本<br><span id="dsL0">まだ</span></p></div><div><canvas id="dsK1" class="dl-cv" width="300" height="140" style="aspect-ratio:150/70"></canvas><p class="nz-bun">② 2本<br><span id="dsL1">まだ</span></p></div><div><canvas id="dsK2" class="dl-cv" width="300" height="140" style="aspect-ratio:150/70"></canvas><p class="nz-bun">③ 観察<br><span id="dsL2">まだ</span></p></div></div></div>
+<p class="nz-bun dl-hosoku"><strong>なぜ、粒ではなく霧なのか。</strong>飛んでいる1個の電子は、「今ここにある」と言えない。わかるのは、どこで見つかりやすいかだけ。霧の濃い所ほど、見つかりやすい。すじに分かれても、電子は1個。スクリーンでは、1つの点になる。霧そのものが目に見えるわけではない。</p>
+<p class="nz-bun dl-hosoku"><strong>「観察する機械」は、光を当てて見るカメラ。</strong>電子に当たってはね返った光が、左と右のどちらから来たかを記録する。記録を人が見なくても、縞は消える。物理学者ファインマンが説明に使った実験のしくみで、カメラの形はこの記事で考えた。</p>
+<p class="nz-bun dl-hosoku"><strong>点は、計算で出した物。</strong>2013年にアメリカで行われた実験の寸法を使い、式どおりの確率で場所を決めている。本物のスリットは、幅が1万分の1ミリもない。見えるように、大きく描いた。</p>
+</div></div></div>
 
 <hr class="art-rule">
 
@@ -584,11 +594,12 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="step-card open" id="sc1"><div class="step-hd" onclick="tog(1)"><div class="step-nb">1</div><div class="step-tw"><div class="step-title">波の回折</div><div class="step-sub">狭い隙間が波を生む</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>波が狭い隙間を通ると扇状に広がる。隙間の幅が波長と同程度のとき、この効果は顕著になる。</p></div></div>
 <div class="step-card" id="sc2"><div class="step-hd" onclick="tog(2)"><div class="step-nb">2</div><div class="step-tw"><div class="step-title">干渉</div><div class="step-sub">2つの波が出会うとき</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>2つのスリットを通った波が重なり合うと、<strong>強め合い</strong>（山と山が重なる）と<strong>打ち消し合い</strong>（山と谷が重なる）が交互に起きる。これが干渉縞だ。</p></div></div>
 <div class="step-card" id="sc3"><div class="step-hd" onclick="tog(3)"><div class="step-nb">3</div><div class="step-tw"><div class="step-title">粒子の波動性</div><div class="step-sub">電子にも波長がある</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>1924年、ルイ・ド・ブロイは電子などの粒子も波としての性質を持つと仮説を立てた。<span class="tip" onclick="toggleTip(this)">ド・ブロイ波<span class="tip-box"><strong>ド・ブロイ波</strong>　物質（電子など）が持つ波動性。波長はプランク定数÷運動量。</span></span>の波長はプランク定数÷運動量で決まる。電子1個でも、波動関数が2つのスリットを同時に通過し、自分自身と干渉する。</p></div></div>
-<div class="step-card" id="sc4"><div class="step-hd" onclick="tog(4)"><div class="step-nb">4</div><div class="step-tw"><div class="step-title">観測の効果</div><div class="step-sub">情報が残ると縞は消える</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>スリット近くに検出器を置いて「どちらを通ったか」を記録すると、干渉縞は消える。検出器を置いても電源を入れなければ消えない。記録を即座に消去しても縞は復活する。問題は「意識」ではなく「情報が環境に残るかどうか」——これを物理学者は<span class="tip" onclick="toggleTip(this)">デコヒーレンス<span class="tip-box"><strong>デコヒーレンス</strong>　量子系が環境と相互作用して重ね合わせ状態が失われる過程。</span></span>と呼ぶ。</p></div></div>
+<div class="step-card" id="sc4"><div class="step-hd" onclick="tog(4)"><div class="step-nb">4</div><div class="step-tw"><div class="step-title">観測の効果</div><div class="step-sub">情報が残ると縞は消える</div></div><div class="step-arr">▼</div></div><div class="step-body"><p>スリット近くに検出器を置いて「どちらを通ったか」を記録すると、干渉縞は消える。検出器を置いても電源を入れなければ消えない。記録を消す実験もある。消しただけでは、全体の模様に縞は戻らない。記録を消した時の結果ごとに粒を選び分けると、かくれていた縞が見えてくる。問題は「意識」ではなく「情報が環境に残るかどうか」——これを物理学者は<span class="tip" onclick="toggleTip(this)">デコヒーレンス<span class="tip-box"><strong>デコヒーレンス</strong>　量子系が環境と相互作用して重ね合わせ状態が失われる過程。</span></span>と呼ぶ。</p></div></div>
 <div class="step-summary"><p>波は回折で広がり、干渉で縞を作る。粒子もまた波であり——しかし「どちらを通ったか」の情報が世界のどこかに残った瞬間、波の振る舞いは消える。</p></div>
 </div>
 
-<p class="body-text fade">1989年、日立製作所の外村彰は、電子を1個ずつ発射する実験の映像を撮影した。最初の数十発はスクリーン上にランダムな点が散らばるだけ。数百発で、うっすらと規則的なパターンが浮かぶ。そして数千発に達すると、くっきりとした縞模様が完成する。1個1個は粒子として到達するのに、全体としては波の干渉パターンを描く。この映像は<a href="https://www.hitachi.co.jp/rd/research/materials/quantum/doubleslit/index.html" target="_blank" rel="noopener">日立のウェブサイト</a>で公開されている。</p>
+<div class="mw"><p class="body-text fade">1989年、日立製作所の外村彰は、<span class="mk" role="button" tabindex="0" aria-controls="pn1"><span style="white-space:nowrap">電子<i>図</i></span></span>を1個ずつ発射する実験の映像を撮影した。最初の数十発はスクリーン上にランダムな点が散らばるだけ。3,000個ほどで、うっすらと縞が見えはじめる。そして数万個に達すると、くっきりとした縞模様が完成する。この実験では、2本のすき間のかわりに、ごく細い線の両側を電子が通る道具を使った。2つの道の波が重なるところは同じだ。1個1個は粒子として到達するのに、全体としては波の干渉パターンを描く。この映像は<a href="https://www.hitachi.co.jp/rd/research/materials/quantum/doubleslit/index.html" target="_blank" rel="noopener">日立のウェブサイト</a>で公開されている。</p>
+<div class="pn" id="pn1"><img src="/particles/pic/link/denshi.webp" width="640" height="400" alt="原子の芯のまわりに、電子が霧のように広がる絵"><div><b>原子の中でも、電子は1か所に決まらない</b><span>芯のまわりに、霧のように広がっている。白く光るのは、電子が見つかる場所の例。</span><a href="/particles/#denshi">霧のように広がる電子を、動く絵で見る</a></div></div></div>
 
 <hr class="art-rule">
 
@@ -599,7 +610,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="timeline fade">
 <div class="tl-item"><div class="tl-dot"></div><p class="tl-year">1672</p><p class="tl-title">ニュートンの粒子説</p><p class="tl-desc">プリズム実験で光のスペクトルを分離。光は粒子だと主張。</p></div>
 <div class="tl-item"><div class="tl-dot"></div><p class="tl-year">1678</p><p class="tl-title">ホイヘンスの波動説</p><p class="tl-desc">『光についての論考』で光は波だと主張。</p></div>
-<div class="tl-item highlight"><div class="tl-dot"></div><p class="tl-year">1801</p><p class="tl-title">ヤングの干渉実験</p><p class="tl-desc">光の干渉を実証。王立協会への報告。</p></div>
+<div class="tl-item highlight"><div class="tl-dot"></div><p class="tl-year">1801</p><p class="tl-title">ヤング、光の干渉を発表</p><p class="tl-desc">王立協会で発表。1803年に、細い紙を使った実験で示した。</p></div>
 <div class="tl-item"><div class="tl-dot"></div><p class="tl-year">1865</p><p class="tl-title">マクスウェルの電磁波理論</p><p class="tl-desc">光は電磁波であることを理論的に予言。</p></div>
 <div class="tl-item"><div class="tl-dot"></div><p class="tl-year">1905</p><p class="tl-title">アインシュタインの光量子仮説</p><p class="tl-desc">光電効果の説明のため、光はエネルギーの塊（光子）でもあると提唱。</p></div>
 <div class="tl-item"><div class="tl-dot"></div><p class="tl-year">1924</p><p class="tl-title">ド・ブロイの物質波</p><p class="tl-desc">電子などの粒子にも波長があると予言。</p></div>
@@ -644,7 +655,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="ref-item fade"><div class="ref-meta"><span class="ref-type">記事</span><span class="ref-year">2002</span></div><p class="ref-title"><a href="https://physicsworld.com/a/the-double-slit-experiment/" target="_blank" rel="noopener">The double-slit experiment</a></p><p class="ref-author">Peter Rodgers — <em>Physics World</em></p><p class="ref-desc">「最も美しい実験」に選ばれた際の特集記事。</p></div>
 </div>
 
-<div class="note-box fade"><strong>📌 この記事について</strong><br>二重スリット実験の結果は1801年以来繰り返し再現されており、実験事実として争いはない。量子力学の「解釈」には複数の立場があり議論が続いている。この記事では解釈の詳細に深入りせず、実験結果と主流の物理学的説明に基づいて記述した。</div>
+<div class="note-box fade"><strong>📌 この記事について</strong><br>二重スリット実験の結果は19世紀から繰り返し確かめられており、実験事実として争いはない。量子力学の「解釈」には複数の立場があり議論が続いている。この記事では解釈の詳細に深入りせず、実験結果と主流の物理学的説明に基づいて記述した。</div>
 
 <div class="signature fade">e. Tamaki</div>
 
@@ -656,8 +667,8 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="sidebar-block fade"><p class="sidebar-label">Key Number</p><p style="font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:#8b1a1a;line-height:1;margin-bottom:8px;">2002</p><p class="sidebar-text">Physics World誌の読者投票で「物理学史上最も美しい実験」に選出された年。</p></div>
 <div class="sidebar-block fade"><p class="sidebar-label">歴史的背景</p><p class="sidebar-text">光は波か粒子か——ニュートンとホイヘンスの論争は300年以上続き、<strong>「どちらでもある」</strong>という量子力学的な回答に辿り着いた。</p></div>
 <div class="sidebar-block fade"><p class="sidebar-label">作品への登場</p><p class="sidebar-text">映画『インターステラー』（2014）、『タイムライン』（1999）、『What the Bleep Do We Know!?』（2004）など。</p></div>
-<div class="sidebar-block fade"><p class="sidebar-label">関連トピック</p><p class="sidebar-text">— <a href="/quantum_entanglement" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">量子もつれ</a><br>— <a href="/many_worlds" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">多世界解釈</a><br>— <a href="/quantum_computer" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">量子コンピューター</a><br>— <a href="/maxwell_demon" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">マクスウェルの悪魔</a><br>— <a href="/mary_room" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">マリーの部屋</a></p></div>
-<div class="sidebar-block fade"><p class="sidebar-label">信頼度</p><p class="sidebar-text">実験結果は200年以上再現されている。解釈は複数あり議論が続いている。</p></div>
+<div class="sidebar-block fade"><p class="sidebar-label">関連トピック</p><ul class="kt"><li><a href="/quantum_entanglement/"><i><img src="/assets/top/quantum_entanglement.webp" alt="" loading="lazy"></i><span>量子もつれ</span></a></li><li><a href="/many_worlds/"><i><img src="/assets/top/many_worlds.webp" alt="" loading="lazy"></i><span>多世界解釈</span></a></li><li><a href="/quantum_computer/"><i><img src="/assets/top/quantum_computer.webp" alt="" loading="lazy"></i><span>量子コンピューター</span></a></li><li><a href="/maxwell_demon/"><i><img src="/assets/top/maxwell_demon.webp" alt="" loading="lazy"></i><span>マクスウェルの悪魔</span></a></li><li><a href="/mary_room/"><i><img src="/assets/top/mary_room.webp" alt="" loading="lazy"></i><span>マリーの部屋</span></a></li></ul></div>
+<div class="sidebar-block fade"><p class="sidebar-label">信頼度</p><p class="sidebar-text">実験結果は19世紀から確かめられている。解釈は複数あり議論が続いている。</p></div>
 </div></div>
 </div><!-- /article -->
 
@@ -669,10 +680,10 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="terminal-body">
 <span class="t-sys" id="ts0">// 二重スリット実験 を読み終えた人との対話</span>
 <div class="t-line" id="tl1"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;粒子を1個ずつ撃っても縞ができるのが信じられない</span></div>
-<span class="t-output" id="to1">直感に反するよね。外村彰が1989年に撮った映像を見ると——ポツポツとランダムに到達して、何千発か溜まると縞が浮かぶ。<em>あれは見た方がいい</em></span>
+<span class="t-output" id="to1">直感に反するよね。外村彰が1989年に撮った映像を見ると——ポツポツとランダムに到達して、何千個も溜まると、うっすら縞が浮かぶ。<em>あれは見た方がいい</em></span>
 <hr class="t-divider">
 <div class="t-line" id="tl2"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;観測すると消えるって、ほんとに「見た」からじゃないの？</span></div>
-<span class="t-output" id="to2">人間の意識は関係ない。検出器の電源を入れなければ消えない。問題は<em>情報が環境に残るかどうか</em>。記録を消せば縞は戻る</span>
+<span class="t-output" id="to2">人間の意識は関係ない。検出器の電源を入れなければ消えない。問題は<em>情報が環境に残るかどうか</em>。記録が残れば、だれも見ていなくても縞は消える</span>
 <hr class="t-divider">
 <div class="t-line" id="tl3"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;じゃあ結局、粒子って何なの</span></div>
 <span class="t-output" id="to3">ファインマンは「誰も理解していない」と言った。<em>「波」も「粒子」も人間の比喩でしかない</em>。量子力学は「わかる」ものじゃなく「慣れる」ものだ、という人もいる</span>
@@ -711,242 +722,148 @@ document.addEventListener('click',e=>{if(!e.target.closest('.tip')&&!e.target.cl
 document.addEventListener('keydown',e=>{if(e.key==='Escape')_tipCloseToast();});
 function tog(n){var c=document.getElementById('sc'+n);var w=c.classList.contains('open');document.querySelectorAll('.step-card').forEach(function(x){x.classList.remove('open');});if(!w)c.classList.add('open');}
 
-// ═══ WAVE SIM ═══
-(function(){
-var cv=document.getElementById('waveCanvas');
-var gRT=document.getElementById('waveGraphRT');
-var gTH=document.getElementById('waveGraphTH');
-var ctx=cv.getContext('2d'),rtCtx=gRT.getContext('2d'),thCtx=gTH.getContext('2d');
-var mode=0,wavelength=12,lastTime=0;
-var FPS=30,frameDur=1000/FPS;
-var SLIT_WIDTH=12,SLIT_GAP=56;
+// 二重スリット：水面の波・予想・電子を1個ずつ
+(function(){'use strict';
+const $=i=>document.getElementById(i),shizuka=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 電子の見つかりやすさ。m は、縞の間隔を1とした場所。スリットの幅62、間隔272ナノメートル
+const HABA=62/272,HASHI=5.2,sinc2=u=>u===0?1:(Math.sin(u)/u)**2;
+const KAKURITSU=[m=>sinc2(Math.PI*HABA*m),m=>sinc2(Math.PI*HABA*m)*Math.cos(Math.PI*m)**2,m=>sinc2(Math.PI*HABA*m)];
+function erabu(f,r){for(;;){const m=(r()*2-1)*HASHI;if(r()<f(m))return m}}
+const tate=r=>{const v=r()*2-1;return .5+.47*Math.sign(v)*Math.abs(v)**1.15};
+function tane(n){return()=>{n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function awase(c,W,H){const k=Math.min(2.6,Math.max(1.5,(c.clientWidth||W)*(window.devicePixelRatio||1)/W)),w=Math.round(W*k),h=Math.round(H*k);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return k}
+const HIKARI='rgba(236,247,190,';
+function ten(x,X,Y,r,o){x.fillStyle=HIKARI+o+')';x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
 
-function resize(){
-var r=window.devicePixelRatio||1;
-[cv,gRT,gTH].forEach(function(c){var rect=c.getBoundingClientRect();c.width=rect.width*r;c.height=rect.height*r;c.getContext('2d').setTransform(r,0,0,r,0,0);});
-}
-resize();window.addEventListener('resize',resize);
-var sl=document.getElementById('waveSlider'),sv=document.getElementById('waveSliderVal');
-sl.addEventListener('input',function(){wavelength=+sl.value;sv.textContent=sl.value;});
-function setWM(m){mode=m;document.querySelectorAll('#waveSimWrap .ix-tab').forEach(function(t,i){t.classList.toggle('active',i===m);});}
-window.setWaveMode=setWM;
+// ---- 水面の波。水面のかたむきに光を当て、版画の線を波に乗せて描く
+const hosoi=matchMedia('(max-width:700px)').matches?'s':'p';
+{const cv=$('nmE'),gr=$('nmG'),W=410,H=300,GW=112,Q=hosoi==='s'?1:1.5,nx=W*Q,ny=H*Q,KX=128,SX=403,HB=12,AI=56,MI={};
+ const uke=document.createElement('canvas');uke.width=nx;uke.height=ny;const ux=uke.getContext('2d'),im=ux.createImageData(nx,ny),R=new Float32Array(nx*ny),I=new Float32Array(nx*ny);
+ let hon=1,nagasa=16,miru=0,mae=0,yure=[],mx=1,fuda=[];
+ const ana=()=>hon===1?[H/2]:[H/2-AI/2,H/2+AI/2];
+ function ha(X,Y){const k=2*Math.PI/nagasa;let r=0,i=0;ana().forEach(c=>{for(let j=0;j<3;j++){const dx=X-KX,dy=Y-c-(j-1)*HB/3,l=Math.sqrt(dx*dx+dy*dy),a=1/Math.max(.9,Math.sqrt(l*.03))/3;r+=Math.sin(k*l)*a;i-=Math.cos(k*l)*a}});return[r,i]}
+ function keisan(){const k=2*Math.PI/nagasa;for(let y=0;y<ny;y++)for(let X=0;X<nx;X++){const n=y*nx+X,px=(X+.5)/Q,py=(y+.5)/Q;if(px<KX){R[n]=Math.sin(k*(px-KX))*.8;I[n]=-Math.cos(k*(px-KX))*.8}else{const q=ha(px,py);R[n]=q[0];I[n]=q[1]}}
+  // スクリーンの所の、水のゆれの大きさ
+  yure=[];mx=0;for(let y=0;y<=H;y+=2){const q=ha(SX,y),h=Math.hypot(q[0],q[1]);yure.push([q[0],q[1],h]);mx=Math.max(mx,h)}
+  fuda=[];if(hon===2)for(let j=5;j<yure.length-5;j++){const v=yure[j][2],a=yure[j-1][2],b=yure[j+1][2],Y=j*2;if(Y<14||Y>286||fuda.length&&Y-fuda[fuda.length-1][0]<19)continue;if(v>=a&&v>b&&v>mx*.5)fuda.push([Y,'大']);else if(v<=a&&v<b&&v<mx*.45)fuda.push([Y,'小'])}}
+ function grafu(c,s){const k=awase(gr,GW,H),x=gr.getContext('2d'),X0=42;x.setTransform(k,0,0,k,0,0);x.fillStyle='#fbf6e9';x.fillRect(0,0,GW,H);
+  x.beginPath();yure.forEach((q,j)=>x.lineTo(X0+q[2]/mx*36,j*2));for(let j=yure.length-1;j>=0;j--)x.lineTo(X0-yure[j][2]/mx*36,j*2);x.closePath();x.fillStyle='#c4dbe0';x.fill();x.strokeStyle='#7fa3ad';x.lineWidth=1.2;x.stroke();
+  x.beginPath();yure.forEach((q,j)=>x.lineTo(X0+(q[0]*c+q[1]*s)/mx*36,j*2));x.strokeStyle='#1f4a5e';x.lineWidth=3;x.lineJoin='round';x.stroke();
+  const g=(W+GW)/((cv.clientWidth+gr.clientWidth)||516);x.font='700 '+15*g+'px "Shippori Mincho B1",serif';x.textAlign='center';const ok=[];fuda.slice().sort((a,b)=>Math.abs(a[0]-150)-Math.abs(b[0]-150)).forEach(f=>{if(ok.some(o=>Math.abs(o-f[0])<16.5*g))return;ok.push(f[0]);x.fillStyle=f[1]==='大'?'#8b1a1a':'#6d6048';x.fillText(f[1],96,f[0]+5.5*g)})}
+ function kaku(tm){const c=Math.cos(tm*.0032),s=Math.sin(tm*.0032),d=im.data,k=awase(cv,W,H),x=cv.getContext('2d'),SE=5.2*Q,HA=4.6*Q;
+  for(let y=0,n=0,q=0;y<ny;y++)for(let X=0;X<nx;X++,n++,q+=4){const h=R[n]*c+I[n]*s,m=X>1?n-2:n,u=y>1?n-2*nx:n,l=(h-(R[m]*c+I[m]*s))*.8+(h-(R[u]*c+I[u]*s))*.6;
+   let v=.5+h*.2+l*.62*Q;v=v<0?0:v>1?1:v;
+   let a=48+v*150,b=108+v*118,e=128+v*108;if(v>.8){const w=(v-.8)*3.4;a+=(252-a)*w;b+=(250-b)*w;e+=(238-e)*w}
+   // 版画の線。暗い所ほど太い
+   let f=(y+h*HA)%SE;if(f<0)f+=SE;const w=(1-v)*.62*SE-.35;if(f<w){const o=Math.min(1,w-f)*.5;a+=(26-a)*o;b+=(52-b)*o;e+=(66-e)*o}
+   d[q]=a;d[q+1]=b;d[q+2]=e;d[q+3]=255}
+  ux.putImageData(im,0,0);x.setTransform(k,0,0,k,0,0);x.imageSmoothingEnabled=true;x.drawImage(uke,0,0,W,H);const e=MI[hon];if(e)x.drawImage(e,0,0,W,H);grafu(c,s)}
+ [1,2].forEach(n=>{const i=new Image();i.onload=()=>{MI[n]=i;kaku(0)};i.src='./fig_m-'+n+'-'+hosoi+'.webp'});
+ function koma(t){if(miru)requestAnimationFrame(koma);if(t-mae<36)return;mae=t;kaku(t)}
+ function kaeru(){keisan();kaku(performance.now());$('nmB').innerHTML=hon===1?'スリットを通った波が、広がっていく。<br>スクリーンの所では、どこも水がゆれる。':'2つのスリットから出た波が、重なる。<br>スクリーンの所には、大きくゆれる所（大）と、ほとんどゆれない所（小）ができる。'}
+ [1,2].forEach(n=>{$('nm'+n).onclick=()=>{hon=n;[1,2].forEach(j=>{$('nm'+j).classList.toggle('on',j===n);$('nm'+j).setAttribute('aria-pressed',j===n)});kaeru()}});
+ let mati=0;$('nmS').addEventListener('input',()=>{nagasa=+$('nmS').value;if(!mati){mati=1;requestAnimationFrame(()=>{mati=0;keisan();if(shizuka||!miru)kaku(0)})}});
+ kaeru();new IntersectionObserver(e=>{const m=e[e.length-1].isIntersecting&&!shizuka;if(m&&!miru){miru=1;requestAnimationFrame(koma)}else if(!m)miru=0}).observe(cv);
+ let hb=0;new ResizeObserver(()=>{if(cv.clientWidth!==hb){hb=cv.clientWidth;kaku(performance.now())}}).observe(cv)}
 
-function draw(time){
-requestAnimationFrame(draw);
-if(time-lastTime<frameDur)return;lastTime=time;
-var W=cv.getBoundingClientRect().width,H=cv.getBoundingClientRect().height;
-ctx.clearRect(0,0,W,H);
-var t=time*0.003,wallX=W*0.32,screenX=W*0.92,cy=H/2,wl=wavelength,k=2*Math.PI/wl;
-var slitY=[cy];
-if(mode===1){slitY=[cy-SLIT_GAP/2,cy+SLIT_GAP/2];}
-var step=3;
-for(var x=0;x<W;x+=step){for(var y=0;y<H;y+=step){
-var val=0;
-if(x<wallX-3){val=Math.sin(k*x-t);}
-else if(x>wallX+5){for(var si=0;si<slitY.length;si++){var dx=x-(wallX+4),dy=y-slitY[si];var dist=Math.sqrt(dx*dx+dy*dy);val+=Math.sin(k*dist-t)/Math.max(1,Math.sqrt(dist*0.08));}}
-var n=(val+1)/2;
-ctx.fillStyle='rgb('+Math.round(10+n*30)+','+Math.round(22+n*80)+','+Math.round(40+n*140)+')';
-ctx.fillRect(x,y,step,step);
-}}
-// wall
-ctx.fillStyle='#5a4a3a';
-if(mode===0){ctx.fillRect(wallX,0,6,cy-SLIT_WIDTH/2);ctx.fillRect(wallX,cy+SLIT_WIDTH/2,6,H);}
-else{var s1=cy-SLIT_GAP/2,s2=cy+SLIT_GAP/2;ctx.fillRect(wallX,0,6,s1-SLIT_WIDTH/2);ctx.fillRect(wallX,s1+SLIT_WIDTH/2,6,s2-SLIT_WIDTH/2-(s1+SLIT_WIDTH/2));ctx.fillRect(wallX,s2+SLIT_WIDTH/2,6,H);}
-// screen
-ctx.strokeStyle='rgba(232,197,106,0.25)';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(screenX,0);ctx.lineTo(screenX,H);ctx.stroke();
-ctx.strokeStyle='rgba(232,197,106,0.7)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(screenX,0);ctx.lineTo(screenX,H);ctx.stroke();
-// labels
-ctx.font="600 11px 'Source Sans 3',sans-serif";ctx.textAlign='center';
-var labels=[{text:'波源',x:16},{text:'スリット板',x:wallX+3},{text:'スクリーン',x:screenX}];
-labels.forEach(function(l){var tw=ctx.measureText(l.text).width;ctx.fillStyle='rgba(10,22,40,0.7)';ctx.fillRect(l.x-tw/2-4,H-18,tw+8,16);ctx.fillStyle='rgba(232,220,200,0.85)';ctx.fillText(l.text,l.x,H-6);});
+// ---- 予想。模様は、本物と同じ計算の粒
+let yosou=null;
+{const waku=new Image();waku.src='./fig_d-men-'+hosoi+'.webp';function moyo(id,W,H,n,f,s){const c=$(id),e=()=>{const k=awase(c,W,H),x=c.getContext('2d'),r=tane(s);x.setTransform(k,0,0,k,0,0);const hiro=W>300,wx=hiro?18:0,wy=hiro?17:0;if(hiro&&waku.complete&&waku.naturalWidth)x.drawImage(waku,0,0,W,H);else{x.fillStyle='#31443f';x.fillRect(0,0,W,H);x.strokeStyle='rgba(15,25,22,.32)';x.lineWidth=.6;for(let y=3;y<H;y+=4){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}}for(let j=0;j<n;j++){const m=f(r);ten(x,W/2+m/HASHI*(W/2-wx-4),wy+3+(H-wy*2-6)*tate(r),hiro?1:.9,.72)}};if(W>300)waku.addEventListener('load',e);e();let hb=c.clientWidth;new ResizeObserver(()=>{if(c.clientWidth!==hb){hb=c.clientWidth;e()}}).observe(c)}
+ const obi=r=>(r()<.5?-1:1)*1.5+(r()+r()-1)*.55;
+ moyo('ysT',520,190,5000,r=>erabu(KAKURITSU[0],r),7);
+ moyo('ysA',150,84,1300,obi,11);moyo('ysB',150,84,1300,r=>erabu(KAKURITSU[0],r),12);moyo('ysC',150,84,1300,r=>erabu(KAKURITSU[1],r),13);
+ const NA={A:'2本の帯',B:'1つの大きな山',C:'縞模様'},HE={A:'スリットが2つなら、跡も2つ。まっすぐ考えた答えだ。',B:'2つのスリットから来た電子が、まざると考えた。筋の通った予想だ。',C:'さっきの、水面の波を思い出したのかもしれない。'};
+ ['A','B','C'].forEach(a=>{$('ys'+a+'b').onclick=()=>{yosou=NA[a];$('ysO').style.visibility='visible';['A','B','C'].forEach(b=>{$('ys'+b+'b').classList.toggle('on',a===b);$('ys'+b+'b').setAttribute('aria-pressed',a===b)});$('ysH').innerHTML='<strong>'+a+'「'+NA[a]+'」</strong>を選んだ。'+HE[a]+'<br>答えは、次の実験で確かめよう。'}})}
 
-// ─── Graph A: Realtime instantaneous intensity (cyan-green) ───
-var rtW=gRT.getBoundingClientRect().width,rtH=gRT.getBoundingClientRect().height;
-var numBins=Math.floor(rtW);
-rtCtx.clearRect(0,0,rtW,rtH);rtCtx.fillStyle='#0a1620';rtCtx.fillRect(0,0,rtW,rtH);
-var rtData=new Float32Array(numBins);
-for(var i=0;i<numBins;i++){
-var sy=(i/numBins)*H;var val2=0;
-for(var si2=0;si2<slitY.length;si2++){var dx2=screenX-(wallX+4),dy2=sy-slitY[si2];var dist2=Math.sqrt(dx2*dx2+dy2*dy2);val2+=Math.sin(k*dist2-t)/Math.max(1,Math.sqrt(dist2*0.08));}
-rtData[i]=val2*val2;
-}
-// light smoothing
-var rtSmooth=new Float32Array(numBins);
-var ks=Math.max(2,Math.round(numBins*0.008));
-for(var i2=0;i2<numBins;i2++){var ss=0,cc=0;for(var j=-ks;j<=ks;j++){var idx=i2+j;if(idx<0||idx>=numBins)continue;ss+=rtData[idx];cc++;}rtSmooth[i2]=ss/cc;}
-var rtMax=0;for(var i3=0;i3<numBins;i3++)if(rtSmooth[i3]>rtMax)rtMax=rtSmooth[i3];if(rtMax===0)rtMax=1;
-rtCtx.beginPath();rtCtx.moveTo(0,rtH);
-for(var i4=0;i4<numBins;i4++){rtCtx.lineTo(i4,rtH-(rtSmooth[i4]/rtMax)*(rtH-4));}
-rtCtx.lineTo(rtW,rtH);rtCtx.closePath();
-var rtGrad=rtCtx.createLinearGradient(0,0,0,rtH);rtGrad.addColorStop(0,'rgba(60,180,160,0.5)');rtGrad.addColorStop(1,'rgba(60,180,160,0.03)');
-rtCtx.fillStyle=rtGrad;rtCtx.fill();
-rtCtx.beginPath();for(var i5=0;i5<numBins;i5++){var ry=rtH-(rtSmooth[i5]/rtMax)*(rtH-4);i5===0?rtCtx.moveTo(i5,ry):rtCtx.lineTo(i5,ry);}
-rtCtx.strokeStyle='rgba(100,220,200,0.8)';rtCtx.lineWidth=1.2;rtCtx.stroke();
-
-// ─── Graph B: Theory pattern (blue-purple, stable, wavelength-responsive) ───
-var thW=gTH.getBoundingClientRect().width,thH=gTH.getBoundingClientRect().height;
-var thBins=Math.floor(thW);
-thCtx.clearRect(0,0,thW,thH);thCtx.fillStyle='#0a1628';thCtx.fillRect(0,0,thW,thH);
-// Compute theory based on mode + wavelength
-// Map wavelength to fringe parameters: more fringes at shorter wavelength
-var slitGapRatio=SLIT_GAP/wl;
-var thData=new Float32Array(thBins);
-for(var ti=0;ti<thBins;ti++){
-var u=(ti/thBins-0.5)*Math.PI;
-var v;
-if(mode===0){
-// single slit: sinc^2 with width proportional to wavelength
-var aParam=Math.max(2,SLIT_WIDTH*3.14/wl*4);
-var sinc=u===0?1:Math.sin(aParam*u)/(aParam*u);
-v=sinc*sinc;
-}else{
-// double slit: cos^2 modulated by envelope
-var fringeFreq=Math.max(3,slitGapRatio*3.2);
-var envWidth=Math.max(0.8,2.5-slitGapRatio*0.15);
-var cosV=Math.cos(fringeFreq*u);
-v=cosV*cosV*Math.exp(-Math.pow(Math.abs(u*2/envWidth),2));
-}
-thData[ti]=v;
-}
-var thMax=0;for(var tj=0;tj<thBins;tj++)if(thData[tj]>thMax)thMax=thData[tj];if(thMax===0)thMax=1;
-thCtx.beginPath();thCtx.moveTo(0,thH);
-for(var tk=0;tk<thBins;tk++){thCtx.lineTo(tk,thH-(thData[tk]/thMax)*(thH-6));}
-thCtx.lineTo(thW,thH);thCtx.closePath();
-var thGrad=thCtx.createLinearGradient(0,0,0,thH);thGrad.addColorStop(0,'rgba(90,110,180,0.65)');thGrad.addColorStop(1,'rgba(90,110,180,0.04)');
-thCtx.fillStyle=thGrad;thCtx.fill();
-thCtx.beginPath();for(var tl=0;tl<thBins;tl++){var ty=thH-(thData[tl]/thMax)*(thH-6);tl===0?thCtx.moveTo(tl,ty):thCtx.lineTo(tl,ty);}
-thCtx.strokeStyle='rgba(140,160,230,0.9)';thCtx.lineWidth=1.5;thCtx.stroke();
-}
-requestAnimationFrame(draw);
-})();
-
-// ═══ QUIZ ═══
-function selectQuiz(el,choice){document.querySelectorAll('#quizOptions .quiz-opt').forEach(function(o){o.classList.remove('selected');});el.classList.add('selected');var r=document.getElementById('quizResult'),m=document.getElementById('quizMsg');var msgs={A:'<strong>A: 2本の帯</strong>を選んだ。直感的な答えだ。',B:'<strong>B: 1つの大きな山</strong>を選んだ。合理的な予想だ。',C:'<strong>C: 縞模様</strong>を選んだ。波の干渉を思い出したのかもしれない。'};m.innerHTML=msgs[choice];r.style.display='block';}
-function resetQuiz(){document.querySelectorAll('#quizOptions .quiz-opt').forEach(function(o){o.classList.remove('selected');});document.getElementById('quizResult').style.display='none';}
-
-// Single slit heatmap
-(function(){var cv=document.getElementById('singleSlitCanvas'),ctx=cv.getContext('2d');function draw(){var r=window.devicePixelRatio||1;var rect=cv.getBoundingClientRect();cv.width=rect.width*r;cv.height=rect.height*r;ctx.setTransform(r,0,0,r,0,0);var W=rect.width,H=rect.height;ctx.fillStyle='#080c14';ctx.fillRect(0,0,W,H);var N=80000,bins=Math.floor(W),counts=new Float32Array(bins),sw=5.5;for(var i=0;i<N;i++){var u=Math.random()*Math.PI-Math.PI/2;var sinc=u===0?1:Math.sin(sw*u)/(sw*u);if(Math.random()>sinc*sinc)continue;var x=Math.floor((u/Math.PI+0.5)*bins);if(x>=0&&x<bins)counts[x]++;}var maxC=0;for(var j=0;j<bins;j++)if(counts[j]>maxC)maxC=counts[j];if(maxC===0)maxC=1;for(var k=0;k<bins;k++){var v=counts[k]/maxC;ctx.fillStyle='rgb('+Math.round(10+v*60)+','+Math.round(20+v*100)+','+Math.round(40+v*220)+')';ctx.fillRect(k*(W/bins),0,W/bins+1,H);}ctx.globalAlpha=0.15;for(var m=0;m<3000;m++){var u2=Math.random()*Math.PI-Math.PI/2;var sinc2=u2===0?1:Math.sin(sw*u2)/(sw*u2);if(Math.random()>sinc2*sinc2)continue;ctx.fillStyle='#aaccff';ctx.fillRect((u2/Math.PI+0.5)*W,Math.random()*H,1.5,1.5);}ctx.globalAlpha=1;}draw();window.addEventListener('resize',draw);})();
-
-// ═══ DOUBLE-SLIT SIM ═══
-(function(){
-var topCv=document.getElementById('simTopCanvas'),scrCv=document.getElementById('simScreenCanvas');
-var topCtx=topCv.getContext('2d'),scrCtx=scrCv.getContext('2d');
-var simMode=0,running=false,particles=[],arrived=[],count=0,frameCount=0;
-var MAX=2000,SLIT_HOLE=8,SLIT_SEP=48;
-
-function resizeSim(){var r=window.devicePixelRatio||1;[topCv,scrCv].forEach(function(c){var rect=c.getBoundingClientRect();c.width=rect.width*r;c.height=rect.height*r;c.getContext('2d').setTransform(r,0,0,r,0,0);});}
-resizeSim();window.addEventListener('resize',function(){resizeSim();drawApparatus();redrawScreen();drawTheory();});
-
-function drawApparatus(){
-var W=topCv.getBoundingClientRect().width,H=topCv.getBoundingClientRect().height;
-var wallX=W*0.35,screenX=W*0.88,cy=H/2;
-topCtx.fillStyle='#0a1628';topCtx.fillRect(0,0,W,H);
-// apparatus
-topCtx.fillStyle='#3a3040';
-if(simMode===0){topCtx.fillRect(wallX,0,5,cy-SLIT_HOLE/2);topCtx.fillRect(wallX,cy+SLIT_HOLE/2,5,H);}
-else{var s1=cy-SLIT_SEP/2,s2=cy+SLIT_SEP/2;topCtx.fillRect(wallX,0,5,s1-SLIT_HOLE/2);topCtx.fillRect(wallX,s1+SLIT_HOLE/2,5,s2-SLIT_HOLE/2-(s1+SLIT_HOLE/2));topCtx.fillRect(wallX,s2+SLIT_HOLE/2,5,H);}
-topCtx.fillStyle='rgba(232,197,106,0.15)';topCtx.fillRect(screenX,0,3,H);
-// source dot
-topCtx.beginPath();topCtx.arc(W*0.08,cy,5,0,Math.PI*2);topCtx.fillStyle='rgba(180,200,255,0.3)';topCtx.fill();
-// eye icon for observed
-if(simMode===2){var eyeX=wallX+22,eyeY=cy-SLIT_SEP/2-20;topCtx.beginPath();topCtx.arc(eyeX,eyeY,7,0,Math.PI*2);topCtx.fillStyle='rgba(232,197,106,0.7)';topCtx.fill();topCtx.beginPath();topCtx.arc(eyeX,eyeY,3,0,Math.PI*2);topCtx.fillStyle='#1a1208';topCtx.fill();topCtx.setLineDash([3,3]);topCtx.strokeStyle='rgba(232,197,106,0.3)';topCtx.lineWidth=1;topCtx.beginPath();topCtx.moveTo(eyeX,eyeY+9);topCtx.lineTo(eyeX,cy+SLIT_SEP/2+20);topCtx.stroke();topCtx.setLineDash([]);
-// observer label
-topCtx.font="600 10px 'Source Sans 3',sans-serif";topCtx.textAlign='center';topCtx.fillStyle='rgba(232,197,106,0.8)';topCtx.fillText('観測装置',eyeX,eyeY-12);
-}
-// labels
-topCtx.font="600 11px 'Source Sans 3',sans-serif";topCtx.textAlign='center';
-[{text:'発射源',x:W*0.08},{text:'スリット板',x:wallX+2},{text:'検出スクリーン',x:screenX}].forEach(function(l){var tw=topCtx.measureText(l.text).width;topCtx.fillStyle='rgba(10,22,40,0.7)';topCtx.fillRect(l.x-tw/2-4,H-19,tw+8,16);topCtx.fillStyle='rgba(232,220,200,0.8)';topCtx.fillText(l.text,l.x,H-7);});
-}
-
-window.setSimMode=function(m){simMode=m;document.querySelectorAll('#simWrap .sim-btn').forEach(function(b,i){b.classList.toggle('active',i===m);});
-document.querySelectorAll('.sim-theory-card').forEach(function(c,i){if(m===0)c.classList.toggle('active',i===0);else if(m===1)c.classList.toggle('active',i===1);else c.classList.toggle('active',i===2);});
-resetSim();updateNote();};
-
-function updateNote(){var n=document.getElementById('simNote');
-if(simMode===0){n.style.display='none';}
-else if(simMode===1){n.style.display='block';n.textContent='※ 実際には粒子は波として両方のスリットを同時に通過する。ここでは可視化のため、一方を通る軌跡として描いている。';}
-else{n.style.display='block';n.textContent='※ 観測がない場合、粒子は波として両方のスリットを同時に通過する。観測によって一方が確定するため、ここではその軌跡を描いている。';}}
-updateNote();
-
-window.resetSim=function(){running=false;particles=[];arrived=[];count=0;frameCount=0;
-var btn=document.getElementById('simStartBtn');btn.textContent='▶ 発射開始';btn.disabled=false;
-updateCounter();drawApparatus();
-var sW=scrCv.getBoundingClientRect().width,sH=scrCv.getBoundingClientRect().height;scrCtx.fillStyle='#080c14';scrCtx.fillRect(0,0,sW,sH);};
-
-window.toggleSim=function(){if(count>=MAX)return;running=!running;document.getElementById('simStartBtn').textContent=running?'⏸ 一時停止':'▶ 発射開始';if(running)simLoop();};
-function updateCounter(){document.getElementById('simCounter').textContent=count+' / '+MAX;document.getElementById('simCountLabel').textContent='粒子: '+count;}
-
-function sampleY(){
-var H=topCv.getBoundingClientRect().height,cy=H/2;
-if(simMode===0){var a=5.5;while(true){var u=(Math.random()-0.5)*Math.PI;var sinc=u===0?1:Math.sin(a*u)/(a*u);if(Math.random()<sinc*sinc)return cy+u/Math.PI*H*0.8;}}
-else if(simMode===1){var ff=11.5,env=1.9;while(true){var u2=(Math.random()-0.5)*Math.PI;var cosVal=Math.cos(ff*u2);var envelope=Math.exp(-Math.pow(Math.abs(u2*2/env),2));if(Math.random()<cosVal*cosVal*envelope)return cy+u2/Math.PI*H*0.8;}}
-else{var a2=5.5;var slit=(Math.random()<0.5)?-1:1;var offset=slit*SLIT_SEP/2;while(true){var u3=(Math.random()-0.5)*Math.PI*0.6;var sinc2=u3===0?1:Math.sin(a2*u3)/(a2*u3);if(Math.random()<sinc2*sinc2)return cy+offset+u3/Math.PI*H*0.5;}}
-}
-
-function simLoop(){
-if(!running||count>=MAX){if(count>=MAX){document.getElementById('simStartBtn').disabled=true;document.getElementById('simStartBtn').textContent='完了';}return;}
-frameCount++;
-var speed=+document.getElementById('simSpeedSlider').value;
-var spawnInterval=Math.max(1,Math.round(4-speed*0.3));
-var shouldSpawn=(frameCount%spawnInterval===0);
-var W=topCv.getBoundingClientRect().width,H=topCv.getBoundingClientRect().height;
-var wallX=W*0.35,screenX=W*0.88,cy=H/2;
-
-if(shouldSpawn&&count<MAX){var perFrame=Math.max(1,Math.round(speed*0.5));for(var i=0;i<perFrame&&count<MAX;i++){var targetY=sampleY();var slitIdx=targetY<cy?0:1;var slitY=simMode===0?cy:(slitIdx===0?cy-SLIT_SEP/2:cy+SLIT_SEP/2);particles.push({x:W*0.08,y:cy,targetY:targetY,slitY:slitY,phase:0,speed:1.2+Math.random()*1.0});count++;}updateCounter();}
-
-topCtx.fillStyle='rgba(10,22,40,0.2)';topCtx.fillRect(0,0,W,H);
-topCtx.fillStyle='#3a3040';
-if(simMode===0){topCtx.fillRect(wallX,0,5,cy-SLIT_HOLE/2);topCtx.fillRect(wallX,cy+SLIT_HOLE/2,5,H);}
-else{var s1=cy-SLIT_SEP/2,s2=cy+SLIT_SEP/2;topCtx.fillRect(wallX,0,5,s1-SLIT_HOLE/2);topCtx.fillRect(wallX,s1+SLIT_HOLE/2,5,s2-SLIT_HOLE/2-(s1+SLIT_HOLE/2));topCtx.fillRect(wallX,s2+SLIT_HOLE/2,5,H);}
-topCtx.fillStyle='rgba(232,197,106,0.15)';topCtx.fillRect(screenX,0,3,H);
-if(simMode===2){var eyeX=wallX+22,eyeY=cy-SLIT_SEP/2-20;topCtx.beginPath();topCtx.arc(eyeX,eyeY,7,0,Math.PI*2);topCtx.fillStyle='rgba(232,197,106,0.7)';topCtx.fill();topCtx.beginPath();topCtx.arc(eyeX,eyeY,3,0,Math.PI*2);topCtx.fillStyle='#1a1208';topCtx.fill();topCtx.setLineDash([3,3]);topCtx.strokeStyle='rgba(232,197,106,0.3)';topCtx.lineWidth=1;topCtx.beginPath();topCtx.moveTo(eyeX,eyeY+9);topCtx.lineTo(eyeX,cy+SLIT_SEP/2+20);topCtx.stroke();topCtx.setLineDash([]);topCtx.font="600 10px 'Source Sans 3',sans-serif";topCtx.textAlign='center';topCtx.fillStyle='rgba(232,197,106,0.8)';topCtx.fillText('観測装置',eyeX,eyeY-12);}
-topCtx.font="600 11px 'Source Sans 3',sans-serif";topCtx.textAlign='center';
-[{text:'発射源',x:W*0.08},{text:'スリット板',x:wallX+2},{text:'検出スクリーン',x:screenX}].forEach(function(l){var tw=topCtx.measureText(l.text).width;topCtx.fillStyle='rgba(10,22,40,0.7)';topCtx.fillRect(l.x-tw/2-4,H-19,tw+8,16);topCtx.fillStyle='rgba(232,220,200,0.8)';topCtx.fillText(l.text,l.x,H-7);});
-
-var toRemove=[];
-for(var i=0;i<particles.length;i++){
-var p=particles[i];
-if(p.phase===0){var dx=wallX-p.x,dy=p.slitY-p.y,d=Math.sqrt(dx*dx+dy*dy);if(d<p.speed*2){p.phase=1;p.x=wallX+6;p.y=p.slitY;}else{p.x+=dx/d*p.speed;p.y+=dy/d*p.speed;}}
-else{var dx2=screenX-p.x,dy2=p.targetY-p.y,d2=Math.sqrt(dx2*dx2+dy2*dy2);if(d2<p.speed*2){arrived.push({y:p.targetY});drawHit(p.targetY);toRemove.push(i);}else{p.x+=dx2/d2*p.speed;p.y+=dy2/d2*p.speed;}}
-topCtx.beginPath();topCtx.arc(p.x,p.y,2,0,Math.PI*2);topCtx.fillStyle='rgba(180,200,255,0.9)';topCtx.fill();
-if(simMode===1&&p.phase===1){topCtx.beginPath();topCtx.arc(p.x,p.y,8,0,Math.PI*2);topCtx.strokeStyle='rgba(100,150,255,0.15)';topCtx.lineWidth=1;topCtx.stroke();}
-}
-for(var j=toRemove.length-1;j>=0;j--)particles.splice(toRemove[j],1);
-requestAnimationFrame(simLoop);
-}
-
-function drawHit(targetY){var sW=scrCv.getBoundingClientRect().width,sH=scrCv.getBoundingClientRect().height,tH=topCv.getBoundingClientRect().height;var sx=(targetY/tH)*sW,sy=sH/2+(Math.random()-0.5)*sH*0.7;scrCtx.beginPath();scrCtx.arc(sx,sy,1.5,0,Math.PI*2);scrCtx.fillStyle='rgba(160,200,255,0.8)';scrCtx.fill();var grad=scrCtx.createRadialGradient(sx,sy,0,sx,sy,8);grad.addColorStop(0,'rgba(100,150,255,0.06)');grad.addColorStop(1,'rgba(100,150,255,0)');scrCtx.fillStyle=grad;scrCtx.fillRect(sx-8,sy-8,16,16);}
-
-function redrawScreen(){var sW=scrCv.getBoundingClientRect().width,sH=scrCv.getBoundingClientRect().height,tH=topCv.getBoundingClientRect().height;scrCtx.fillStyle='#080c14';scrCtx.fillRect(0,0,sW,sH);for(var i=0;i<arrived.length;i++){var sx=(arrived[i].y/tH)*sW,sy=sH/2+(Math.random()-0.5)*sH*0.7;scrCtx.beginPath();scrCtx.arc(sx,sy,1.5,0,Math.PI*2);scrCtx.fillStyle='rgba(160,200,255,0.8)';scrCtx.fill();}}
-
-// Theory patterns — heatmap strips
-function drawTheory(){
-[0,1,2].forEach(function(idx){
-var c=document.getElementById('thCanvas'+idx),ct=c.getContext('2d'),r=window.devicePixelRatio||1;
-var rect=c.getBoundingClientRect();c.width=rect.width*r;c.height=rect.height*r;ct.setTransform(r,0,0,r,0,0);
-var W=rect.width,H=rect.height;ct.fillStyle='#080c14';ct.fillRect(0,0,W,H);
-var bins=Math.floor(W),density=new Float32Array(bins);
-for(var i=0;i<bins;i++){var u=(i/bins-0.5)*Math.PI;var v;
-if(idx===0){var a=5.5;var sinc=u===0?1:Math.sin(a*u)/(a*u);v=sinc*sinc;}
-else if(idx===1){var ff=11.5,env=1.9;var cv2=Math.cos(ff*u);v=cv2*cv2*Math.exp(-Math.pow(Math.abs(u*2/env),2));}
-else{var a2=5.5,sep=0.3;var u1=u-sep,u2b=u+sep;var s1=u1===0?1:Math.sin(a2*u1)/(a2*u1);var s2=u2b===0?1:Math.sin(a2*u2b)/(a2*u2b);v=(s1*s1+s2*s2)/2;}
-density[i]=v;}
-var mx=0;for(var j=0;j<bins;j++)if(density[j]>mx)mx=density[j];if(mx===0)mx=1;
-for(var k=0;k<bins;k++){var v2=density[k]/mx;ct.fillStyle='rgb('+Math.round(10+v2*50)+','+Math.round(15+v2*80)+','+Math.round(20+v2*200)+')';ct.fillRect(k,0,1.5,H);}
-ct.globalAlpha=0.25;
-for(var m=0;m<2000;m++){var uu=(Math.random()-0.5)*Math.PI;var vv;
-if(idx===0){var aa=5.5;var sc=uu===0?1:Math.sin(aa*uu)/(aa*uu);vv=sc*sc;}
-else if(idx===1){var f2=11.5,e2=1.9;var cc=Math.cos(f2*uu);vv=cc*cc*Math.exp(-Math.pow(Math.abs(uu*2/e2),2));}
-else{var a3=5.5,sp=0.3;var uu1=uu-sp,uu2=uu+sp;var ss1=uu1===0?1:Math.sin(a3*uu1)/(a3*uu1);var ss2=uu2===0?1:Math.sin(a3*uu2)/(a3*uu2);vv=(ss1*ss1+ss2*ss2)/2;}
-if(Math.random()<vv/mx){ct.fillStyle='rgba(160,200,255,0.6)';ct.fillRect((uu/Math.PI+0.5)*W,Math.random()*H,1.2,1.2);}}
-ct.globalAlpha=1;
-});}
-drawTheory();
-// Initial draw
-drawApparatus();
-var sW=scrCv.getBoundingClientRect().width,sH=scrCv.getBoundingClientRect().height;scrCtx.fillStyle='#080c14';scrCtx.fillRect(0,0,sW,sH);
-setSimMode(0);
-})();
+// ---- 電子を1個ずつ
+const cv=$('dsE'),sc=$('dsM'),x=cv.getContext('2d'),z=sc.getContext('2d'),E={},SAIGO=6000,VY=22;
+const EN=['d-1','d-2','d-ken','d-men','u-1','u-2','u-ken'];EN.forEach(n=>{const i=new Image();i.onload=()=>{E[n]=i;ugokase()};i.src='./fig_'+n+'-'+hosoi+'.webp'});
+// 絵と同じ目の場所
+const CA={"cx":232,"cy":36,"D":600,"K":580,"H":226,"fi":55,"HB":100,"SY":14,"SW":4,"SH":42,"Hy":54,"EX":236,"EW":108,"EZ":[24,184]},FI=CA.fi*Math.PI/180,C=Math.cos(FI),S=Math.sin(FI);
+const P=(X,Y,Zz)=>{const a=X*S-Y*C,q=CA.K/(X*C+Y*S+CA.D);return[CA.cx+a*q,CA.cy-(Zz-CA.H)*q-VY]};
+const kata=l=>{const p=new Path2D();l.forEach((v,j)=>{const q=P(v[0],v[1],v[2]);j?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1])});p.closePath();return p};
+const mado=[CA.SY,-CA.SY].map(y=>kata([[0,y-CA.SW,CA.HB-CA.SH],[0,y+CA.SW,CA.HB-CA.SH],[0,y+CA.SW,CA.HB+CA.SH],[0,y-CA.SW,CA.HB+CA.SH]]));
+const GY=(m,v)=>[260+m/HASHI*236,18+v*154],OY=(m,v)=>P(CA.EX,-m/HASHI*(CA.EW-12),CA.EZ[0]+12+(1-v)*(CA.EZ[1]-CA.EZ[0]-24));
+const N=()=>({m:[],v:[],bo:new Array(52).fill(0),hd:0,mg:0,sumi:0});
+let K=[N(),N(),N()],mo=0,tobi=null,jido=0,oku=0,ugoku=0,mae=0,hikari=null,kmae=0,nk=0,ato=0;
+const kasane=[document.createElement('canvas'),document.createElement('canvas')];
+function nuru(tsuke){ // たまった粒を、裏の紙にかきためる
+ const k=K[mo],a=awase(cv,520,300),b=awase(sc,520,254);kasane.forEach((c,j)=>{const w=[cv,sc][j].width,h=[cv,sc][j].height;if(c.width!==w||c.height!==h){c.width=w;c.height=h;nk=0}});if(!tsuke||nk>k.m.length)nk=0;
+ const p=kasane[0].getContext('2d'),q=kasane[1].getContext('2d');p.setTransform(a,0,0,a,0,0);q.setTransform(b,0,0,b,0,0);if(!nk){p.clearRect(0,0,520,300);q.clearRect(0,0,520,254)}
+ for(;nk<k.m.length;nk++){const u=OY(k.m[nk],k.v[nk]),w=GY(k.m[nk],k.v[nk]);ten(p,u[0],u[1],.72,.7);ten(q,w[0],w[1],1.15,.78)}return[a,b]}
+// 飛んでいる電子は、霧で表す。濃い所ほど、電子が見つかりやすい。記事の「電子の霧」と同じ紫
+const KI='88,58,150',US=$('dsU'),uz=US.getContext('2d'),UW=520,UH=150,UX=168,UE=484,UG=66,UA=21,UL=11;
+const ukami=document.createElement('canvas');ukami.width=UW/2;ukami.height=UH/2;const uk=ukami.getContext('2d'),ui=uk.createImageData(UW/2,UH/2),tsubu=(()=>{const r=tane(5),o=new Float32Array(UW*UH/4);for(let i=0;i<o.length;i++)o[i]=.72+r()*.56;return o})();
+const kyori=[[UX+4,UH/2],[UX+4,UH/2-UA],[UX+4,UH/2+UA],[UG-4,UH/2]].map(c=>{const o=new Float32Array(UW*UH/4);for(let j=0,n=0;j<UH/2;j++)for(let i=0;i<UW/2;i++,n++)o[n]=Math.hypot(i*2+1-c[0],j*2+1-c[1]);return o});
+const TA=.3,TB=.62; // 板に着く時、板からスクリーンまでの時間の割合
+function kiri(t,g){const mae=t<TA,r=mae?t/TA*(UX-UG)-6:(t-TA)/TB*(UE-UX+10),d=ui.data,ha=mae?15:26,hu=mae?42:t===.915?420:150,k=2*Math.PI/UL,k2=2*Math.PI*HASHI/(UH/2-9)*(UE-UX)/(2*UA),jiku=mo===0?0:mo===1?-UA:g?UA:-UA,A=kyori[mae?3:mo===0?0:mo===1?1:g?2:1],B=!mae&&(mo===1||g==null&&mo===2)?kyori[2]:null,ke=t>.92?Math.max(0,1-(t-.92)/.07):1;
+ for(let n=0,q=0;n<UW*UH/4;n++,q+=4){const X=(n%(UW/2))*2+1;let v=0;if(mae?X>UG&&X<UX:X>UX+7&&X<UE){const l=A[n],a=Math.exp(-(((l-r)/(l>r?ha:hu))**2));
+   const Y=Math.floor(n/(UW/2))*2+1-UH/2,u=(X-UX)/(UE-UX),e=c=>{const z=Math.PI*HABA*HASHI*(Y-c*(1-u))/(5+u*(UH/2-14));return Math.abs(z)<.01?1:Math.abs(Math.sin(z)/z)};
+   if(mae){const y=(Math.floor(n/(UW/2))*2+1-UH/2)/24;v=a*a*Math.exp(-y*y)*1.1*Math.min(1,(X-UG)/16)}
+   else{const p=a*e(jiku);if(B){const m=B[n],b=Math.exp(-(((m-r)/(m>r?ha:hu))**2))*e(UA),mi=Math.max(0,Math.min(1,(X-UX-95)/70));v=mo===2?(p*p+b*b)*.5:(p*p+b*b+1.85*mi*p*b*Math.cos(k2*(l-m)))/(1.35+1.4*mi)}else v=p*p}
+   v*=.93+.07*Math.cos(k*(l-r))}
+  d[q]=88;d[q+1]=58;d[q+2]=150;d[q+3]=Math.min(225,v*tsubu[n]*215*ke)}
+ uk.putImageData(ui,0,0);uz.drawImage(ukami,0,0,UW,UH)}
+const hiboshi=(c,X,Y,r)=>{c.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?r*.42:r;c.lineTo(X+Math.cos(a)*q,Y+Math.sin(a)*q)}c.closePath();c.fillStyle='#ffe27a';c.fill();c.lineWidth=1.3;c.strokeStyle='#2b2014';c.lineJoin='round';c.stroke()};
+const mitsuketa=t=>mo===2&&tobi&&t>TA&&t<.8;
+function uekara(tm,t){const a=awase(US,UW,UH),c=uz,ys=mo?[UH/2-UA,UH/2+UA]:[UH/2],haya=jido&&K[mo].m.length>=20;
+ c.setTransform(a,0,0,a,0,0);c.drawImage(E[mo?'u-2':'u-1'],0,0,UW,UH);if(haya)kiri(.915,mo===2?null:0);else if(tobi&&t>0&&t<.99)kiri(t,tobi.gawa);
+ if(mo===2)c.drawImage(E['u-ken'],0,0,UW,UH);
+ if(mitsuketa(t)&&!haya){const y=ys[tobi.gawa];c.setLineDash([5,4]);c.lineWidth=2.4;c.strokeStyle='#c98718';c.beginPath();c.moveTo(UX+16,y);c.lineTo(226,106);c.stroke();c.setLineDash([]);hiboshi(c,UX+13,y,9);const w=cv.clientWidth<440;ji(w?'光をはね返す':'電子が光をはね返す',w?256:268,w?25:19,w?14:15,'#8b1a1a',c)}
+ if(mo===2)[0,1].forEach(j=>{const f=tobi&&t>TA&&tobi.gawa===j||!tobi&&hikari&&hikari.gawa===j;ji(j?'右':'左',UX-17,ys[j]+6,cv.clientWidth<440?14:16,f?'#a3201c':'#8d8267',c)});
+ if(haya)ji('早送り中',mo===2?262:UX+(UE-UX)/2,mo===2?(cv.clientWidth<440?25:19):UH-9,cv.clientWidth<440?14:16,'#8b1a1a',c);
+ if(hikari){const u=Math.max(0,(tm-hikari.t)/hikari.ms);if(u<1){const y=UH/2+hikari.m/HASHI*(UH/2-9);c.fillStyle='rgba(236,247,150,'+(1-u)*.8+')';c.beginPath();c.arc(UE,y,5+u*9,0,7);c.fill();c.fillStyle='#f4ffc0';c.strokeStyle='#2b2014';c.lineWidth=1.2;c.beginPath();c.arc(UE,y,3.6,0,7);c.fill();c.stroke()}}
+ const s=cv.clientWidth<440?14:15,w=cv.clientWidth<440;ji('銃',34,UH-9,s,0,c);ji(mo?'スリット2本':'スリット1本',UX-12-s*(w?4.2:3),w?25:19,s,0,c);ji('スクリーン',UE-12-s*(w?3.6:2.5),w?25:19,s,0,c);if(mo===2)ji('観察する機械',w?345:315,UH-9,s,0,c)}
+// 観察する機械の、「左」「右」のランプ
+const kp=(d,w,z)=>P(9+.5*d+.866*w,-.866*d+.5*w,z),ranpu=[104,88].map(d=>kp(d,-17,73.5));
+const kati=(v,a,b)=>Math.max(a,Math.min(b,v));
+function ji(t,X,Y,s,iro,g){const x=g||cv.getContext('2d'),k=520/(cv.clientWidth||516);x.font='700 '+s*k+'px "Shippori Mincho B1",serif';x.textAlign='center';x.lineJoin='round';x.lineWidth=5*k;if(!iro){x.strokeStyle='#fbf6e9';x.strokeText(t,X,Y)}x.fillStyle=iro||'#2b2014';x.fillText(t,X,Y)}
+function kaki(tm){
+ if(EN.some(n=>!E[n]))return;const [a,b]=nuru(1),k=K[mo],haya=jido&&k.m.length>=20;
+ x.setTransform(a,0,0,a,0,0);x.drawImage(E[mo?'d-2':'d-1'],0,0,520,300);x.setTransform(1,0,0,1,0,0);x.drawImage(kasane[0],0,0);x.setTransform(a,0,0,a,0,0);
+ const t=tobi?kati((tm-tobi.t0)/tobi.ms,0,1):0;
+ uekara(tm,t);
+ if(mo===2&&(tobi&&t>TA||!tobi&&hikari)&&!haya){x.fillStyle='#ffd65c';x.fill(mado[tobi?tobi.gawa:hikari.gawa]);x.strokeStyle='#2b2014';x.lineWidth=1.4;x.stroke(mado[tobi?tobi.gawa:hikari.gawa])}
+ if(mo===2){x.drawImage(E['d-ken'],0,0,520,300);const f=haya?-1:tobi?(t>TA?tobi.gawa:-1):hikari?hikari.gawa:-1;[0,1].forEach(j=>{const p=ranpu[1-j];x.beginPath();x.arc(p[0],p[1],8.4,0,7);x.fillStyle=f===j?'#ffd65c':'#6d6a60';x.fill();x.strokeStyle='#17130d';x.lineWidth=1.2;x.stroke();x.fillStyle=f===j?'#2b2014':'#e9e4d4';x.font='700 11px "Shippori Mincho B1",serif';x.textAlign='center';x.fillText(j?'右':'左',p[0],p[1]+4)})}
+ z.setTransform(b,0,0,b,0,0);z.fillStyle='#fbf6e9';z.fillRect(0,0,520,254);z.drawImage(E['d-men'],0,0,520,190);z.setTransform(1,0,0,1,0,0);z.drawImage(kasane[1],0,0);z.setTransform(b,0,0,b,0,0);{const k=K[mo],n=k.m.length;if(n<60)for(let i=0;i<n;i++){const w=GY(k.m[i],k.v[i]);ten(z,w[0],w[1],1.2+(cv.clientWidth<440?3.6:2.4)*(1-n/60),.95)}}
+ // 場所ごとの数
+ const mx=Math.max(8,...k.bo);k.bo.forEach((v,j)=>{if(v){const h=v/mx*52,X=24+j*472/52;z.fillStyle='#b8503c';z.fillRect(X,250-h,472/52-1.4,h)}});z.fillStyle='#2b2014';z.fillRect(20,250,480,1.6);{const k=520/(sc.clientWidth||516);z.font='700 '+14*k+'px "Shippori Mincho B1",serif';z.textAlign='left';z.fillText('場所ごとの数',24,194+14*k)}
+ if(hikari){const u=Math.max(0,(tm-hikari.t)/hikari.ms);if(u<1){[[x,OY(hikari.m,hikari.v),7],[z,GY(hikari.m,hikari.v),14]].forEach(q=>{ten(q[0],q[1][0],q[1][1],q[2]*(.35+u*.65),(1-u)*.55);ten(q[0],q[1][0],q[1][1],q[2]*.24,1-u*.4)})}}
+ const s=cv.clientWidth<440?14:16;ji('電子の銃',120,97,s);ji('スクリーン',398,18,s);const p=P(0,-30,10);ji(mo===0?'スリット1本':'スリット2本',mo===2&&cv.clientWidth<440?p[0]-32:p[0]-6,p[1]+52,s);if(mo===2)ji('観察する機械',cv.clientWidth<440?374:352,284,s)}
+function ataru(m,v,g){const k=K[mo];if(k.m.length>=SAIGO)return;k.m.push(m);k.v.push(v);k.bo[kati(Math.floor((m/HASHI+1)/2*52),0,51)]++;if(mo===2)g?k.mg++:k.hd++}
+const tsukuru=()=>({m:erabu(KAKURITSU[mo],Math.random),v:tate(Math.random),g:Math.random()<.5?0:1});
+const suji=n=>n.toLocaleString('ja-JP');
+function kazu(){const n=K[mo].m.length;$('dsN').textContent=suji(n);$('dsG').innerHTML=mo===2?'左を通った <b>'+suji(K[2].hd)+'</b>　右を通った <b>'+suji(K[2].mg)+'</b>':'';$('dsG').hidden=mo!==2}
+function bun(){$('dsO').textContent=['スリットを通ったあと、1つに広がる','両方から広がって重なり、すじができる','通ったほうの1つだけが、広がる'][mo];const n=K[mo].m.length,o=$('dsB');let t;
+ if(!n)t=['スリットが1本の板。<br>電子を、1個ずつ飛ばしてみよう。','スリットを、2本にふやした。<br>電子は、やはり1個ずつ飛ばす。','板のうしろに、観察する機械を置いた。<br>電子に光を当て、どちらのスリットを通ったかを1個ずつ記録する。'][mo];
+ else if(n===1)t='1個の電子は、1つの点として届く。<br>どこに届くかは、前もってわからない。';
+ else if(n<30)t=(mo===2?'通ったスリットが、1個ごとに左か右に決まる。':'次の電子は、前の電子が届いてから飛ばしている。')+'<br>点は、まだばらばら。';
+ else if(n<150)t='点がふえてきた。<br>模様があるかどうか、まだはっきりしない。';
+ else if(n<1500)t=mo===1?'点の集まる所と、少ない所が見えてきた。':'点は、まん中あたりに多い。';
+ else if(n<SAIGO)t=mo===1?'縦の縞が、うかび上がってきた。':'まん中が高く、両わきへなだらかに減っていく。';
+ else t=[ '1つの大きな山になった。<br>電子はスリットを通ったあと、左右へ広がっている。',(yosou==='縞模様'?'予想どおり、縞模様が出た。':yosou?'予想は「'+yosou+'」だった。出てきたのは、縞模様。':'出てきたのは、縞模様。')+'<br>1個ずつ飛ばしたのに、さっきの水面の波と同じように、濃い所とうすい所が交互に並んだ。','縞が消えた。①とほとんど同じ、1つの山。<br>どちらを通ったかの記録が残ると、人が見なくても、縞は消える。'][mo];
+ if(o.innerHTML!==t)o.innerHTML=t;
+ $('ds1').disabled=!!jido||!!tobi||n>=SAIGO;$('dsT').disabled=n>=SAIGO;$('dsT').textContent=jido?'止める':n>=SAIGO?'おしまい':n?'つづけて飛ばす':'どんどん飛ばす'}
+function kurabe(){K.forEach((k,j)=>{const c=$('dsK'+j),a=awase(c,150,70),y=c.getContext('2d');y.setTransform(a,0,0,a,0,0);y.fillStyle='#31443f';y.fillRect(0,0,150,70);k.m.forEach((m,i)=>{if(i<2400)ten(y,75+m/HASHI*72,4+k.v[i]*62,.62,.75)});$('dsL'+j).textContent=k.m.length?suji(k.m.length)+'個':'まだ'})}
+function hanasu(ms){const e=tsukuru();tobi={t0:performance.now(),ms:shizuka?30:ms,gawa:e.g,e:e};ugokase()}
+function koma(t){const d=Math.min(60,t-mae);mae=t;let mada=0;
+ if(tobi&&t-tobi.t0>=tobi.ms*.92&&!tobi.sumi){const e=tobi.e;tobi.sumi=1;ataru(e.m,e.v,e.g);hikari={m:e.m,v:e.v,t:t,ms:shizuka?1:Math.min(500,tobi.ms*.6),gawa:e.g};kazu();ato=1}
+ if(tobi&&t-tobi.t0>=tobi.ms){tobi=null;ato=1}
+ const n=K[mo].m.length;
+ if(jido){if(n>=SAIGO){jido=0;tobi=null;kurabe();ato=1}
+  else{if(!tobi)hanasu(n<3?1700:n<8?900:n<20?480:300);
+   if(n>=20){oku+=Math.min(620,n*.62)*d/1000;while(oku>=1&&K[mo].m.length<SAIGO){oku--;const e=tsukuru();ataru(e.m,e.v,e.g)}kazu();ato=1;if(t-kmae>400){kmae=t;kurabe()}}}
+  mada=1}
+ if(ato){ato=0;bun()}
+ kaki(t);if(tobi||hikari&&t-hikari.t<hikari.ms)mada=1;else if(hikari&&mo!==2)hikari=null;
+ if(mada)requestAnimationFrame(koma);else ugoku=0}
+function ugokase(){if(!ugoku){ugoku=1;mae=performance.now();requestAnimationFrame(koma)}}
+$('ds1').onclick=()=>{hanasu(1900);bun()};
+$('dsT').onclick=()=>{jido=jido?0:1;oku=0;if(!jido)kurabe();bun();ugokase()};
+$('dsR').onclick=()=>{jido=0;tobi=null;hikari=null;K[mo]=N();nk=0;kazu();bun();kurabe();ugokase()};
+[0,1,2].forEach(n=>{$('dsT'+n).onclick=()=>{jido=0;tobi=null;hikari=null;kurabe();mo=n;nk=0;[0,1,2].forEach(j=>{$('dsT'+j).classList.toggle('on',j===n);$('dsT'+j).setAttribute('aria-selected',j===n)});cv.setAttribute('aria-label',['電子の銃と、スリットが1本の板と、光るスクリーン','電子の銃と、スリットが2本の板と、光るスクリーン','スリットが2本の板の上に、どちらを通ったかを観察する機械が付いている'][n]);kazu();bun();ugokase()}});
+let hb=0;new ResizeObserver(()=>{if(cv.clientWidth!==hb){hb=cv.clientWidth;nk=0;kurabe();ugokase()}}).observe(cv);if(document.fonts)document.fonts.load('700 16px "Shippori Mincho B1"','電子').then(ugokase);
+kazu();bun();kurabe()})();
 
 // ═══ TERMINAL ═══
 var tseq=[{id:'ts0',delay:300},{id:'tl1',delay:800},{id:'to1',delay:1400},{id:'tl2',delay:2600},{id:'to2',delay:3200},{id:'tl3',delay:4400},{id:'to3',delay:5000},{id:'tl4',delay:6200},{id:'to4',delay:6800},{id:'tl5',delay:8000}];
@@ -1025,6 +942,36 @@ document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListene
   if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
   s.textContent=d.say;a.appendChild(s);document.getElementById('tipToastBody').appendChild(a);
 })});
+</script>
+<script>
+// 「図」の絵の置き場所を決める。横の余白が空いていれば横へ、だめなら段落の下のまま
+(function(){
+  var P=[].slice.call(document.querySelectorAll('.pn')),M=document.querySelector('.article-main'),S=document.querySelector('.article-side'),H=0;
+  function clip(e){for(;e&&e!==M;e=e.parentElement)if(getComputedStyle(e).overflowX!=='visible')return true;return false}
+  function lay(){
+    P.forEach(function(p){p.classList.remove('sd');p.style.left=''});
+    var m=M.getBoundingClientRect(),s=S?S.getBoundingClientRect():null;
+    if(s&&s.left>m.right){
+      var low=s.top;[].forEach.call(S.children,function(c){low=Math.max(low,c.getBoundingClientRect().bottom)});
+      P.forEach(function(p){
+        var w=p.parentElement;if(!p.offsetParent||clip(w))return;
+        p.classList.add('sd');p.style.left=(s.left-w.getBoundingClientRect().left)+'px';
+        var r=p.getBoundingClientRect();
+        if(r.top<low+32||r.bottom>M.getBoundingClientRect().bottom){p.classList.remove('sd');p.style.left=''}else low=r.bottom;
+      });
+    }
+    H=M.offsetHeight;
+  }
+  lay();addEventListener('load',lay);addEventListener('resize',lay);
+  if(window.ResizeObserver)new ResizeObserver(function(){if(M.offsetHeight!==H)requestAnimationFrame(lay)}).observe(M);
+  [].forEach.call(document.querySelectorAll('.mk'),function(k){
+    var p=document.getElementById(k.getAttribute('aria-controls'));
+    function on(){p.classList.add('hv')}function off(){p.classList.remove('hv')}
+    k.addEventListener('mouseenter',on);k.addEventListener('mouseleave',off);
+    k.addEventListener('click',function(){on();p.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(off,1500)});
+    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k.click()}});
+  });
+})();
 </script>
 </body>
 </html>

@@ -608,6 +608,98 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 .credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
 .kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
 </style>
+<style id="kanren">
+.kt{list-style:none;margin:0;padding:0;}.kt li+li{border-top:1px solid #cbbfa6;}
+.kt a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;color:#2b2014;text-decoration:none;font:700 14px/1.6 'Shippori Mincho B1',serif;}
+.kt i{display:block;width:46px;height:46px;}.kt img{width:100%;height:100%;object-fit:contain;display:block;}
+.kt a:hover span,.kt a:focus-visible span{color:#8b1a1a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+</style>
+<style>
+/* 本文の「図」の印と、その絵。ふだんは段落の下、広い画面で横の余白が空いていれば .sd で横に出す */
+.mk{border-bottom:2px solid #17375e;color:#17375e;font-weight:600;cursor:pointer}
+.mk i{display:inline-block;font:700 13px/1 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;background:#17375e;padding:4px 5px;margin-left:5px;vertical-align:3px}
+.tl-desc .mk i,.person-block-desc .mk i,.mis-text .mk i,.diagram-choice-caption .mk i,.step-summary .mk i{font-size:11px;padding:3px 4px;margin-left:4px;vertical-align:1px}
+.mk:hover{background:#dfe7f1}.mk:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.mw{position:relative}
+.pn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 28px;padding:12px;background:#fff;border-left:4px solid #17375e;color:#3d3020;font-family:'Source Serif 4','Hiragino Mincho ProN',serif;font-style:normal;text-align:left;scroll-margin:110px 0 40px}
+.pn img{display:block;width:100%;height:auto;background:#fff}
+.pn b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#1a1208;text-wrap:balance;word-break:auto-phrase}
+.pn span{display:block;font-size:14.5px;line-height:1.7;margin:4px 0 8px}
+.pn a{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;border-bottom:1px solid #17375e;text-decoration:none;word-break:auto-phrase}
+.pn a:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}
+.pn small{display:block;margin-top:8px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#6b5d48}
+.pn.hv{background:#dfe7f1}
+.pn.sd{display:block;position:absolute;top:0;width:240px;margin:0;padding:12px 0 0;background:none;border-left:0;border-top:2px solid #17375e}
+.pn.sd img{margin-bottom:10px;border:1px solid #e0d8c8;box-sizing:border-box}
+.pn.sd.hv{background:#dfe7f1}
+@media(max-width:700px){.pn{grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}.pn b{font-size:16px}.pn span{font-size:14px}}
+</style>
+<style>.dg img[src*="math/pic/link"]{object-fit:cover;padding:0}</style><style id="nz-pn">.nz{margin:32px 0;}
+.nz svg{display:block;width:100%;height:auto;}
+.nz-waku{border:3px solid #2b2014;padding:3px;background:#fbf6e9;}
+.nz-naka{border:1px solid #2b2014;overflow:hidden;}
+.nz-e{border:1px solid #2b2014;overflow:hidden;background:#fbf6e9;}
+.nz-dai{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:16px;line-height:1.6;color:#2b2014;margin:0;}
+.nz-bun{font-family:'Shippori Mincho B1',serif;font-weight:600;font-size:14px;line-height:1.8;color:#4a3a28;margin:0;}
+.nz-shita{padding:14px 4px 0;text-align:center;}
+.nz-bt{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;line-height:1.4;color:#2b2014;background:#f8eedb;border:2px solid #2b2014;padding:10px 18px;min-height:44px;cursor:pointer;border-radius:0;}
+.nz-bt:hover:not(:disabled){background:#f0dfba;}
+.nz-bt:focus-visible{outline:3px solid #c98718;outline-offset:2px;}
+.nz-bt:disabled{opacity:.4;cursor:default;}
+.nz-bt.on,.nz-bt.on:hover:not(:disabled){background:#2b2014;color:#fff6e4;}
+.nz p{text-wrap:balance;word-break:auto-phrase;}
+.nz img{display:block;width:100%;height:auto;}
+.hg{position:relative;}.hg>svg{position:absolute;inset:0;width:100%;height:100%;}
+
+.pn-ue{padding:16px 16px 12px;text-align:center;}
+.pn-shiki{font-family:'Abril Fatface',serif;font-size:32px;line-height:1.2;color:#8b1a1a;margin:0;}
+.pn-san{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;}
+.pn-san .nz-bt{padding:8px 4px;}
+.pn-san .zumi::after{content:'済';display:inline-block;margin-left:6px;padding:0 4px;font-size:12px;line-height:1.5;background:#8b1a1a;color:#fff6e4;}
+.pn-cv{display:block;width:100%;height:auto;aspect-ratio:520/400;background:#e6cfa2;border-top:1px solid #2b2014;border-bottom:1px solid #2b2014;}
+.pn-shita{padding:12px 16px 18px;text-align:center;}
+.pn-shita b,.pn4 b{color:#8b1a1a;}
+#pnB{font-size:15px;min-height:82px;display:grid;align-content:center;}
+#pnB p{margin:0;font:inherit;}#pnB b{font-size:18px;}
+#pnNx{min-width:220px;background:#8b1a1a;color:#fff6e4;margin:10px 0;}
+.pn-nw{white-space:nowrap;}
+.pn-yo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 20px;margin:0;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#2b2014;}
+.pn-yo[hidden]{display:none;}.pn-yo span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}.nz .pn-yo img{width:auto;height:30px;flex:none;}
+.pn-yh{padding:0 12px 10px;font-size:14px;gap:4px 16px;}.nz .pn-yh img{height:24px;}
+#pnA{min-height:52px;}
+.pn-us{color:#5a4a36;}
+.pn-hyo{width:100%;border-collapse:collapse;border-top:3px solid #2b2014;border-bottom:3px solid #2b2014;font-family:'Shippori Mincho B1',serif;color:#2b2014;margin:12px 0;table-layout:fixed;}
+.pn-hyo th,.pn-hyo td{padding:9px 5px;font-size:15px;line-height:1.55;font-weight:700;text-align:center;vertical-align:middle;}
+.pn-hyo thead th{font-size:14px;border-bottom:1px solid #2b2014;}
+.pn-hyo tbody tr+tr{border-top:1px solid #cbbfa6;}
+.pn-hyo td span{visibility:hidden;}.pn-hyo tr.deta td span{visibility:visible;}
+.pn-hyo td{position:relative;}.pn-hyo tbody tr:not(.deta) td::after{content:'？';position:absolute;inset:0;display:grid;place-items:center;color:#a8987c;}
+.pn-tada{border-top:1px solid #a8987c;margin-top:14px !important;padding-top:12px;text-align:left;text-wrap:pretty !important;}
+.pn-gyo{border-top:1px solid #2b2014;}
+.pn-gyo canvas{display:block;width:100%;height:84px;}
+.pn-na{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 14px 5px;}
+.pn-na span{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:14px;color:#4a3a28;white-space:nowrap;}
+.pn-na span b{font-size:19px;}
+.pn-gyo .nz-bun{padding:5px 14px 9px;text-align:center;}
+.pn-tm{display:grid;grid-template-columns:48px minmax(0,1fr) 48px 84px;gap:8px;align-items:center;}
+.pn-tm .nz-bt{padding:8px 0;}.pn-tm>b{font-family:'Abril Fatface',serif;font-weight:400;font-size:32px;line-height:1.1;color:#2b2014;}
+.pn-tm input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;}
+.pn-tm input::-webkit-slider-runnable-track{height:8px;background:#e6dac2;border:1px solid #2b2014;}
+.pn-tm input::-moz-range-track{height:6px;background:#e6dac2;border:1px solid #2b2014;}
+.pn-tm input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:32px;margin-top:-13px;background:#8b1a1a;border:2px solid #2b2014;}
+.pn-tm input::-moz-range-thumb{width:18px;height:28px;background:#8b1a1a;border:2px solid #2b2014;border-radius:0;}
+.pn-tm input:focus-visible{outline:3px solid #c98718;outline-offset:2px;}
+.pn-bt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:6px 0 10px;}.pn-bt .nz-bt{padding:8px 0;}
+#pnT{min-height:52px;}
+.pn-mr{display:grid;gap:0;margin:10px 0 4px;border:1px solid #2b2014;background:#fbf6e9;}
+.pn-mr>div{text-align:center;padding:12px 2px 10px;}
+.pn-mr>div+div{border-left:1px solid #cbbfa6;}
+.pn-mr b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:36px;line-height:1.15;color:#2b2014;}
+.pn-mr span{font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:15px;color:#8b1a1a;}
+.pn-kt{text-align:center;font-family:'Shippori Mincho B1',serif;font-weight:700;font-size:18px;color:#2b2014;margin:0;}
+.pn-sen{border:0;border-top:1px solid #a8987c;margin:20px 0;}
+@media(max-width:700px){.pn-ue,.pn-shita{padding-left:12px;padding-right:12px;}.pn-shiki{font-size:28px;}#pnB{min-height:110px;}#pnA{min-height:78px;}#pnT{min-height:78px;}.pn-hyo th,.pn-hyo td{font-size:14px;padding:8px 3px;}.pn-gyo canvas{height:84px;}.pn-bt{grid-template-columns:repeat(4,minmax(0,1fr));}.pn-san{gap:6px;}.pn-san .nz-bt{font-size:14px;padding:8px 0;}.pn-mr b{font-size:27px;}.pn-mr span{font-size:14px;}}
+</style>
 </head>
 <body>
 <div id="prog"></div>
@@ -624,7 +716,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -633,15 +725,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
         <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
         <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
         <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
         <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
         <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
         <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
         <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
         <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
         <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
         <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
         <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
@@ -690,15 +789,15 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
   <div class="cover-left">
     <p class="cover-kicker">数学・論理</p>
     <h1>位取り記数法の<em>革命</em></h1>
-    <p class="cover-deck">ローマ数字で 38 × 17 を計算してみる。そこに現れる十二の手順が、「位取り」という記法がどれほど革命的だったかを教えてくれる。</p>
+    <p class="cover-deck">ローマ数字で 38 × 17 を計算してみる。玉を動かす、紙に書く、粘土に刻む。三つの道具で解きくらべると、「位取り」という記法の何が革命だったのかが見えてくる。</p>
     <div class="cover-byline"><span>QUALIA JOURNAL</span><span>DEEP DIVE</span></div>
   </div>
   <div class="cover-right">
     <div class="est-card">
       <span class="est-label">Est.</span>
       <span class="est-year">628</span>
-      <p class="est-event">ブラーマグプタが『ブラーマ・スプタ・シッダーンタ』でゼロを数として初めて定義。位取り記数法が理論的に完成。</p>
-      <p class="est-context">同じ年、ビザンツ帝国のヘラクレイオスがサーサーン朝との26年戦争を終結させ聖十字架を奪還。日本では推古天皇が崩御した。</p>
+      <p class="est-event">ブラーマグプタが『ブラーマ・スプタ・シッダーンタ』で、ゼロを数として扱う計算の規則を書いた。まとまった形で残る、最も古い例とされる。</p>
+      <p class="est-context">同じ年、ビザンツ帝国とサーサーン朝の、26年にわたる戦争が終わった。日本では推古天皇が崩御した。</p>
     </div>
     <p class="cover-aside">指10本で生まれた10進法に、インドの数学者たちがもう一つ別の革命を重ねた。それが<strong>「位置で値を変える」</strong>という発想である。</p>
   </div>
@@ -741,7 +840,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 <div class="summary-box fade">
   <div class="summary-inner">
     <span class="summary-icon">要点</span>
-    <p class="summary-text">この記事では、ローマ数字とアラビア数字で同じ計算を並走させることで、<strong>「位取り」という記法そのもの</strong>がなぜ革命だったかを体感できる。</p>
+    <p class="summary-text">この記事では、同じ計算を三つの道具で解きくらべることで、<strong>「位取り」という記法そのもの</strong>がなぜ革命だったかを体感できる。</p>
   </div>
 </div>
 
@@ -753,16 +852,16 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
   <div class="sec-rule fade"><span class="sec-label">01 — 背景</span><div class="sec-line"></div></div>
   <h2 class="fade">ローマ数字で 38 × 17 を書いてみる</h2>
 
-  <p class="body-text fade"><strong>XXXVIII × XVII</strong>。これが 38 × 17 のローマ数字表記である。<span class="tip" onclick="toggleTip(this)">ラテン世界<span class="tip-box"><strong>ラテン世界</strong>古代ローマ帝国の言語(ラテン語)と文化の影響圏。およそ西ヨーロッパ全域を指し、ローマ滅亡後も中世カトリック教会と修道院を通じてラテン語が使われ続けた。</span></span>では15世紀まで、この形で数を書いていた。紀元前の<span class="tip" onclick="toggleTip(this)">共和政期<span class="tip-box"><strong>共和政期(きょうわせいき)</strong>紀元前509年〜紀元前27年のローマの政治体制。元老院と執政官による統治で、皇帝はまだ存在しなかった時代。</span></span>から、<span class="tip" onclick="toggleTip(this)">帝政ローマ<span class="tip-box"><strong>帝政ローマ</strong>紀元前27年〜のローマ帝国時代。アウグストゥス以降、皇帝による統治が続き、最盛期にはヨーロッパ・北アフリカ・西アジアに広大な版図を持った。</span></span>を経て、<span class="tip" onclick="toggleTip(this)">中世ヨーロッパ<span class="tip-box"><strong>中世ヨーロッパ</strong>西ローマ帝国滅亡(476年)から15世紀末頃までのおよそ1000年間。教会・封建領主・都市国家が並立し、学問は修道院と少数の大学に集中していた。</span></span>の<span class="tip" onclick="toggleTip(this)">修道院<span class="tip-box"><strong>修道院(しゅうどういん)</strong>キリスト教の修道士・修道女が共同で祈り・労働・学問を行う宗教施設。中世ヨーロッパでは写本の作成と記録の保管が行われ、知の集積地でもあった。</span></span>の帳簿まで、千数百年のあいだ「数を書く」とはこういうことだった。</p>
+  <p class="body-text fade"><strong>XXXVIII × XVII</strong>。これが 38 × 17 のローマ数字表記である。<span class="tip" onclick="toggleTip(this)">ラテン世界<span class="tip-box"><strong>ラテン世界</strong>古代ローマ帝国の言語(ラテン語)と文化の影響圏。およそ西ヨーロッパ全域を指し、ローマ滅亡後も中世カトリック教会と修道院を通じてラテン語が使われ続けた。</span></span>では長いあいだ、この形で数を書いていた。14世紀ごろから少しずつ置きかわるが、帳簿では15世紀にもまだ使われていた。紀元前の<span class="tip" onclick="toggleTip(this)">共和政期<span class="tip-box"><strong>共和政期(きょうわせいき)</strong>紀元前509年〜紀元前27年のローマの政治体制。元老院と執政官による統治で、皇帝はまだ存在しなかった時代。</span></span>から、<span class="tip" onclick="toggleTip(this)">帝政ローマ<span class="tip-box"><strong>帝政ローマ</strong>紀元前27年〜のローマ帝国時代。アウグストゥス以降、皇帝による統治が続き、最盛期にはヨーロッパ・北アフリカ・西アジアに広大な版図を持った。</span></span>を経て、<span class="tip" onclick="toggleTip(this)">中世ヨーロッパ<span class="tip-box"><strong>中世ヨーロッパ</strong>西ローマ帝国滅亡(476年)から15世紀末頃までのおよそ1000年間。教会・封建領主・都市国家が並立し、学問は修道院と少数の大学に集中していた。</span></span>の<span class="tip" onclick="toggleTip(this)">修道院<span class="tip-box"><strong>修道院(しゅうどういん)</strong>キリスト教の修道士・修道女が共同で祈り・労働・学問を行う宗教施設。中世ヨーロッパでは写本の作成と記録の保管が行われ、知の集積地でもあった。</span></span>の帳簿まで、千数百年のあいだ「数を書く」とはこういうことだった。</p>
 
-  <p class="body-text fade">問題は、この記法では<em>紙の上で直接掛け算ができない</em>ということである。X は X のまま、V は V のまま。桁(けた)という概念がない。だからローマ人は、計算そのものを紙から切り離し、<span class="tip" onclick="toggleTip(this)">アバカス<span class="tip-box"><strong>アバカス（計算盤）</strong>珠(たま)や小石を溝やワイヤー上で動かして計算する道具。ローマのアバカスは青銅製の板に溝が刻まれ、珠を指で滑らせて足し算・引き算・掛け算を行った。紙の記法が位取りを持たないかわり、道具の側に位取りを埋め込んだ形だった。</span></span>という計算盤の上で行った。紙は結果を記録するだけの場所だった。</p>
+  <p class="body-text fade">問題は、この記法が<em>書いたまま掛け算を進めるのに向いていない</em>ということである。X は X のまま、V は V のまま。桁(けた)という概念がない。だからローマ人は、計算そのものを書くことから切り離し、<span class="tip" onclick="toggleTip(this)">アバカス<span class="tip-box"><strong>アバカス（計算盤）</strong>珠(たま)や小石を溝やワイヤー上で動かして計算する道具。ローマには、手のひらに乗る青銅のそろばんと、線の上に小石をならべる計算の台があった。大きな計算には、台のほうが使われたと考えられている。書く記法が位取りを持たないかわり、道具の側に位取りを埋め込んだ形だった。</span></span>という計算盤の上で行った。書いた数字は、主に結果の記録だった。</p>
 
   <div class="img-block fade">
     <img src="./roman_abacus.jpg" alt="ローマのアバカスの図(1911年百科事典より)">
-    <p class="img-caption">ローマのアバカスの図解。上下に分かれた溝に珠(たま)が並び、各列が「一」「十」「百」…の位を担う。位取りを<em>道具の側</em>に物理的に埋め込んだ装置である。<br><span class="credit">Encyclopædia Britannica, 11th edition, 1911 / Public Domain</span></p>
+    <p class="img-caption">ローマのアバカスの図解。上下に分かれた溝に珠(たま)が並び、各列が「一」「十」「百」…の位を担う。位取りを<em>道具の側</em>に物理的に埋め込んだ装置である。この図では上の珠がどれも真ん中寄りにあるが、あとの体験では、数えない時の上の珠を上のはしに置く。<br><span class="credit">Encyclopædia Britannica, 11th edition, 1911 / Public Domain</span></p>
   </div>
 
-  <p class="body-text fade">一方、7世紀のインドでは、紙の上にだけ書かれた記号で直接計算ができる新しい記法が完成しつつあった。<strong>0 から 9 までの十個の記号</strong>と、<strong>ゼロという「空位の目印」</strong>。そして何より、<em>同じ記号でも置かれた位置によって値が変わる</em>という大胆な発想。これが位取り記数法である。その理論的完成を告げたのが、628年に<span class="tip" onclick="toggleTip(this)">ブラーマグプタ<span class="tip-box"><strong>ブラーマグプタ(c.598–668)</strong>インドのウッジャイン(現インド中部)で活躍した数学者・天文学者。ゼロを「数」として初めて体系的に定義した人物。著書『ブラーマ・スプタ・シッダーンタ』(628年)で位取り記数法の理論的完成を告げた。</span></span>が書いた『<span class="tip" onclick="toggleTip(this)">ブラーマ・スプタ・シッダーンタ<span class="tip-box"><strong>Brāhma-sphuṭa-siddhānta</strong>「ブラフマー(ヒンドゥー教の創造神)によって正確に確立された教義」の意。全24章、1008の詩節からなる数理天文学の大著。第18章が数論で、ここでゼロと負数の演算規則が初めて体系的に記された。</span></span>』という一冊の本だった。</p>
+  <p class="body-text fade">一方、7世紀のインドでは、書いた記号だけで計算ができる、新しい記法が育っていた。<strong>0 から 9 までの十個の記号</strong>と、<strong>ゼロという「空位の目印」</strong>。そして何より、<em>同じ記号でも置かれた位置によって値が変わる</em>という大胆な発想。これが位取り記数法である。その記法のゼロを「数」として扱う規則を書き残したのが、628年の<span class="tip" onclick="toggleTip(this)">ブラーマグプタ<span class="tip-box"><strong>ブラーマグプタ(c.598–668)</strong>インドの数学者・天文学者。著書『ブラーマ・スプタ・シッダーンタ』(628年)に、ゼロを数として足したり引いたりする規則を書いた。</span></span>だった。書名を『<span class="tip" onclick="toggleTip(this)">ブラーマ・スプタ・シッダーンタ<span class="tip-box"><strong>Brāhma-sphuṭa-siddhānta</strong>「ブラフマー(ヒンドゥー教の創造神)によって正確に確立された教義」の意。全24章、1008の詩節からなる数理天文学の大著。第18章が数論で、ゼロをふくむ計算の規則が、ここにまとめて書かれている。</span></span>』という。</p>
 
   <div class="person-block fade">
     <div class="person-block-img pb-brahmagupta"><img src="./brahmagupta.jpg" alt="ブラーマグプタ像"></div>
@@ -770,7 +869,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <p class="person-block-name">ブラーマグプタ</p>
       <p class="person-block-role">Brahmagupta, c.598–668</p>
       <p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/%E3%83%96%E3%83%A9%E3%83%95%E3%83%9E%E3%82%B0%E3%83%97%E3%82%BF" target="_blank" rel="noopener">Wikipedia</a></p>
-      <p class="person-block-desc">インドのウッジャインで活躍した天文学者・数学者。628年、30歳のときに『<span class="tip" onclick="toggleTip(this)">ブラーマ・スプタ・シッダーンタ<span class="tip-box"><strong>Brāhma-sphuṭa-siddhānta</strong>「ブラフマーによって正確に確立された教義」の意。全24章、1008偈からなる数理天文学の大著。第18章が数論で、ここでゼロと負数の演算規則が初めて体系的に記された。</span></span>』を著し、ゼロを数として初めて数学的に定義。「数にゼロを足しても引いても変わらない」「ゼロにゼロを足してもゼロ」という当たり前の規則こそが、位取り記数法を完成させた鍵だった。</p>
+      <p class="person-block-desc">インドの天文学者・数学者。628年、30歳のころ、北西部のビッラマーラ（今のビンマール）で『<span class="tip" onclick="toggleTip(this)">ブラーマ・スプタ・シッダーンタ<span class="tip-box"><strong>Brāhma-sphuṭa-siddhānta</strong>「ブラフマーによって正確に確立された教義」の意。全24章、1008偈からなる数理天文学の大著。第18章が数論で、ゼロをふくむ計算の規則が、ここにまとめて書かれている。</span></span>』を著した。「数にゼロを足しても引いても変わらない」「ゼロにゼロを足してもゼロ」。当たり前に見える規則が、ゼロを、ほかの数と同じように計算できる物に変えた。ただし、ゼロをゼロで割った答えもゼロとしていて、ここは今の数学とは合わない。</p>
       <p class="person-block-credit">Photo: Pur 0 0 / CC0 (Shaheedi Park, Delhi, 2024)</p>
     </div>
   </div>
@@ -783,10 +882,10 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
   <div class="img-block fade">
     <img src="./bakhshali_numerals.jpg" alt="バフシャーリー写本の数字表記">
-    <p class="img-caption">バフシャーリー写本（3〜7世紀、インド北西部）に記された数字。点（・）が「空位の目印」としてのゼロ記号。現在知られる最古のゼロ記号の一つである。<br><span class="credit">Image: A. F. R. Hoernle, <em>On The Bakhshali Manuscript</em>, 1887 / Public Domain</span></p>
+    <p class="img-caption">バフシャーリー写本（インド北西部、今のパキスタン）の数字。点（・）がゼロを表す。2017年に、一部が3〜4世紀の物と発表されて話題になった。だが2024年に公開された測り直しの報告では、材料の樹皮は8世紀末から11世紀ごろの物とされた。<br><span class="credit">Image: A. F. R. Hoernle, <em>On The Bakhshali Manuscript</em>, 1887 / Public Domain</span></p>
   </div>
 
-  <p class="body-text fade">ブラーマグプタの書は、8世紀にアラビア語へ訳され、<span class="tip" onclick="toggleTip(this)" data-go="/thinkers/#khwarizmi" data-say="空海や最澄も、同じ時代の人。年表で見る" data-pic="/thinkers/person_khwarizmi_s.jpg">アル・フワーリズミー<span class="tip-box"><strong>al-Khwārizmī（c.780–850）</strong>バグダードの「知恵の館」に仕えたペルシア系の数学者・天文学者・地理学者。825年頃『インド数の計算について』を執筆し、インドの位取り記数法をアラビア世界に広めた。彼の名前のラテン化 Algoritmi が「アルゴリズム」の語源になった。</span></span>がバグダードでさらに普及版を書いた。この記法はイスラム世界を通って500年近く旅をし、ようやく13世紀にヨーロッパへ到達する。運び手はイタリア商人の息子、レオナルド・フィボナッチだった。</p>
+  <p class="body-text fade">インドの天文学の本は、8世紀にバグダードへ伝わり、<span class="tip" onclick="toggleTip(this)" data-go="/thinkers/#khwarizmi" data-say="空海や最澄も、同じ時代の人。年表で見る" data-pic="/thinkers/person_khwarizmi_s.jpg">アル・フワーリズミー<span class="tip-box"><strong>al-Khwārizmī（c.780–850）</strong>バグダードの「知恵の館」に仕えたペルシア系の数学者・天文学者・地理学者。825年頃『インド数の計算について』を執筆し、インドの位取り記数法をアラビア世界に広めた。彼の名前のラテン化 Algoritmi が「アルゴリズム」の語源になった。</span></span>がバグダードでさらに普及版を書いた。この記法はイスラム世界を通って500年近く旅をし、ようやく13世紀にヨーロッパへ到達する。運び手はピサの役人の息子、レオナルド・フィボナッチだった。</p>
 
   <div class="person-block fade">
     <div class="person-block-img pb-alkhwarizmi"><img src="./al_khwarizmi.jpg" alt="アル・フワーリズミー"></div>
@@ -794,7 +893,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <p class="person-block-name">アル・フワーリズミー</p>
       <p class="person-block-role">Muḥammad ibn Mūsā al-Khwārizmī, c.780–850</p>
       <p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%AF%E3%83%BC%E3%83%AA%E3%82%BA%E3%83%9F%E3%83%BC" target="_blank" rel="noopener">Wikipedia</a></p>
-      <p class="person-block-desc">バグダードの「知恵の館」で活躍したペルシア系の数学者・天文学者・地理学者。825年頃『インド数の計算について』を執筆し、インドの0〜9の記号と位取りをアラビア世界へ広めた。彼の名前のラテン読み Algoritmi が「アルゴリズム」の語源となり、別書 <em>al-jabr</em> は「代数(algebra)」の語源となった。</p><p class="person-more"><a href="/thinkers/#khwarizmi">空海や最澄も、同じ時代の人。年表で見る →</a></p>
+      <p class="person-block-desc">バグダードの「知恵の館」で活躍したペルシア系の数学者・天文学者・地理学者。825年頃『インド数の計算について』を執筆し、インドの0〜9の記号と位取りをアラビア世界へ広めた。この本はアラビア語の原文が失われ、ラテン語訳だけが残る。彼の名前のラテン読み Algoritmi が「アルゴリズム」の語源となり、別書 <em>al-jabr</em> は「代数(algebra)」の語源となった。</p><p class="person-more"><a href="/thinkers/#khwarizmi">空海や最澄も、同じ時代の人。年表で見る →</a></p>
       <p class="person-block-credit">Image: 1983年ソ連記念切手(生誕1200年) / PD-RU-exempt</p>
     </div>
   </div>
@@ -807,7 +906,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <p class="person-block-name">レオナルド・フィボナッチ(ピサのレオナルド)</p>
       <p class="person-block-role">Leonardo Fibonacci, c.1170–c.1250</p>
       <p class="person-block-wiki"><a href="https://ja.wikipedia.org/wiki/%E3%83%AC%E3%82%AA%E3%83%8A%E3%83%AB%E3%83%89%E3%83%BB%E3%83%95%E3%82%A3%E3%83%9C%E3%83%8A%E3%83%83%E3%83%81" target="_blank" rel="noopener">Wikipedia</a></p>
-      <p class="person-block-desc">ピサ出身のイタリア人商人・数学者。父親の仕事の関係で北アフリカの<span class="tip" onclick="toggleTip(this)">ベジャーヤ<span class="tip-box"><strong>ベジャーヤ(Béjaïa)</strong>現在のアルジェリア北部の港町。中世はイスラム王朝の交易拠点として栄え、ピサなどイタリア商人の商館もあった。フィボナッチはここでアラビア商人の計算法を学んだ。</span></span>で育ち、アラビア商人の計算法を習得。1202年『<span class="tip" onclick="toggleTip(this)">算盤の書<span class="tip-box"><strong>Liber Abaci(リベル・アバキ)</strong>1202年刊。「アバカス(算盤)の書」の意だが、内容は逆説的に「アバカスを捨てよ」の本だった。商人の日常の計算例を通してインド・アラビア数字の優位を説き、西欧の商業革命を駆動した。</span></span>(Liber Abaci)』をピサで発表し、インド・アラビア数字をヨーロッパに本格紹介した。</p>
+      <p class="person-block-desc">ピサ出身の数学者。父親の仕事の関係で北アフリカの<span class="tip" onclick="toggleTip(this)">ベジャーヤ<span class="tip-box"><strong>ベジャーヤ(Béjaïa)</strong>現在のアルジェリア北部の港町。中世はイスラム王朝の交易拠点として栄え、ピサなどイタリア商人の商館もあった。フィボナッチはここでアラビア商人の計算法を学んだ。</span></span>で育ち、アラビア商人の計算法を習得。1202年『<span class="tip" onclick="toggleTip(this)">算盤の書<span class="tip-box"><strong>Liber Abaci(リベル・アバキ)</strong>1202年に書かれ、1228年に改訂された。題の「アバカス」は計算盤ではなく、計算全般を指す。商人の日常の計算を例に、インド・アラビア数字の使い方を説いた。</span></span>(Liber Abaci)』をピサで発表し、インド・アラビア数字をヨーロッパに本格紹介した。</p>
       <p class="person-block-credit" style="font-size:10px;color:#b0a090;margin-top:8px;">Engraving: Unknown, 1850 / Public Domain via Wikimedia Commons</p>
     </div>
   </div>
@@ -815,7 +914,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
   <div class="quote-block fade">
     <p class="quote-en">"The nine Indian figures are: 9 8 7 6 5 4 3 2 1. With these nine figures, and with the sign 0 which the Arabs call zephir any number whatsoever is written…"</p>
     <p class="quote-ja">インドの九つの数字は、9 8 7 6 5 4 3 2 1。この九つの数字に、アラブ人が zephir と呼ぶ 0 という記号を加えれば、いかなる数も書き表せる。</p>
-    <p class="quote-attr">— Leonardo Fibonacci, <em>Liber Abaci</em>, Chapter 1 (1202)</p>
+    <p class="quote-attr">— Leonardo Fibonacci, <em>Liber Abaci</em>, Chapter 1 (1202 / 1228年改訂, 英訳 L. E. Sigler, 2002)</p>
   </div>
 
   <div class="misconception fade">
@@ -828,7 +927,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
         </div>
         <div class="misconception-a">
           <p class="mis-label right">✓ 実際は</p>
-          <p class="mis-text">ローマ数字は<em>加算型</em>で、位取りではない。I は常に 1、X は常に 10。「位置」に意味がなく、記号を足し合わせるだけ。だから紙の上で掛け算ができない。</p>
+          <p class="mis-text">ローマ数字は<em>加算型</em>で、位取りではない。I は常に 1、X は常に 10。基本は、記号を足し合わせるだけ。IX のように小さい字を前に置いて引く書き方はあるが、それでも X が 100 に化けることはない。だから筆算には向かない。</p>
         </div>
       </div>
       <div class="misconception-item">
@@ -838,7 +937,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
         </div>
         <div class="misconception-a">
           <p class="mis-label right">✓ 実際は</p>
-          <p class="mis-text">発明はインド（5〜7世紀）。アラブはインドから受け継いでヨーロッパに橋渡しをした中継者である。アラブ自身は今も「<em>インド数字</em>（アラカーム・ヒンディー）」と呼ぶ。</p>
+          <p class="mis-text">発明はインド（5〜7世紀）。アラブはインドから受け継いでヨーロッパに橋渡しをした中継者である。825年ごろの解説書の題も、『<em>インド数</em>の計算について』だった。</p>
         </div>
       </div>
       <div class="misconception-item">
@@ -855,137 +954,55 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
   </div>
 
   <!-- 位取り原理の図解(絵=SVG/文字=HTML 分離型) -->
-  <div class="contrast-fig fade">
-    <!-- 上段: 加算型 -->
-    <div class="cf-row cf-add">
-      <div class="cf-row-head">
-        <span class="cf-kind-tag cf-kind-add">加算型</span>
-        <span class="cf-kind-desc">— 記号を足し合わせる</span>
-      </div>
-      <div class="cf-row-body">
-        <div class="cf-symbols cf-roman">
-          <svg viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMid meet" aria-label="CCCLXVII">
-            <text x="0" y="60" font-family="Playfair Display, serif" font-size="56" font-weight="900" fill="#1a1208">C C C L X V I I</text>
-          </svg>
-        </div>
-        <div class="cf-eq">
-          <p class="cf-eq-line">= 100 + 100 + 100 + 50 + 10 + 5 + 1 + 1</p>
-          <p class="cf-eq-result">= 367</p>
-        </div>
-      </div>
-    </div>
-
-    <hr class="cf-sep">
-
-    <!-- 下段: 位取り型 -->
-    <div class="cf-row cf-pos">
-      <div class="cf-row-head">
-        <span class="cf-kind-tag cf-kind-pos">位取り型</span>
-        <span class="cf-kind-desc">— 位置が値を決める</span>
-      </div>
-      <div class="cf-row-body">
-        <div class="cf-place-grid">
-          <div class="cf-place"><div class="cf-digit">3</div><div class="cf-mul">× 100</div></div>
-          <div class="cf-plus">+</div>
-          <div class="cf-place"><div class="cf-digit">6</div><div class="cf-mul">× 10</div></div>
-          <div class="cf-plus">+</div>
-          <div class="cf-place"><div class="cf-digit">7</div><div class="cf-mul">× 1</div></div>
-          <div class="cf-result">= 367</div>
-        </div>
-        <p class="cf-note">同じ「3」でも、置かれた位置によって <strong>3 / 30 / 300</strong> と値が変わる。</p>
-      </div>
-    </div>
-
-    <p class="cf-caption">ローマ数字(加算型)は記号を足し合わせるだけ。位取り型は同じ記号でも位置によって掛かる係数が変わる。これが記法の根本的な違いである。</p>
-  </div>
+  <div class="nz fade" id="nz-pn-01">
+<p class="nz-dai">ローマ数字：文字の値を、足していく</p>
+<div class="pn-mr" style="grid-template-columns:repeat(8,minmax(0,1fr))"><div><b>C</b><span>100</span></div><div><b>C</b><span>100</span></div><div><b>C</b><span>100</span></div><div><b>L</b><span>50</span></div><div><b>X</b><span>10</span></div><div><b>V</b><span>5</span></div><div><b>I</b><span>1</span></div><div><b>I</b><span>1</span></div></div>
+<p class="pn-kt">全部足して、367</p>
+<hr class="pn-sen">
+<p class="nz-dai">位取り：置いた場所で、値が決まる</p>
+<div class="pn-mr" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>3</b><span>×100</span></div><div><b>6</b><span>×10</span></div><div><b>7</b><span>×1</span></div></div>
+<p class="pn-kt">300＋60＋7で、367</p>
+<p class="nz-bun" style="text-align:center;margin-top:12px">Cは、どこにあっても100。<br>3は、置く場所しだいで、3にも30にも300にもなる。</p>
+<p class="nz-bun" style="text-align:center;margin-top:8px">ローマ数字にも、IX（10−1で9）のように、小さい字を前に置いて引く書き方はある。それでも、Xが100に化けることはない。</p></div>
 
   <!-- ═══════ 体験セクション ═══════ -->
   <div class="sec-rule fade"><span class="sec-label">02 — 体験</span><div class="sec-line"></div></div>
-  <h2 class="fade">三つの記法で 38 × 17 を並走する</h2>
+  <h2 class="fade">三つの道具で 38 × 17 を解く</h2>
 
-  <p class="body-text fade">同じ計算を、三つの記法で同時に走らせてみる。左がローマ数字、中央が現代のアラビア数字、右がバビロニアの60進法。「次の手順へ」ボタンで三者同時に一手ずつ進む。<strong>どの記法で何手かかったか</strong>——数字の持つ「革命性」は、この手数の差に凝縮されている。</p>
+  <p class="body-text fade">同じ計算を、ローマのそろばん、紙の筆算、バビロニアの粘土板で解いてみる。見てほしいのは速さではない。<strong>計算の途中が、どこに残るか</strong>である。</p>
 
-  <div class="race fade">
-    <div class="race-head">
-      <div class="race-q"><em>38</em> × <em>17</em> = ?</div>
-      <div class="race-ctrls">
-        <button class="race-btn" id="raceNext">次の手順へ →</button>
-        <button class="race-btn secondary" id="raceReset">最初から</button>
-      </div>
-    </div>
-    <div class="race-cols">
-      <div class="race-col">
-        <div class="race-col-head">
-          <span class="race-col-title">ローマ数字</span>
-          <span class="race-col-count" id="raceCountR">0 / 12</span>
-        </div>
-        <p class="race-col-system">加算型・アバカス前提</p>
-        <div id="raceColR"></div>
-        <div class="race-result" id="raceResR">XXXVIII × XVII = DCXLVI</div>
-      </div>
-      <div class="race-col">
-        <div class="race-col-head">
-          <span class="race-col-title">アラビア数字</span>
-          <span class="race-col-count" id="raceCountA">0 / 4</span>
-        </div>
-        <p class="race-col-system">10進位取り・紙の上で完結</p>
-        <div id="raceColA"></div>
-        <div class="race-result" id="raceResA">38 × 17 = 646</div>
-      </div>
-      <div class="race-col">
-        <div class="race-col-head">
-          <span class="race-col-title">バビロニア</span>
-          <span class="race-col-count" id="raceCountB">0 / 3</span>
-        </div>
-        <p class="race-col-system">60進位取り・乗算表前提</p>
-        <div id="raceColB"></div>
-        <div class="race-result" id="raceResB">38 × 17 = 10,46 (sexagesimal)</div>
-      </div>
-    </div>
-    <div class="race-foot" id="raceFoot">三系統の計算手順を同時に走らせます。ボタンを押して一手ずつ進めてください。</div>
-  </div>
+  <div class="nz nz-waku fade" id="nz-pn-02"><div class="nz-naka">
+<div class="pn-ue"><p class="pn-shiki">38×17</p><p class="nz-bun">道具をえらんで、1手ずつ進めてみよう。</p>
+<div class="pn-san" id="pnDg"><button type="button" class="nz-bt on" data-d="so" aria-pressed="true">ローマの<br>そろばん</button><button type="button" class="nz-bt" data-d="ka" aria-pressed="false">紙の<br>筆算</button><button type="button" class="nz-bt" data-d="ne" aria-pressed="false">バビロニアの<br>粘土板</button></div></div>
+<canvas id="pnE" class="pn-cv" width="1040" height="800" role="img"></canvas>
+<div class="pn-shita"><p class="pn-yo" id="pnYo" hidden><span><img src="./fig_kusabi-p.webp" width="18" height="31" alt="">＝1</span><span><img src="./fig_kagi-p.webp" width="18" height="31" alt="">＝10</span></p><div class="nz-bun" id="pnB" aria-live="polite"></div>
+<button type="button" class="nz-bt" id="pnNx">玉を動かす</button>
+<p class="nz-bun" id="pnA"></p>
+<table class="pn-hyo"><thead><tr><th>道具</th><th>途中の数</th><th>始める前に<br>要る物</th></tr></thead><tbody>
+<tr id="pnRso"><th scope="row">ローマの<br>そろばん</th><td><span>消える</span></td><td><span>九九と、<br>そろばん</span></td></tr>
+<tr id="pnRka"><th scope="row">紙の筆算</th><td><span>全部残る</span></td><td><span>九九と、<br>紙と筆記具</span></td></tr>
+<tr id="pnRne"><th scope="row">バビロニアの<br>粘土板</th><td><span>刻めば残る</span></td><td><span>掛け算の表</span></td></tr></tbody></table>
+<p class="nz-bun" id="pnTg">3つの道具を終えると、表が全部うまる。</p>
+<p class="nz-bun pn-tada" id="pnM" hidden>3つとも、していることは同じだった。数を分けて掛け、位ごとに足す。<b>そろばんの列も、じつは位取りだ。</b>ちがうのは、位取りがどこにあるか。ローマ人のは道具の中に、筆算のは、書いた数字そのものの中にある。</p>
+<p class="nz-bun pn-tada">そろばんと粘土板の手順は、残っている実物のしくみから組み立てたもの。当時の人が38×17をこう解いた、という記録があるわけではない。ローマには、台の上に小石をならべて計算する方法もあった。</p></div>
+</div></div>
 
-  <p class="body-text fade">アラビア数字では <strong>4 手</strong>、しかもすべて紙の上で完結する。ローマ数字では <strong>12 手</strong>、そのうちの大半は紙ではなくアバカスの珠(たま)を動かす物理操作である。バビロニアは<em>乗算表(掛け算の早見表)</em>を前提にすることで表面上 3 手で済むが、そのために60進の巨大な乗算表(数千通りの組合せ)を覚えておく必要があった。</p>
+  <p class="body-text fade">そろばんでは、玉を動かすたびに前の数が消える。紙の筆算では、<strong>途中の数がすべて目の前に残る</strong>。バビロニアの書記は、約40種類の<em>掛け算の表</em>を使った。1つの表には、1〜20倍と、30・40・50倍がならぶ。38の表はないので、30の表と8の表を引いて足す。</p>
 
-  <p class="body-text fade">数字を「書く」だけで計算ができる。これは当たり前に見えて、人類史のなかで<em>長らく当たり前ではなかった</em>。紙の上の記号が、それまで道具が担っていた仕事を引き受けてくれる——これが位取り記数法の革命である。</p>
+  <p class="body-text fade">途中が残ることの値打ちに、早くから気づいた人がいる。インド式の計算は、はじめ<em>砂の板</em>の上で、書いては消しながら行われた。10世紀のダマスカスで算術の本を書いたウクリーディシーは、それを紙とインクのやり方に改めた。消してしまうと、まちがいを確かめるのに、全部やり直すしかなかったからだ。</p>
+
+  <p class="body-text fade">数字を「書く」だけで計算ができる。これは当たり前に見えて、人類史のなかで<em>長らく当たり前ではなかった</em>。書いた記号が、それまで道具が担っていた仕事を引き受けてくれる。これが位取り記数法の革命である。</p>
 
   <!-- 数表記スライダー -->
-  <div class="notator fade">
-    <div class="notator-head">
-      <span class="notator-title">数表記ビューア</span>
-      <span class="notator-hint">0〜3999の数を入力</span>
-    </div>
-    <div class="notator-input-row">
-      <label for="notNum">数:</label>
-      <input type="range" id="notRange" min="0" max="3999" value="646">
-      <input type="number" id="notNum" min="0" max="3999" value="646">
-    </div>
-    <div class="notator-out">
-      <div class="notator-row">
-        <span class="notator-sys">アラビア数字</span>
-        <span class="notator-val" id="notArabic">646</span>
-        <span class="notator-kind pos">位取り · 10進</span>
-      </div>
-      <div class="notator-row">
-        <span class="notator-sys">ローマ数字</span>
-        <span class="notator-val" id="notRoman">DCXLVI</span>
-        <span class="notator-kind add">加算型</span>
-      </div>
-      <div class="notator-row">
-        <span class="notator-sys">バビロニア60進</span>
-        <span class="notator-val mono" id="notBaby">10,46</span>
-        <span class="notator-kind pos">位取り · 60進</span>
-      </div>
-      <div class="notator-row">
-        <span class="notator-sys">エジプト簡略</span>
-        <span class="notator-val mono" id="notEgypt">✤ CCCCCC ΠΠΠΠ IIIIII</span>
-        <span class="notator-kind add">加算型</span>
-      </div>
-      <p style="font-family:'Source Sans 3',sans-serif;font-size:11px;color:#b0a090;margin-top:10px;line-height:1.7;">※ 古代エジプトの数字記号(ヒエログリフ)はフォント未対応の環境が多いため、ここでは加算型記法の冗長さを示す中立的な代替記号で表示しています。</p>
-    </div>
-  </div>
+  <div class="nz nz-waku pn4 fade" id="nz-pn-03"><div class="nz-naka">
+<div class="pn-ue"><p class="nz-dai">同じ数を、4つの書き方で</p><p class="nz-bun">つまみで数を変えると、下の4つが書き直される。</p></div>
+<div class="pn-shita pn-gyo"><div class="pn-tm"><button type="button" class="nz-bt" id="pnHe" aria-label="1へらす">−1</button><input type="range" id="pnS" min="0" max="3999" value="646" aria-label="書く数"><button type="button" class="nz-bt" id="pnFu" aria-label="1ふやす">＋1</button><b id="pnKz">646</b></div>
+<div class="pn-bt" id="pnP"><button type="button" class="nz-bt" data-n="9">9</button><button type="button" class="nz-bt" data-n="10">10</button><button type="button" class="nz-bt" data-n="60">60</button><button type="button" class="nz-bt" data-n="205">205</button><button type="button" class="nz-bt" data-n="646">646</button><button type="button" class="nz-bt" data-n="999">999</button><button type="button" class="nz-bt" data-n="1000">1000</button><button type="button" class="nz-bt" data-n="3888">3888</button></div>
+<p class="nz-bun" id="pnT"></p></div>
+<div class="pn-gyo"><div class="pn-na"><p class="nz-dai">いまの数字</p><span>記号 <b id="pnK1k"></b></span></div><canvas id="pnK1" role="img"></canvas><p class="nz-bun" id="pnK1b"></p></div><div class="pn-gyo"><div class="pn-na"><p class="nz-dai">ローマ数字</p><span>記号 <b id="pnK2k"></b></span></div><canvas id="pnK2" role="img"></canvas><p class="nz-bun" id="pnK2b"></p></div><div class="pn-gyo"><div class="pn-na"><p class="nz-dai">バビロニアの数字</p><span>記号 <b id="pnK3k"></b></span></div><canvas id="pnK3" role="img"></canvas><p class="nz-bun" id="pnK3b"></p><p class="pn-yo pn-yh"><span><img src="./fig_kusabi-p.webp" width="18" height="31" alt="">＝1</span><span><img src="./fig_kagi-p.webp" width="18" height="31" alt="">＝10</span></p></div><div class="pn-gyo"><div class="pn-na"><p class="nz-dai">古代エジプトの数字</p><span>記号 <b id="pnK4k"></b></span></div><canvas id="pnK4" role="img"></canvas><p class="nz-bun" id="pnK4b"></p><p class="pn-yo pn-yh"><span><img src="./fig_e1-p.webp" width="10" height="33" alt="">＝1（棒）</span><span><img src="./fig_e10-p.webp" width="26" height="33" alt="">＝10（牛の足かせ）</span><span><img src="./fig_e100-p.webp" width="25" height="33" alt="">＝100（巻いた縄）</span><span><img src="./fig_e1000-p.webp" width="18" height="40" alt="">＝1000（ハスの葉）</span></p></div>
+</div></div>
 
-  <p class="body-text fade">数を上げていけば上げていくほど、加算型は「記号の列」が線形に長くなる。一方、位取り型は桁だけが伸びていき、大きな数もコンパクトに書ける。この「<strong>同じ情報量に必要な記号数</strong>」の差が、計算の難易度にほぼそのまま比例する。</p>
+  <p class="body-text fade">加算型の長さは、数によって大きく変わる。888 は DCCCLXXXVIII と12文字もいるのに、1000 は M の1文字ですむ。位取りの長さは、<strong>桁の数だけで決まる</strong>。だから桁をそろえて上下にならべ、同じ位どうしを足していける。</p>
 
   <!-- ゼロ不在デモ -->
   <div class="zdemo fade">
@@ -1015,7 +1032,8 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
     <p class="zdemo-foot" id="zdFoot"><strong>ゼロあり:</strong> 三つの数は明確に区別される。205、2005、25 はすべて別の数として読める。</p>
   </div>
 
-  <p class="body-text fade">ゼロを詰めてしまえば、205 も 2005 も 25 と区別がつかなくなる。ゼロは「ない」を表す記号ではなく、<em>「ここは空っぽの位です」を表す記号</em>として、位取りの骨格そのものを支えている。ブラーマグプタが 628 年にこの役割を明文化するまで、位取り記数法は未完成だった。</p>
+  <div class="mw"><p class="body-text fade">ゼロを詰めてしまえば、205 も 2005 も 25 と区別がつかなくなる。ゼロは「ない」を表す記号ではなく、<em><span class="mk" role="button" tabindex="0" aria-controls="pn1">「ここは<span style="white-space:nowrap">空っぽの位」<i>図</i></span></span>と示す印</em>として、位取りの骨格そのものを支えている。この目印は、ブラーマグプタより前から使われていたとみられる。彼が 628 年に書いたのは、その先だった。ゼロを、足したり引いたりできる一つの数として扱う規則である。</p>
+<div class="pn" id="pn1"><img src="/relics/pic/link/kip.webp" width="589" height="792" alt="365と805を表す、結び目のある2本のひも。805は、十の高さに結び目がない"><div><b>インカは、ひもの結び目で位を表した</b><span>南アメリカで栄えた国インカの記録、キープ。結び目の高さで、百・十・一の位が決まる。805のひもは、十の高さに結び目がない。高さが決まっているので、空いていれば0だとわかる。</span><a href="/relics/#kip">同じキープの別の4本を順に読み、合計と合うかを見る</a></div></div></div>
 
   <!-- ═══════ メカニズム ═══════ -->
   <div class="sec-rule fade"><span class="sec-label">03 — なぜ革命だったか</span><div class="sec-line"></div></div>
@@ -1071,17 +1089,17 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
     </div>
   </div>
 
-  <p class="body-text fade">この四つは独立した利点ではなく、<em>連鎖的に絡み合って一つの革命を構成している</em>。有限の記号と位置の意味がゼロによって結び付き、その全体が紙の上のアルゴリズムを可能にする。どれか一つでも欠ければ、この記法は成立しない。</p>
+  <p class="body-text fade">この四つは独立した利点ではなく、<em>連鎖的に絡み合って一つの革命を構成している</em>。有限の記号と位置の意味がゼロによって結び付き、その全体が紙の上のアルゴリズムを可能にする。どれか一つでも欠ければ、今のような使い方はできない。</p>
 
   <!-- ═══════ 歴史セクション ═══════ -->
   <div class="sec-rule fade"><span class="sec-label">04 — 歴史</span><div class="sec-line"></div></div>
-  <h2 class="fade">位取りが世界を変えるまでの 5000 年</h2>
+  <h2 class="fade">位取りが世界に広まるまでの 4000 年</h2>
 
-  <p class="body-text fade">位取り記数法は一夜にして生まれたものではない。バビロニアが位取りの骨格を試し、インドがゼロと十個の記号でそれを完成させ、アラブが伝播させ、ヨーロッパが受け入れを拒みながらおよそ千年かけて完全定着した。「革命」とは言っても、定着まではひどくゆっくりだった。</p>
+  <p class="body-text fade">位取り記数法は一夜にして生まれたものではない。バビロニアが位取りの骨格を試し、インドがゼロと十個の記号でそれを形にし、アラブが伝え、ヨーロッパが何百年もかけて受け入れた。「革命」とは言っても、定着まではひどくゆっくりだった。</p>
 
   <div class="img-block fade">
     <img src="./plimpton_322.jpg" alt="バビロニアの数学粘土板 Plimpton 322">
-    <p class="img-caption">バビロニアの数学粘土板 Plimpton 322（紀元前1800年頃）。60進法の位取り表記で<span class="tip" onclick="toggleTip(this)">ピタゴラス数<span class="tip-box"><strong>ピタゴラス数</strong>a² + b² = c² を満たす自然数の三つ組(a, b, c)。例: (3, 4, 5)、(5, 12, 13)、(8, 15, 17)など。直角三角形の三辺の長さがすべて整数になる組合せ。</span></span>の表が刻まれている。位取りの骨格はここに既にあったが、ゼロ記号の完成には2400年を要した。<br><span class="credit">Columbia University / Public Domain</span></p>
+    <p class="img-caption">バビロニアの数学粘土板 Plimpton 322（紀元前1800年頃）。60進法の位取り表記で<span class="tip" data-go="/math/#pita" data-say="3×3と4×4の水が、5×5にぴったり入る所を見る" data-pic="/math/pic/link/pita.webp" onclick="toggleTip(this)">ピタゴラス数<span class="tip-box"><strong>ピタゴラス数</strong>a² + b² = c² を満たす自然数の三つ組(a, b, c)。例: (3, 4, 5)、(5, 12, 13)、(8, 15, 17)など。直角三角形の三辺の長さがすべて整数になる組合せ。</span></span>の表が刻まれている。位取りの骨格はここに既にあったが、ゼロ記号の完成には2400年を要した。<br><span class="credit">Columbia University / Public Domain</span></p>
   </div>
 
   <div class="timeline fade">
@@ -1089,31 +1107,31 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <div class="tl-dot"></div>
       <p class="tl-year">前 1800 年頃</p>
       <p class="tl-title">バビロニアの 60 進位取り</p>
-      <p class="tl-desc"><span class="tip" onclick="toggleTip(this)">楔形文字<span class="tip-box"><strong>楔形文字(くさびがたもじ)</strong>古代メソポタミアで使われた最古級の文字。葦(あし)のペンで粘土板に楔(くさび)状の刻印を押し付けて記述した。シュメール・バビロニア・アッシリアなどで紀元前3000年頃から紀元前後まで使われた。</span></span>による60進の位取り記数法。Plimpton 322 など数理粘土板に記録。ただしゼロ記号は未成立で、空位は空白で示された（のちに点記号が使われるようになる）。</p>
+      <p class="tl-desc"><span class="tip" onclick="toggleTip(this)">楔形文字<span class="tip-box"><strong>楔形文字(くさびがたもじ)</strong>古代メソポタミアで使われた最古級の文字。葦(あし)のペンで粘土板に楔(くさび)状の刻印を押し付けて記述した。シュメール・バビロニア・アッシリアなどで紀元前3000年頃から紀元前後まで使われた。</span></span>による60進の位取り記数法。Plimpton 322 など数理粘土板に記録。ただしゼロ記号は未成立で、空位は空白で示された（のちに、ななめの2本のくさびが空位の印になる）。</p>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
-      <p class="tl-year">前 300 年頃</p>
+      <p class="tl-year">前 3 世紀半ばごろ</p>
       <p class="tl-title">ブラーフミー数字（インド）</p>
-      <p class="tl-desc">1〜9 に対応する 9 種の基本記号が成立（この段階ではまだゼロ記号は存在しない）。位取りの仕組みはまだなく、ただの記号の集合体だが、後の位取り記数法の材料が揃う。</p>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <p class="tl-year">3〜7 世紀</p>
-      <p class="tl-title">バフシャーリー写本</p>
-      <p class="tl-desc">インド北西部（現パキスタン）で書かれた数学の写本(しゃほん、=手書きの本)。空位を示す点記号が使われており、現在知られる最古のゼロ記号の一つ。</p>
+      <p class="tl-desc">1〜9 の記号があった。ほかに10、20、100などにも別々の記号があり、ゼロはまだない。位取りの仕組みもまだないが、のちの数字の元になる形がここにある。</p>
     </div>
     <div class="tl-item highlight">
       <div class="tl-dot"></div>
       <p class="tl-year">628 年</p>
       <p class="tl-title">ブラーマグプタ『ブラーマ・スプタ・シッダーンタ』</p>
-      <p class="tl-desc">ゼロを数として初めて数学的に定義。「数 − 自分自身 = 0」「0 + n = n」という演算規則を明文化。位取り記数法が理論的に完成した年。</p>
+      <p class="tl-desc">ゼロを数として扱い、「数 − 自分自身 = 0」「0 + n = n」といった計算の規則を書いた。まとまった形で残る、最も古い例とされる。</p>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
       <p class="tl-year">825 年頃</p>
       <p class="tl-title">アル・フワーリズミー『インド数の計算について』</p>
-      <p class="tl-desc">バグダードの<span class="tip" onclick="toggleTip(this)">「知恵の館」<span class="tip-box"><strong>知恵の館(バイト・アル=ヒクマ)</strong>9世紀バグダードに置かれたアッバース朝の研究機関。世界中のギリシャ語・ペルシア語・サンスクリット語の文献をアラビア語に翻訳し、自然科学・数学・医学を体系化した。中世のもっとも巨大な研究所だった。</span></span>で執筆。インドの位取り記数法がアラビア世界へ本格普及。彼の名前の音訳「Algoritmi」がのちに「<span class="tip" onclick="toggleTip(this)">アルゴリズム<span class="tip-box"><strong>アルゴリズム(algorithm)</strong>計算や問題解決の手順を、誰がやっても同じ結果になるように決めた一連の規則。語源はアル・フワーリズミーの名前のラテン化「Algoritmi」。現代のコンピュータも本質的にアルゴリズムの集合である。</span></span>」の語源になる。</p>
+      <p class="tl-desc">バグダードの<span class="tip" onclick="toggleTip(this)">「知恵の館」<span class="tip-box"><strong>知恵の館(バイト・アル=ヒクマ)</strong>9世紀バグダードに置かれたアッバース朝の研究機関。世界中のギリシャ語・ペルシア語・サンスクリット語の文献をアラビア語に翻訳し、自然科学・数学・医学を体系化した。中世のもっとも巨大な研究所だった。</span></span>で執筆。インドの位取り記数法がアラビア世界に広まる。原文は失われ、ラテン語訳だけが残る。彼の名前の音訳「Algoritmi」がのちに「<span class="tip" onclick="toggleTip(this)">アルゴリズム<span class="tip-box"><strong>アルゴリズム(algorithm)</strong>計算や問題解決の手順を、誰がやっても同じ結果になるように決めた一連の規則。語源はアル・フワーリズミーの名前のラテン化「Algoritmi」。現代のコンピュータも本質的にアルゴリズムの集合である。</span></span>」の語源になる。</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <p class="tl-year">9〜11 世紀ごろ（年代には議論がある）</p>
+      <p class="tl-title">バフシャーリー写本</p>
+      <p class="tl-desc">インド北西部（現パキスタン）で見つかった数学の写本(しゃほん、=手書きの本)。点の形のゼロが数多く書かれている。もとの文章は、写本そのものより古い可能性がある。</p>
     </div>
     <div class="tl-item highlight">
       <div class="tl-dot"></div>
@@ -1124,22 +1142,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
     <div class="tl-item">
       <div class="tl-dot"></div>
       <p class="tl-year">1299 年</p>
-      <p class="tl-title">フィレンツェ、アラビア数字禁止令</p>
-      <p class="tl-desc">フィレンツェの銀行家たちはアラビア数字の使用を禁じられ、帳簿にはローマ数字を使うよう命じられた。表向きの理由は「偽造しやすいから（0 を 6 に、1 を 7 に書き換えられる）」。実際はアバカスを使う既存ギルドの既得権防衛だったとされる。</p>
+      <p class="tl-title">フィレンツェの両替商組合、帳簿の数字を制限</p>
+      <p class="tl-desc">両替商の組合が規約で、帳簿の額をアラビア数字で書くことを禁じ、文字ではっきり書くよう求めた。理由は規約に書かれていない。書きかえを防ぐためという説明が有名だが、後の人の推測である。</p>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
       <p class="tl-year">1450 年 〜</p>
       <p class="tl-title">活版印刷と急速普及</p>
-      <p class="tl-desc"><span class="tip" onclick="toggleTip(this)">グーテンベルクの活版印刷<span class="tip-box"><strong>グーテンベルクの活版印刷</strong>1440年代にドイツのヨハネス・グーテンベルクが実用化した、金属の活字を組んで紙に大量印刷する技術。それまで写本は1冊ずつ手書きで作られていたが、印刷で同じ本を百冊単位で短期間に複製できるようになり、知識の普及速度が一変した。</span></span>でアラビア数字の複製コストが劇的に下がり、商業と学問の両面で普及が加速。16 世紀末にはヨーロッパのほぼ全域に定着した。完全定着までブラーマグプタから約 950 年が経っていた。</p>
+      <p class="tl-desc"><span class="tip" onclick="toggleTip(this)">グーテンベルクの活版印刷<span class="tip-box"><strong>グーテンベルクの活版印刷</strong>1440年代にドイツのヨハネス・グーテンベルクが実用化した、金属の活字を組んで紙に大量印刷する技術。それまで写本は1冊ずつ手書きで作られていたが、印刷で同じ本を百冊単位で短期間に複製できるようになり、知識の普及速度が一変した。</span></span>でアラビア数字の複製コストが劇的に下がり、商業と学問の両面で普及が加速。16 世紀にはヨーロッパで広く使われるようになった。それでも、帳簿からローマ数字と計算盤がほぼ消えるのは、1800 年ごろである。</p>
     </div>
   </div>
 
   <div class="culture-block fade">
     <p class="culture-label">作品・文化への登場</p>
     <div class="culture-item">
-      <p class="culture-title">フィレンツェ銀行家の二重帳簿</p>
-      <p class="culture-desc">1299年の禁止令以降、フィレンツェの銀行家たちは「当局用のローマ数字帳簿」と「実務用のアラビア数字帳簿」を並行して維持した。前者は形式、後者は実務。記数法そのものが規制と抜け道の対象になった、人類史でも稀な事例である。</p>
+      <p class="culture-title">数字の書き方を決めた規約</p>
+      <p class="culture-desc">1299年、フィレンツェの両替商組合は、帳簿の額をアラビア数字で書くことを禁じた。同じ条文は、1300年、1313年、1316年の規約にもある。町全体の禁止ではなく、組合の帳簿の決まりだった。</p>
     </div>
     <div class="culture-item">
       <p class="culture-title">日本の小学校算数</p>
@@ -1149,19 +1167,19 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
   <!-- ═══════ つまり ═══════ -->
   <div class="sec-rule fade"><span class="sec-label">05 — つまり</span><div class="sec-line"></div></div>
-  <h2 class="fade">紙の上で桁がひとりでに動き始めた</h2>
+  <h2 class="fade">書いた数字が、計算の道具になった</h2>
 
-  <p class="body-text fade">位取り記数法が革命だったのは、<em>計算という作業を頭とアバカスから紙の上へ移した</em>からである。ローマ人が指とアバカスでやっていた仕事の大半を、インド人は記号と位置に任せてしまった。紙と筆さえあれば誰でも掛け算ができる——これは計算の民主化であり、同時に思考の外部化でもあった。</p>
+  <p class="body-text fade">位取り記数法が革命だったのは、<em>計算という作業を、道具の中から、書いた数字の中へ移した</em>からである。ローマ人が指とアバカスでやっていた仕事の大半を、インド人は記号と位置に任せてしまった。はじめは砂の板の上で、書いては消しながら。のちには紙の上で、途中を残しながら。九九と書く物さえあれば、誰でも掛け算ができる。</p>
 
-  <p class="body-text fade">現代のコンピュータは、位取りを二進法で徹底する装置である。0 と 1 という二つの記号を、位置ごとに 2 のべき乗(2, 4, 8, 16, 32 …)で掛けて足す。ブラーマグプタが 628 年に書いた規則は、ほぼそのままコンピュータの中で動いている。記号の数と<span class="tip" onclick="toggleTip(this)">基数<span class="tip-box"><strong>基数(きすう)</strong>位取り記数法で「ひと桁あがるたびに何倍になるか」を決める数。10進法なら 10、2進法なら 2、60進法なら 60。「base」の訳語。</span></span>が変わっても、<strong>「位置が値を決める」という骨格</strong>は変わらない。</p>
+  <p class="body-text fade">現代のコンピュータは、位取りを二進法で徹底する装置である。0 と 1 という二つの記号を、位置ごとに 2 のべき乗(1, 2, 4, 8, 16 …)で掛けて足す。ゼロを足しても数は変わらないという 628 年の規則は、コンピュータの計算でも成り立っている。記号の数と<span class="tip" onclick="toggleTip(this)">基数<span class="tip-box"><strong>基数(きすう)</strong>位取り記数法で「ひと桁あがるたびに何倍になるか」を決める数。10進法なら 10、2進法なら 2、60進法なら 60。「base」の訳語。</span></span>が変わっても、<strong>「位置が値を決める」という骨格</strong>は変わらない。</p>
 
   <div class="quote-block fade">
     <p class="quote-en">"It is India that gave us the ingenious method of expressing all numbers by means of ten symbols, each symbol receiving a value of position as well as an absolute value... we shall appreciate the grandeur of the achievement the more when we remember that it escaped the genius of Archimedes and Apollonius, two of the greatest men produced by antiquity."</p>
     <p class="quote-ja">十個の記号で、しかもそれぞれの記号に絶対的な値と位置による値の両方を持たせるという、すべての数を表す独創的な方法を私たちに与えたのはインドである。…この達成の偉大さは、それが古代の生んだ最も偉大な二人の人物——アルキメデスとアポロニウス——の天才をもってしても見えなかった、と思い出すときに、いっそう深く感じられる。</p>
-    <p class="quote-attr">— Pierre-Simon Laplace, <em>Exposition du système du monde</em> (1796)<br>※ 英訳は H. Eves <em>Return to Mathematical Circles</em> (1988) などで広く流通する版を採用</p>
+    <p class="quote-attr">— Pierre-Simon Laplace, <em>Exposition du système du monde</em> 第3版 (1808) 以降<br>※ 英訳は H. Eves <em>Return to Mathematical Circles</em> (1988) などで広く流通する版を採用</p>
   </div>
 
-  <p class="body-text fade">スマホの電卓に 38 × 17 と打ち込んだとき、あなたは 1500 年前のインドの数学者が完成させた記法の上で生活している。指 10 本から始まった 10 進法に、位置が値を決めるという発想を重ねた。その組み合わせが、あなたの財布の計算も、株価の表示も、宇宙探査機の軌道計算も、静かに支えている。</p>
+  <p class="body-text fade">スマホの電卓に 38 × 17 と打ち込んだとき、あなたは、1400 年以上前のインドで形になった記法の上で生活している。指 10 本から始まった 10 進法に、位置が値を決めるという発想を重ねた。その組み合わせが、あなたの財布の計算も、株価の表示も、宇宙探査機の軌道計算も、静かに支えている。</p>
 
   <!-- ═══════ 参考文献 ═══════ -->
   <div class="sec-rule fade"><span class="sec-label">06 — 参考文献</span><div class="sec-line"></div></div>
@@ -1169,28 +1187,52 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
   <div class="ref-list">
     <div class="ref-item fade">
-      <div class="ref-meta"><span class="ref-type">原著論文</span><span class="ref-year">628</span></div>
+      <div class="ref-meta"><span class="ref-type">古典</span><span class="ref-year">628</span></div>
       <p class="ref-title"><a href="https://en.wikipedia.org/wiki/Br%C4%81hmasphu%E1%B9%ADasiddh%C4%81nta" target="_blank" rel="noopener">Brāhma-sphuṭa-siddhānta</a></p>
       <p class="ref-author">Brahmagupta</p>
-      <p class="ref-desc">ゼロを数として初めて定義した古典。第18章が数論で、ゼロと負数の演算規則が明文化されている。サンスクリット原典は校訂版が複数出版されており、英訳抜粋は各種数学史文献に収録。日本語版 Wikipedia 記事は「<a href="https://ja.wikipedia.org/wiki/%E3%83%96%E3%83%A9%E3%83%BC%E3%83%9E%E3%83%BB%E3%82%B9%E3%83%97%E3%82%BF%E3%83%BB%E3%82%B7%E3%83%83%E3%83%80%E3%83%BC%E3%83%B3%E3%82%BF" target="_blank" rel="noopener">ブラーマ・スプタ・シッダーンタ</a>」。</p>
+      <p class="ref-desc">ゼロを数として扱う規則が書かれた古典。第18章に、ゼロと負数の計算の規則がまとめられている。サンスクリット原典は校訂版が複数出版されており、英訳抜粋は各種数学史文献に収録。日本語版 Wikipedia 記事は「<a href="https://ja.wikipedia.org/wiki/%E3%83%96%E3%83%A9%E3%83%BC%E3%83%9E%E3%83%BB%E3%82%B9%E3%83%97%E3%82%BF%E3%83%BB%E3%82%B7%E3%83%83%E3%83%80%E3%83%BC%E3%83%B3%E3%82%BF" target="_blank" rel="noopener">ブラーマ・スプタ・シッダーンタ</a>」。</p>
     </div>
     <div class="ref-item fade">
-      <div class="ref-meta"><span class="ref-type">原著論文</span><span class="ref-year">1202</span></div>
+      <div class="ref-meta"><span class="ref-type">古典</span><span class="ref-year">1202</span></div>
       <p class="ref-title"><a href="https://en.wikipedia.org/wiki/Liber_Abaci" target="_blank" rel="noopener">Liber Abaci（算盤の書）</a></p>
       <p class="ref-author">Leonardo Fibonacci（Leonardo of Pisa）</p>
-      <p class="ref-desc">インド・アラビア数字をヨーロッパに紹介した画期の書。Sigler による英訳（Springer, 2002）が現代標準。冒頭のプロローグでインド数字の優位を説明している。</p>
+      <p class="ref-desc">インド・アラビア数字をヨーロッパに紹介した画期の書。Sigler による英訳（Springer, 2002）が現代標準。今読めるのは、1228年の改訂版の系統である。</p>
     </div>
     <div class="ref-item fade">
       <div class="ref-meta"><span class="ref-type">教科書</span><span class="ref-year">2011</span></div>
-      <p class="ref-title"><a href="https://www.amazon.co.jp/dp/406257120X/" target="_blank" rel="noopener">The Crest of the Peacock: Non-European Roots of Mathematics</a></p>
+      <p class="ref-title"><a href="https://press.princeton.edu/books/paperback/9780691135267/the-crest-of-the-peacock" target="_blank" rel="noopener">The Crest of the Peacock: Non-European Roots of Mathematics</a></p>
       <p class="ref-author">George Gheverghese Joseph（Princeton University Press）</p>
       <p class="ref-desc">インド・中国・イスラム世界の数学史を正面から扱う第一級の教科書。ブラーマグプタ以降の位取り記数法の伝播と、アラビア経由ヨーロッパ伝播のメカニズムが詳細に解説されている。</p>
     </div>
     <div class="ref-item fade">
-      <div class="ref-meta"><span class="ref-type">一般書</span><span class="ref-year">2000</span></div>
-      <p class="ref-title"><a href="https://www.amazon.co.jp/dp/4582532020/" target="_blank" rel="noopener">The Universal History of Numbers</a></p>
-      <p class="ref-author">Georges Ifrah（Wiley）</p>
+      <div class="ref-meta"><span class="ref-type">一般書</span><span class="ref-year">1988</span></div>
+      <p class="ref-title"><a href="https://www.amazon.co.jp/dp/4582532020/" target="_blank" rel="noopener">数字の歴史</a></p>
+      <p class="ref-author">Georges Ifrah（弥永みち代ほか訳、平凡社）</p>
       <p class="ref-desc">世界中の記数法を網羅する辞典的大著。エジプト・バビロニア・マヤ・中国・インド・アラブ・ヨーロッパ各記数法の具体例と互換表が豊富。</p>
+    </div>
+    <div class="ref-item fade">
+      <div class="ref-meta"><span class="ref-type">原著論文</span><span class="ref-year">2020</span></div>
+      <p class="ref-title"><a href="https://doi.org/10.1080/26375451.2020.1726050" target="_blank" rel="noopener">Medieval Europe’s satanic ciphers: on the genesis of a modern myth</a></p>
+      <p class="ref-author">C. P. E. Nothaft — British Journal for the History of Mathematics, 35(2)</p>
+      <p class="ref-desc">中世ヨーロッパでアラビア数字が禁じられたという話を、もとの史料までさかのぼって調べた論文。1299年の規約の文も引いている。</p>
+    </div>
+    <div class="ref-item fade">
+      <div class="ref-meta"><span class="ref-type">公式資料</span><span class="ref-year">2024</span></div>
+      <p class="ref-title"><a href="https://ora.ox.ac.uk/objects/uuid:5a6d1dd7-f20c-4209-adb6-33849f5b08f4" target="_blank" rel="noopener">Radiocarbon dating of the Bakhshālī manuscript</a></p>
+      <p class="ref-author">D. Chivall, V. Lladó-Buisán, D. Howell, G. Evison — University of Oxford</p>
+      <p class="ref-desc">バフシャーリー写本の5枚の年代を測った報告書。2017年に発表された古い年代を改めている。</p>
+    </div>
+    <div class="ref-item fade">
+      <div class="ref-meta"><span class="ref-type">解説（Web）</span><span class="ref-year">—</span></div>
+      <p class="ref-title"><a href="https://myslu.stlawu.edu/~dmel/mesomath/multiply.html" target="_blank" rel="noopener">Old Babylonian Multiplication Tables</a></p>
+      <p class="ref-author">Duncan J. Melville — St. Lawrence University</p>
+      <p class="ref-desc">バビロニアの掛け算の表に、どんな数の表があり、何倍までならんでいるかをまとめたページ。</p>
+    </div>
+    <div class="ref-item fade">
+      <div class="ref-meta"><span class="ref-type">解説（Web）</span><span class="ref-year">—</span></div>
+      <p class="ref-title"><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Uqlidisi/" target="_blank" rel="noopener">MacTutor: Al-Uqlidisi</a></p>
+      <p class="ref-author">School of Mathematics and Statistics, University of St Andrews</p>
+      <p class="ref-desc">砂の板の計算を、紙とインクのやり方に改めた10世紀の算術家の伝記。</p>
     </div>
     <div class="ref-item fade">
       <div class="ref-meta"><span class="ref-type">解説（Web）</span><span class="ref-year">—</span></div>
@@ -1208,7 +1250,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 
   <div class="note-box fade">
     <strong>📌 この記事について</strong><br>
-    ブラーマグプタの原典と Fibonacci の Liber Abaci は現存テキストが確認できる一次資料に基づく。インドでの完成からヨーロッパへの到達まで約 800 年、完全定着までさらに数百年(計およそ千年)を要したという経緯は MacTutor、Wikipedia、Joseph『The Crest of the Peacock』など複数の二次資料で裏が取れる定説である。一方、1299 年フィレンツェ禁止令の「偽造防止」という表向きの理由と、既得権防衛という実質的理由の関係については学説に幅があり、本記事では通説的な解釈を採った。
+    ブラーマグプタとフィボナッチの本は、写本と校訂版で今も読める（フィボナッチの本は1228年の改訂版の系統）。数字が伝わった道すじは、MacTutor と Joseph『The Crest of the Peacock』などを参考にした。1299 年の規約の理由は、原文に書かれておらず、わかっていない。体験の中のそろばんと粘土板の手順は、残っている実物と掛け算の表から組み立てたもので、当時の計算の記録ではない。
   </div>
 
   <p class="signature fade">e. Tamaki</p>
@@ -1231,24 +1273,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
   <div style="position:sticky;top:70px;">
     <div class="sidebar-block fade">
       <p class="sidebar-label">Key Number</p>
-      <p style="font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:#8b1a1a;line-height:1;margin-bottom:8px;">12</p>
-      <p class="sidebar-text">ローマ数字で 38 × 17 を計算するのに必要な手順数（アバカス前提）。アラビア数字ならわずか <em>4 手</em>、紙の上で完結する。この手数差が位取り記数法の革命性の定量表現である。</p>
+      <p style="font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:#8b1a1a;line-height:1;margin-bottom:8px;">10</p>
+      <p class="sidebar-text">位取りに必要な記号の数。0 から 9 までの <em>十個だけ</em>で、どんなに大きな数も書ける。</p>
     </div>
     <div class="sidebar-block fade">
       <p class="sidebar-label">歴史的背景</p>
-      <p class="sidebar-text">インドで 5〜7 世紀に位取り + ゼロが完成。アラブが 9 世紀に継承・整備し、13 世紀にフィボナッチ経由でヨーロッパへ到達(約 800 年の旅)。完全定着は 16 世紀末、ブラーマグプタから通算 <strong>約 950 年</strong>を要した。</p>
+      <p class="sidebar-text">インドで、おそくとも 7 世紀までに位取りとゼロが形になる。アラブが 9 世紀に受けつぎ、13 世紀にフィボナッチがヨーロッパで紹介した。ブラーマグプタの本から <strong>約 570 年</strong>の旅だった。</p>
     </div>
     <div class="sidebar-block fade">
       <p class="sidebar-label">作品への登場</p>
-      <p class="sidebar-text">1299 年のフィレンツェ禁止令以降、銀行家は「当局用ローマ数字」と「実務用アラビア数字」の<em>二重帳簿</em>を維持した。記数法そのものが規制対象になった人類史上稀な事例。</p>
+      <p class="sidebar-text">1299 年、フィレンツェの両替商組合は、帳簿の額を<em>アラビア数字で書くことを禁じた</em>。理由は、規約に書かれていない。</p>
     </div>
     <div class="sidebar-block fade">
-      <p class="sidebar-label">関連トピック</p>
-      <p class="sidebar-text">— <a href="/why_base" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">なぜ10進数なのか</a><br>— <a href="/why_binary" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">なぜ2進数か</a><br>— <a href="/fibonacci" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">フィボナッチ数列</a><br>— <a href="/benford_law" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">ベンフォードの法則</a><br>— <a href="/godel_incompleteness" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">ゲーデルの不完全性定理</a></p>
-    </div>
+      <p class="sidebar-label">関連トピック</p><ul class="kt"><li><a href="/why_base/"><i><img src="/assets/top/why_base.webp" alt="" loading="lazy"></i><span>なぜ10進数なのか</span></a></li><li><a href="/why_binary/"><i><img src="/assets/top/why_binary.webp" alt="" loading="lazy"></i><span>なぜ2進数か</span></a></li><li><a href="/fibonacci/"><i><img src="/assets/top/fibonacci.webp" alt="" loading="lazy"></i><span>フィボナッチ数列</span></a></li><li><a href="/benford_law/"><i><img src="/assets/top/benford_law.webp" alt="" loading="lazy"></i><span>ベンフォードの法則</span></a></li><li><a href="/godel_incompleteness/"><i><img src="/assets/top/godel_incompleteness.webp" alt="" loading="lazy"></i><span>ゲーデルの不完全性定理</span></a></li></ul></div>
     <div class="sidebar-block fade">
       <p class="sidebar-label">信頼度</p>
-      <p class="sidebar-text">一次資料（ブラーマグプタ原典、Liber Abaci）あり。史実は定説。細部は Joseph・Ifrah・MacTutor 等の複数二次資料で照合している。</p>
+      <p class="sidebar-text">一次資料（ブラーマグプタ原典、Liber Abaci）あり。数字の伝わり方は Joseph・MacTutor など、1299年の規約と写本の年代は、それぞれの論文と報告書によっている。</p>
     </div>
   </div>
 </div>
@@ -1275,13 +1315,13 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
     <div class="terminal-body">
       <span class="t-sys" id="ts0">// 位取り記数法の革命 を読み終えた人との対話</span>
       <div class="t-line" id="tl1"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;じゃあ私がローマ数字で育ってたら、数学者にはなれなかったってこと?</span></div>
-      <span class="t-output" id="to1">いや、ローマ時代にも<em>アルキメデス(前3世紀の古代ギリシャ。浮力の原理で有名)やディオファントス(3世紀アレクサンドリア。代数学の祖)</em>みたいな大数学者はいた。ただ彼らは計算そのものをアバカスと暗算でやって、紙は主に<strong>結果を書き残す場所</strong>だった。紙の上で試行錯誤する今の数学のスタイルは、位取りが普及した後の習慣なんだ。</span>
+      <span class="t-output" id="to1">そうとも言えない。ギリシャの<em>アルキメデス(前3世紀。浮力の原理で有名)やディオファントス(3世紀アレクサンドリア。代数学の祖)</em>が使っていたのは、文字を数字にする書き方だった。位取りではなかったけれど、それで<strong>書いて掛け算をした例</strong>も残っている。不便だっただけで、できなかったわけじゃない。</span>
       <hr class="t-divider">
       <div class="t-line" id="tl2"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;ゼロってそんなに偉い? ただの「ない」だと思っているくらいだった</span></div>
-      <span class="t-output" id="to2">「ないという記号」が「<em>空位の目印</em>」になった瞬間、数は整然と並んだ桁の列になる。ゼロがなければ 205 と 25 の区別ができない。バビロニアはゼロなしの位取りを 1500 年試したけど、やっぱり文脈依存で曖昧だった。ゼロは位取り記数法の<strong>骨格そのもの</strong>なんだ。</span>
+      <span class="t-output" id="to2">「ないという記号」が「<em>空位の目印</em>」になった瞬間、数は整然と並んだ桁の列になる。ゼロがなければ 205 と 25 の区別ができない。バビロニアは空位の記号なしで千年以上やっていたけど、どの数かは前後の文から読み取るしかなかった。ゼロは位取り記数法の<strong>骨格そのもの</strong>なんだ。</span>
       <hr class="t-divider">
-      <div class="t-line" id="tl3"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;1299年のフィレンツェの禁止令、「偽造防止」って理由ほんと?</span></div>
-      <span class="t-output" id="to3">表向きはそう。0 を 6 に、1 を 7 に書き換えやすい、と。でも実際は<em>既得権の問題</em>だった側面が大きい。ローマ数字とアバカスで仕事をしていた計算職人たちのギルドが、紙と筆だけで計算できる新記法に脅かされて禁止運動を主導した、というのが通説。新しい記法が社会を作り替えるとき、いつも似たことが起きる。</span>
+      <div class="t-line" id="tl3"><span class="t-prompt">reader@curious:~$</span><span class="t-input">&nbsp;1299年にフィレンツェでアラビア数字が禁止されたの、「偽造防止」って理由ほんと?</span></div>
+      <span class="t-output" id="to3">実は、規約に<em>理由は書かれていない</em>。「0 を 6 に変えやすいから」というのは、後の人の推測なんだ。決めたのは両替商の組合で、しばったのは帳簿の書き方。<strong>町ぜんぶで禁止したわけじゃない</strong>。</span>
       <hr class="t-divider">
       <div class="t-line t-exit" id="tl4">
         <span class="t-prompt">reader@curious:~$</span>
@@ -1382,131 +1422,108 @@ function tog(n){
   if(!was)c.classList.add('open');
 }
 
-// ====================================
-// 並走計算機: 38 × 17
-// ====================================
-const ROMAN_STEPS=[
-  "アバカスを準備、珠を0に戻す",
-  "38 = XXXVIII を左エリアに",
-  "17 = XVII を右エリアに",
-  "17 を「10倍 + 7倍」に分解",
-  "10倍 = 380 (珠を一桁左へ)",
-  "380 を保管エリアへ",
-  "7倍 = 266 (38を7回足す)",
-  "266 を保管エリアに重ねる",
-  "380 + 266 を加算",
-  "繰り上がり処理(十の位で繰上げ)",
-  "結果 = DCXLVI (646)",
-  "羊皮紙に書き写して完了"
-];
-const ARABIC_STEPS=[
-  "38 と 17 を縦書き筆算の形に",
-  "38 × 7 = 266",
-  "38 × 1 = 38 → 桁ずらして 380",
-  "266 + 380 = 646"
-];
-const BABYLON_STEPS=[
-  "乗算表で 38 × 17 を引く → 646",
-  "60進へ変換: 646 = 10×60 + 46",
-  "粘土板に 10,46 と刻む"
-];
+// ===== 位取り：38×17を3つの道具で、4つの書き方 =====
+(function(){
+const $=i=>document.getElementById(i),shizuka=matchMedia('(prefers-reduced-motion:reduce)').matches,SP=matchMedia('(max-width:700px)').matches?'s':'p';
+const e=n=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src='./fig_'+n+'.webp'}),yuru=t=>t<0?0:t>1?1:t*t*(3-2*t);
+const SO={"x":[58,109,160,211,262,313,364,415,464],"ue":[137,185]},NE={"hyo":[[36,30,214,172],[292,30,214,172]],"gyo":[42,91,140],"ugyo":[236,286,336]};
+// 手書きの数字。幅24、高さ40の中の線
+const SJ={0:'M13 2C3 3 1 37 11 38C23 38 23 2 12 2',1:'M7 8L14 2L13 38',2:'M4 10C5 0 21 0 20 11C19 20 6 28 3 37C9 33 14 38 22 36',3:'M4 6C10 0 20 2 19 10C18 17 11 18 9 18C18 18 22 24 20 31C17 40 6 39 3 33',4:'M13 2C10 14 6 20 3 26H22M16 15L15 38',5:'M19 3H7L5 18C12 13 21 17 20 27C19 39 6 40 3 33',6:'M18 3C8 7 2 22 4 31C7 41 20 39 20 29C19 19 7 20 4 29',7:'M3 4H21C15 14 11 26 10 38',8:'M18 7C15 0 4 2 5 10C7 18 21 20 20 30C18 41 3 40 4 29C5 20 18 16 18 7',9:'M19 10C17 0 4 2 4 12C5 22 18 20 19 10C20 20 18 30 14 38','x':'M4 14L20 32M20 14L4 32','-':'M0 0H240'};
+// ろう板にひっかいたローマ数字。高さ26
+const RJ={I:[8,'M4 0V26'],V:[19,'M2 0L9 26L17 0'],X:[19,'M2 0L17 26M17 0L2 26'],L:[16,'M4 0V26H14'],C:[21,'M18 4C12 -3 2 2 2 13C2 25 12 29 18 22'],D:[21,'M4 0V26C22 28 22 -2 4 0'],M:[25,'M2 26L5 0L12 24L20 0L23 26']};
+// 線を、書く順に点へ分ける
+const TEN={},ten=d=>{if(TEN[d])return TEN[d];const o=[];d.split(/(?=M)/).forEach(q=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',q);const L=p.getTotalLength(),n=Math.max(2,Math.ceil(L/1.6)),a=[];for(let i=0;i<=n;i++){const z=p.getPointAtLength(L*i/n);a.push([z.x,z.y])}o.push(a)});return TEN[d]=o};
+// u=0から1まで書く。今の筆先を返す
+function sen(x,d,X,Y,s,w,c,u){const T=ten(d),N=T.reduce((a,b)=>a+b.length,0);let k=Math.max(0,Math.round(N*u)),saki=null;x.strokeStyle=c;x.lineWidth=w;x.lineCap=x.lineJoin='round';for(const a of T){if(k<=0)break;const m=Math.min(k,a.length);x.beginPath();a.slice(0,m).forEach((p,i)=>x[i?'lineTo':'moveTo'](X+p[0]*s,Y+p[1]*s));x.stroke();saki=[X+a[m-1][0]*s,Y+a[m-1][1]*s];k-=a.length}return saki}
+function narabi(n){const o=[],T=Math.floor(n/10),U=n%10;let x=0,i;if(T){for(i=0;i<T;i++)o.push(T<4?[1,x+i*11,5,1.1]:[1,x+(i<3?i*11:(i-3)*11+5),i<3?1:20,.72]);x+=T<4?T*11+8:37}if(U){const R=U<4?[U]:U<7?[3,U-3]:[3,3,U-6],L=R.length,k=[.95,.76,.55][L-1],h=[0,19.5,13.4][L-1],w=L===1?15:12;R.forEach((c,r)=>{for(i=0;i<c;i++)o.push([0,x+i*w,(L===1?6:0)+r*h,k])});x+=Math.max(...R)*w+(L===1?3:0)}return{o,w:x}}
+const moji=(x,t,X,Y,s,o={})=>{x.font='700 '+s+'px "Shippori Mincho B1",serif';x.textAlign=o.a||'center';x.lineJoin='round';x.lineWidth=s*.26;x.strokeStyle='#fbf6e9';x.strokeText(t,X,Y);x.fillStyle=o.c||'#2b2014';x.fillText(t,X,Y)};
 
-function buildRace(){
-  const mkHtml=(arr,prefix)=>arr.map((s,i)=>`<p class="race-step" id="${prefix}${i}" data-n="${i+1}">${s}</p>`).join('');
-  document.getElementById('raceColR').innerHTML=mkHtml(ROMAN_STEPS,'stR');
-  document.getElementById('raceColA').innerHTML=mkHtml(ARABIC_STEPS,'stA');
-  document.getElementById('raceColB').innerHTML=mkHtml(BABYLON_STEPS,'stB');
-}
-let raceStep=0;
-const RACE_MAX=Math.max(ROMAN_STEPS.length,ARABIC_STEPS.length,BABYLON_STEPS.length);
-function advanceRace(){
-  if(raceStep>=RACE_MAX)return;
-  raceStep++;
-  updateRace();
-}
-function resetRace(){raceStep=0;updateRace();}
-function updateRace(){
-  const marks=[
-    {prefix:'stR',total:ROMAN_STEPS.length,countEl:'raceCountR',resEl:'raceResR'},
-    {prefix:'stA',total:ARABIC_STEPS.length,countEl:'raceCountA',resEl:'raceResA'},
-    {prefix:'stB',total:BABYLON_STEPS.length,countEl:'raceCountB',resEl:'raceResB'}
-  ];
-  marks.forEach(m=>{
-    for(let i=0;i<m.total;i++){
-      const el=document.getElementById(m.prefix+i);
-      if(!el)continue;
-      el.classList.remove('active','done');
-      // アラビア・バビロニアのステップ数がローマより少ないので、進捗は各系統の上限でクランプ
-      const localStep=Math.min(raceStep,m.total);
-      if(i<localStep-1)el.classList.add('done');
-      else if(i===localStep-1)el.classList.add('active');
-    }
-    const localStep=Math.min(raceStep,m.total);
-    document.getElementById(m.countEl).textContent=localStep+' / '+m.total;
-    const resEl=document.getElementById(m.resEl);
-    if(localStep>=m.total)resEl.classList.add('show');
-    else resEl.classList.remove('show');
-  });
-  const foot=document.getElementById('raceFoot');
-  const allDone=raceStep>=RACE_MAX;
-  const nextBtn=document.getElementById('raceNext');
-  if(allDone){
-    foot.innerHTML='完了。<strong>ローマ 12 手 / アラビア 4 手 / バビロニア 3 手</strong>。位取り記数法は、物理的な珠の操作を紙の上の記号操作に移植することで、計算の手数を劇的に減らした。';
-    nextBtn.disabled=true;nextBtn.textContent='完了';
-  }else{
-    foot.innerHTML='進行中。三系統の計算手順を同時に走らせています。アラビア数字とバビロニアは先に完了します。';
-    nextBtn.disabled=false;nextBtn.textContent='次の手順へ →';
-  }
-}
+// ---- 38×17
+const cv=$('pnE'),x=cv.getContext('2d'),G={},DG=['so','ka','ne'];let dg='so',K={so:0,ka:0,ne:0},t0=0,ugoku=0,sumi={};
+const HON={so:['38はXXXVIII、17はXVII。30と8、10と7に分けて掛ける。<br>玉は、真ん中へ寄せた分だけ数える。上の玉は5つ分。',
+ '<b>30×10＝300</b><br>百の列の玉を、3つ上げる。いま300。','<b>8×10＝80</b><br>十の列に、5つ分の玉1つと、玉3つ。いま380。','<b>30×7＝210</b><br>百の列は3＋2で5。玉3つを戻し、上の玉1つに替える。十の列に、もう1つ。<span class="pn-nw">いま590。</span>','<b>8×7＝56</b><br>十の列は9＋5で14。10だけ、百の列の玉1つに替える。一の列に6。<span class="pn-nw">いま646。</span>','<b>読みとって、書き写す</b><br>6百、4十、6。ローマ数字で、DCXLVI。'],
+ ka:['38の下に17を書いて、線を引いた。<br>けたをそろえて書くのが、この計算のすべてだ。','<b>38×7＝266</b><br>8×7＝56。6を書き、「5」は小さく書いておく。<br>3×7＝21に、その5を足して26。','<b>38×1を、1けた左にずらす</b><br>ずらして書くだけで、380の意味になる。','<b>縦に足す</b><br>一の位は6。十の位は6＋8＝14で、4を書いて1くり上げる。百の位は2＋3＋1＝6。答えは646。'],
+ ne:['38を30と8に分けて、上の2枚の表を引く。表は、左の列が何倍か、右の列が答え。<br>60ずつまとめて、「60がいくつ・残りがいくつ」の順に書く。','<b>「30の表」の17の行を見る</b><br>60が8つと、残り30。<br>8×60＋30＝510。','<b>「8の表」の17の行を見る</b><br>60が2つと、残り16。<br>2×60＋16＝136。','<b>位ごとに足す</b><br>8＋2＝10、30＋16＝46。答えは<span class="pn-nw">「10・46」。</span>10×60＋46＝646。']};
+const BT={so:['玉を動かす','玉を動かす','玉を動かす','玉を動かす','ろう板に書く'],ka:['7を掛ける','1を掛ける','縦に足す'],ne:['30の表を引く','8の表を引く','足して刻む']},MAX={so:5,ka:3,ne:3};
+const ATO={so:'そろばんに残ったのは、答えの形だけ。300や380や590は、玉を動かした時に消えた。',ka:'紙には、266も38も、くり上がりの1も残っている。どこかでまちがえても、あとから見つけられる。',ne:'粘土に刻んだ数は残る。ただし、2枚の表がなければ始まらない。'};
+// そろばんの玉。手ごとの [百,十,一]
+const RE=[[0,0,0],[3,0,0],[3,8,0],[5,9,0],[6,4,6],[6,4,6]];
+const tama=n=>[n>4?1:0,n%5];
+function soroban(k,u){x.drawImage(G.soroban,0,0,520,400);const a=RE[Math.max(0,k-1)],b=RE[k];
+ // 3手目と4手目は、列ごとに順に動かす。4手目は 一→十→百
+ const jun=k===3?[0,.5,0]:k===4?[.62,.3,0]:[0,0,0],han=k>2&&k<5?.36:.8;
+ SO.x.forEach((X,c)=>{const q=c-4,v=q>=0&&q<3?yuru((u-jun[q])/han):1,p=q>=0&&q<3?tama(a[q]):[0,0],r=q>=0&&q<3?tama(b[q]):[0,0],ma=(i,j)=>i+(j-i)*v,T=Y=>x.drawImage(G.tama,X-14,Y-14,28,28);
+  if(c<8)T(ma(SO.ue[p[0]],SO.ue[r[0]]));if(c<7)for(let i=0;i<4;i++)T(ma((i<p[1]?242:297)+23*i,(i<r[1]?242:297)+23*i));else for(let i=0;i<(c===7?5:4);i++)T((c===7?274:297)+23*i)});
+ const f=Math.max(18,14.5/bai);['百','十','一'].forEach((m,i)=>moji(x,m,SO.x[4+i],106,f,{c:'#8b1a1a'}));
+ roman('XXXVIII',109,20,.8,1);roman('XVII',109,49,.8,1);if(k===5)roman('DCXLVI',284,32,1.06,u);
+ if(k&&k<5)moji(x,'いま '+RE[k].join(''),88,106,f)}
+function roman(s,X,Y,z,u){const n=s.length;let saki;[...s].forEach((c,i)=>{const v=u*n-i;if(v>0)saki=sen(x,RJ[c][1],X,Y,z,2.4,'#f3e4c0',Math.min(1,v))||saki;X+=(RJ[c][0]+3)*z});return saki}
+const PX={h:196,j:250,i:304};
+// 紙に書く順。[手, 数字, x, y, 大きさ, 色]
+const KAKU=[[0,3,PX.j,26,1],[0,8,PX.i,26,1],[0,'x',PX.h-26,82,1],[0,1,PX.j,82,1],[0,7,PX.i,82,1],[0,'-',160,136,.8],
+ [1,6,PX.i,152,1],[1,5,PX.j+30,150,.42,'#8b1a1a'],[1,6,PX.j,152,1],[1,2,PX.h,152,1],[2,8,PX.j,208,1],[2,3,PX.h,208,1],[2,'-',160,264,.8],
+ [3,6,PX.i,286,1.1],[3,4,PX.j,286,1.1],[3,1,PX.h+30,268,.42,'#8b1a1a'],[3,6,PX.h,286,1.1]];
+function kami(k,u){x.drawImage(G.kami,0,0,520,400);let saki;const ima=KAKU.filter(a=>a[0]===k),n=ima.length;KAKU.forEach(a=>{if(a[0]>k)return;const v=a[0]<k||!k?1:Math.min(1,Math.max(0,u*n-ima.indexOf(a)));if(v<=0)return;const p=sen(x,SJ[a[1]],a[2],a[3],a[4],a[1]==='-'?2.4:a[4]<.5?2.2:3.4,a[5]||'#34302c',v);if(a[0]===k)saki=p});
+ const f=Math.max(17,14.5/bai);if(k>0)moji(x,'38×7',412,180,f,{a:'left'});if(k>1)moji(x,'38×10',412,236,f,{a:'left'});if(k>2)moji(x,'合わせて',412,316,f,{a:'left'});
+ if(k&&u<1&&saki)x.drawImage(G.enpitsu,saki[0]-6,saki[1]-130,124,134)}
+// 粘土に刻む行 [手, 行, 60の位, 1の位]
+const GY=[[1,0,8,30],[2,1,2,16],[3,2,10,46]];
+function nendo(k,u){x.drawImage(G.nendo,0,0,520,400);const f=Math.max(17,14.5/bai);moji(x,'30の表',144,22,f);moji(x,'8の表',400,22,f);NE.hyo.forEach(b=>[16,17,18].forEach((n,i)=>moji(x,n,b[0]-17,NE.gyo[i]+27,Math.max(16,14/bai))));
+ if(k===1||k===2){const b=NE.hyo[k-1];x.strokeStyle='#8b1a1a';x.lineWidth=4;x.strokeRect(b[0]+7,NE.gyo[1]-4,b[2]-14,48)}
+ let saki;const fd=[];GY.forEach(g=>{if(g[0]>k)return;const Y=NE.ugyo[g[1]],a=narabi(g[2]),b=narabi(g[3]),L=a.o.map(o=>[o[0],164+o[1]*.95,Y+o[2]*.95,o[3]*.95]).concat(b.o.map(o=>[o[0],252+o[1]*.95,Y+o[2]*.95,o[3]*.95])),v=g[0]<k?1:u,m=Math.min(L.length,Math.floor(v*L.length+.4));
+  L.slice(0,m).forEach(p=>kizamu(x,p[0],p[1],p[2],p[3]));if(g[0]===k&&u<1){const p=L[Math.min(L.length-1,m)];saki=[p[1]+7*p[3],p[2]+14*p[3]-Math.abs(Math.sin(v*L.length*Math.PI))*9]}
+  fd.push(()=>{moji(x,g[2]+'・'+g[3],392,Y+28,f,{a:'left',c:g[0]===3?'#8b1a1a':''});moji(x,g[0]===3?'合わせて':['30×17','8×17'][g[1]],128,Y+28,f,{a:'right'})})});
+ if(k&&u<1&&saki)x.drawImage(G.fude,saki[0]-8,saki[1]-126,118,132);fd.forEach(q=>q())}
+const kizamu=(c,s,X,Y,z)=>c.drawImage(s?G.kagi:G.kusabi,X-2*z,Y-2*z,18*z,31*z);
+let bai=1;const E={so:soroban,ka:kami,ne:nendo},JI={so:[0,900,900,2300,2700,2000],ka:[0,3000,2300,3200],ne:[0,2200,2400,3000]};
+function kakuE(u=1){if(!G.ok)return;const W=cv.clientWidth||500,k=Math.min(2.6,Math.max(1.5,W*(devicePixelRatio||1)/520));bai=W/520;if(cv.width!==Math.round(520*k)){cv.width=Math.round(520*k);cv.height=Math.round(400*k)}x.setTransform(k,0,0,k,0,0);E[dg](K[dg],u)}
+function koma(){if(!ugoku)return;const u=(performance.now()-t0)/JI[dg][K[dg]];kakuE(Math.min(1,Math.max(0,u)));if(u<1)requestAnimationFrame(koma);else{ugoku=0;bun()}}
+const bt=[...document.querySelectorAll('#pnDg button')];
+function bun(){const k=K[dg],o=k===MAX[dg];if(o&&!ugoku)sumi[dg]=1;const ato=DG.find(d=>!sumi[d]);$('pnYo').hidden=dg!=='ne';$('pnB').innerHTML='<p>'+HON[dg][k]+'</p>';$('pnNx').textContent=ugoku?{so:'動かしている',ka:'書いている',ne:'刻んでいる'}[dg]:o?ato?{so:'つぎは、そろばんで',ka:'つぎは、紙の筆算で',ne:'つぎは、粘土板で'}[ato]:'この道具で、もう一度':BT[dg][k];$('pnNx').disabled=!!ugoku;
+ $('pnA').innerHTML=o&&!ugoku?ATO[dg]:dg==='so'&&!k?'<span class="pn-us">左の4列は千から上の位、右の2列は1より小さい数。<br>今回は使わない。</span>':o?'':'<span class="pn-us">あと'+(MAX[dg]-k)+'手</span>';
+ DG.forEach(d=>{const r=$('pnR'+d);if(sumi[d]&&!(d===dg&&ugoku))r.classList.add('deta')});
+ bt.forEach(b=>{const d=b.dataset.d;b.classList.toggle('on',d===dg);b.setAttribute('aria-pressed',d===dg);b.classList.toggle('zumi',!!sumi[d])});
+ const n=DG.filter(d=>sumi[d]).length;$('pnM').hidden=n<3||!!ugoku;$('pnTg').hidden=n===3;
+ cv.setAttribute('aria-label',$('pnB').textContent)}
+$('pnNx').onclick=()=>{if(ugoku)return;if(K[dg]===MAX[dg]){const a=DG.find(d=>!sumi[d]);if(a)dg=a;else K[dg]=0;kakuE();bun();return}K[dg]++;const y=cv.getBoundingClientRect().top;if(y<56)scrollTo({top:scrollY+y-70,behavior:'instant'});if(shizuka){kakuE();bun();return}ugoku=1;t0=performance.now();bun();requestAnimationFrame(koma)};
+bt.forEach(b=>b.onclick=()=>{ugoku=0;dg=b.dataset.d;kakuE();bun()});
+let h1=0;new ResizeObserver(()=>{if(cv.clientWidth!==h1){h1=cv.clientWidth;if(!ugoku)kakuE()}}).observe(cv);bun();
 
-// ====================================
-// 数表記ビューア
-// ====================================
-function toRoman(n){
-  if(n<=0)return '—';
-  const map=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
-  let r='';
-  for(const[v,s]of map){while(n>=v){r+=s;n-=v;}}
-  return r;
-}
-function toSexagesimal(n){
-  if(n<0)return '—';
-  if(n===0)return '0';
-  const parts=[];
-  while(n>0){parts.unshift(n%60);n=Math.floor(n/60);}
-  return parts.join(',');
-}
-function toEgyptian(n){
-  if(n<0)return '—';
-  if(n===0)return '—';
-  // 本来のエジプト数字はヒエログリフ(𓏺=1, 𓎆=10, 𓍢=100, 𓆼=1000)。
-  // フォント未対応環境を避けるため、「加算型の冗長さ」が体感できる中立的な代替記号で表示する。
-  const table=[[1000,'✤'],[100,'C'],[10,'Π'],[1,'I']];
-  let out='';
-  for(const[v,s]of table){
-    const c=Math.floor(n/v);
-    if(c>0){out+=s.repeat(c);out+=' ';}
-    n-=c*v;
-  }
-  return out.trim()||'—';
-}
-function updateNotator(v){
-  v=Math.max(0,Math.min(3999,Math.floor(Number(v)||0)));
-  document.getElementById('notRange').value=v;
-  document.getElementById('notNum').value=v;
-  document.getElementById('notArabic').textContent=String(v);
-  document.getElementById('notRoman').textContent=v===0?'—（ローマ数字にゼロ記号なし）':toRoman(v);
-  document.getElementById('notBaby').textContent=toSexagesimal(v);
-  document.getElementById('notEgypt').textContent=toEgyptian(v);
-}
+// ---- 4つの書き方
+const RO={I:22,V:52,X:52,L:42,C:54,D:58,M:66},ALL=['soroban-'+SP,'kami-'+SP,'nendo-'+SP,'tama-p','enpitsu-p','fude-p','kusabi-p','kagi-p','mkami-p','mishi-p','mnendo-p','msuna-p','e1-p','e10-p','e100-p','e1000-p',...Object.keys(RO).map(c=>'r'+c.toLowerCase()+'-p')];
+Promise.all([...ALL.map(n=>e(n).then(i=>{G[n.replace(/-[ps]$/,'')]=i})),document.fonts.load('700 18px "Shippori Mincho B1"','百十一いま合わせての表').catch(()=>0)]).then(()=>{G.ok=1;kakuE();yotsu()});
+const RV={M:1000,D:500,C:100,L:50,X:10,V:5,I:1};
+const romaji=n=>{let r='';[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,s])=>{while(n>=v){r+=s;n-=v}});return r};
+const roku=n=>{const p=[];do{p.unshift(n%60);n=Math.floor(n/60)}while(n);return p};
+let kazu=646;const HA=84;
+function ban(id,gazo,fn,al){const c=$(id),W=c.clientWidth||480,k=Math.min(3,Math.max(2,devicePixelRatio||1));if(c.width!==Math.round(W*k)){c.width=Math.round(W*k);c.height=HA*k}const z=c.getContext('2d');z.setTransform(k,0,0,k,0,0);z.drawImage(G[gazo],0,0,516,84,0,0,W,HA);c.setAttribute('aria-label',al);fn(z,W)}
+// 幅wの物を、まん中に。大きすぎる時はちぢめる
+const naka=(z,W,w,h,mx,fn)=>{const s=Math.min(mx,(W-28)/w);z.save();z.translate((W-w*s)/2,(HA-h*s)/2);z.scale(s,s);fn(z);z.restore()};
+const NO=t=>(z,W)=>moji(z,t,W/2,HA/2+6,16);
+function yotsu(){const n=kazu,S=String(n);$('pnKz').textContent=n;
+ ban('pnK1','mkami',(z,W)=>naka(z,W,S.length*32,40,1.25,z=>[...S].forEach((c,i)=>sen(z,SJ[c],4+i*32,0,1,3.4,'#34302c',1))),S);
+ $('pnK1k').textContent=S.length+'個';$('pnK1b').textContent=S.split('').map((c,i)=>[c,10**(S.length-1-i)]).filter(a=>+a[0]||!n).map(a=>a[1]>1?a[0]+'×'+a[1]:a[0]).join('＋');
+ const r=romaji(n);ban('pnK2','mishi',r?(z,W)=>{const w=[...r].reduce((a,c)=>a+RO[c]+7,0);naka(z,W,w,60,.95,z=>{let X=3;[...r].forEach(c=>{z.drawImage(G['r'+c.toLowerCase()],X-3,-3,RO[c]+6,66);X+=RO[c]+7})})}:NO('0を表す記号がない'),r||'記号なし');
+ $('pnK2k').textContent=r.length+'個';$('pnK2b').innerHTML=r?(r.match(/CM|CD|XC|XL|IX|IV|./g)).map((c,i,z)=>c[1]&&z.length<2?'<b>'+RV[c[1]]+'−'+RV[c[0]]+'</b>':c[1]?'<b>（'+RV[c[1]]+'−'+RV[c[0]]+'）</b>':RV[c]).join('＋')+(/CM|CD|XC|XL|IX|IV/.test(r)?'<br>'+r.match(/CM|CD|XC|XL|IX|IV/g).join('・')+'は、小さい字を前に置いて引く':''):'';
+ const p=roku(n);let kb=0;ban('pnK3','mnendo',n?(z,W)=>{const Q=p.map(narabi),w=Q.reduce((a,q)=>a+Math.max(q.w,22),0)+(Q.length-1)*34;naka(z,W,w,40,1.35,z=>{let X=0;Q.forEach(q=>{q.o.forEach(o=>{kizamu(z,o[0],X+o[1],o[2],o[3])});X+=Math.max(q.w,22)+34})})}:NO('0を表す記号がない'),p.join('・'));p.forEach(v=>kb+=narabi(v).o.length);
+ $('pnK3k').textContent=kb+'個';$('pnK3b').innerHTML=!n?'空いた所を残すだけだった':p.length<2?[[Math.floor(n/10),10],[n%10,1]].filter(a=>a[0]).map(a=>a[1]+'の跡が'+a[0]+'個').join('、'):p.map((v,i)=>[v,60**(p.length-1-i)]).map(a=>a[1]>1?a[0]+'×'+a[1]:a[0]).join('＋')+(p[p.length-1]===0?'<br><b>うしろの0は書けない。'+(p.length===2?p[0]+'と'+n:p[1]?(p[0]*60+p[1])+'と'+n:p[0]+'と'+p[0]*60+'と'+n)+'が、同じ形になる</b>':p.includes(0)?'<br><b>あいだの0は、すき間をあけるだけ</b>':'');
+ const D=[Math.floor(n/1000),Math.floor(n/100)%10,Math.floor(n/10)%10,n%10],M=[['e1000',40,96],['e100',44,60],['e10',46,60],['e1',14,60]],O=[];let X=0;
+ D.forEach((c,i)=>{if(!c)return;const R=c<5?[c]:c<7?[3,c-3]:c<9?[4,c-4]:[3,3,3],[m,w,h]=M[i],s=(R.length===1?56:R.length===2?29:18.5)/h,W1=(w+(i===3?10:5))*s,mw=R[0]*W1;R.forEach((q,r)=>{for(let j=0;j<q;j++)O.push([m,X+j*W1,R.length===1?2:r*(60/R.length)+1,w,h,s])});X+=mw+14});
+ ban('pnK4','msuna',O.length?(z,W)=>naka(z,W,X-14,60,1.1,z=>O.forEach(o=>z.drawImage(G[o[0]],o[1]-3*o[5],o[2]-3*o[5],(o[3]+6)*o[5],(o[4]+6)*o[5]))):NO('この書き方では、書く物がない'),'記号'+O.length+'個');
+ $('pnK4k').textContent=O.length+'個';$('pnK4b').textContent=O.length?D.map((c,i)=>c?['ハス','縄','足かせ','棒'][i]+c+'つ':'').filter(Boolean).join('、')+'（'+D.map((c,i)=>c?c*10**(3-i):'').filter(Boolean).join('＋')+'）':'';
+ pb.forEach(b=>{b.classList.toggle('on',+b.dataset.n===n);b.setAttribute('aria-pressed',+b.dataset.n===n)});
+ $('pnT').innerHTML={0:'今の数字だけが、「何もない」を1つの記号で書ける。',9:'9は、エジプトの書き方だと棒が9本いる。',10:'10は、どの古い書き方でも、記号1つですむ。',60:'60は、バビロニアでは1とまったく同じ形になる。どちらの意味かは、話の流れで読み分けた。',999:'999には、エジプトの書き方だと27個の記号がいる。ひとつ足して1000にすると、ハス1つになる。',1000:'1000は、ローマ数字もエジプトの数字も記号1つ。私たちの1000より短い。',3888:'3888は、3999までの中で、ローマ数字がいちばん長くなる数。15文字を使う。',205:'205は、ローマ数字ならCCV。位がないので、十がないことを書かなくてすむ。',646:'38×17の答え。バビロニアの<span class="pn-nw">「10・46」も、</span>上の体験で刻んだ形と同じ。'}[n]||'同じ数でも、いる記号の数は書き方で変わる。長さは、数の大きさだけでは決まらない。'}
+const pb=[...document.querySelectorAll('#pnP button')],su=$('pnS');su.oninput=()=>{kazu=+su.value;if(G.ok)yotsu()};const oku=n=>{kazu=Math.max(0,Math.min(3999,n));su.value=kazu;if(G.ok)yotsu()};pb.forEach(b=>b.onclick=()=>oku(+b.dataset.n));$('pnHe').onclick=()=>oku(kazu-1);$('pnFu').onclick=()=>oku(kazu+1);
+let h2=0;new ResizeObserver(()=>{const w=$('pnK1').clientWidth;if(w!==h2){h2=w;if(G.ok)yotsu()}}).observe($('pnK1'));
+})();
 
 // ====================================
 // ゼロ不在デモ
 // ====================================
 const ZD_DATA={
   keep:{v:['205','2005','25'],foot:'<strong>ゼロあり:</strong> 三つの数は明確に区別される。205、2005、25 はすべて別の数として読める。'},
-  blank:{v:['2<span class="ph">_</span>5','2<span class="ph">__</span>5','25'],foot:'<strong>ゼロを空白に:</strong> 空白の個数で区別しようとすると、手書きでは幅が揺れて曖昧になる。バビロニアは1500年以上、ゼロ記号なしの位取り(空白方式)を使い続けた。'},
-  remove:{v:['25','25','25'],foot:'<strong>ゼロを詰める:</strong> 205 も 2005 も 25 と書き分けられなくなる。位取りは崩壊する。'}
+  blank:{v:['2<span class="ph">_</span>5','2<span class="ph">__</span>5','25'],foot:'<strong>ゼロを空白に:</strong> 空白の個数で区別しようとすると、手書きでは幅が揺れて曖昧になる。バビロニアは千年以上、空位の記号なしで位取りを使い続けた。'},
+  remove:{v:['25','25','25'],foot:'<strong>ゼロを詰める:</strong> 205 も 2005 も 25 と書き分けられなくなる。どの数なのか、もうわからない。'}
 };
 function setZDemo(mode){
   const d=ZD_DATA[mode];
@@ -1520,13 +1537,6 @@ function setZDemo(mode){
 
 // 初期化
 document.addEventListener('DOMContentLoaded',()=>{
-  buildRace();
-  updateRace();
-  document.getElementById('raceNext').addEventListener('click',advanceRace);
-  document.getElementById('raceReset').addEventListener('click',resetRace);
-  updateNotator(646);
-  document.getElementById('notRange').addEventListener('input',e=>updateNotator(e.target.value));
-  document.getElementById('notNum').addEventListener('input',e=>updateNotator(e.target.value));
   document.querySelectorAll('.zdemo-btn').forEach(b=>b.addEventListener('click',()=>setZDemo(b.dataset.mode)));
 });
 
@@ -1589,6 +1599,36 @@ document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListene
   if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
   s.textContent=d.say;var w=document.createElement('div');w.appendChild(s);if(d.cr){var c=document.createElement('small');c.textContent='写真：'+d.cr;w.appendChild(c)}a.appendChild(w);document.getElementById('tipToastBody').appendChild(a);
 })});
+</script>
+<script>
+// 「図」の絵の置き場所を決める。横の余白が空いていれば横へ、だめなら段落の下のまま
+(function(){
+  var P=[].slice.call(document.querySelectorAll('.pn')),M=document.querySelector('.article-main'),S=document.querySelector('.article-side'),H=0;
+  function clip(e){for(;e&&e!==M;e=e.parentElement)if(getComputedStyle(e).overflowX!=='visible')return true;return false}
+  function lay(){
+    P.forEach(function(p){p.classList.remove('sd');p.style.left=''});
+    var m=M.getBoundingClientRect(),s=S?S.getBoundingClientRect():null;
+    if(s&&s.left>m.right){
+      var low=s.top;[].forEach.call(S.children,function(c){low=Math.max(low,c.getBoundingClientRect().bottom)});
+      P.forEach(function(p){
+        var w=p.parentElement;if(!p.offsetParent||clip(w))return;
+        p.classList.add('sd');p.style.left=(s.left-w.getBoundingClientRect().left)+'px';
+        var r=p.getBoundingClientRect();
+        if(r.top<low+32||r.bottom>M.getBoundingClientRect().bottom){p.classList.remove('sd');p.style.left=''}else low=r.bottom;
+      });
+    }
+    H=M.offsetHeight;
+  }
+  lay();addEventListener('load',lay);addEventListener('resize',lay);
+  if(window.ResizeObserver)new ResizeObserver(function(){if(M.offsetHeight!==H)requestAnimationFrame(lay)}).observe(M);
+  [].forEach.call(document.querySelectorAll('.mk'),function(k){
+    var p=document.getElementById(k.getAttribute('aria-controls'));
+    function on(){p.classList.add('hv')}function off(){p.classList.remove('hv')}
+    k.addEventListener('mouseenter',on);k.addEventListener('mouseleave',off);
+    k.addEventListener('click',function(){on();p.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(off,1500)});
+    k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k.click()}});
+  });
+})();
 </script>
 </body>
 </html>

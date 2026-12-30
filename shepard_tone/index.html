@@ -583,7 +583,25 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 .credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
 .kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
 </style>
-</head>
+<style id="kanren">
+.kt{list-style:none;margin:0;padding:0;}.kt li+li{border-top:1px solid #cbbfa6;}
+.kt a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;color:#2b2014;text-decoration:none;font:700 14px/1.6 'Shippori Mincho B1',serif;}
+.kt i{display:block;width:46px;height:46px;}.kt img{width:100%;height:100%;object-fit:contain;display:block;}
+.kt a:hover span,.kt a:focus-visible span{color:#8b1a1a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+</style>
+<style>.zu-go{display:inline-block;margin-top:8px;font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#17375e;border-bottom:1px solid #17375e;text-decoration:none;word-break:auto-phrase}.zu-go:focus-visible{outline:3px solid #8b1a1a;outline-offset:2px}</style>
+<style id="dougu">
+/* 用語の説明から道具へ */
+.dg{display:flex;gap:16px;align-items:center;margin-top:14px;text-decoration:none}
+.dg img{flex:none;width:132px;height:96px;object-fit:contain;background:#faf8f3;padding:8px;box-sizing:border-box}
+.dg span{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;border-bottom:1px solid #e8c56a;word-break:auto-phrase}
+/* 人物は縦長の写真 */
+.dg img[src*="person_"]{width:84px;height:104px;object-fit:cover;object-position:50% 20%;padding:0}
+.dg small{display:block;margin-top:6px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#b8ac98}
+.dg img[src*="body_cells"]{object-fit:cover;padding:0}
+.dg:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+.dg img[src*="particles/"]{object-fit:cover;padding:0}
+</style><style>.dg img[src*="math/pic/link"]{object-fit:cover;padding:0}</style></head>
 <body>
 <div id="prog"></div>
 
@@ -599,7 +617,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -608,15 +626,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
         <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
         <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
         <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
         <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
         <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
         <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
         <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
         <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
         <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
         <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
         <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
@@ -826,11 +851,11 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
     </div>
   </div>
 
-  <p class="body-text fade">シェパードはこの螺旋を、論文の一節で <span class="tip" onclick="toggleTip(this)"><strong>エッシャーの無限階段</strong><span class="tip-box"><strong>Escher&#39;s infinite staircase</strong>オランダの版画家 M.C. エッシャー (1898-1972) が1960年の作品《上昇と下降》で描いた、登り続けても元の場所に戻ってくる不可能図形。元はペンローズ父子が1959年の論文で提示した「ペンローズの階段」で、エッシャーがそれを版画作品に落とし込んだ。</span></span>になぞらえた。階段は一段ずつ昇っていくのに、一周すると同じ踊り場に戻ってくる。局所的には登り続け、大域的には閉じている。</p>
+  <p class="body-text fade">シェパードはこの螺旋を、論文の一節で <span class="tip" onclick="toggleTip(this)"><strong>エッシャーの無限階段</strong><span class="tip-box"><strong>Escher&#39;s infinite staircase</strong>オランダの版画家 M.C. エッシャー (1898-1972) が1960年の作品《上昇と下降》で描いた、登り続けても元の場所に戻ってくる不可能図形。元はペンローズ父子が1958年の論文で提示した「ペンローズの階段」で、エッシャーがそれを版画作品に落とし込んだ。</span></span>になぞらえた。階段は一段ずつ昇っていくのに、一周すると同じ踊り場に戻ってくる。局所的には登り続け、大域的には閉じている。</p>
 
   <figure class="img-fig fade">
     <img src="./fig_penrose_stairs.svg" alt="ペンローズの階段(エッシャーが版画にした不可能図形の基礎)">
-    <p class="img-fig-cap"><strong>同じ錯覚の視覚版</strong><br>どの段も一段高いのに、四角く一周すると同じ高さに戻ってくる。シェパードトーンはこれの聴覚版だ。</p>
+    <p class="img-fig-cap"><strong>同じ錯覚の視覚版</strong><br>どの段も一段高いのに、四角く一周すると同じ高さに戻ってくる。シェパードトーンはこれの聴覚版だ。<br><a class="zu-go" href="/illusions/#kaid">階段の向きを変えて、つながっていない所を見る</a></p>
     <p class="img-fig-credit">Impossible staircase — Sakurambo / Wikimedia Commons (Public Domain)</p>
   </figure>
 
@@ -928,7 +953,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
   <div class="sec-rule fade"><span class="sec-label">§ 仕組み</span><span class="sec-line"></span></div>
   <h2 class="fade">ガウスの<ruby>釣鐘<rt>つりがね</rt></ruby>と、オクターブの<ruby>梯子<rt>はしご</rt></ruby></h2>
 
-  <p class="body-text fade">シェパードトーンは、1本の<span class="tip" onclick="toggleTip(this)"><strong>サイン波</strong><span class="tip-box"><strong>sine wave</strong>純粋な単一周波数の、混じりけのない波形。どんな複雑な音も、数学的にはサイン波の足し合わせに分解できる(フーリエ分解)。シンセサイザーの最も基本的な素材。</span></span>ではなく、<strong>複数のサイン波を1オクターブ間隔で重ねたもの</strong>でできている。ある成分が 220Hz なら、その上に 440Hz、880Hz、1760Hz、3520Hz …と、倍々に周波数を上げた成分を同時に鳴らす。どれも同じ「音名」を指しているので、聴覚はこの束を「一つの音」として受け取る。</p>
+  <p class="body-text fade">シェパードトーンは、1本の<span class="tip" data-go="/math/#enhoshi" data-say="円をつないで回すと、星がかける所を見る" data-pic="/math/pic/link/enhoshi.webp" onclick="toggleTip(this)"><strong>サイン波</strong><span class="tip-box"><strong>サイン波（sine wave）</strong>純粋な単一周波数の、混じりけのない波形。どんな複雑な音も、数学的にはサイン波の足し合わせに分解できる(フーリエ分解)。シンセサイザーの最も基本的な素材。回る円を真横から見た動きも、この波になる。だから、波を足すかわりに、円の先に円をつないで回しても、いろいろな形がかける。</span></span>ではなく、<strong>複数のサイン波を1オクターブ間隔で重ねたもの</strong>でできている。ある成分が 220Hz なら、その上に 440Hz、880Hz、1760Hz、3520Hz …と、倍々に周波数を上げた成分を同時に鳴らす。どれも同じ「音名」を指しているので、聴覚はこの束を「一つの音」として受け取る。</p>
 
   <svg class="svg-fig fade" viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
     <rect width="800" height="460" fill="#faf8f3"/>
@@ -1407,9 +1432,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <p class="sidebar-text">映画《Dunkirk》(2017, Hans Zimmer)が3層構造で採用。Super Mario 64 の無限階段 BGM、Pink Floyd《Echoes》、Beatles《I Am the Walrus》など。</p>
     </div>
     <div class="sidebar-block fade">
-      <p class="sidebar-label">関連トピック</p>
-      <p class="sidebar-text">— <a href="/twelve_tones" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">なぜピアノは12音なのか</a><br>— <a href="/sound_does_not_exist" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">音は存在しない</a><br>— <a href="/mcgurk_effect" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">マクガーク効果</a><br>— <a href="/checker_shadow" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">チェッカーシャドウ錯視</a><br>— <a href="/mandelbrot_set" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">マンデルブロ集合</a></p>
-    </div>
+      <p class="sidebar-label">関連トピック</p><ul class="kt"><li><a href="/twelve_tones/"><i><img src="/assets/top/twelve_tones.webp" alt="" loading="lazy"></i><span>なぜピアノは12音なのか</span></a></li><li><a href="/sound_does_not_exist/"><i><img src="/assets/top/sound_does_not_exist.webp" alt="" loading="lazy"></i><span>音は存在しない</span></a></li><li><a href="/mcgurk_effect/"><i><img src="/assets/top/mcgurk_effect.webp" alt="" loading="lazy"></i><span>マクガーク効果</span></a></li><li><a href="/checker_shadow/"><i><img src="/assets/top/checker_shadow.webp" alt="" loading="lazy"></i><span>チェッカーシャドウ錯視</span></a></li><li><a href="/mandelbrot_set/"><i><img src="/assets/top/mandelbrot_set.webp" alt="" loading="lazy"></i><span>マンデルブロ集合</span></a></li></ul></div>
     <div class="sidebar-block fade">
       <p class="sidebar-label">信頼度</p>
       <p class="sidebar-text">JASA 掲載の原著論文、独立したグループによる再現実験、情動反応との相関についての近年の研究。知覚の基本構造に関わる、よく確立された現象。</p>
@@ -1897,5 +1920,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverla
 })();
 </script>
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
-</body>
+<script>
+// 用語の説明を開いたとき、道具の絵と行き先を足す
+document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListener('click',function(){
+  if(!t.classList.contains('open'))return;
+  var d=t.dataset,a=document.createElement('a'),s=document.createElement('span');a.className='dg';a.href=d.go;
+  if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
+  s.textContent=d.say;var w=document.createElement('div');w.appendChild(s);if(d.cr){var c=document.createElement('small');c.textContent='写真：'+d.cr;w.appendChild(c)}a.appendChild(w);document.getElementById('tipToastBody').appendChild(a);
+})});
+</script></body>
 </html>

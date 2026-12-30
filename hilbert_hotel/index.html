@@ -514,7 +514,24 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
 .credits-list a,.kk-cred a{color:inherit;text-decoration:underline;}
 .kk-cred{font-family:'Source Sans 3',sans-serif;font-size:10.5px;line-height:1.5;color:#7a6a55;margin-top:8px;}
 </style>
-</head>
+<style id="kanren">
+.kt{list-style:none;margin:0;padding:0;}.kt li+li{border-top:1px solid #cbbfa6;}
+.kt a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;color:#2b2014;text-decoration:none;font:700 14px/1.6 'Shippori Mincho B1',serif;}
+.kt i{display:block;width:46px;height:46px;}.kt img{width:100%;height:100%;object-fit:contain;display:block;}
+.kt a:hover span,.kt a:focus-visible span{color:#8b1a1a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+</style>
+<style id="dougu">
+/* 用語の説明から道具へ */
+.dg{display:flex;gap:16px;align-items:center;margin-top:14px;text-decoration:none}
+.dg img{flex:none;width:132px;height:96px;object-fit:contain;background:#faf8f3;padding:8px;box-sizing:border-box}
+.dg span{font:600 14px/1.6 'Source Sans 3','Hiragino Sans',sans-serif;color:#fff;border-bottom:1px solid #e8c56a;word-break:auto-phrase}
+/* 人物は縦長の写真 */
+.dg img[src*="person_"]{width:84px;height:104px;object-fit:cover;object-position:50% 20%;padding:0}
+.dg small{display:block;margin-top:6px;font:400 11px/1.5 'Source Sans 3','Hiragino Sans',sans-serif;color:#b8ac98}
+.dg img[src*="body_cells"]{object-fit:cover;padding:0}
+.dg:focus-visible{outline:2px solid #e8c56a;outline-offset:3px}
+.dg img[src*="particles/"]{object-fit:cover;padding:0}
+</style><style>.dg img[src*="math/pic/link"]{object-fit:cover;padding:0}</style></head>
 <body>
 <div id="prog"></div>
 
@@ -530,7 +547,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <div class="menu-sec">
         <div class="menu-sec-lbl">記事を読む</div>
         <a href="https://qualiajournal.com/toc">順番に読む</a>
-        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">99 articles</span></a>
+        <a href="https://qualiajournal.com/#articles">記事一覧<span class="msub">102 articles</span></a>
         <a href="https://qualiajournal.com/timeline/">知の年表</a>
         <a href="https://qualiajournal.com/topic_map/">つながりの索引</a>
       </div>
@@ -539,15 +556,22 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
         <a href="https://qualiajournal.com/periodic_table/">元素周期表</a>
         <a href="https://qualiajournal.com/molecules/">分子図鑑</a>
         <a href="https://qualiajournal.com/molecules/compare/">似た分子を見比べる</a>
+        <a href="https://qualiajournal.com/particles/">素粒子の図鑑</a>
         <a href="https://qualiajournal.com/scale_universe/">宇宙のスケール</a>
         <a href="https://qualiajournal.com/space_photos/">宇宙の写真図鑑</a>
+        <a href="https://qualiajournal.com/earth_history/">地球の46億年</a>
         <a href="https://qualiajournal.com/thinkers/">思想家の時間軸</a>
+        <a href="https://qualiajournal.com/crowds/">人が集まると起きること</a>
         <a href="https://qualiajournal.com/brain_map/">脳の地図</a>
         <a href="https://qualiajournal.com/body_map/">体の中で起きていること</a>
         <a href="https://qualiajournal.com/body_cells/">体の細胞の図鑑</a>
         <a href="https://qualiajournal.com/animal_senses/">人が気づかないもの</a>
+        <a href="https://qualiajournal.com/illusions/">錯視の図鑑</a>
+        <a href="https://qualiajournal.com/relics/">謎の遺物の図鑑</a>
+        <a href="https://qualiajournal.com/ruins/">遺跡の図鑑</a>
         <a href="https://qualiajournal.com/creatures/">不思議な生き物の図鑑</a>
         <a href="https://qualiajournal.com/nature_shapes/">自然の中に見られる同じ形</a>
+        <a href="https://qualiajournal.com/math/">数学の図鑑</a>
         <a href="https://qualiajournal.com/minerals/">鉱物図鑑</a>
         <a href="https://qualiajournal.com/pigments/">名画の絵の具図鑑</a>
       </div>
@@ -844,7 +868,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
     <!-- Stage 3 -->
     <div class="stage-panel" id="stagePanel3">
       <p class="stage-prompt">満室のホテルに、無限人を乗せたバスが無限台到着した。全員を泊める方法は? ── 結論を先に言えば、<strong>全員泊まれる。しかも空室が無限に残る</strong>。</p>
-      <p class="stage-prompt" style="background:#fdf3d8;border-left-color:#b86a1a;">Stage 2 と同じく <strong>元の客 n は部屋 2n へ</strong>(A→2, B→4, <strong>C→6</strong>, D→8, ...)。すると奇数の部屋がすべて空く。そこを素数ごとに分配する: <strong>バス k の c 番目の客は部屋 p<sub>k</sub><sup>c</sup> へ</strong>(p<sub>k</sub> は奇素数 3, 5, 7, ...)。偶数と奇素数の<span class="tip" onclick="toggleTip(this)">冪<span class="tip-box"><strong>冪(べき / power)</strong>同じ数を繰り返し掛けたもの。p<sup>c</sup> は p を c 回掛けた数(例: 3<sup>2</sup>=9、3<sup>3</sup>=27、5<sup>2</sup>=25)。「累乗」とも呼ぶ。</span></span>は決して重ならず、異なる素数の冪同士もすべて違う数になる(整数は素因数分解の組み合わせが一意なので、3 のべきと 5 のべきが同じ数になることは絶対にない)。だから誰も部屋が被らない。一方、1, 15, 21, ... のように奇数だが素数の冪ではない部屋は誰も使わず、空室として残る ── これは欠陥ではなく、可算無限の余裕の現れ。</p>
+      <p class="stage-prompt" style="background:#fdf3d8;border-left-color:#b86a1a;">Stage 2 と同じく <strong>元の客 n は部屋 2n へ</strong>(A→2, B→4, <strong>C→6</strong>, D→8, ...)。すると奇数の部屋がすべて空く。そこを<span class="tip" data-go="/math/#sosu" data-say="素数だけが残る所を見る" data-pic="/math/pic/link/sosu.webp" onclick="toggleTip(this)">素数<span class="tip-box"><strong>素数（prime number）</strong>2以上の数のうち、1とその数でしか割り切れない数。2、3、5、7、11…と、終わりなく続く。だから、バスが無限に来ても、1台に1つずつ配れる。</span></span>ごとに分配する: <strong>バス k の c 番目の客は部屋 p<sub>k</sub><sup>c</sup> へ</strong>(p<sub>k</sub> は奇素数 3, 5, 7, ...)。偶数と奇素数の<span class="tip" onclick="toggleTip(this)">冪<span class="tip-box"><strong>冪(べき / power)</strong>同じ数を繰り返し掛けたもの。p<sup>c</sup> は p を c 回掛けた数(例: 3<sup>2</sup>=9、3<sup>3</sup>=27、5<sup>2</sup>=25)。「累乗」とも呼ぶ。</span></span>は決して重ならず、異なる素数の冪同士もすべて違う数になる(整数は素因数分解の組み合わせが一意なので、3 のべきと 5 のべきが同じ数になることは絶対にない)。だから誰も部屋が被らない。一方、1, 15, 21, ... のように奇数だが素数の冪ではない部屋は誰も使わず、空室として残る ── これは欠陥ではなく、可算無限の余裕の現れ。</p>
       <div class="hotel-canvas">
         <svg id="svg3" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
@@ -1116,9 +1140,7 @@ body,header.mh{background-color:#faf8f3;background-image:url(/assets/top/kami.we
       <p class="sidebar-text">ガモフ『One Two Three… Infinity』(1947)、TED-Ed『The Infinite Hotel Paradox』(2014)、ウィリアム・レーン・クレイグのカラーム宇宙論的論証。</p>
     </div>
     <div class="sidebar-block fade">
-      <p class="sidebar-label">関連トピック</p>
-      <p class="sidebar-text">— <a href="/godel_incompleteness" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">ゲーデルの不完全性定理</a><br>— <a href="/mandelbrot_set" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">マンデルブロ集合</a><br>— <a href="/turing_test" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">チューリングテスト</a><br>— <a href="/shepard_tone" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">シェパードトーン</a><br>— <a href="/mondrian_reductionism" style="color:#3d3020;border-bottom:1px dotted #c8bfaa;">モンドリアンと還元主義</a></p>
-    </div>
+      <p class="sidebar-label">関連トピック</p><ul class="kt"><li><a href="/godel_incompleteness/"><i><img src="/assets/top/godel_incompleteness.webp" alt="" loading="lazy"></i><span>ゲーデルの不完全性定理</span></a></li><li><a href="/mandelbrot_set/"><i><img src="/assets/top/mandelbrot_set.webp" alt="" loading="lazy"></i><span>マンデルブロ集合</span></a></li><li><a href="/turing_test/"><i><img src="/assets/top/turing_test.webp" alt="" loading="lazy"></i><span>チューリングテスト</span></a></li><li><a href="/shepard_tone/"><i><img src="/assets/top/shepard_tone.webp" alt="" loading="lazy"></i><span>シェパードトーン</span></a></li><li><a href="/mondrian_reductionism/"><i><img src="/assets/top/mondrian_reductionism.webp" alt="" loading="lazy"></i><span>モンドリアンと還元主義</span></a></li></ul></div>
     <div class="sidebar-block fade">
       <p class="sidebar-label">信頼度</p>
       <p class="sidebar-text">数学的な結論は集合論の標準内容。哲学的含意は論争中。</p>
@@ -1663,5 +1685,13 @@ sInput.addEventListener('input',function(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sOverlay.classList.remove('open');}});
 </script>
 <div class="tip-backdrop" id="tipBackdrop"></div><div class="tip-toast" id="tipToast"><button class="tip-toast-close" id="tipToastClose" aria-label="閉じる" onclick="_tipCloseToast()">×</button><span class="tip-toast-title" id="tipToastTitle"></span><div class="tip-toast-body" id="tipToastBody"></div></div><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b7b629057d241878dda2a4f3169e5cb"}'></script><!-- End Cloudflare Web Analytics -->
-</body>
+<script>
+// 用語の説明を開いたとき、道具の絵と行き先を足す
+document.querySelectorAll('.tip[data-go]').forEach(function(t){t.addEventListener('click',function(){
+  if(!t.classList.contains('open'))return;
+  var d=t.dataset,a=document.createElement('a'),s=document.createElement('span');a.className='dg';a.href=d.go;
+  if(d.pic){var i=new Image();i.src=d.pic;i.alt='';a.appendChild(i)}
+  s.textContent=d.say;var w=document.createElement('div');w.appendChild(s);if(d.cr){var c=document.createElement('small');c.textContent='写真：'+d.cr;w.appendChild(c)}a.appendChild(w);document.getElementById('tipToastBody').appendChild(a);
+})});
+</script></body>
 </html>

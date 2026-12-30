@@ -14,7 +14,7 @@ const ARTICLES=[
   {slug:'https://qualiajournal.com/birthday_paradox',cat:'数学・論理',tt:'誕生日のパラドックス',dk:'23人集まれば50%の確率で同じ誕生日が。'},
   {slug:'https://qualiajournal.com/langton_ant',cat:'数学・論理',tt:'ラングトンのアリ',dk:'単純な規則から突然の秩序が生まれる瞬間。'},
   {slug:'https://qualiajournal.com/twelve_tones',cat:'知覚・錯覚',tt:'なぜピアノは12音なのか',dk:'ピタゴラスの音律から平均律まで。数学的妥協の歴史。'},
-  {slug:'https://qualiajournal.com/dopamine_starvation',cat:'行動心理学',tt:'ネズミはドーパミンを選んで餓死した',dk:'1954年、快楽中枢への電極。食事も睡眠も放棄した。'},
+  {slug:'https://qualiajournal.com/dopamine_starvation',cat:'行動心理学',tt:'ネズミは食べるのをやめ、ドーパミンを選んだ',dk:'1954年、脳への電極。ネズミは、レバーを押すのをやめなくなった。'},
   {slug:'https://qualiajournal.com/framing_effect',cat:'認知バイアス',tt:'フレーミング効果',dk:'同じ内容でも、表現の仕方で選択が変わる。'},
   {slug:'https://qualiajournal.com/marshmallow_test',cat:'行動心理学',tt:'マシュマロ実験の再解釈',dk:'自制心ではなく、信頼と環境の問題だった。'},
   {slug:'https://qualiajournal.com/sunk_cost_fallacy',cat:'認知バイアス',tt:'サンクコスト錯誤',dk:'もう戻らない投資が、未来の判断を歪める。'},
@@ -74,7 +74,7 @@ const ARTICLES=[
   {slug:'https://qualiajournal.com/attention_economy',cat:'科学と文化',tt:'アテンション・エコノミー',dk:'情報ではなく注意が希少資源になった。予言が日常になった。'},
   {slug:'https://qualiajournal.com/filter_bubble',cat:'科学と文化',tt:'フィルターバブルとエコーチェンバー',dk:'同じ検索語でも、返ってくる結果は隣の人と違う。'},
   {slug:'https://qualiajournal.com/dark_patterns',cat:'行動心理学',tt:'ダークパターンと報酬系ハック',dk:'「掴めそう」の一瞬が、脳を本物の勝利と同じ明るさで燃やす。'},
-  {slug:'https://qualiajournal.com/paradox_of_choice',cat:'行動心理学',tt:'選択のパラドックス(ジャムの実験)',dk:'6種と24種のジャム、10倍の差。だが10年後の追試は平均効果ゼロ。'},
+  {slug:'https://qualiajournal.com/paradox_of_choice',cat:'行動心理学',tt:'選択のパラドックス(ジャムの実験)',dk:'6種と24種のジャム、10倍の差。だが10年後、50の実験をまとめると、平均の効果はほぼゼロ。'},
   {slug:'https://qualiajournal.com/replication_crisis',cat:'科学と文化',tt:'再現性の危機',dk:'心理学100本中、追試で再現できたのは36本。科学は自己訂正しているか。'},
   {slug:'https://qualiajournal.com/split_brain',cat:'脳と意識',tt:'分離脳と二つの意識',dk:'脳梁を切った患者。「見えない」と言ったその左手が、迷わずカギを指す。'},
   {slug:'https://qualiajournal.com/many_worlds',cat:'物理・宇宙',tt:'多世界解釈',dk:'波動関数は収縮しない——と決めた時、物理学に何が起きたか。'},
@@ -102,4 +102,15 @@ const ARTICLES=[
   {slug:'https://qualiajournal.com/real_self',cat:'脳と意識',tt:'「本当のその人」はどこにあるのか',dk:'鉄棒が脳を貫いた男は別人になった。「芯」と呼ぶものはどこにある。'},
   {slug:'https://qualiajournal.com/time_dilation',cat:'物理・宇宙',tt:'時間は、一人に一つずつある',dk:'旅から帰ると、兄だけが年をとっていた。速く動くと、時間は遅れる。'},
   {slug:'https://qualiajournal.com/gravity_and_time',cat:'物理・宇宙',tt:'りんごは、時間の遅い方へ落ちる',dk:'高い所の時計は、少し速く進む。その差が、りんごを落とす。'},
+  {slug:'https://qualiajournal.com/relativity_of_simultaneity',cat:'物理・宇宙',tt:'宇宙に、同じ「いま」はない',dk:'歩くだけで、遠い銀河の「いま」が4日ずれる。同時は、人によってちがう。'},
+  {slug:'https://qualiajournal.com/light_bending',cat:'物理・宇宙',tt:'光は、まっすぐ進んで曲がる',dk:'太陽のそばで星がずれ、ブラックホールが黒く見えるわけ。'},
+  {slug:'https://qualiajournal.com/mass_and_energy',cat:'物理・宇宙',tt:'重さの正体は、エネルギーだった',dk:'熱いお茶は、冷めたお茶より重い。では、あなたの体重は何の重さか。'},
 ];
+
+/* 検索を開いた時に、道具（資料室）の中身の一覧も読みこむ。中身は _workspace/kensaku/ で作る。記事を足す時は、ここは直さない */
+(function(){
+  var me=document.currentScript,base=me&&me.src?me.src.replace(/articles\.js.*$/,''):'https://qualiajournal.com/',done=0;
+  function yomu(){if(done)return;done=1;window.KENSAKU_BASE=base;var s=document.createElement('script');s.src=base+'tools/kensaku.js';document.head.appendChild(s)}
+  function hajime(){var i=document.getElementById('sInput');if(!i)return;i.placeholder='記事や、資料室の中身を検索…';i.addEventListener('focus',yomu);i.addEventListener('input',yomu)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hajime);else hajime();
+})();
